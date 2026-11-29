@@ -54,6 +54,16 @@ function publicRateLimit(bucket: string, limit: number, windowMs: number): expre
     const now = Date.now();
     const current = publicApiAttempts.get(key);
 
+    // Bound memory use if requests arrive from many distinct IP addresses.
+    if (publicApiAttempts.size >= 10_000) {
+      for (const [entryKey, entry] of publicApiAttempts) {
+        if (entry.resetAt <= now || publicApiAttempts.size >= 9_000) {
+          publicApiAttempts.delete(entryKey);
+        }
+        if (publicApiAttempts.size < 9_000) break;
+      }
+    }
+
     if (!current || current.resetAt <= now) {
       publicApiAttempts.set(key, { count: 1, resetAt: now + windowMs });
       next();
@@ -1187,7 +1197,7 @@ app.post('/api/auctions/:auctionId/bids/sync-team', async (req, res) => {
   }
 });
 
-app.post('/api/create-order', publicRateLimit('create-order', 5, 15 * 60_000), async (req, res) => {
+app.post('/api/create-order', publicRateLimit('create-order', 10, 15 * 60_000), async (req, res) => {
   if (!razorpay || !razorpayKeyId) {
     res.status(500).json({ error: 'Payment service is not configured.' });
     return;
