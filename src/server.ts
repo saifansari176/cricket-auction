@@ -94,17 +94,26 @@ function publicRateLimit(
   };
 }
 
-function clearPublicDataCache(auctionId?: string | null): void {
-  if (!auctionId) {
+function clearPublicDataCache(auctionId?: string | string[] | null): void {
+  // Express route params can be typed as string | string[].
+  // A route with one :auctionId segment should provide one value; if the
+  // shape is unexpected, clear the cache entirely rather than risk stale data.
+  const normalizedAuctionId = Array.isArray(auctionId)
+    ? (auctionId.length === 1 ? auctionId[0] : null)
+    : auctionId;
+
+  if (!normalizedAuctionId) {
     publicDataCache.clear();
+    publicAuctionsCache.delete(publicAuctionsCacheKey);
     return;
   }
+
   for (const key of publicDataCache.keys()) {
     const cachedRequest = JSON.parse(key) as { collection?: string };
     const collection = cachedRequest.collection || '';
     if (collection === 'auctions'
-      || collection === `auctions/${auctionId}`
-      || collection.startsWith(`auctions/${auctionId}/`)) {
+      || collection === `auctions/${normalizedAuctionId}`
+      || collection.startsWith(`auctions/${normalizedAuctionId}/`)) {
       publicDataCache.delete(key);
     }
   }
