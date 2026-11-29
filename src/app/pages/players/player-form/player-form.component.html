@@ -64,9 +64,9 @@
 
                         <label for="player-form-jerseyNumber">Jersey Number <span class="required-marker" aria-hidden="true">*</span></label>
 
-                        <input id="player-form-jerseyNumber" aria-describedby="player-form-jerseyNumber-error" [class.is-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" [attr.aria-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" aria-required="true" type="tel" maxlength="3" class="form-control" formControlName="jerseyNumber"
+                        <input id="player-form-jerseyNumber" aria-describedby="player-form-jerseyNumber-error" [class.is-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" [attr.aria-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" aria-required="true" type="tel" maxlength="4" class="form-control" formControlName="jerseyNumber"
                             placeholder="Enter jersey number" (keypress)="allowOnlyNumbers($event)">
-                        <app-field-error [control]="form.controls.jerseyNumber" label="Jersey Number" fieldId="player-form-jerseyNumber" patternMessage="Jersey number must contain 1 to 3 digits." />
+                        <app-field-error [control]="form.controls.jerseyNumber" label="Jersey Number" fieldId="player-form-jerseyNumber" patternMessage="Jersey number must contain 1 to 4 digits." />
                     </div>
 
                     <div class="col-md-6 mb-3" *ngIf="isFieldVisible('playerType')">
