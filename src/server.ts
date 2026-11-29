@@ -820,12 +820,6 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
           throw new Error('The current bid has changed. Refresh the auction before selling.');
         }
 
-        const minimumBid = Math.max(
-          Number(player['baseBid'] || 0),
-          Number(auction['minimumBid'] || 0)
-        );
-        if (bidAmount < minimumBid) throw new Error('The bid is below the minimum allowed amount.');
-
         const remainingPoints = Number(team['remainingPoints'] || 0);
         const playersBought = Number(team['playersBought'] || 0);
         const playerLimit = Math.min(
