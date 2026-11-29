@@ -8,19 +8,34 @@ service firebase.storage {
         && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.active == true;
     }
 
-    function isImageUnder5Mb() {
-      return request.resource.size > 0
-        && request.resource.size < 5 * 1024 * 1024
-        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    function hasValidImageMetadata(fileName) {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && (
+          (request.resource.contentType == 'image/jpeg'
+            && fileName.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}[.]jpg$'))
+          || (request.resource.contentType == 'image/png'
+            && fileName.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}[.]png$'))
+          || (request.resource.contentType == 'image/webp'
+            && fileName.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}[.]webp$'))
+        );
     }
 
     // Public pages render these images by URL, but cannot enumerate the bucket.
     match /{folder}/{fileName} {
       allow get: if folder in ['players', 'teams', 'auction'];
-      allow create: if folder == 'players' && isImageUnder5Mb();
+
+      // Public player registration intentionally supports anonymous photo uploads.
+      // UUID filenames and MIME/size checks reduce arbitrary-path and non-image uploads.
+      allow create: if folder == 'players' && hasValidImageMetadata(fileName);
+
+      // Team and auction logos still require an authenticated Firebase user.
       allow create: if request.auth != null
         && folder in ['teams', 'auction']
-        && isImageUnder5Mb();
+        && hasValidImageMetadata(fileName);
+
+      // Existing objects cannot be overwritten or enumerated.
       allow update, list: if false;
       allow delete: if isActiveAdmin();
     }
