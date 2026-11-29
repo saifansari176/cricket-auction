@@ -44,6 +44,33 @@ const publicDataCacheTtlMs = 5_000;
 const publicDataCacheMaxEntries = 200;
 const maxCategoryTransactionWrites = 500;
 
+const publicApiAttempts = new Map<string, { count: number; resetAt: number }>();
+
+/** Lightweight per-instance abuse protection for anonymous public endpoints. */
+function publicRateLimit(bucket: string, limit: number, windowMs: number): express.RequestHandler {
+  return (req, res, next) => {
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const key = `${bucket}:${ip}`;
+    const now = Date.now();
+    const current = publicApiAttempts.get(key);
+
+    if (!current || current.resetAt <= now) {
+      publicApiAttempts.set(key, { count: 1, resetAt: now + windowMs });
+      next();
+      return;
+    }
+
+    if (current.count >= limit) {
+      res.set('Retry-After', String(Math.ceil((current.resetAt - now) / 1000)));
+      res.status(429).json({ error: 'Too many requests. Please try again later.' });
+      return;
+    }
+
+    current.count += 1;
+    next();
+  };
+}
+
 function clearPublicDataCache(auctionId?: string | null): void {
   if (!auctionId) {
     publicDataCache.clear();
@@ -523,7 +550,7 @@ app.post('/api/data/{*path}', handleFirestoreRequest);
 app.post('/api/firestore', handleFirestoreRequest);
 
 /** Lists only public auction tiles, without exposing private auction settings or ownership. */
-app.post('/api/public/auctions', async (_req, res) => {
+app.post('/api/public/auctions', publicRateLimit('public-auctions', 60, 60_000), async (_req, res) => {
   try {
     const cached = publicAuctionsCache.get(publicAuctionsCacheKey);
     if (cached && cached.expiresAt > Date.now()) {
@@ -601,7 +628,7 @@ app.post('/api/auctions/:auctionId/delete', async (req, res) => {
 });
 
 /** Supplies only the duplicate/limit checks needed by the anonymous registration form. */
-app.post('/api/public/auctions/:auctionId/registration-check', async (req, res) => {
+app.post('/api/public/auctions/:auctionId/registration-check', publicRateLimit('registration-check', 30, 15 * 60_000), async (req, res) => {
   const { auctionId } = req.params;
   const mobile = typeof req.body?.mobile === 'string' ? req.body.mobile.trim() : '';
   try {
@@ -1160,7 +1187,7 @@ app.post('/api/auctions/:auctionId/bids/sync-team', async (req, res) => {
   }
 });
 
-app.post('/api/create-order', async (req, res) => {
+app.post('/api/create-order', publicRateLimit('create-order', 5, 15 * 60_000), async (req, res) => {
   if (!razorpay || !razorpayKeyId) {
     res.status(500).json({ error: 'Payment service is not configured.' });
     return;
@@ -1204,7 +1231,7 @@ app.post('/api/create-order', async (req, res) => {
   }
 });
 
-app.post('/api/verify-payment', async (req, res) => {
+app.post('/api/verify-payment', publicRateLimit('verify-payment', 10, 15 * 60_000), async (req, res) => {
   if (!razorpayKeySecret || !razorpay) {
     res.status(500).json({ error: 'Payment service is not configured.' });
     return;
@@ -1266,7 +1293,7 @@ app.post('/api/verify-payment', async (req, res) => {
 });
 
 /** Retrieves the captured amount for older registrations that predate paymentAmount storage. */
-app.post('/api/payment-details', async (req, res) => {
+app.post('/api/payment-details', publicRateLimit('payment-details', 10, 15 * 60_000), async (req, res) => {
   if (!razorpay) {
     res.status(500).json({ error: 'Payment service is not configured.' });
     return;
