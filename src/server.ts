@@ -717,6 +717,35 @@ app.post('/api/public/auctions/:auctionId/registrations', async (req, res) => {
   }
 });
 
+/** Atomically marks an available player as Unsold. */
+app.post('/api/auctions/:auctionId/players/:playerId/mark-unsold', async (req, res) => {
+  const { auctionId, playerId } = req.params;
+  try {
+    await requireAuctionManager(req, auctionId);
+    const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
+    const player = await firestore.runTransaction((transaction) =>
+      transaction.get(playerRef).then((snapshot) => {
+        if (!snapshot.exists) throw new Error('Player no longer exists.');
+        const currentPlayer = snapshot.data()!;
+        if (currentPlayer['status'] !== 'Available') {
+          throw new Error('This player is no longer available.');
+        }
+        transaction.update(playerRef, {
+          status: 'Unsold',
+          soldToTeamId: '',
+          soldPrice: 0
+        });
+        return { ...currentPlayer, id: playerId, status: 'Unsold', soldToTeamId: '', soldPrice: 0 };
+      })
+    );
+    clearPublicDataCache(auctionId);
+    res.json(player);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unable to mark player unsold.';
+    res.status(/Authentication|access/.test(message) ? 403 : 400).json({ error: message });
+  }
+});
+
 /** Atomically returns a player from Unsold to Available. */
 app.post('/api/auctions/:auctionId/players/:playerId/mark-available', async (req, res) => {
   const { auctionId, playerId } = req.params;
@@ -765,13 +794,46 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
     const result = await firestore.runTransaction((transaction) => {
       const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
       const teamRef = firestore.doc(`auctions/${auctionId}/teams/${teamId}`);
-      return Promise.all([transaction.get(playerRef), transaction.get(teamRef)]).then(([playerSnapshot, teamSnapshot]) => {
-        if (!playerSnapshot.exists || !teamSnapshot.exists) throw new Error('Player or team no longer exists.');
+      const auctionRef = firestore.doc(`auctions/${auctionId}`);
+      const liveStateRef = firestore.doc(`auctions/${auctionId}/liveState/current`);
+      return Promise.all([
+        transaction.get(playerRef),
+        transaction.get(teamRef),
+        transaction.get(auctionRef),
+        transaction.get(liveStateRef)
+      ]).then(([playerSnapshot, teamSnapshot, auctionSnapshot, liveStateSnapshot]) => {
+        if (!playerSnapshot.exists || !teamSnapshot.exists || !auctionSnapshot.exists) {
+          throw new Error('Player, team, or auction no longer exists.');
+        }
+        if (!liveStateSnapshot.exists) throw new Error('The live auction state is unavailable. Reload the current player and try again.');
+
         const player = playerSnapshot.data()!;
         const team = teamSnapshot.data()!;
+        const auction = auctionSnapshot.data()!;
+        const liveState = liveStateSnapshot.data()!;
+
         if (player['status'] !== 'Available') throw new Error('This player is no longer available.');
-        if (Number(team['remainingPoints'] || 0) < bidAmount) throw new Error('This team does not have enough points.');
-        if (Number(team['playersBought'] || 0) >= Number(team['playerLimit'] || Infinity)) throw new Error('This team has reached its player limit.');
+        if (liveState['currentPlayerId'] !== playerId) throw new Error('The selected player has changed. Refresh the auction before selling.');
+        if (liveState['highestTeamId'] !== teamId) throw new Error('The highest-bidding team has changed. Refresh the auction before selling.');
+        if (!Number.isFinite(Number(liveState['currentBid']))
+          || Number(liveState['currentBid']) !== bidAmount) {
+          throw new Error('The current bid has changed. Refresh the auction before selling.');
+        }
+
+        const minimumBid = Math.max(
+          Number(player['baseBid'] || 0),
+          Number(auction['minimumBid'] || 0)
+        );
+        if (bidAmount < minimumBid) throw new Error('The bid is below the minimum allowed amount.');
+
+        const remainingPoints = Number(team['remainingPoints'] || 0);
+        const playersBought = Number(team['playersBought'] || 0);
+        const playerLimit = Math.min(
+          Number(team['playerLimit'] || Infinity),
+          Number(auction['playersPerTeam'] || Infinity)
+        );
+        if (remainingPoints < bidAmount) throw new Error('This team does not have enough points.');
+        if (playersBought >= playerLimit) throw new Error('This team has reached its player limit.');
 
         const bidRef = firestore.collection(`auctions/${auctionId}/bids`).doc();
         const soldDate = new Date().toISOString();
@@ -784,10 +846,14 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
         });
         transaction.update(playerRef, { status: 'Sold', soldToTeamId: teamId, soldPrice: bidAmount });
         transaction.update(teamRef, {
-          remainingPoints: Number(team['remainingPoints'] || 0) - bidAmount,
-          playersBought: Number(team['playersBought'] || 0) + 1
+          remainingPoints: remainingPoints - bidAmount,
+          playersBought: playersBought + 1
         });
-        return { bidId: bidRef.id, player: { id: playerId, ...player, status: 'Sold', soldToTeamId: teamId, soldPrice: bidAmount }, team: { id: teamId, ...team, remainingPoints: Number(team['remainingPoints'] || 0) - bidAmount, playersBought: Number(team['playersBought'] || 0) + 1 } };
+        return {
+          bidId: bidRef.id,
+          player: { id: playerId, ...player, status: 'Sold', soldToTeamId: teamId, soldPrice: bidAmount },
+          team: { id: teamId, ...team, remainingPoints: remainingPoints - bidAmount, playersBought: playersBought + 1 }
+        };
       });
     });
     clearPublicDataCache(auctionId);
