@@ -311,7 +311,8 @@ function auctionIdFromCollection(path: string): string | null {
 async function authenticatedUser(req: express.Request) {
   const header = req.header('authorization') || '';
   if (!header.startsWith('Bearer ')) return null;
-  return getAdminAuth(adminApp).verifyIdToken(header.slice(7));
+  // Reject revoked tokens and disabled Firebase accounts on protected requests.
+  return getAdminAuth(adminApp).verifyIdToken(header.slice(7), true);
 }
 
 /** Authorizes the collection rather than trusting a client supplied user id. */
