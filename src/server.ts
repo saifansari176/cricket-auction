@@ -433,11 +433,14 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
     if (body.collection === 'users' && body.id && user && body.id === user.uid && ['set', 'update'].includes(body.action)) {
       const existing = await records.doc(body.id).get();
       if (existing.exists) {
-        payload['role'] = existing.data()?.['role'];
-        payload['active'] = existing.data()?.['active'];
-        payload['teamLimit'] = existing.data()?.['teamLimit'];
-        payload['playerLimit'] = existing.data()?.['playerLimit'];
-        payload['email'] = existing.data()?.['email'];
+        const existingData = existing.data() || {};
+        for (const field of ['role', 'active', 'teamLimit', 'playerLimit', 'email']) {
+          if (Object.prototype.hasOwnProperty.call(existingData, field)) {
+            payload[field] = existingData[field];
+          } else {
+            delete payload[field];
+          }
+        }
       } else {
         const anyProfile = await records.limit(1).get();
         payload['role'] = anyProfile.empty ? 'admin' : 'user';
