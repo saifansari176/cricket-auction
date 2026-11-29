@@ -442,8 +442,8 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
           }
         }
       } else {
-        const anyProfile = await records.limit(1).get();
-        payload['role'] = anyProfile.empty ? 'admin' : 'user';
+        // Public signup must never grant administrative privileges.
+        payload['role'] = 'user';
         payload['active'] = true;
       }
       payload['uid'] = user.uid;
@@ -506,14 +506,12 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
           && body.id === user.uid) {
           const existing = await entry.get();
           if (!existing.exists) {
-            await firestore.runTransaction((transaction) =>
-              transaction.get(records.limit(1)).then((firstProfile) => {
-                payload['role'] = firstProfile.empty ? 'admin' : 'user';
-                payload['active'] = true;
-                payload['uid'] = user.uid;
-                transaction.set(entry, payload);
-              })
-            );
+            await firestore.runTransaction((transaction) => {
+              payload['role'] = 'user';
+              payload['active'] = true;
+              payload['uid'] = user.uid;
+              transaction.set(entry, payload);
+            });
           } else {
             await entry.set(payload);
           }
