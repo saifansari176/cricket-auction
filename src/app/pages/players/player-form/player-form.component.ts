@@ -82,7 +82,7 @@ export class PlayerFormComponent implements OnDestroy {
       ]
     ],
 
-    jerseyNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{1,3}$/)]],
+    jerseyNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{1,4}$/)]],
 
     playerType: ['', Validators.required],
 
@@ -392,7 +392,7 @@ export class PlayerFormComponent implements OnDestroy {
     const validators = {
       photo: [Validators.required],
       lastName: [Validators.required, nonBlank],
-      jerseyNumber: [Validators.required, Validators.pattern(/^[0-9]{1,3}$/)],
+      jerseyNumber: [Validators.required, Validators.pattern(/^[0-9]{1,4}$/)],
       playerType: [Validators.required],
       tshirtSize: [Validators.required]
     } as const;

@@ -54,7 +54,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
     firstName: ['', [Validators.required, nonBlank, Validators.minLength(2)]],
     lastName: ['', [Validators.required, nonBlank]],
     mobile: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
-    jerseyNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{1,3}$/)]],
+    jerseyNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{1,4}$/)]],
     playerType: ['', Validators.required],
     currentTeam: [''],
     categoryId: [''],
