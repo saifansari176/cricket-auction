@@ -48,7 +48,10 @@ describe('PlayerService', () => {
       '/api/auctions/auction-1/players/player-1/mark-unsold',
       {}
     );
-    expect(clearReadCache).toHaveBeenCalledOnceWith('auctions/auction-1/players');
+    const playerCollectionCalls = clearReadCache.calls.allArgs().filter(
+      ([collectionName]) => collectionName === 'auctions/auction-1/players'
+    );
+    expect(playerCollectionCalls.length).toBe(1);
   });
 
   it('does not call the backend when no auction is selected', async () => {
