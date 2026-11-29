@@ -33,9 +33,6 @@ const razorpay = razorpayKeyId && razorpayKeySecret
   : null;
 
 app.use(express.json());
-const registrationAttempts = new Map<string, { count: number; resetAt: number }>();
-const publicRegistrationRateLimit = 20;
-const publicRegistrationWindowMs = 15 * 60 * 1000;
 const publicAuctionsCache = new Map<string, { expiresAt: number; value: unknown }>();
 const publicAuctionsCacheKey = 'public-auctions-v1';
 const publicAuctionsCacheTtlMs = 30_000;
@@ -45,23 +42,39 @@ const publicDataCacheMaxEntries = 200;
 const maxCategoryTransactionWrites = 500;
 
 const publicApiAttempts = new Map<string, { count: number; resetAt: number }>();
+const publicApiAttemptsMaxEntries = 10_000;
+
+/** Remove only expired counters; never evict active limits to make room for a new IP. */
+function pruneExpiredRateLimitEntries(now: number): void {
+  for (const [key, entry] of publicApiAttempts) {
+    if (entry.resetAt <= now) publicApiAttempts.delete(key);
+  }
+}
 
 /** Lightweight per-instance abuse protection for anonymous public endpoints. */
-function publicRateLimit(bucket: string, limit: number, windowMs: number): express.RequestHandler {
+function publicRateLimit(
+  bucket: string,
+  limit: number,
+  windowMs: number,
+  message = 'Too many requests. Please try again later.'
+): express.RequestHandler {
   return (req, res, next) => {
     const ip = req.ip || req.socket.remoteAddress || 'unknown';
     const key = `${bucket}:${ip}`;
     const now = Date.now();
-    const current = publicApiAttempts.get(key);
+    let current = publicApiAttempts.get(key);
 
-    // Bound memory use if requests arrive from many distinct IP addresses.
-    if (publicApiAttempts.size >= 10_000) {
-      for (const [entryKey, entry] of publicApiAttempts) {
-        if (entry.resetAt <= now || publicApiAttempts.size >= 9_000) {
-          publicApiAttempts.delete(entryKey);
-        }
-        if (publicApiAttempts.size < 9_000) break;
-      }
+    if (publicApiAttempts.size >= publicApiAttemptsMaxEntries) {
+      pruneExpiredRateLimitEntries(now);
+      current = publicApiAttempts.get(key);
+    }
+
+    // Fail closed for new keys at capacity rather than evicting active counters
+    // and allowing clients to bypass their existing rate limits.
+    if (!current && publicApiAttempts.size >= publicApiAttemptsMaxEntries) {
+      res.set('Retry-After', '60');
+      res.status(503).json({ error: 'Request protection is temporarily at capacity. Please try again shortly.' });
+      return;
     }
 
     if (!current || current.resetAt <= now) {
@@ -71,8 +84,8 @@ function publicRateLimit(bucket: string, limit: number, windowMs: number): expre
     }
 
     if (current.count >= limit) {
-      res.set('Retry-After', String(Math.ceil((current.resetAt - now) / 1000)));
-      res.status(429).json({ error: 'Too many requests. Please try again later.' });
+      res.set('Retry-After', String(Math.max(1, Math.ceil((current.resetAt - now) / 1000))));
+      res.status(429).json({ error: message });
       return;
     }
 
@@ -115,18 +128,6 @@ function getPublicDataCacheResult(key: string): { found: boolean; value?: unknow
   return { found: true, value: entry.value };
 }
 
-function allowPublicRegistration(req: express.Request): boolean {
-  const key = req.ip || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const current = registrationAttempts.get(key);
-  if (!current || current.resetAt <= now) {
-    registrationAttempts.set(key, { count: 1, resetAt: now + publicRegistrationWindowMs });
-    return true;
-  }
-  if (current.count >= publicRegistrationRateLimit) return false;
-  current.count += 1;
-  return true;
-}
 
 type FirestoreRequest = {
   action: 'getAll' | 'getById' | 'getOneByField' | 'add' | 'set' | 'update' | 'delete' | 'createIfNoMatchingField';
@@ -668,11 +669,10 @@ app.post('/api/public/auctions/:auctionId/registration-check', publicRateLimit('
 });
 
 /** Creates a public registration from a fixed schema; the browser cannot set sale or payment state. */
-app.post('/api/public/auctions/:auctionId/registrations', async (req, res) => {
-  if (!allowPublicRegistration(req)) {
-    res.status(429).json({ error: 'Too many registration attempts. Please try again later.' });
-    return;
-  }
+app.post(
+  '/api/public/auctions/:auctionId/registrations',
+  publicRateLimit('public-registration', 20, 15 * 60_000, 'Too many registration attempts. Please try again later.'),
+  async (req, res) => {
   const { auctionId } = req.params;
   const input = req.body as Record<string, unknown>;
   const text = (name: string, max: number, required = false) => {
