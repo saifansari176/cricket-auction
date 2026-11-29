@@ -142,7 +142,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
         return;
       }
 
-      if (await this.playerService.isMobileRegistered(player.auctionId, player.mobile)) {
+      if (player.auctionId && await this.playerService.isMobileRegistered(player.auctionId, player.mobile)) {
         this.message.warning('This mobile number is already registered for this auction. Please use a different mobile number.');
         return;
       }
