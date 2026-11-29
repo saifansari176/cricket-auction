@@ -301,6 +301,9 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
         this.lastResultEvent = this.createResultEvent('unsold', this.currentBid, '');
         await this.loadNextPlayer('unsold');
       });
+    } catch (error) {
+      console.error('Unable to mark the player unsold.', error);
+      this.message.error(error instanceof Error ? error.message : 'Unable to mark the player unsold. Please try again.');
     } finally {
       this.showUnsoldAnimation = false;
       this.actionInProgress = false;
