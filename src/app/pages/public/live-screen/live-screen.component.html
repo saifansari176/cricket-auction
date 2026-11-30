@@ -240,29 +240,18 @@
 
           <div class="highest-bid-content">
 
-            <!-- TEAM LOGO -->
-            <div
-              class="team-logo-wrap"
-              *ngIf="highestTeam; else waitingForBid"
-            >
-
-              <div class="team-logo-glow"></div>
-
-              <img
-                [src]="highestTeam.logo || '/cricbids-logo.png'"
-                [alt]="highestTeam.teamName + ' logo'"
-              />
-
-            </div>
-
-            <!-- BID -->
-            <div class="highest-amount">
-
-              {{
-                currentBid
-                  | number:'1.0-0'
-              }} Pts
-
+            <div class="team-bid-panel" *ngIf="highestTeam; else waitingForBid">
+              <div class="team-logo-wrap">
+                <div class="team-logo-glow"></div>
+                <img
+                  [src]="highestTeam.logo || '/cricbids-logo.png'"
+                  [alt]="highestTeam.teamName + ' logo'"
+                />
+              </div>
+              <div class="team-bid-details">
+                <strong>{{ highestTeam.teamName }}</strong>
+                <div class="highest-amount">{{ currentBid | number:'1.0-0' }} Pts</div>
+              </div>
             </div>
 
 
