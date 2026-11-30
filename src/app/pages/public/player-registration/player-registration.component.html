@@ -67,8 +67,8 @@
 
         <label *ngIf="isFieldVisible('jerseyNumber')" for="player-registration-jerseyNumber">
           <span class="field-label">Jersey Number <span class="required-marker" aria-hidden="true">*</span></span>
-          <input id="player-registration-jerseyNumber" aria-describedby="player-registration-jerseyNumber-error" [class.is-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" [attr.aria-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" aria-required="true" type="tel" maxlength="3" formControlName="jerseyNumber" (keypress)="allowOnlyNumbers($event)">
-          <app-field-error [control]="form.controls.jerseyNumber" label="Jersey Number" fieldId="player-registration-jerseyNumber" patternMessage="Jersey number must contain 1 to 3 digits." />
+          <input id="player-registration-jerseyNumber" aria-describedby="player-registration-jerseyNumber-error" [class.is-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" [attr.aria-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" aria-required="true" type="tel" maxlength="4" formControlName="jerseyNumber" (keypress)="allowOnlyNumbers($event)">
+          <app-field-error [control]="form.controls.jerseyNumber" label="Jersey Number" fieldId="player-registration-jerseyNumber" patternMessage="Jersey number must contain 1 to 4 digits." />
         </label>
 
         <label *ngIf="isFieldVisible('playerType')" for="player-registration-playerType">
@@ -145,7 +145,7 @@
           <strong>Amount: ₹{{registrationPaymentAmount}}</strong>
           <span *ngIf="form.value.paymentVerified" class="payment-success">Payment verified</span>
           <button *ngIf="!form.value.paymentVerified" type="button" (click)="payNow()" [disabled]="paying || checkingMobile || uploadingPhoto">
-            {{checkingMobile ? 'Checking mobile...' : (paying ? 'Opening payment...' : 'Pay Now ₹' + registrationPaymentAmount)}}
+            {{uploadingPhoto ? 'Uploading photo...' : (checkingMobile ? 'Checking mobile...' : (paying ? 'Opening payment...' : 'Pay Now ₹' + registrationPaymentAmount))}}
           </button>
         </div>
       </section>

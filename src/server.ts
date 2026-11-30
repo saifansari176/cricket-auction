@@ -33,9 +33,6 @@ const razorpay = razorpayKeyId && razorpayKeySecret
   : null;
 
 app.use(express.json());
-const registrationAttempts = new Map<string, { count: number; resetAt: number }>();
-const publicRegistrationRateLimit = 20;
-const publicRegistrationWindowMs = 15 * 60 * 1000;
 const publicAuctionsCache = new Map<string, { expiresAt: number; value: unknown }>();
 const publicAuctionsCacheKey = 'public-auctions-v1';
 const publicAuctionsCacheTtlMs = 30_000;
@@ -44,17 +41,79 @@ const publicDataCacheTtlMs = 5_000;
 const publicDataCacheMaxEntries = 200;
 const maxCategoryTransactionWrites = 500;
 
-function clearPublicDataCache(auctionId?: string | null): void {
-  if (!auctionId) {
+const publicApiAttempts = new Map<string, { count: number; resetAt: number }>();
+const publicApiAttemptsMaxEntries = 10_000;
+
+/** Remove only expired counters; never evict active limits to make room for a new IP. */
+function pruneExpiredRateLimitEntries(now: number): void {
+  for (const [key, entry] of publicApiAttempts) {
+    if (entry.resetAt <= now) publicApiAttempts.delete(key);
+  }
+}
+
+/** Lightweight per-instance abuse protection for anonymous public endpoints. */
+function publicRateLimit(
+  bucket: string,
+  limit: number,
+  windowMs: number,
+  message = 'Too many requests. Please try again later.'
+): express.RequestHandler {
+  return (req, res, next) => {
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const key = `${bucket}:${ip}`;
+    const now = Date.now();
+    let current = publicApiAttempts.get(key);
+
+    if (publicApiAttempts.size >= publicApiAttemptsMaxEntries) {
+      pruneExpiredRateLimitEntries(now);
+      current = publicApiAttempts.get(key);
+    }
+
+    // Fail closed for new keys at capacity rather than evicting active counters
+    // and allowing clients to bypass their existing rate limits.
+    if (!current && publicApiAttempts.size >= publicApiAttemptsMaxEntries) {
+      res.set('Retry-After', '60');
+      res.status(503).json({ error: 'Request protection is temporarily at capacity. Please try again shortly.' });
+      return;
+    }
+
+    if (!current || current.resetAt <= now) {
+      publicApiAttempts.set(key, { count: 1, resetAt: now + windowMs });
+      next();
+      return;
+    }
+
+    if (current.count >= limit) {
+      res.set('Retry-After', String(Math.max(1, Math.ceil((current.resetAt - now) / 1000))));
+      res.status(429).json({ error: message });
+      return;
+    }
+
+    current.count += 1;
+    next();
+  };
+}
+
+function clearPublicDataCache(auctionId?: string | string[] | null): void {
+  // Express route params can be typed as string | string[].
+  // A route with one :auctionId segment should provide one value; if the
+  // shape is unexpected, clear the cache entirely rather than risk stale data.
+  const normalizedAuctionId = Array.isArray(auctionId)
+    ? (auctionId.length === 1 ? auctionId[0] : null)
+    : auctionId;
+
+  if (!normalizedAuctionId) {
     publicDataCache.clear();
+    publicAuctionsCache.delete(publicAuctionsCacheKey);
     return;
   }
+
   for (const key of publicDataCache.keys()) {
     const cachedRequest = JSON.parse(key) as { collection?: string };
     const collection = cachedRequest.collection || '';
     if (collection === 'auctions'
-      || collection === `auctions/${auctionId}`
-      || collection.startsWith(`auctions/${auctionId}/`)) {
+      || collection === `auctions/${normalizedAuctionId}`
+      || collection.startsWith(`auctions/${normalizedAuctionId}/`)) {
       publicDataCache.delete(key);
     }
   }
@@ -78,18 +137,6 @@ function getPublicDataCacheResult(key: string): { found: boolean; value?: unknow
   return { found: true, value: entry.value };
 }
 
-function allowPublicRegistration(req: express.Request): boolean {
-  const key = req.ip || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const current = registrationAttempts.get(key);
-  if (!current || current.resetAt <= now) {
-    registrationAttempts.set(key, { count: 1, resetAt: now + publicRegistrationWindowMs });
-    return true;
-  }
-  if (current.count >= publicRegistrationRateLimit) return false;
-  current.count += 1;
-  return true;
-}
 
 type FirestoreRequest = {
   action: 'getAll' | 'getById' | 'getOneByField' | 'add' | 'set' | 'update' | 'delete' | 'createIfNoMatchingField';
@@ -121,28 +168,90 @@ function collectionReference(path: string) {
   return firestore.collection(path);
 }
 
+/** Returns only explicitly approved fields; new Firestore fields stay private by default. */
+function pickPublicFields(
+  data: Record<string, unknown>,
+  allowedFields: readonly string[]
+): Record<string, unknown> {
+  const safe: Record<string, unknown> = {};
+  for (const field of allowedFields) {
+    if (Object.prototype.hasOwnProperty.call(data, field)) safe[field] = data[field];
+  }
+  return safe;
+}
+
+const publicPlayerFormFields = [
+  'photo', 'lastName', 'jerseyNumber', 'playerType', 'currentTeam',
+  'category', 'tshirtSize', 'trouserSize', 'note', 'baseBid'
+] as const;
+
+function publicPlayerFormSettings(value: unknown): Record<string, unknown> | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const settings = value as Record<string, unknown>;
+  const safe: Record<string, unknown> = {};
+  for (const section of ['addPlayer', 'registration'] as const) {
+    const sectionValue = settings[section];
+    if (!sectionValue || typeof sectionValue !== 'object' || Array.isArray(sectionValue)) continue;
+    const safeSection: Record<string, unknown> = {};
+    for (const field of publicPlayerFormFields) {
+      const fieldValue = (sectionValue as Record<string, unknown>)[field];
+      if (typeof fieldValue === 'boolean') safeSection[field] = fieldValue;
+    }
+    safe[section] = safeSection;
+  }
+  return safe;
+}
+
 function publicAuction(data: Record<string, unknown>) {
-  const { createdBy: _createdBy, createdByEmail: _createdByEmail, publicPlayerListToken: _token, ...safe } = data;
+  const safe = pickPublicFields(data, [
+    'id', 'auctionName', 'auctionDate', 'logo', 'organizerName', 'organizerContact',
+    'pointsPerTeam', 'playersPerTeam', 'basePlayerPrice', 'bidIncrement',
+    'minimumBid', 'bidIncreaseBy', 'registrationLinkEnabled',
+    'registrationPaymentEnabled', 'registrationPaymentAmount',
+    'publicLiveViewEnabled', 'publicPlayerListEnabled', 'publicPlayerListSlug', 'isActive'
+  ]);
+  const playerFormFields = publicPlayerFormSettings(data['playerFormFields']);
+  if (playerFormFields) safe['playerFormFields'] = playerFormFields;
   return safe;
 }
 
 function publicPlayer(data: Record<string, unknown>) {
-  const {
-    mobile: _mobile, note: _note, paymentOrderId: _paymentOrderId,
-    paymentId: _paymentId, paymentAmount: _paymentAmount,
-    paymentPaidAt: _paymentPaidAt, paymentStatus: _paymentStatus,
-    ...safe
-  } = data;
-  return safe;
+  return pickPublicFields(data, [
+    'id', 'auctionId', 'firstName', 'lastName', 'jerseyNumber', 'playerType',
+    'currentTeam', 'categoryId', 'categoryName', 'photo', 'baseBid',
+    'bidIncreaseBy', 'status', 'teamId', 'soldAmount', 'soldToTeamId', 'soldPrice'
+  ]);
 }
 
 function publicBid(data: Record<string, unknown>) {
-  const { mobile: _mobile, tshirtSize: _tshirtSize, trouserSize: _trouserSize, ...safe } = data;
-  return safe;
+  return pickPublicFields(data, [
+    'id', 'auctionId', 'playerId', 'playerName', 'teamId', 'teamName',
+    'bidAmount', 'jerseyNumber', 'sold', 'soldDate', 'photoUrl'
+  ]);
 }
 
 function publicTeam(data: Record<string, unknown>) {
-  const { ownerName: _ownerName, ...safe } = data;
+  return pickPublicFields(data, [
+    'id', 'auctionId', 'logo', 'teamName', 'totalPoints',
+    'remainingPoints', 'playerLimit', 'playersBought'
+  ]);
+}
+
+function publicCategory(data: Record<string, unknown>) {
+  return pickPublicFields(data, ['id', 'auctionId', 'name', 'basePrice', 'bidIncreaseBy']);
+}
+
+function publicLiveState(data: Record<string, unknown>) {
+  const safe = pickPublicFields(data, [
+    'id', 'currentPlayerId', 'currentBid', 'highestTeamId',
+    'status', 'lastAction', 'updatedAt'
+  ]);
+  const resultEvent = data['resultEvent'];
+  if (resultEvent && typeof resultEvent === 'object' && !Array.isArray(resultEvent)) {
+    safe['resultEvent'] = pickPublicFields(resultEvent as Record<string, unknown>, [
+      'id', 'action', 'playerName', 'playerPhoto', 'teamName', 'bidAmount'
+    ]);
+  }
   return safe;
 }
 
@@ -153,7 +262,9 @@ function publicResponse(collection: string, entry: Record<string, unknown>): Rec
   if (subcollection === 'teams') return publicTeam(entry);
   if (subcollection === 'players') return publicPlayer(entry);
   if (subcollection === 'bids') return publicBid(entry);
-  return entry;
+  if (subcollection === 'categories') return publicCategory(entry);
+  if (subcollection === 'liveState') return publicLiveState(entry);
+  return {};
 }
 
 function cachePublicDataResult(req: express.Request, body: FirestoreRequest, value: unknown): void {
@@ -210,7 +321,8 @@ function auctionIdFromCollection(path: string): string | null {
 async function authenticatedUser(req: express.Request) {
   const header = req.header('authorization') || '';
   if (!header.startsWith('Bearer ')) return null;
-  return getAdminAuth(adminApp).verifyIdToken(header.slice(7));
+  // Reject revoked tokens and disabled Firebase accounts on protected requests.
+  return getAdminAuth(adminApp).verifyIdToken(header.slice(7), true);
 }
 
 /** Authorizes the collection rather than trusting a client supplied user id. */
@@ -332,14 +444,17 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
     if (body.collection === 'users' && body.id && user && body.id === user.uid && ['set', 'update'].includes(body.action)) {
       const existing = await records.doc(body.id).get();
       if (existing.exists) {
-        payload['role'] = existing.data()?.['role'];
-        payload['active'] = existing.data()?.['active'];
-        payload['teamLimit'] = existing.data()?.['teamLimit'];
-        payload['playerLimit'] = existing.data()?.['playerLimit'];
-        payload['email'] = existing.data()?.['email'];
+        const existingData = existing.data() || {};
+        for (const field of ['role', 'active', 'teamLimit', 'playerLimit', 'email']) {
+          if (Object.prototype.hasOwnProperty.call(existingData, field)) {
+            payload[field] = existingData[field];
+          } else {
+            delete payload[field];
+          }
+        }
       } else {
-        const anyProfile = await records.limit(1).get();
-        payload['role'] = anyProfile.empty ? 'admin' : 'user';
+        // Public signup must never grant administrative privileges.
+        payload['role'] = 'user';
         payload['active'] = true;
       }
       payload['uid'] = user.uid;
@@ -402,14 +517,15 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
           && body.id === user.uid) {
           const existing = await entry.get();
           if (!existing.exists) {
-            await firestore.runTransaction((transaction) =>
-              transaction.get(records.limit(1)).then((firstProfile) => {
-                payload['role'] = firstProfile.empty ? 'admin' : 'user';
+            await firestore.runTransaction(async (transaction) => {
+              const profileSnapshot = await transaction.get(entry);
+              if (!profileSnapshot.exists) {
+                payload['role'] = 'user';
                 payload['active'] = true;
                 payload['uid'] = user.uid;
                 transaction.set(entry, payload);
-              })
-            );
+              }
+            });
           } else {
             await entry.set(payload);
           }
@@ -459,7 +575,7 @@ app.post('/api/data/{*path}', handleFirestoreRequest);
 app.post('/api/firestore', handleFirestoreRequest);
 
 /** Lists only public auction tiles, without exposing private auction settings or ownership. */
-app.post('/api/public/auctions', async (_req, res) => {
+app.post('/api/public/auctions', publicRateLimit('public-auctions', 60, 60_000), async (_req, res) => {
   try {
     const cached = publicAuctionsCache.get(publicAuctionsCacheKey);
     if (cached && cached.expiresAt > Date.now()) {
@@ -537,7 +653,7 @@ app.post('/api/auctions/:auctionId/delete', async (req, res) => {
 });
 
 /** Supplies only the duplicate/limit checks needed by the anonymous registration form. */
-app.post('/api/public/auctions/:auctionId/registration-check', async (req, res) => {
+app.post('/api/public/auctions/:auctionId/registration-check', publicRateLimit('registration-check', 30, 15 * 60_000), async (req, res) => {
   const { auctionId } = req.params;
   const mobile = typeof req.body?.mobile === 'string' ? req.body.mobile.trim() : '';
   try {
@@ -562,11 +678,10 @@ app.post('/api/public/auctions/:auctionId/registration-check', async (req, res) 
 });
 
 /** Creates a public registration from a fixed schema; the browser cannot set sale or payment state. */
-app.post('/api/public/auctions/:auctionId/registrations', async (req, res) => {
-  if (!allowPublicRegistration(req)) {
-    res.status(429).json({ error: 'Too many registration attempts. Please try again later.' });
-    return;
-  }
+app.post(
+  '/api/public/auctions/:auctionId/registrations',
+  publicRateLimit('public-registration', 20, 15 * 60_000, 'Too many registration attempts. Please try again later.'),
+  async (req, res) => {
   const { auctionId } = req.params;
   const input = req.body as Record<string, unknown>;
   const text = (name: string, max: number, required = false) => {
@@ -632,7 +747,8 @@ app.post('/api/public/auctions/:auctionId/registrations', async (req, res) => {
         if (paymentRequired && samePayment && !samePayment.empty) throw new Error('This payment has already been used.');
         if (existingPlayers.size >= Math.max(0, Number(auction['playerLimit'] ?? 10))) throw new Error('Player limit reached.');
 
-        const playerRef = players.doc(mobile);
+        // Never use a phone number as a Firestore document ID; IDs are public references.
+        const playerRef = players.doc();
         transaction.set(playerRef, {
           auctionId, firstName, lastName, mobile, jerseyNumber, playerType, currentTeam,
           categoryId, categoryName: String(category?.['name'] || ''), tshirtSize, trouserSize, note, photo,
@@ -649,6 +765,35 @@ app.post('/api/public/auctions/:auctionId/registrations', async (req, res) => {
     res.status(201).json({ id: created });
   } catch (error) {
     res.status(400).json({ error: error instanceof Error ? error.message : 'Unable to submit registration.' });
+  }
+});
+
+/** Atomically marks an available player as Unsold. */
+app.post('/api/auctions/:auctionId/players/:playerId/mark-unsold', async (req, res) => {
+  const { auctionId, playerId } = req.params;
+  try {
+    await requireAuctionManager(req, auctionId);
+    const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
+    const player = await firestore.runTransaction((transaction) =>
+      transaction.get(playerRef).then((snapshot) => {
+        if (!snapshot.exists) throw new Error('Player no longer exists.');
+        const currentPlayer = snapshot.data()!;
+        if (currentPlayer['status'] !== 'Available') {
+          throw new Error('This player is no longer available.');
+        }
+        transaction.update(playerRef, {
+          status: 'Unsold',
+          soldToTeamId: '',
+          soldPrice: 0
+        });
+        return { ...currentPlayer, id: playerId, status: 'Unsold', soldToTeamId: '', soldPrice: 0 };
+      })
+    );
+    clearPublicDataCache(auctionId);
+    res.json(player);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unable to mark player unsold.';
+    res.status(/Authentication|access/.test(message) ? 403 : 400).json({ error: message });
   }
 });
 
@@ -700,13 +845,40 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
     const result = await firestore.runTransaction((transaction) => {
       const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
       const teamRef = firestore.doc(`auctions/${auctionId}/teams/${teamId}`);
-      return Promise.all([transaction.get(playerRef), transaction.get(teamRef)]).then(([playerSnapshot, teamSnapshot]) => {
-        if (!playerSnapshot.exists || !teamSnapshot.exists) throw new Error('Player or team no longer exists.');
+      const auctionRef = firestore.doc(`auctions/${auctionId}`);
+      const liveStateRef = firestore.doc(`auctions/${auctionId}/liveState/current`);
+      return Promise.all([
+        transaction.get(playerRef),
+        transaction.get(teamRef),
+        transaction.get(auctionRef),
+        transaction.get(liveStateRef)
+      ]).then(([playerSnapshot, teamSnapshot, auctionSnapshot, liveStateSnapshot]) => {
+        if (!playerSnapshot.exists || !teamSnapshot.exists || !auctionSnapshot.exists) {
+          throw new Error('Player, team, or auction no longer exists.');
+        }
+        if (!liveStateSnapshot.exists) throw new Error('The live auction state is unavailable. Reload the current player and try again.');
+
         const player = playerSnapshot.data()!;
         const team = teamSnapshot.data()!;
+        const auction = auctionSnapshot.data()!;
+        const liveState = liveStateSnapshot.data()!;
+
         if (player['status'] !== 'Available') throw new Error('This player is no longer available.');
-        if (Number(team['remainingPoints'] || 0) < bidAmount) throw new Error('This team does not have enough points.');
-        if (Number(team['playersBought'] || 0) >= Number(team['playerLimit'] || Infinity)) throw new Error('This team has reached its player limit.');
+        if (liveState['currentPlayerId'] !== playerId) throw new Error('The selected player has changed. Refresh the auction before selling.');
+        if (liveState['highestTeamId'] !== teamId) throw new Error('The highest-bidding team has changed. Refresh the auction before selling.');
+        if (!Number.isFinite(Number(liveState['currentBid']))
+          || Number(liveState['currentBid']) !== bidAmount) {
+          throw new Error('The current bid has changed. Refresh the auction before selling.');
+        }
+
+        const remainingPoints = Number(team['remainingPoints'] || 0);
+        const playersBought = Number(team['playersBought'] || 0);
+        const playerLimit = Math.min(
+          Number(team['playerLimit'] || Infinity),
+          Number(auction['playersPerTeam'] || Infinity)
+        );
+        if (remainingPoints < bidAmount) throw new Error('This team does not have enough points.');
+        if (playersBought >= playerLimit) throw new Error('This team has reached its player limit.');
 
         const bidRef = firestore.collection(`auctions/${auctionId}/bids`).doc();
         const soldDate = new Date().toISOString();
@@ -719,10 +891,14 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
         });
         transaction.update(playerRef, { status: 'Sold', soldToTeamId: teamId, soldPrice: bidAmount });
         transaction.update(teamRef, {
-          remainingPoints: Number(team['remainingPoints'] || 0) - bidAmount,
-          playersBought: Number(team['playersBought'] || 0) + 1
+          remainingPoints: remainingPoints - bidAmount,
+          playersBought: playersBought + 1
         });
-        return { bidId: bidRef.id, player: { id: playerId, ...player, status: 'Sold', soldToTeamId: teamId, soldPrice: bidAmount }, team: { id: teamId, ...team, remainingPoints: Number(team['remainingPoints'] || 0) - bidAmount, playersBought: Number(team['playersBought'] || 0) + 1 } };
+        return {
+          bidId: bidRef.id,
+          player: { id: playerId, ...player, status: 'Sold', soldToTeamId: teamId, soldPrice: bidAmount },
+          team: { id: teamId, ...team, remainingPoints: remainingPoints - bidAmount, playersBought: playersBought + 1 }
+        };
       });
     });
     clearPublicDataCache(auctionId);
@@ -1035,7 +1211,7 @@ app.post('/api/auctions/:auctionId/bids/sync-team', async (req, res) => {
   }
 });
 
-app.post('/api/create-order', async (req, res) => {
+app.post('/api/create-order', publicRateLimit('create-order', 10, 15 * 60_000), async (req, res) => {
   if (!razorpay || !razorpayKeyId) {
     res.status(500).json({ error: 'Payment service is not configured.' });
     return;
@@ -1079,7 +1255,7 @@ app.post('/api/create-order', async (req, res) => {
   }
 });
 
-app.post('/api/verify-payment', async (req, res) => {
+app.post('/api/verify-payment', publicRateLimit('verify-payment', 10, 15 * 60_000), async (req, res) => {
   if (!razorpayKeySecret || !razorpay) {
     res.status(500).json({ error: 'Payment service is not configured.' });
     return;
@@ -1141,7 +1317,7 @@ app.post('/api/verify-payment', async (req, res) => {
 });
 
 /** Retrieves the captured amount for older registrations that predate paymentAmount storage. */
-app.post('/api/payment-details', async (req, res) => {
+app.post('/api/payment-details', publicRateLimit('payment-details', 10, 15 * 60_000), async (req, res) => {
   if (!razorpay) {
     res.status(500).json({ error: 'Payment service is not configured.' });
     return;

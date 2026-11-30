@@ -20,6 +20,22 @@
     </header>
 
     <section class="live-card" *ngIf="publicLiveViewEnabled">
+  <div *ngIf="resultAnimationVisible && resultEvent" class="result-event-card"
+    [class.sold-result]="resultEvent.action === 'sold'"
+    [class.unsold-result]="resultEvent.action === 'unsold'">
+    <img class="result-player-photo" [src]="resultEvent.playerPhoto || '/cricbids-logo.png'"
+      [alt]="resultEvent.playerName">
+    <div class="result-player-info">
+      <span class="result-kicker">AUCTION RESULT</span>
+      <h2>{{ resultEvent.playerName }}</h2>
+      <strong class="result-status">{{ resultEvent.action === 'sold' ? 'SOLD' : 'UNSOLD' }}</strong>
+      <p *ngIf="resultEvent.action === 'sold'">
+        {{ resultEvent.teamName }} <span>•</span> {{ resultEvent.bidAmount | number:'1.0-0' }} Pts
+      </p>
+      <p *ngIf="resultEvent.action === 'unsold'">Returned to the player pool</p>
+    </div>
+    <span class="result-check" aria-hidden="true">{{ resultEvent.action === 'sold' ? '✓' : '↩' }}</span>
+  </div>
       <div *ngIf="currentPlayer; else waiting" class="live-player">
         <div class="player-profile featured-player">
           <img class="player-image" [src]="currentPlayer.photo || '/cricbids-logo.png'"
@@ -159,15 +175,6 @@
     </section>
   </ng-container>
 
-  <div *ngIf="resultAnimation === 'sold'" class="sold-stamp">
-    <span class="sold-label">SOLD</span>
-    <span class="sold-subtitle">PLAYER SOLD</span>
-  </div>
-
-  <div *ngIf="resultAnimation === 'unsold'" class="unsold-stamp">
-    <span class="unsold-label">UNSOLD</span>
-    <span class="unsold-subtitle">BACK TO THE PLAYER POOL</span>
-  </div>
 </main>
 <ng-template #loadingState>
   <main class="loading">Loading public tournament…</main>

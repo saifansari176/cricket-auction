@@ -1,7 +1,7 @@
 import { nonBlank } from '../../../shared/validation/validators';
 import { FieldErrorComponent } from '../../../shared/validation/field-error.component';
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import {
   FormBuilder,
   ReactiveFormsModule,
@@ -30,7 +30,7 @@ import { ImageCropperComponent } from '../../../shared/image-cropper/image-cropp
   templateUrl: './team-form.component.html',
   styleUrl: './team-form.component.scss'
 })
-export class TeamFormComponent {
+export class TeamFormComponent implements OnDestroy {
 
   fb = inject(FormBuilder);
 
@@ -56,7 +56,13 @@ export class TeamFormComponent {
   uploading = false;
   saving = false;
   cropFile: File | null = null;
-  private logoUploadVersion = 0;
+  logoPreview = '';
+  private pendingLogoFile: File | null = null;
+  private localPreviewUrl = '';
+
+  ngOnDestroy(): void {
+    this.clearLocalPreview();
+  }
 
   form = this.fb.group({
 
@@ -95,6 +101,7 @@ export class TeamFormComponent {
     }
 
     this.existingTeam = team;
+    this.logoPreview = team.logo || '';
 
     this.form.patchValue({
 
@@ -128,37 +135,28 @@ export class TeamFormComponent {
       return;
     }
 
-    this.logoUploadVersion++;
     this.cropFile = file;
     input.value = '';
   }
 
   async uploadCroppedLogo(file: File): Promise<void> {
     this.cropFile = null;
-    const uploadVersion = ++this.logoUploadVersion;
-    this.uploading = true;
-
-    try {
-
-      const imageUrl =
-        await this.storageService.uploadTeamLogo(file);
-
-      if (uploadVersion === this.logoUploadVersion) this.form.patchValue({ logo: imageUrl });
-
-    }
-    catch (e) {
-
-      if (uploadVersion === this.logoUploadVersion) this.message.error('Logo upload failed.');
-
-    }
-
-    if (uploadVersion === this.logoUploadVersion) this.uploading = false;
+    this.pendingLogoFile = file;
+    this.form.patchValue({ logo: 'pending-upload' });
+    this.clearLocalPreview();
+    this.localPreviewUrl = URL.createObjectURL(file);
+    this.logoPreview = this.localPreviewUrl;
 
   }
 
   // ====================================
 
   async save() {
+
+    if (this.cropFile) {
+      this.message.warning('Please finish or cancel logo cropping before saving.');
+      return;
+    }
 
     if (this.saving || this.uploading) {
       return;
@@ -173,6 +171,7 @@ export class TeamFormComponent {
     }
 
     this.saving = true;
+    let uploadedLogoUrl = '';
 
     try {
 
@@ -192,7 +191,7 @@ if (!settings) {
         ? this.teamId
         : undefined,
 
-      logo: this.form.value.logo || '',
+      logo: this.pendingLogoFile ? '' : (this.form.value.logo === 'pending-upload' ? '' : (this.form.value.logo || '')),
 
       teamName: this.form.value.teamName!,
 
@@ -214,13 +213,40 @@ if (!settings) {
 
     };
 
+    if (!this.isEdit) {
+      if (!await this.teamService.canAddTeam()) {
+        this.message.warning('Team limit reached. To buy more teams and get unlimited players, contact Saif Ansari: 9823300308 / 9320006789, Saad Ansari: 9699760242, Noor Ansari: 9689950988, Arif Ansari: 8793669939, Raj Ansari: 9175982907.');
+        return;
+      }
+    }
+
+    const existingTeams = await this.teamService.getTeams(team.auctionId);
+    const normalizedName = team.teamName.trim().toLocaleLowerCase();
+    const duplicate = existingTeams.some(existing =>
+      existing.id !== team.id && existing.teamName.trim().toLocaleLowerCase() === normalizedName
+    );
+    if (duplicate) {
+      this.message.warning('Team already exists.');
+      return;
+    }
+
+    if (this.pendingLogoFile) {
+      this.uploading = true;
+      try {
+        uploadedLogoUrl = await this.storageService.uploadTeamLogo(this.pendingLogoFile);
+        team.logo = uploadedLogoUrl;
+      } finally {
+        this.uploading = false;
+      }
+    }
+
     if (this.isEdit) {
 
       const updated =
         await this.teamService.updateTeam(team);
 
       if (!updated) {
-
+        if (uploadedLogoUrl) await this.deleteUploadedLogo(uploadedLogoUrl);
         this.message.warning('Team already exists.');
 
         return;
@@ -236,16 +262,11 @@ if (!settings) {
     }
     else {
 
-      if (!await this.teamService.canAddTeam()) {
-        this.message.warning('Team limit reached. To buy more teams and get unlimited players, contact Saif Ansari: 9823300308 / 9320006789, Saad Ansari: 9699760242, Noor Ansari: 9689950988, Arif Ansari: 8793669939, Raj Ansari: 9175982907.');
-        return;
-      }
-
       const saved =
         await this.teamService.saveTeam(team);
 
       if (!saved) {
-
+        if (uploadedLogoUrl) await this.deleteUploadedLogo(uploadedLogoUrl);
         this.message.warning('Team already exists.');
 
         return;
@@ -256,12 +277,32 @@ if (!settings) {
 
     }
 
+    this.pendingLogoFile = null;
+    this.clearLocalPreview();
     this.router.navigate(['/teams']);
 
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : 'Unable to save team. Please try again.';
+      this.message.error(errorMessage);
     } finally {
       this.saving = false;
     }
 
+  }
+
+  private async deleteUploadedLogo(url: string): Promise<void> {
+    try {
+      await this.storageService.deleteUploadedFile(url);
+    } catch (cleanupError) {
+      console.warn('Unable to clean up uploaded team logo:', cleanupError);
+    }
+  }
+
+  private clearLocalPreview(): void {
+    if (this.localPreviewUrl) {
+      URL.revokeObjectURL(this.localPreviewUrl);
+      this.localPreviewUrl = '';
+    }
   }
 
 }

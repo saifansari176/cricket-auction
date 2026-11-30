@@ -1,10 +1,13 @@
 import { Injectable } from '@angular/core';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { storage } from '../../../firebase.config';
 import { LoadingService } from './loading.service';
 
 @Injectable({ providedIn: 'root' })
 export class StorageService {
+  private readonly maxImageSize = 5 * 1024 * 1024;
+  private readonly supportedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
   constructor(private loading: LoadingService) {}
 
   async uploadPlayerImage(file: File): Promise<string> {
@@ -19,20 +22,34 @@ export class StorageService {
     return this.loading.track(() => this.uploadRemoteFile(file, 'auction'));
   }
 
+  async deleteUploadedFile(downloadUrl: string): Promise<void> {
+    if (!downloadUrl) return;
+    await deleteObject(ref(storage, downloadUrl));
+  }
+
   private async uploadRemoteFile(file: File, folder: string): Promise<string> {
-    if (!file.type.startsWith('image/')) throw new Error('Only image files can be uploaded.');
-    if (file.size > 5 * 1024 * 1024) throw new Error('Image files must be 5 MB or smaller.');
+    if (!this.supportedImageTypes.includes(file.type)) {
+      throw new Error('Only JPEG, PNG, and WebP images are supported.');
+    }
+    if (file.size <= 0 || file.size > this.maxImageSize) {
+      throw new Error('Image files must be greater than 0 bytes and 5 MB or smaller.');
+    }
 
     const uploadFile = await this.compressImage(file);
+    if (!this.supportedImageTypes.includes(uploadFile.type)
+      || uploadFile.size <= 0
+      || uploadFile.size > this.maxImageSize) {
+      throw new Error('The processed image must be JPEG, PNG, or WebP and 5 MB or smaller.');
+    }
+
     const extension = uploadFile.type === 'image/png' ? 'png'
       : uploadFile.type === 'image/webp' ? 'webp' : 'jpg';
     const storageRef = ref(storage, `${folder}/${crypto.randomUUID()}.${extension}`);
-    await uploadBytes(storageRef, uploadFile);
+    await uploadBytes(storageRef, uploadFile, { contentType: uploadFile.type });
     return getDownloadURL(storageRef);
   }
 
   private async compressImage(file: File): Promise<File> {
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return file;
     const bitmap = await createImageBitmap(file);
     const maxDimension = 1600;
     const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));

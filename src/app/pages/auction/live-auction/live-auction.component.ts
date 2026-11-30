@@ -111,7 +111,13 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
       );
 
     if (shouldBringBackUnsold) {
-      await Promise.all(unsoldPlayers.map((player) => this.playerService.updatePlayer({ ...player, status: 'Available' })));
+      const restoredPlayers = await Promise.all(
+        unsoldPlayers.filter((player) => !!player.id).map((player) => this.playerService.markAvailable(player.id!))
+      );
+      if (restoredPlayers.some((player) => !player)) {
+        this.message.error('Some unsold players could not be returned. Please refresh the player list and try again.');
+        return;
+      }
       await this.loadNextPlayer(action);
       return;
     }
@@ -289,11 +295,15 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
 
     try {
       await this.loadingService.withoutLoader(async () => {
-        await this.playerService.markUnsold(this.currentPlayer!.id!);
+        const updatedPlayer = await this.playerService.markUnsold(unsoldPlayerId);
+        if (!updatedPlayer) throw new Error('This player could not be marked unsold.');
         this.actionHistory.push({ type: 'unsold', playerId: unsoldPlayerId });
         this.lastResultEvent = this.createResultEvent('unsold', this.currentBid, '');
         await this.loadNextPlayer('unsold');
       });
+    } catch (error) {
+      console.error('Unable to mark the player unsold.', error);
+      this.message.error(error instanceof Error ? error.message : 'Unable to mark the player unsold. Please try again.');
     } finally {
       this.showUnsoldAnimation = false;
       this.actionInProgress = false;
