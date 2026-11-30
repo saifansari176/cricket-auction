@@ -286,8 +286,6 @@
   background: linear-gradient(125deg, rgba(60, 183, 255, .08), transparent 35% 70%, rgba(0, 114, 255, .08));
 }
 
-.running-border { display: none; }
-
 .card-ribbon {
   position: absolute;
   z-index: 3;
@@ -482,9 +480,8 @@
   box-shadow: 0 0 0 4px rgba(0, 155, 255, .1), 0 0 22px rgba(0, 155, 255, .28);
 }
 .team-logo-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
-.team-bid-panel .team-logo-wrap { width: clamp(74px, 8vw, 120px); height: clamp(74px, 8vw, 120px); }
-.team-bid-details { min-width: 0; text-align: center; }
 .bid-team-panel > strong,
+/* no obsolete team-bid-details selector */
 .team-bid-details > strong { color: #f5f8ff; font-size: clamp(18px, 1.7vw, 30px); font-weight: 950; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 3px 8px rgba(0, 0, 0, .5); }
 
 .highest-amount {
