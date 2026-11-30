@@ -239,8 +239,11 @@
 
 
           <div class="highest-bid-content">
+            <div class="bid-status" *ngIf="!highestTeam">
+              WAITING FOR A BID
+            </div>
 
-            <div class="team-bid-panel" *ngIf="highestTeam; else waitingForBid">
+            <div class="bid-team-panel" *ngIf="highestTeam">
               <div class="team-logo-wrap">
                 <div class="team-logo-glow"></div>
                 <img
@@ -248,40 +251,21 @@
                   [alt]="highestTeam.teamName + ' logo'"
                 />
               </div>
-              <div class="team-bid-details">
-                <strong>{{ highestTeam.teamName }}</strong>
-                <div class="highest-amount">{{ currentBid | number:'1.0-0' }} Pts</div>
-              </div>
+              <strong>{{ highestTeam.teamName }}</strong>
             </div>
 
+            <div class="highest-amount">
+              {{ currentBid | number:'1.0-0' }} Pts
+            </div>
 
-            <!-- CURRENT BIDDER -->
             <div class="bidder-line">
-
               <span class="bidder-icon" aria-hidden="true"></span>
-
               <div>
-
                 <span>CURRENT BIDDER</span>
-
-                <strong>
-                  {{ currentBidderName }}
-                </strong>
-
+                <strong>{{ currentBidderName }}</strong>
               </div>
-
             </div>
-
           </div>
-
-
-          <ng-template #waitingForBid>
-
-            <div class="bid-team waiting">
-              WAITING FOR A BID
-            </div>
-
-          </ng-template>
 
         </section>
 
