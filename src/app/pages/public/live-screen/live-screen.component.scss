@@ -2880,3 +2880,212 @@
     line-height: 1.1;
   }
 }
+
+
+/* 3D stadium broadcast treatment — visual-only; live data bindings stay unchanged. */
+.live-screen {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(0, 170, 255, .2), transparent 48%),
+    linear-gradient(180deg, rgba(0, 12, 38, .12), rgba(0, 5, 22, .42)),
+    url('/banner-poster.webp') center / cover no-repeat;
+  perspective: 1400px;
+}
+
+.live-screen::before {
+  opacity: .46;
+  filter: brightness(1.2) saturate(1.24);
+  transform-origin: center;
+}
+
+.display-area {
+  position: relative;
+  isolation: isolate;
+}
+
+.display-area::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 12% 4% -12%;
+  pointer-events: none;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse at 50% 86%, rgba(0, 185, 255, .42), transparent 38%),
+    repeating-radial-gradient(ellipse at 50% 100%, transparent 0 5%, rgba(27, 161, 255, .16) 5.2% 5.45%, transparent 5.7% 9%),
+    linear-gradient(180deg, transparent 35%, rgba(0, 120, 255, .13));
+  transform: perspective(650px) rotateX(58deg) scale(1.08);
+  transform-origin: center bottom;
+  animation: stadiumFloorGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes stadiumFloorGlow {
+  to { opacity: .72; filter: brightness(1.3); }
+}
+
+.broadcast-card {
+  border: 1px solid rgba(28, 183, 255, .76);
+  border-radius: clamp(14px, 1.2vw, 22px);
+  background:
+    linear-gradient(145deg, rgba(3, 28, 68, .9), rgba(1, 12, 36, .96) 58%, rgba(2, 24, 58, .92));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 38px rgba(0, 137, 255, .16),
+    0 18px 42px rgba(0, 0, 0, .38),
+    0 0 22px rgba(0, 157, 255, .18);
+  transform: translateZ(0);
+}
+
+.current-player-card::after,
+.highest-bid-card::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(0, 165, 255, .22), transparent 58%),
+    linear-gradient(125deg, rgba(33, 159, 255, .08), transparent 42%);
+}
+
+.highest-bid-card::after {
+  background:
+    radial-gradient(ellipse at 50% 72%, rgba(255, 176, 0, .12), transparent 48%),
+    linear-gradient(125deg, rgba(0, 130, 255, .08), transparent 55%);
+}
+
+.card-ribbon {
+  border: 1px solid rgba(27, 190, 255, .9);
+  border-radius: 0 0 15px 15px;
+  background: linear-gradient(180deg, #073d70, #031a3b 62%, #020f28);
+  box-shadow: 0 8px 0 rgba(0, 5, 18, .32), 0 10px 24px rgba(0, 139, 255, .24), inset 0 1px 0 rgba(255, 255, 255, .25);
+  text-shadow: 0 2px 3px rgba(0, 0, 0, .65);
+}
+
+.player-portrait {
+  border: 2px solid #39caff;
+  background: linear-gradient(145deg, #e5fbff, #00a8ff 35%, #063c92 72%, #73e8ff);
+  box-shadow:
+    0 0 0 5px rgba(0, 164, 255, .14),
+    0 0 24px rgba(0, 183, 255, .55),
+    0 18px 32px rgba(0, 0, 0, .42);
+  transform: translateZ(24px);
+}
+
+.player-portrait img {
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .2);
+}
+
+.base-price,
+.bidder-line,
+.screen-stats,
+.screen-footer {
+  border-color: rgba(38, 177, 255, .72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .13),
+    inset 0 0 24px rgba(0, 130, 255, .12),
+    0 10px 22px rgba(0, 0, 0, .25);
+}
+
+.highest-amount {
+  border: 1px solid rgba(255, 197, 42, .82);
+  background:
+    linear-gradient(180deg, rgba(3, 29, 66, .96), rgba(1, 13, 35, .98));
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .5px rgba(255, 230, 112, .5);
+  filter: drop-shadow(0 3px 0 rgba(112, 61, 0, .72)) drop-shadow(0 0 16px rgba(255, 190, 18, .35));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 0 30px rgba(255, 171, 0, .1),
+    0 9px 0 rgba(0, 5, 20, .3),
+    0 0 24px rgba(255, 178, 0, .14);
+  transform: translateZ(18px);
+}
+
+.team-logo-wrap {
+  border: 1px solid rgba(78, 190, 255, .8);
+  background: linear-gradient(145deg, rgba(5, 49, 95, .92), rgba(1, 13, 36, .98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .2),
+    0 12px 28px rgba(0, 0, 0, .38),
+    0 0 28px rgba(0, 148, 255, .22);
+  transform: translateZ(16px);
+}
+
+.auction-heading {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    inset 0 0 30px rgba(0, 150, 255, .14),
+    0 12px 28px rgba(0, 0, 0, .28);
+}
+
+.screen-stats {
+  background: linear-gradient(145deg, rgba(4, 37, 78, .94), rgba(1, 13, 35, .98));
+}
+
+.screen-footer {
+  background: linear-gradient(100deg, rgba(2, 25, 57, .97), rgba(1, 12, 31, .97));
+}
+
+.sold-stamp,
+.unsold-stamp {
+  min-width: min(78vw, 900px);
+  padding: clamp(22px, 3vw, 46px) clamp(30px, 5vw, 72px);
+  border-width: clamp(3px, .45vw, 7px);
+  border-radius: 22px;
+  backdrop-filter: blur(5px);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 0 0 8px var(--stamp-glow),
+    0 12px 0 var(--stamp-dark),
+    0 28px 55px var(--stamp-shadow),
+    inset 0 2px 0 rgba(255, 255, 255, .45);
+  animation: resultStamp3D 2.2s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.sold-stamp {
+  --stamp-dark: #8b5200;
+  --stamp-main: #ffc928;
+  --stamp-glow: rgba(255, 190, 25, .3);
+  --stamp-shadow: rgba(80, 42, 0, .72);
+  --stamp-ring: rgba(255, 244, 185, .9);
+  color: #fff9dc;
+  background: linear-gradient(145deg, #704000, #ffd84a 32%, #b87300 68%, #583000);
+  border-color: #fff0a6;
+}
+
+.unsold-stamp {
+  --stamp-dark: #741515;
+  --stamp-main: #ef3434;
+  --stamp-glow: rgba(255, 45, 45, .28);
+  --stamp-shadow: rgba(69, 10, 10, .72);
+  --stamp-ring: rgba(254, 202, 202, .9);
+  background: linear-gradient(145deg, #5e0b0b, #ff5757 35%, #a81313 70%, #4b0909);
+}
+
+.sold-label,
+.unsold-label {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .45);
+  text-shadow:
+    0 2px 0 rgba(80, 42, 0, .8),
+    0 5px 0 var(--stamp-dark),
+    0 9px 0 rgba(0, 0, 0, .28),
+    0 0 28px rgba(255, 255, 255, .5);
+}
+
+@keyframes resultStamp3D {
+  0% { transform: translate(-50%, -50%) perspective(900px) rotateX(55deg) rotateZ(-18deg) scale(.2); opacity: 0; }
+  38% { transform: translate(-50%, -50%) perspective(900px) rotateX(0) rotateZ(3deg) scale(1.04); opacity: 1; }
+  58% { transform: translate(-50%, -50%) perspective(900px) rotateX(-4deg) rotateZ(-2deg) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) perspective(900px) rotateX(0) rotateZ(0) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .display-area::before { animation: none; }
+}
+
+@media (max-width: 650px) {
+  .display-area::before { display: none; }
+}
