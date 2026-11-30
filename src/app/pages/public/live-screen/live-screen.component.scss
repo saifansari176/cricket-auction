@@ -3089,3 +3089,52 @@
 @media (max-width: 650px) {
   .display-area::before { display: none; }
 }
+
+
+/* Horizontal team + winning bid composition from the approved broadcast reference. */
+.team-bid-panel {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(90px, .72fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  padding: clamp(10px, 1.2vw, 18px);
+  border: 1px solid rgba(255, 190, 35, .78);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(4, 37, 78, .96), rgba(1, 12, 34, .98));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 12px 28px rgba(0, 0, 0, .34), 0 0 24px rgba(255, 177, 0, .12);
+}
+
+.team-bid-panel .team-logo-wrap {
+  width: clamp(86px, 13vh, 155px);
+  height: clamp(86px, 13vh, 155px);
+  justify-self: center;
+  padding: 6px;
+}
+
+.team-bid-details {
+  min-width: 0;
+  text-align: center;
+}
+
+.team-bid-details > strong {
+  display: block;
+  margin-bottom: clamp(5px, .8vh, 10px);
+  color: #f5f8ff;
+  font-size: clamp(15px, 1.45vw, 27px);
+  font-weight: 900;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .6);
+}
+
+.team-bid-details .highest-amount {
+  padding: clamp(8px, 1vh, 14px) 6px;
+  font-size: clamp(27px, 3.1vw, 58px);
+}
+
+@media (max-width: 650px) {
+  .team-bid-panel { grid-template-columns: 90px minmax(0, 1fr); }
+  .team-bid-panel .team-logo-wrap { width: 78px; height: 78px; }
+}
