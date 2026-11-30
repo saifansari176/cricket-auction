@@ -99,9 +99,6 @@
         ================================================== -->
         <section class="broadcast-card current-player-card">
 
-          <!-- Animated border -->
-          <div class="running-border"></div>
-
           <!-- Ribbon -->
           <div class="card-ribbon">
             CURRENT PLAYER
@@ -229,9 +226,6 @@
         ================================================== -->
         <section class="broadcast-card highest-bid-card">
 
-          <!-- Animated border -->
-          <div class="running-border"></div>
-
           <!-- Ribbon -->
           <div class="card-ribbon">
             HIGHEST BID
@@ -245,7 +239,6 @@
 
             <div class="bid-team-panel" *ngIf="highestTeam">
               <div class="team-logo-wrap">
-                <div class="team-logo-glow"></div>
                 <img
                   [src]="highestTeam.logo || '/cricbids-logo.png'"
                   [alt]="highestTeam.teamName + ' logo'"
