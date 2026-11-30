@@ -1,5 +1,16 @@
-<main class="live-screen" [class.updating]="updating" *ngIf="!loading; else loadingState">
-  <section class="broadcast" *ngIf="auction as loadedAuction; else notFoundState">
+<main
+  class="live-screen"
+  [class.updating]="updating"
+  *ngIf="!loading; else loadingState"
+>
+  <section
+    class="screen-shell"
+    *ngIf="auction as loadedAuction; else notFoundState"
+  >
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
     <header class="broadcast-header">
       <div class="brand-lockup">
         <img src="/cricbids-logo.png" alt="Cricbids Auction" />
@@ -30,137 +41,348 @@
       </div>
     </header>
 
-    <section class="auction-stage" *ngIf="publicLiveViewEnabled; else completedState">
-      <div class="stage-heading">
-        <span class="stage-kicker">THE AUCTION FLOOR</span>
-        <span class="stage-live"><i></i> LIVE BIDDING</span>
-      </div>
 
-      <div class="stage-grid">
-        <section class="player-feature">
-          <div class="player-backdrop-mark" aria-hidden="true">PLAYER</div>
-          <ng-container *ngIf="currentPlayer as player; else waitingForPlayer">
-            <div class="player-photo-column">
-              <div class="photo-frame">
-                <div class="photo-light"></div>
-                <img *ngIf="player.photo; else playerPlaceholder"
-                  [src]="player.photo" [alt]="player.firstName + ' ' + player.lastName" />
+    <!-- =====================================================
+         LIVE DISPLAY
+    ====================================================== -->
+    <section
+      class="display-area"
+      *ngIf="publicLiveViewEnabled; else completedState"
+    >
+
+      <div class="broadcast-layout">
+
+
+        <!-- =================================================
+             CURRENT PLAYER
+        ================================================== -->
+        <section class="broadcast-card current-player-card">
+
+          <!-- Animated border -->
+          <div class="running-border"></div>
+
+          <!-- Ribbon -->
+          <div class="card-ribbon">
+            CURRENT PLAYER
+          </div>
+
+
+          <div
+            class="player-content"
+            *ngIf="currentPlayer as player; else waitingForPlayer"
+          >
+
+            <!-- PLAYER IMAGE -->
+            <div class="player-visual">
+
+              <div class="player-portrait">
+
+                <div class="portrait-glow"></div>
+
+                <img
+                  *ngIf="player.photo; else playerPlaceholder"
+                  [src]="player.photo"
+                  [alt]="player.firstName + ' ' + player.lastName"
+                />
+
                 <ng-template #playerPlaceholder>
-                  <div class="photo-placeholder">{{ player.firstName }} {{ player.lastName }}</div>
+                  <span>
+                    {{ player.firstName }}
+                    {{ player.lastName }}
+                  </span>
                 </ng-template>
+
               </div>
-              <div class="base-price-chip">
+
+
+              <!-- BASE PRICE -->
+              <div class="base-price">
+
                 <span>BASE PRICE</span>
-                <strong>{{ (player.baseBid || 0) | number:'1.0-0' }} <small>PTS</small></strong>
+
+                <strong>
+                  {{
+                    (player.baseBid || 0)
+                      | number:'1.0-0'
+                  }} Pts
+                </strong>
+
               </div>
+
             </div>
 
-            <div class="player-details">
-              <div class="player-number">CURRENT PLAYER</div>
-              <h2>{{ player.firstName }} {{ player.lastName }}</h2>
-              <div class="player-divider"></div>
-              <div class="player-meta">
-                <div class="meta-item">
-                  <span class="meta-symbol">TYPE</span>
-                  <div><small>PLAYER TYPE</small><strong>{{ player.playerType || '-' }}</strong></div>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-symbol">TEAM</span>
-                  <div><small>CURRENT TEAM</small><strong>{{ player.currentTeam || '-' }}</strong></div>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-symbol">CAT</span>
-                  <div><small>CATEGORY</small><strong>{{ player.categoryName || '-' }}</strong></div>
-                </div>
-                <div class="meta-item note-item">
-                  <span class="meta-symbol">NOTE</span>
-                  <div><small>PLAYER NOTE</small><strong>{{ player.note || '-' }}</strong></div>
-                </div>
-              </div>
-            </div>
-          </ng-container>
 
+            <!-- PLAYER INFORMATION -->
+            <div class="player-summary">
+
+              <h2>
+                <span>{{ player.firstName }} {{ player.lastName }}</span>
+                <!-- <strong>{{ player.lastName }}</strong> -->
+              </h2>
+
+              <div class="player-facts">
+
+                <div class="fact">
+
+                  <span class="fact-icon player-type-icon" aria-hidden="true"></span>
+
+                  <div>
+                    <small>PLAYER TYPE</small>
+                    <strong>{{ player.playerType || '-' }}</strong>
+                  </div>
+
+                </div>
+
+
+                <div class="fact">
+                  <span class="fact-icon current-team-icon" aria-hidden="true"></span>
+                  <div>
+                    <small>CURRENT TEAM</small>
+                    <strong>{{ player.currentTeam || '-' }}</strong>
+                  </div>
+                </div>
+
+                <div class="fact">
+                  <span class="fact-icon category-icon" aria-hidden="true"></span>
+                  <div>
+                    <small>CATEGORY</small>
+                    <strong>{{ player.categoryName || '-' }}</strong>
+                  </div>
+                </div>
+
+
+                <div class="fact note-fact">
+
+                  <span class="fact-icon note-icon" aria-hidden="true"></span>
+
+                  <div>
+                    <small>NOTE</small>
+                    <strong class="fs-4">{{ player.note || '-' }}</strong>
+                  </div>
+
+                </div>
+
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Waiting -->
           <ng-template #waitingForPlayer>
-            <div class="player-waiting">
-              <span class="waiting-orbit"></span>
-              <span class="eyebrow">NEXT UP</span>
-              <h2>Waiting for player</h2>
-              <p>The next player will appear here when the auction resumes.</p>
+
+            <div class="waiting-player">
+              Waiting for next player
             </div>
+
           </ng-template>
+
         </section>
 
-        <section class="bid-feature">
-          <div class="bid-topline">
-            <span class="stage-kicker">TOP BID</span>
-            <span class="bid-live-tag">BIDDING LIVE</span>
+
+
+        <!-- =================================================
+             HIGHEST BID
+        ================================================== -->
+        <section class="broadcast-card highest-bid-card">
+
+          <!-- Animated border -->
+          <div class="running-border"></div>
+
+          <!-- Ribbon -->
+          <div class="card-ribbon">
+            HIGHEST BID
           </div>
 
-          <div class="bid-spotlight" [class.has-bid]="!!highestTeam">
-            <div class="spotlight-ring ring-one"></div>
-            <div class="spotlight-ring ring-two"></div>
-            <div class="team-identity" *ngIf="highestTeam as team; else noBid">
-              <div class="team-emblem">
-                <img [src]="team.logo || '/cricbids-logo.png'" [alt]="team.teamName + ' logo'" />
-              </div>
-              <span class="team-caption">LEADING TEAM</span>
-              <h2>{{ team.teamName }}</h2>
+
+          <div class="highest-bid-content">
+
+            <!-- TEAM LOGO -->
+            <div
+              class="team-logo-wrap"
+              *ngIf="highestTeam; else waitingForBid"
+            >
+
+              <div class="team-logo-glow"></div>
+
+              <img
+                [src]="highestTeam.logo || '/cricbids-logo.png'"
+                [alt]="highestTeam.teamName + ' logo'"
+              />
+
             </div>
-            <ng-template #noBid>
-              <div class="no-bid-state">
-                <span class="hammer-mark">⚒</span>
-                <strong>NO BIDS YET</strong>
-                <small>Be the first to make a move</small>
-              </div>
-            </ng-template>
-            <div class="bid-value">
-              <span>CURRENT BID</span>
-              <strong>{{ currentBid | number:'1.0-0' }}<small>PTS</small></strong>
+
+            <!-- BID -->
+            <div class="highest-amount">
+
+              {{
+                currentBid
+                  | number:'1.0-0'
+              }} Pts
+
             </div>
+
+
+            <!-- CURRENT BIDDER -->
+            <div class="bidder-line">
+
+              <span class="bidder-icon" aria-hidden="true"></span>
+
+              <div>
+
+                <span>CURRENT BIDDER</span>
+
+                <strong>
+                  {{ currentBidderName }}
+                </strong>
+
+              </div>
+
+            </div>
+
           </div>
 
-          <div class="bidder-card">
-            <span class="bidder-avatar">↗</span>
-            <div><small>CURRENT BIDDER</small><strong>{{ currentBidderName }}</strong></div>
-            <span class="bidder-live-dot"></span>
-          </div>
-          <div class="bid-footnote">THE RACE IS ON <span>•</span> EVERY BID COUNTS</div>
+
+          <ng-template #waitingForBid>
+
+            <div class="bid-team waiting">
+              WAITING FOR A BID
+            </div>
+
+          </ng-template>
+
         </section>
+
       </div>
+
     </section>
 
+
+    <!-- =====================================================
+         COMPLETED
+    ====================================================== -->
     <ng-template #completedState>
-      <section class="completed-stage">
-        <span class="completed-orbit"></span>
-        <span class="eyebrow">AUCTION STATUS</span>
-        <h2>AUCTION COMPLETED</h2>
-        <p>The live auction has been closed by the auction manager.</p>
+
+      <section class="display-area completed-state">
+
+        <div class="completed-card">
+
+          <span class="eyebrow">
+            AUCTION STATUS
+          </span>
+
+          <h2>Auction Completed</h2>
+
+          <p>
+            The live display has been closed by the auction manager.
+          </p>
+
+        </div>
+
       </section>
+
     </ng-template>
 
-    <footer class="broadcast-footer">
-      <div class="footer-brand"><strong>CRICBIDS</strong><span>POWERING THE AUCTION</span></div>
-      <a class="footer-site" href="https://www.cricbids.com" target="_blank" rel="noopener noreferrer">WWW.CRICBIDS.COM</a>
-      <div class="footer-contacts">
-        <span>SUPPORT</span>
-        <strong>Saif Ansari <b>9823300308</b></strong>
-        <i></i>
-        <strong>Saad Ansari <b>9699760242</b></strong>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer class="screen-footer">
+
+      <div class="footer-brand">
+
+        <strong>CRICBIDS</strong>
+
+        <span>
+          LIVE AUCTION SOFTWARE
+        </span>
+
       </div>
+
+
+      <div class="footer-website">
+
+        <span>VISIT US</span>
+
+        <a
+          href="https://www.cricbids.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          www.cricbids.com
+        </a>
+
+      </div>
+
+
+      <div class="footer-contact">
+
+        <span>CONTACT</span>
+
+        <div>
+
+          <strong>
+            Saif Ansari
+            <b>9823300308</b>
+          </strong>
+
+          <i></i>
+
+          <strong>
+            Saad Ansari
+            <b>9699760242</b>
+          </strong>
+
+        </div>
+
+      </div>
+
     </footer>
+
   </section>
 
-  <div *ngIf="resultAnimation === 'sold'" class="result-overlay sold-result">
-    <div class="result-card"><span>PLAYER STATUS</span><strong>SOLD</strong><small>THE DEAL IS DONE</small></div>
+  <div *ngIf="resultAnimation === 'sold'" class="sold-stamp">
+    <span class="sold-label">SOLD</span>
+    <span class="sold-subtitle">PLAYER SOLD</span>
   </div>
-  <div *ngIf="resultAnimation === 'unsold'" class="result-overlay unsold-result">
-    <div class="result-card"><span>PLAYER STATUS</span><strong>UNSOLD</strong><small>RETURNING TO THE POOL</small></div>
+
+  <div *ngIf="resultAnimation === 'unsold'" class="unsold-stamp">
+    <span class="unsold-label">UNSOLD</span>
+    <span class="unsold-subtitle">BACK TO THE PLAYER POOL</span>
   </div>
 </main>
 
+
+<!-- =========================================================
+     LOADING
+========================================================== -->
 <ng-template #loadingState>
-  <main class="live-screen state-screen"><div class="state-loader"><i></i><span>CONNECTING TO LIVE AUCTION</span></div></main>
+
+  <main class="live-screen centered-message">
+
+    <div class="loading-text">
+      Loading auction...
+    </div>
+
+  </main>
+
 </ng-template>
+
+
+<!-- =========================================================
+     NOT FOUND
+========================================================== -->
 <ng-template #notFoundState>
-  <main class="live-screen state-screen"><div class="state-loader"><span>AUCTION NOT FOUND</span></div></main>
+
+  <main class="live-screen centered-message">
+
+    <div class="loading-text">
+      Auction not found
+    </div>
+
+  </main>
+
 </ng-template>
