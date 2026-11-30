@@ -163,35 +163,14 @@
 
 /* Keep the title, live badge and stats entirely above the live-card frames.
    The old 14vh row could be shorter than the heading on medium-height screens. */
-@media (min-width: 821px) {
-  .screen-shell {
-    grid-template-rows:
-      minmax(140px, 16vh)
-      minmax(0, 1fr)
-      minmax(50px, 8vh);
-  }
-}
+
 
 
 /* =========================================================
    HEADER
 ========================================================= */
 
-.screen-header {
 
-  min-height: 0;
-
-  display: grid;
-
-  grid-template-columns:
-    minmax(170px, 0.9fr)
-    minmax(380px, 2fr)
-    minmax(300px, 1.2fr);
-
-  align-items: center;
-
-  gap: clamp(12px, 2vw, 35px);
-}
 
 
 /* =========================================================
@@ -1645,409 +1624,35 @@
    LARGE PROJECTOR / TV
 ========================================================= */
 
-@media (min-width: 1600px) {
 
-  .screen-shell {
-    padding-left: 3.5vw;
-    padding-right: 3.5vw;
-  }
-
-  .player-content {
-    gap: 2vw;
-  }
-}
 
 
 /* =========================================================
    LAPTOP / MEDIUM SCREEN
 ========================================================= */
 
-@media (max-width: 1200px) {
 
-  .screen-header {
-
-    grid-template-columns:
-      150px
-      minmax(300px, 1fr)
-      280px;
-
-    gap: 12px;
-  }
-
-  .brand-logo img {
-    max-width: 160px;
-  }
-
-  .player-content {
-    gap: 20px;
-  }
-
-  .player-summary h2 {
-    font-size: clamp(30px, 4vw, 52px);
-  }
-
-}
 
 
 /* =========================================================
    TABLET / SMALL LAPTOP
 ========================================================= */
 
-@media (max-width: 900px) {
 
-  .screen-shell {
-
-    grid-template-rows:
-      auto
-      minmax(0, 1fr)
-      auto;
-
-    overflow: hidden;
-  }
-
-
-  .screen-header {
-
-    grid-template-columns:
-      100px
-      1fr
-      200px;
-  }
-
-
-  .brand-logo img {
-    max-width: 100px;
-  }
-
-
-  .auction-logo {
-
-    width: 55px;
-    height: 55px;
-  }
-
-
-  .auction-title-text h1 {
-    font-size: 25px;
-  }
-
-
-  .auction-title-text p {
-    font-size: 10px;
-  }
-
-
-  .screen-stats {
-    min-height: 55px;
-    padding: 5px 8px;
-  }
-
-
-  .stat-icon {
-    transform: scale(0.75);
-  }
-
-
-  .broadcast-layout {
-    gap: 10px;
-  }
-
-
-  .player-content {
-
-    grid-template-columns:
-      1fr 1fr;
-
-    gap: 15px;
-  }
-
-
-  .player-portrait {
-
-    width: clamp(160px, 25vh, 250px);
-    height: clamp(160px, 25vh, 250px);
-  }
-
-
-  .player-summary h2 {
-    font-size: clamp(25px, 4vw, 42px);
-  }
-
-
-  .team-logo-wrap {
-
-    width: clamp(130px, 22vh, 220px);
-    height: clamp(130px, 22vh, 220px);
-  }
-
-}
 
 
 /* =========================================================
    MOBILE
 ========================================================= */
 
-@media (max-width: 650px) {
 
-  .live-screen {
-
-    position: absolute;
-
-    min-height: 100dvh;
-
-    height: auto;
-
-    overflow: auto;
-  }
-
-
-  .screen-shell {
-
-    height: auto;
-
-    min-height: 100dvh;
-
-    display: flex;
-
-    flex-direction: column;
-
-    padding: 10px;
-
-  }
-
-
-  .screen-header {
-
-    flex: 0 0 auto;
-
-    display: grid;
-
-    grid-template-columns: 70px 1fr;
-
-    gap: 8px;
-  }
-
-
-  .brand-logo img {
-    width: 65px;
-  }
-
-
-  .screen-stats {
-
-    grid-column: 1 / -1;
-
-    max-width: none;
-
-    min-height: 48px;
-  }
-
-
-  .auction-heading {
-    justify-content: flex-start;
-  }
-
-
-  .auction-logo {
-    width: 48px;
-    height: 48px;
-  }
-
-
-  .auction-title-text h1 {
-    font-size: 20px;
-  }
-
-
-  .auction-title-text p {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-
-  .live-status {
-    margin-top: 3px;
-    padding: 3px 10px;
-    font-size: 9px;
-  }
-
-
-  .display-area {
-    flex: 0 0 auto;
-  }
-
-
-  .broadcast-layout {
-
-    height: auto;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 12px;
-  }
-
-
-  .broadcast-card {
-
-    min-height: 500px;
-  }
-
-
-  .current-player-card {
-
-    padding: 60px 18px 20px;
-  }
-
-
-  .player-content {
-
-    height: auto;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 18px;
-  }
-
-
-  .player-portrait {
-
-    width: min(55vw, 230px);
-    height: min(55vw, 230px);
-  }
-
-
-  .player-summary {
-
-    align-items: center;
-
-    text-align: center;
-  }
-
-  .player-facts {
-    width: 100%;
-    max-width: 260px;
-  }
-
-
-  .base-price {
-    width: min(75vw, 260px);
-  }
-
-
-  .highest-bid-card {
-
-    padding: 60px 18px 25px;
-
-    min-height: 500px;
-  }
-
-
-  .team-logo-wrap {
-
-    width: min(55vw, 230px);
-    height: min(55vw, 230px);
-  }
-
-
-  .highest-amount {
-    font-size: clamp(36px, 12vw, 65px);
-  }
-
-
-  .screen-footer {
-
-    flex: 0 0 auto;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 10px;
-
-    padding: 12px;
-  }
-
-
-  .footer-brand,
-  .footer-website,
-  .footer-contact {
-    align-items: center;
-    justify-content: center;
-  }
-
-
-  .footer-contact {
-    flex-direction: column;
-  }
-
-
-  .footer-contact > div {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-}
 
 
 /* =========================================================
    VERY SHORT PROJECTOR / LAPTOP
 ========================================================= */
 
-@media (max-height: 700px) and (min-width: 651px) {
 
-  .screen-shell {
-
-    padding-top: 8px;
-    padding-bottom: 8px;
-
-    gap: 6px;
-
-    grid-template-rows:
-      minmax(65px, 13vh)
-      minmax(0, 1fr)
-      minmax(42px, 7vh);
-  }
-
-
-  .player-portrait {
-
-    width: clamp(170px, 25vh, 260px);
-    height: clamp(170px, 25vh, 260px);
-  }
-
-
-  .team-logo-wrap {
-
-    width: clamp(130px, 22vh, 220px);
-    height: clamp(130px, 22vh, 220px);
-  }
-
-
-  .player-facts {
-
-    margin-top: 10px;
-
-    gap: 7px;
-  }
-
-
-  .card-ribbon {
-
-    height: 38px;
-  }
-
-
-  .current-player-card,
-  .highest-bid-card {
-
-    padding-top: 48px;
-  }
-
-}
 
 /* SOLD AND UNSOLD RESULT ANIMATIONS */
 .unsold-stamp,
@@ -2132,17 +1737,7 @@
   to { width: min(105vw, 1300px); height: min(105vw, 1300px); opacity: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .unsold-stamp,
-  .sold-stamp,
-  .unsold-stamp::before,
-  .unsold-stamp::after,
-  .sold-stamp::before,
-  .sold-stamp::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
+
 
 /* Reference-screen detail refinements. */
 .broadcast-card {
@@ -2356,20 +1951,9 @@
   height: clamp(200px, 30.5vh, 390px);
 }
 
-@media (max-width: 650px) {
-  .player-portrait {
-    width: min(55vw, 230px);
-    height: min(55vw, 230px);
-  }
 
-}
 
-@media (min-width: 651px) and (max-width: 900px) {
-  .team-logo-wrap {
-    width: clamp(140px, 30vh, 260px);
-    height: clamp(140px, 30vh, 260px);
-  }
-}
+
 
 /* Give the current-player card a transparent, broadcast-style frame of its own. */
 .current-player-card,
@@ -2514,66 +2098,17 @@
   100% { transform: translateX(130%); }
 }
 
-@media (max-width: 650px) {
-  .auction-heading {
-    padding: 5px 7px;
-    border-radius: 12px;
-  }
 
-  .auction-logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 11px;
-  }
-
-  .auction-title-text p {
-    padding: 2px 5px;
-  }
-
-  .live-status {
-    padding: 3px 10px;
-  }
-}
 
 /* Preserve the broadcast layout while respecting devices or users that limit motion. */
-@media (prefers-reduced-motion: reduce) {
-  .live-screen::before,
-  .live-screen::after,
-  .portrait-glow,
-  .team-logo-glow,
-  .live-status,
-  .current-player-card::before,
-  .highest-bid-card::before,
-  .auction-logo,
-  .auction-title-text h1,
-  .live-status::before {
-    animation: none !important;
-  }
-}
+
 
 /* Mobile GPUs struggle most with full-screen blur and moving image layers. */
-@media (max-width: 650px) {
-  .live-screen::before,
-  .live-screen::after,
-  .portrait-glow,
-  .team-logo-glow {
-    animation: none;
-  }
-}
 
-@media (min-width: 651px) and (max-width: 900px) {
-  .player-portrait {
-    width: min(100%, clamp(170px, 30vh, 300px));
-    height: auto;
-  }
-}
 
-@media (min-width: 651px) and (max-height: 700px) {
-  .player-portrait {
-    width: min(100%, clamp(170px, 33vh, 300px));
-    height: auto;
-  }
-}
+
+
+
 
 /* A single clipped frame avoids the duplicate animated outlines colliding when
    cards become narrow or are rendered at non-integer display scaling. */
@@ -2597,51 +2132,11 @@
   box-shadow: inset 0 0 12px rgba(0, 178, 255, 0.14);
 }
 
-@media (min-width: 651px) and (max-width: 820px) {
-  .live-screen {
-    position: absolute;
-    height: auto;
-    min-height: 100dvh;
-    overflow: auto;
-  }
 
-  .screen-shell {
-    height: auto;
-    min-height: 100dvh;
-    grid-template-rows: auto auto auto;
-  }
 
-  .screen-header {
-    grid-template-columns: 90px minmax(0, 1fr) 180px;
-  }
 
-  .broadcast-layout {
-    height: auto;
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .broadcast-card {
-    min-height: 480px;
-  }
-}
 
-@media (min-width: 821px) and (max-width: 900px) {
-  .screen-shell {
-    grid-template-rows:
-      minmax(120px, 16vh)
-      minmax(0, 1fr)
-      minmax(50px, 8vh);
-  }
-}
-
-@media (min-width: 901px) and (max-height: 700px) {
-  .screen-shell {
-    grid-template-rows:
-      minmax(100px, 16vh)
-      minmax(0, 1fr)
-      minmax(42px, 7vh);
-  }
-}
 
 /* Show the complete uploaded player photo and use the unused portrait space. */
 .player-portrait {
@@ -2654,11 +2149,7 @@
   object-position: center;
 }
 
-@media (min-width: 651px) and (max-width: 900px) {
-  .player-portrait {
-    width: min(100%, clamp(260px, 48vh, 440px));
-  }
-}
+
 
 /* Use the complete visual area for a rectangular player photo. */
 .player-portrait {
@@ -2771,74 +2262,16 @@
   }
 }
 
-@media (min-width: 901px) {
-  .auction-title-text {
-    flex: 1 1 0;
-    container-type: inline-size;
-  }
 
-  .auction-title-text h1 {
-    font-size: clamp(20px, min(3.3vw, 7cqi), 62px);
-    line-height: 1.05;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
 
-  .screen-shell {
-    grid-template-rows:
-      minmax(140px, 16vh)
-      minmax(0, 1fr)
-      minmax(56px, 9vh);
-  }
 
-  .screen-footer {
-    padding-block: 8px;
-  }
-
-  .footer-brand strong {
-    font-size: clamp(14px, 1vw, 22px);
-  }
-
-  .footer-brand span {
-    font-size: clamp(9px, 0.8vw, 14px);
-  }
-
-  .footer-website span,
-  .footer-contact > span {
-    font-size: clamp(8px, 0.8vw, 16px);
-  }
-
-  .footer-website a {
-    font-size: clamp(12px, 1vw, 22px);
-  }
-
-  .footer-contact strong {
-    font-size: clamp(10px, 0.9vw, 18px);
-  }
-}
-
-@media (min-width: 901px) and (max-height: 700px) {
-  .screen-shell {
-    grid-template-rows:
-      minmax(100px, 16vh)
-      minmax(0, 1fr)
-      minmax(56px, 9vh);
-  }
-}
 
 /* Keep long auction names inside the header and let the header grow as needed. */
 .screen-shell {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
-.screen-header {
-  min-width: 0;
-  min-height: clamp(128px, 18vh, 180px);
-  grid-template-columns:
-    minmax(90px, 0.7fr)
-    minmax(0, 2fr)
-    minmax(220px, 1.2fr);
-}
+
 
 .auction-heading,
 .auction-title-text {
@@ -2858,28 +2291,9 @@
   text-wrap: balance;
 }
 
-@media (max-width: 900px) {
-  .screen-header {
-    grid-template-columns:
-      minmax(56px, 0.45fr)
-      minmax(0, 1fr)
-      minmax(150px, 0.7fr);
-    gap: clamp(6px, 1.2vw, 12px);
-    min-height: unset;
-  }
-}
 
-@media (max-width: 650px) {
-  .screen-header {
-    grid-template-columns: 70px minmax(0, 1fr);
-    min-height: unset;
-  }
 
-  .auction-title-text h1 {
-    font-size: clamp(16px, 5vw, 22px);
-    line-height: 1.1;
-  }
-}
+
 
 
 /* Retained premium header styles; all other styling restored from master */
@@ -2901,7 +2315,7 @@
 .stat-block span{color:#7d9bbd;font-size:clamp(9px,.65vw,12px);font-weight:800;letter-spacing:.13em;white-space:nowrap}
 .stat-block strong{color:#fff;font-size:clamp(22px,2vw,36px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 @keyframes headerPulse{50%{opacity:.45;transform:scale(.78)}}
-@media(max-width:760px){.screen-shell>.broadcast-header{gap:10px;padding:8px 12px;flex-wrap:wrap}.brand-lockup{gap:9px}.brand-lockup>img{width:88px;height:48px}.event-copy h1{font-size:16px}.header-status{width:100%;justify-content:flex-end;gap:18px}.stat-block strong{font-size:20px}}
+
 
 
 /* Header refinements and viewport scaling: phone through large-format displays */
@@ -2938,56 +2352,555 @@
   font-size: clamp(22px, 2.1vw, 42px);
 }
 
-@media (min-width: 1600px) {
-  .screen-shell > .broadcast-header {
-    min-height: clamp(150px, 16vh, 230px);
-    padding-inline: clamp(36px, 3vw, 72px);
-  }
-  .brand-lockup > img { width: clamp(170px, 11vw, 260px); height: clamp(90px, 10vh, 150px); }
-  .event-copy h1 { font-size: clamp(32px, 2.2vw, 58px); }
-  .header-status .stat-block { min-width: clamp(170px, 10vw, 240px); }
-  .header-status .stat-block span { font-size: clamp(13px, .8vw, 18px); }
-  .header-status .stat-block strong { font-size: clamp(38px, 2.5vw, 64px); }
+/* =========================================================
+   RESPONSIVE LAYOUT
+   Desktop keeps the two-column broadcast stage. Narrow screens
+   switch to a scrollable stacked layout so no content is clipped.
+========================================================= */
+
+.screen-shell {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
 }
 
-@media (max-width: 900px) {
+.screen-shell > .broadcast-header {
+  min-width: 0;
+}
+
+.broadcast-layout,
+.player-content,
+.player-visual,
+.player-summary,
+.highest-bid-content {
+  min-width: 0;
+}
+
+.auction-title-text,
+.event-copy {
+  min-width: 0;
+}
+
+.event-copy h1 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.player-summary h2 {
+  overflow-wrap: anywhere;
+  line-height: 1.02;
+}
+
+.fact > div,
+.bidder-line > div {
+  min-width: 0;
+}
+
+.fact strong,
+.bidder-line strong {
+  overflow-wrap: anywhere;
+}
+
+.note-fact strong {
+  max-width: 34ch;
+}
+
+@media (min-width: 1600px) {
+  .screen-shell {
+    padding-inline: clamp(36px, 3vw, 88px);
+    gap: clamp(12px, 1.5vh, 24px);
+  }
+
+  .screen-shell > .broadcast-header {
+    min-height: clamp(140px, 15vh, 230px);
+    padding-inline: clamp(32px, 2.5vw, 72px);
+  }
+
+  .brand-lockup > img {
+    width: clamp(170px, 10vw, 280px);
+    height: clamp(88px, 10vh, 160px);
+  }
+
+  .event-copy h1 {
+    max-width: 48vw;
+    font-size: clamp(30px, 2.15vw, 64px);
+  }
+
+  .header-status .stat-block {
+    min-width: clamp(150px, 9vw, 250px);
+    padding: clamp(12px, 1vw, 22px);
+  }
+
+  .header-status .stat-block span {
+    font-size: clamp(12px, .75vw, 18px);
+  }
+
+  .header-status .stat-block strong {
+    font-size: clamp(34px, 2.35vw, 68px);
+  }
+
+  .player-content {
+    gap: clamp(20px, 2vw, 48px);
+  }
+
+  .player-summary h2 {
+    font-size: clamp(42px, 3.1vw, 88px);
+  }
+
+  .team-logo-wrap {
+    width: clamp(260px, 29vh, 520px);
+    height: clamp(260px, 29vh, 520px);
+  }
+
+  .highest-amount {
+    font-size: clamp(48px, 4vw, 100px);
+  }
+
+  .screen-footer {
+    padding-block: clamp(8px, .8vh, 18px);
+  }
+
+  .footer-brand strong,
+  .footer-website a {
+    font-size: clamp(18px, 1.1vw, 28px);
+  }
+
+  .footer-brand span,
+  .footer-website span,
+  .footer-contact > span,
+  .footer-contact strong {
+    font-size: clamp(12px, .75vw, 18px);
+  }
+}
+
+/* Compact-height desktop and projector viewports. */
+@media (min-width: 1101px) and (max-height: 760px) {
+  .screen-shell {
+    padding-block: 8px;
+    gap: 7px;
+  }
+
+  .screen-shell > .broadcast-header {
+    min-height: clamp(76px, 13vh, 112px);
+  }
+
+  .player-content {
+    gap: clamp(12px, 1.2vw, 22px);
+  }
+
+  .player-summary h2 {
+    font-size: clamp(26px, 3.2vw, 48px);
+  }
+
+  .player-facts {
+    margin-top: 10px;
+    gap: 7px;
+  }
+
+  .team-logo-wrap {
+    width: clamp(140px, 24vh, 240px);
+    height: clamp(140px, 24vh, 240px);
+  }
+
+  .highest-bid-content {
+    gap: 9px;
+  }
+
+  .highest-amount {
+    padding-block: 8px;
+    font-size: clamp(30px, 3vw, 54px);
+  }
+
+  .bidder-line {
+    min-height: 50px;
+  }
+
+  .card-ribbon {
+    height: 40px;
+  }
+
+  .current-player-card,
+  .highest-bid-card {
+    padding-top: 48px;
+  }
+}
+
+/* Tablet, small laptop and portrait display: stack the two main cards. */
+@media (min-width: 651px) and (max-width: 1100px) {
+  .live-screen {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .screen-shell {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto auto auto;
+    padding: clamp(12px, 2vh, 22px) clamp(14px, 2.5vw, 28px);
+  }
+
   .screen-shell > .broadcast-header {
     flex-wrap: wrap;
     align-content: center;
-    row-gap: 10px;
-    min-height: 0;
-    padding-block: 10px;
+    row-gap: 12px;
+    padding: 10px clamp(10px, 2vw, 24px);
   }
-  .brand-lockup { flex: 1 1 55%; }
-  .header-status { flex: 1 1 100%; justify-content: flex-end; }
-  .header-status .stat-block { min-width: min(30vw, 150px); }
+
+  .brand-lockup {
+    flex: 1 1 100%;
+  }
+
+  .header-status {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: clamp(8px, 1.5vw, 18px);
+  }
+
+  .header-status .stat-block {
+    min-width: clamp(100px, 18vw, 156px);
+  }
+
+  .event-copy h1 {
+    max-width: 70vw;
+    font-size: clamp(20px, 3vw, 34px);
+  }
+
+  .display-area {
+    min-height: 0;
+  }
+
+  .broadcast-layout {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 2vh, 20px);
+  }
+
+  .broadcast-card {
+    min-height: clamp(480px, 62vh, 640px);
+  }
+
+  .player-content {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+    gap: clamp(12px, 2vw, 24px);
+  }
+
+  .player-portrait {
+    width: 100%;
+    height: clamp(220px, 34vh, 360px);
+  }
+
+  .player-summary h2 {
+    font-size: clamp(28px, 4vw, 48px);
+  }
+
+  .player-facts {
+    margin-top: clamp(12px, 2vh, 22px);
+    gap: clamp(8px, 1.2vh, 14px);
+  }
+
+  .team-logo-wrap {
+    width: clamp(180px, 28vh, 300px);
+    height: clamp(180px, 28vh, 300px);
+  }
+
+  .screen-footer {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+
+  .footer-contact {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
 }
 
-@media (max-width: 600px) {
+/* Phones: preserve all information in a vertical, touch-friendly scroll view. */
+@media (max-width: 650px) {
+  .live-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .screen-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    gap: 10px;
+    padding: 10px;
+  }
+
   .screen-shell > .broadcast-header {
+    flex: 0 0 auto;
     align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 0;
     padding: 8px 10px;
   }
-  .brand-lockup { flex-basis: 100%; gap: 9px; }
-  .brand-lockup > img { width: 82px; height: 46px; }
-  .brand-divider { height: 38px; }
-  .event-identity { gap: 8px; }
-  .event-logo { width: 40px; height: 40px; }
-  .event-copy h1 { max-width: 58vw; font-size: clamp(15px, 4.2vw, 20px); }
-  .header-status { justify-content: flex-start; gap: 8px; }
-  .live-indicator { padding: 7px 9px; font-size: 9px; }
+
+  .brand-lockup {
+    flex: 1 1 100%;
+    gap: 9px;
+  }
+
+  .brand-lockup > img {
+    width: clamp(68px, 19vw, 88px);
+    height: 46px;
+  }
+
+  .brand-divider {
+    height: 38px;
+  }
+
+  .event-identity {
+    gap: 8px;
+  }
+
+  .event-logo {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 10px;
+  }
+
+  .event-copy h1 {
+    max-width: 58vw;
+    font-size: clamp(15px, 4.2vw, 20px);
+    line-height: 1.1;
+  }
+
+  .header-status {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .live-indicator {
+    flex: 0 0 auto;
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
   .header-status .stat-block {
     flex: 1 1 0;
     min-width: 0;
     padding: 7px 6px;
   }
-  .header-status .stat-block span { font-size: 8px; letter-spacing: .04em; }
-  .header-status .stat-block strong { font-size: clamp(18px, 5vw, 24px); }
+
+  .header-status .stat-block span {
+    font-size: clamp(7px, 2vw, 9px);
+    letter-spacing: .035em;
+  }
+
+  .header-status .stat-block strong {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .display-area {
+    flex: 0 0 auto;
+  }
+
+  .broadcast-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+
+  .broadcast-card {
+    min-height: 0;
+  }
+
+  .current-player-card {
+    min-height: 540px;
+    padding: 58px 16px 20px;
+  }
+
+  .player-content {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+  }
+
+  .player-visual {
+    height: auto;
+    gap: 12px;
+  }
+
+  .player-portrait {
+    width: min(55vw, 220px);
+    height: min(55vw, 220px);
+    aspect-ratio: 1;
+  }
+
+  .base-price {
+    width: min(75vw, 260px);
+  }
+
+  .player-summary {
+    align-items: center;
+    text-align: center;
+  }
+
+  .player-summary h2 {
+    font-size: clamp(26px, 8vw, 38px);
+    line-height: 1.05;
+  }
+
+  .player-facts {
+    width: 100%;
+    max-width: 290px;
+    margin-top: 14px;
+    gap: 10px;
+  }
+
+  .fact {
+    gap: 10px;
+    text-align: left;
+  }
+
+  .fact small {
+    font-size: 9px;
+  }
+
+  .fact strong {
+    font-size: 13px;
+  }
+
+  .highest-bid-card {
+    min-height: 470px;
+    padding: 58px 16px 22px;
+  }
+
+  .highest-bid-content {
+    gap: 12px;
+  }
+
+  .team-logo-wrap {
+    width: min(55vw, 220px);
+    height: min(55vw, 220px);
+  }
+
+  .highest-amount {
+    padding: 10px 12px;
+    font-size: clamp(34px, 10vw, 58px);
+  }
+
+  .bidder-line {
+    min-height: 58px;
+    gap: 8px;
+  }
+
+  .screen-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .footer-brand,
+  .footer-website,
+  .footer-contact {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-contact {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-contact > div {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
 }
 
+/* Very narrow phones. */
 @media (max-width: 360px) {
-  .brand-lockup > img { width: 70px; }
-  .event-copy h1 { max-width: 52vw; font-size: 14px; }
-  .header-status { gap: 5px; }
-  .live-indicator { padding-inline: 6px; font-size: 8px; }
+  .screen-shell {
+    padding: 8px;
+  }
+
+  .brand-lockup > img {
+    width: 62px;
+  }
+
+  .event-copy h1 {
+    max-width: 52vw;
+    font-size: 14px;
+  }
+
+  .header-status {
+    gap: 5px;
+  }
+
+  .live-indicator {
+    padding-inline: 6px;
+    font-size: 8px;
+  }
+
+  .header-status .stat-block {
+    padding-inline: 4px;
+  }
+
+  .current-player-card {
+    padding-inline: 12px;
+  }
+
+  .highest-bid-card {
+    padding-inline: 12px;
+  }
+}
+
+/* Respect reduced-motion preferences and avoid expensive background animation on phones. */
+@media (prefers-reduced-motion: reduce) {
+  .live-screen::before,
+  .live-screen::after,
+  .portrait-glow,
+  .team-logo-glow,
+  .live-status,
+  .live-indicator i,
+  .running-border::before,
+  .current-player-card::before,
+  .highest-bid-card::before,
+  .auction-logo,
+  .auction-title-text h1,
+  .live-status::before {
+    animation: none !important;
+  }
+
+  .unsold-stamp,
+  .sold-stamp,
+  .unsold-stamp::before,
+  .unsold-stamp::after,
+  .sold-stamp::before,
+  .sold-stamp::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 650px) {
+  .live-screen::before,
+  .live-screen::after,
+  .portrait-glow,
+  .team-logo-glow {
+    animation: none;
+  }
 }
