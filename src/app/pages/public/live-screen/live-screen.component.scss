@@ -343,6 +343,16 @@
   transform: translateZ(16px);
 }
 
+.portrait-glow {
+  position: absolute;
+  z-index: 2;
+  inset: -35%;
+  pointer-events: none;
+  background: conic-gradient(from 0deg, transparent, rgba(90, 226, 255, .24), transparent 28%);
+  animation: portraitSweep 7s linear infinite;
+}
+@keyframes portraitSweep { to { transform: rotate(360deg); } }
+
 .player-portrait::before {
   content: '';
   position: absolute;
@@ -481,8 +491,6 @@
 }
 .team-logo-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
 .bid-team-panel > strong,
-/* no obsolete team-bid-details selector */
-.team-bid-details > strong { color: #f5f8ff; font-size: clamp(18px, 1.7vw, 30px); font-weight: 950; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 3px 8px rgba(0, 0, 0, .5); }
 
 .highest-amount {
   width: min(100%, 560px);
