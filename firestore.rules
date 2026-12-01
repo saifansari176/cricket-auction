@@ -42,8 +42,14 @@ service cloud.firestore {
         && request.auth.token.email == email;
     }
 
-    function isAuctionManager(auctionId) {
+    function isActiveUser() {
       return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
+    }
+
+    function isAuctionManager(auctionId) {
+      return isActiveUser()
         && exists(/databases/$(database)/documents/auctions/$(auctionId))
         && (
           isActiveAdmin()
