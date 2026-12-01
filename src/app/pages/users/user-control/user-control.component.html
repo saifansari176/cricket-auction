@@ -149,7 +149,7 @@
 
     <div class="access-modal-actions">
       <button class="btn btn-outline-secondary" type="button" (click)="closeAuctionAccess()">Cancel</button>
-      <button class="btn btn-success" type="submit">Save Access</button>
+      <button class="btn btn-success" type="submit" [disabled]="loading">{{loading ? 'Saving...' : 'Save Access'}}</button>
     </div>
   </form>
 </div>
