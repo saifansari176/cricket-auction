@@ -199,6 +199,7 @@ export class AuctionService {
       .filter((auction) => isAdmin
         || !user?.uid
         || auction.createdBy === user.uid
+        || (auction.authorizedUserIds || []).includes(user.uid)
         || (!!user.email && auction.createdByEmail?.toLowerCase() === user.email.toLowerCase()))
       .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
 
@@ -315,10 +316,16 @@ export class AuctionService {
     return this.firebase.watchById<LiveAuctionState>(this.auctionCollection(auctionId, 'liveState'), 'current', onChange);
   }
 
-  async updateAuctionAccess(auctionId: string, teamLimit: number, playerLimit: number): Promise<void> {
+  async updateAuctionAccess(auctionId: string, teamLimit: number, playerLimit: number, authorizedUserIds: string[] = []): Promise<void> {
+    const user = await this.authService.waitForUser();
+    if (!this.authService.isAdmin(user)) {
+      throw new Error('Only an admin can assign auction access.');
+    }
+
     await this.firebase.update(this.auctionsCollection, auctionId, {
       teamLimit,
       playerLimit,
+      authorizedUserIds: [...new Set(authorizedUserIds)],
       updatedAt: new Date().toISOString()
     });
   }
@@ -327,6 +334,7 @@ export class AuctionService {
     if (!auction || !user?.active) return false;
     return this.authService.isAdmin(user)
       || auction.createdBy === user.uid
+      || (auction.authorizedUserIds || []).includes(user.uid)
       || (!!auction.createdByEmail
         && !!user.email
         && auction.createdByEmail.toLowerCase() === user.email.toLowerCase());
