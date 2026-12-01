@@ -42,7 +42,8 @@ export class UserControlComponent implements OnInit {
 
   accessForm = this.fb.group({
     teamLimit: [2, [Validators.required, Validators.min(1), wholeNumber]],
-    playerLimit: [10, [Validators.required, Validators.min(1), wholeNumber]]
+    playerLimit: [10, [Validators.required, Validators.min(1), wholeNumber]],
+    userIds: [[] as string[]]
   });
 
   async ngOnInit(): Promise<void> {
@@ -153,6 +154,10 @@ export class UserControlComponent implements OnInit {
       .some((value) => String(value ?? '').toLowerCase().includes(filter)));
   }
 
+  get assignableUsers(): AppUser[] {
+    return this.users.filter((user) => user.active && user.role === 'user');
+  }
+
   get filteredAuctions(): AuctionSettings[] {
     const filter = this.auctionFilter.trim().toLowerCase();
     if (!filter) return this.auctions;
@@ -164,13 +169,14 @@ export class UserControlComponent implements OnInit {
     this.editingAuction = auction;
     this.accessForm.patchValue({
       teamLimit: auction.teamLimit ?? 2,
-      playerLimit: auction.playerLimit ?? 10
+      playerLimit: auction.playerLimit ?? 10,
+      userIds: [...(auction.authorizedUserIds || [])]
     });
   }
 
   closeAuctionAccess(): void {
     this.editingAuction = null;
-    this.accessForm.reset({ teamLimit: 2, playerLimit: 10 });
+    this.accessForm.reset({ teamLimit: 2, playerLimit: 10, userIds: [] });
   }
 
   async saveAuctionAccess(): Promise<void> {
@@ -182,7 +188,8 @@ export class UserControlComponent implements OnInit {
     await this.auctionService.updateAuctionAccess(
       this.editingAuction.id,
       Number(this.accessForm.value.teamLimit),
-      Number(this.accessForm.value.playerLimit)
+      Number(this.accessForm.value.playerLimit),
+      (this.accessForm.value.userIds || []).filter((uid) => this.assignableUsers.some((user) => user.uid === uid))
     );
     await this.loadAuctions();
     this.editingAuction = null;
