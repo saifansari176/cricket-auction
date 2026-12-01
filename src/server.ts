@@ -354,7 +354,7 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
   if (!user) throw new Error('Authentication is required.');
 
   const profile = await firestore.doc(`users/${user.uid}`).get();
-  if (profile.exists && profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
+  if (!profile.exists || profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
   if (body.collection === 'auctions' && body.action === 'getAll') return user;
   const isAdmin = profile.data()?.['role'] === 'admin';
   if (isAdmin) return user;
