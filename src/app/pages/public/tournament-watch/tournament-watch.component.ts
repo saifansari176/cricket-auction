@@ -5,7 +5,7 @@ import { AuctionBid } from '../../../core/models/bid';
 import { AuctionSettings } from '../../../core/models/auction-settings';
 import { Player } from '../../../core/models/player';
 import { Team } from '../../../core/models/team';
-import { AuctionService, LiveAuctionState } from '../../../core/services/auction.service';
+import { AuctionService, LiveAuctionResultEvent, LiveAuctionState } from '../../../core/services/auction.service';
 import { ImagePreviewService } from '../../../shared/image-preview/image-preview.service';
 import { Unsubscribe } from 'firebase/firestore';
 
@@ -30,11 +30,13 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   liveState: LiveAuctionState | null = null;
   loading = true;
   notFound = false;
-  resultAnimation: 'sold' | 'unsold' | null = null;
+  resultEvent: LiveAuctionResultEvent | null = null;
+  resultAnimationVisible = false;
   expandedMobileTeamId: string | null = null;
   private auctionId = '';
   private liveStateSubscription?: Unsubscribe;
   private resultAnimationTimer?: ReturnType<typeof setTimeout>;
+  private lastResultEventId = '';
   private lastLiveStateUpdatedAt = '';
   private readonly soldBidsByTeam = new Map<string, AuctionBid[]>();
   private readonly spentByTeamId = new Map<string, number>();
@@ -75,6 +77,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
       this.bids = data.bids.filter((bid) => bid.sold);
       this.refreshBidSummaries();
       this.liveState = data.liveState;
+      if (!this.liveStateSubscription) this.lastResultEventId = data.liveState?.resultEvent?.id || '';
       this.refreshLiveReferences();
       this.lastLiveStateUpdatedAt = data.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
       this.notFound = !data.auction;
@@ -101,7 +104,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
       this.zone.run(() => {
         if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
         this.lastLiveStateUpdatedAt = state.updatedAt;
-        if (state.lastAction === 'sold' || state.lastAction === 'unsold') this.playResultAnimation(state.lastAction);
+        this.showResultEvent(state.resultEvent);
         void this.applyLiveStateUpdate(state);
       });
     });
@@ -131,16 +134,23 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     this.liveStateSubscription = undefined;
   }
 
-  private playResultAnimation(action: 'sold' | 'unsold'): void {
-    this.resultAnimation = null;
+  private showResultEvent(event?: LiveAuctionResultEvent): void {
+    if (!event?.id || event.id === this.lastResultEventId) return;
+
+    this.lastResultEventId = event.id;
+    this.resultEvent = event;
+    this.resultAnimationVisible = false;
+
+    if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
+
     requestAnimationFrame(() => {
-      this.resultAnimation = action;
-      if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
-      this.resultAnimationTimer = setTimeout(() => {
-        this.resultAnimation = null;
-        this.changeDetector.markForCheck();
-      }, 2200);
+      this.resultAnimationVisible = true;
       this.changeDetector.markForCheck();
+      this.resultAnimationTimer = setTimeout(() => {
+        this.resultAnimationVisible = false;
+        this.changeDetector.markForCheck();
+        this.resultAnimationTimer = undefined;
+      }, 4300);
     });
   }
 

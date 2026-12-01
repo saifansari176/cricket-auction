@@ -74,9 +74,10 @@ export class PlayerService {
 
     // Mobile number is unique within an auction. The transaction prevents two
     // concurrent submissions from both passing a separate read-before-write.
+    // Keep mobile as the unique business key, not as the public document ID.
     return this.firebase.createIfNoMatchingField(
       this.auctionCollection(player.auctionId),
-      mobile,
+      crypto.randomUUID(),
       'mobile',
       mobile,
       { ...playerData, mobile }
@@ -169,18 +170,16 @@ async deletePlayer(id: string) {
 
   }
 
- async markUnsold(
-    playerId: string
-  ) {
+ async markUnsold(playerId: string): Promise<Player | null> {
+    const auctionId = await this.auctionService.getActiveAuctionId();
+    if (!auctionId) return null;
 
-    const player = await this.getPlayerById(playerId);
-
-    if (!player) return;
-
-    player.status = 'Unsold';
-
-    await this.updatePlayer(player);
-
+    const player = await this.firebase.post<Player>(
+      `/api/auctions/${encodeURIComponent(auctionId)}/players/${encodeURIComponent(playerId)}/mark-unsold`,
+      {}
+    );
+    this.firebase.clearReadCache(this.auctionCollection(auctionId));
+    return player;
   }
 
   async markAvailable(playerId: string): Promise<Player | null> {

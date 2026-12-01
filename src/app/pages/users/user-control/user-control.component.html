@@ -92,19 +92,20 @@
 
   <section class="list-panel" *ngIf="activeTab === 'auction-access'">
     <h3>User Auction Access</h3>
-    <p class="hint">Select an auction to set the number of teams and players allowed for that auction.</p>
+    <p class="hint">Assign registered users full management access to an auction, and configure its team and player limits.</p>
 
     <div class="mb-3"><input type="search" class="form-control" [(ngModel)]="auctionFilter" placeholder="Search auctions"></div>
 
     <div class="table-responsive">
       <table class="table table-bordered table-hover align-middle">
         <thead class="table-dark text-center">
-          <tr><th>Auction</th><th>Owner</th><th>Team Limit</th><th>Player Limit</th><th>Action</th></tr>
+          <tr><th>Auction</th><th>Owner</th><th>Assigned Users</th><th>Team Limit</th><th>Player Limit</th><th>Action</th></tr>
         </thead>
         <tbody>
           <tr *ngFor="let auction of filteredAuctions">
             <td>{{auction.auctionName}}</td>
             <td>{{auction.createdByEmail || auction.createdBy}}</td>
+            <td>{{(auction.authorizedUserIds || []).length}}</td>
             <td>{{auction.teamLimit ?? 2}}</td>
             <td>{{auction.playerLimit ?? 10}}</td>
             <td><button class="btn btn-warning btn-sm" type="button" (click)="editAuctionAccess(auction)">Edit Access</button></td>
@@ -121,7 +122,7 @@
     <p class="required-fields-hint">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
     <div class="access-modal-header">
       <div>
-        <h4>Edit Auction Access</h4>
+        <h4>Manage Auction Access</h4>
         <p>{{editingAuction.auctionName}}</p>
       </div>
       <button type="button" class="btn-close" aria-label="Close" (click)="closeAuctionAccess()"></button>
@@ -132,6 +133,43 @@
       <input id="user-control-teamLimit" aria-describedby="user-control-teamLimit-error" [class.is-invalid]="accessForm.controls.teamLimit.invalid && accessForm.controls.teamLimit.touched" [attr.aria-invalid]="accessForm.controls.teamLimit.invalid && accessForm.controls.teamLimit.touched" aria-required="true" type="number" min="1" class="form-control" formControlName="teamLimit">
       <app-field-error [control]="accessForm.controls.teamLimit" label="Team Limit" fieldId="user-control-teamLimit" />
     </div>
+    <div class="mb-3 user-access-search">
+      <label class="form-label" for="auction-user-search">Grant Full Access to Users</label>
+      <input
+        id="auction-user-search"
+        type="search"
+        class="form-control"
+        [(ngModel)]="assignableUserFilter"
+        [ngModelOptions]="{standalone: true}"
+        placeholder="Search user by name, email or ID"
+        autocomplete="off"
+        aria-label="Search users to grant full auction access">
+
+      <div class="user-search-suggestions" *ngIf="assignableUserFilter.trim() && filteredAssignableUsers.length">
+        <button
+          class="user-search-suggestion"
+          type="button"
+          *ngFor="let user of filteredAssignableUsers"
+          [disabled]="isUserAssigned(user.uid)"
+          (click)="selectAssignableUser(user)">
+          <span class="suggestion-user-name">{{user.displayName || 'Unnamed user'}}</span>
+          <span class="suggestion-user-email">{{user.email}}</span>
+          <span class="suggestion-user-id">ID: {{user.uid}}</span>
+          <span class="suggestion-action">{{isUserAssigned(user.uid) ? 'Already added' : 'Select'}}</span>
+        </button>
+      </div>
+      <p class="user-search-empty" *ngIf="assignableUserFilter.trim() && !filteredAssignableUsers.length">
+        No matching active users found.
+      </p>
+
+      <div class="selected-access-users" *ngIf="selectedAssignedUsers.length">
+        <small class="text-muted d-block mb-2">Users with full access</small>
+        <div class="selected-access-user" *ngFor="let user of selectedAssignedUsers">
+          <span>{{user.displayName || user.email}} <small>({{user.uid}})</small></span>
+          <button type="button" (click)="removeAssignableUser(user.uid)" [attr.aria-label]="'Remove ' + (user.displayName || user.email)">Remove</button>
+        </div>
+      </div>
+    </div>
     <div class="mb-4">
       <label class="form-label" for="user-control-playerLimit">Player Limit <span class="required-marker" aria-hidden="true">*</span></label>
       <input id="user-control-playerLimit" aria-describedby="user-control-playerLimit-error" [class.is-invalid]="accessForm.controls.playerLimit.invalid && accessForm.controls.playerLimit.touched" [attr.aria-invalid]="accessForm.controls.playerLimit.invalid && accessForm.controls.playerLimit.touched" aria-required="true" type="number" min="1" class="form-control" formControlName="playerLimit">
@@ -140,7 +178,7 @@
 
     <div class="access-modal-actions">
       <button class="btn btn-outline-secondary" type="button" (click)="closeAuctionAccess()">Cancel</button>
-      <button class="btn btn-success" type="submit">Save Access</button>
+      <button class="btn btn-success" type="submit" [disabled]="loading">{{loading ? 'Saving...' : 'Save Access'}}</button>
     </div>
   </form>
 </div>

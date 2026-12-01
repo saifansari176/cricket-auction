@@ -31,6 +31,7 @@ export class UserControlComponent implements OnInit {
   editingAuction: AuctionSettings | null = null;
   userFilter = '';
   auctionFilter = '';
+  assignableUserFilter = '';
 
   form = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -42,7 +43,8 @@ export class UserControlComponent implements OnInit {
 
   accessForm = this.fb.group({
     teamLimit: [2, [Validators.required, Validators.min(1), wholeNumber]],
-    playerLimit: [10, [Validators.required, Validators.min(1), wholeNumber]]
+    playerLimit: [10, [Validators.required, Validators.min(1), wholeNumber]],
+    userIds: [[] as string[]]
   });
 
   async ngOnInit(): Promise<void> {
@@ -153,6 +155,44 @@ export class UserControlComponent implements OnInit {
       .some((value) => String(value ?? '').toLowerCase().includes(filter)));
   }
 
+  get assignableUsers(): AppUser[] {
+    return this.users.filter((user) => user.active && user.role === 'user');
+  }
+
+  get filteredAssignableUsers(): AppUser[] {
+    const filter = this.assignableUserFilter.trim().toLowerCase();
+    if (!filter) return this.assignableUsers;
+    return this.assignableUsers.filter((user) =>
+      [user.displayName, user.email, user.uid].some((value) =>
+        String(value ?? '').toLowerCase().includes(filter)
+      )
+    );
+  }
+
+  get selectedAssignedUsers(): AppUser[] {
+    const selectedIds = this.accessForm.controls.userIds.value || [];
+    return this.assignableUsers.filter((user) => selectedIds.includes(user.uid));
+  }
+
+  isUserAssigned(uid: string): boolean {
+    return (this.accessForm.controls.userIds.value || []).includes(uid);
+  }
+
+  selectAssignableUser(user: AppUser): void {
+    if (!this.isUserAssigned(user.uid)) {
+      const currentIds = this.accessForm.controls.userIds.value || [];
+      this.accessForm.controls.userIds.setValue([...currentIds, user.uid]);
+      this.accessForm.controls.userIds.markAsDirty();
+    }
+    this.assignableUserFilter = '';
+  }
+
+  removeAssignableUser(uid: string): void {
+    const currentIds = this.accessForm.controls.userIds.value || [];
+    this.accessForm.controls.userIds.setValue(currentIds.filter((currentId) => currentId !== uid));
+    this.accessForm.controls.userIds.markAsDirty();
+  }
+
   get filteredAuctions(): AuctionSettings[] {
     const filter = this.auctionFilter.trim().toLowerCase();
     if (!filter) return this.auctions;
@@ -164,28 +204,37 @@ export class UserControlComponent implements OnInit {
     this.editingAuction = auction;
     this.accessForm.patchValue({
       teamLimit: auction.teamLimit ?? 2,
-      playerLimit: auction.playerLimit ?? 10
+      playerLimit: auction.playerLimit ?? 10,
+      userIds: [...(auction.authorizedUserIds || [])]
     });
   }
 
   closeAuctionAccess(): void {
     this.editingAuction = null;
-    this.accessForm.reset({ teamLimit: 2, playerLimit: 10 });
+    this.accessForm.reset({ teamLimit: 2, playerLimit: 10, userIds: [] });
   }
 
   async saveAuctionAccess(): Promise<void> {
-    if (!this.editingAuction?.id || this.accessForm.invalid) {
+    if (!this.editingAuction?.id || this.accessForm.invalid || this.loading) {
       this.accessForm.markAllAsTouched();
       return;
     }
 
-    await this.auctionService.updateAuctionAccess(
-      this.editingAuction.id,
-      Number(this.accessForm.value.teamLimit),
-      Number(this.accessForm.value.playerLimit)
-    );
-    await this.loadAuctions();
-    this.editingAuction = null;
-    this.message.success('Auction access updated successfully.');
+    this.loading = true;
+    try {
+      await this.auctionService.updateAuctionAccess(
+        this.editingAuction.id,
+        Number(this.accessForm.value.teamLimit),
+        Number(this.accessForm.value.playerLimit),
+        (this.accessForm.value.userIds || []).filter((uid) => this.assignableUsers.some((user) => user.uid === uid))
+      );
+      await this.loadAuctions();
+      this.editingAuction = null;
+      this.message.success('Auction access updated successfully.');
+    } catch (error: unknown) {
+      this.message.error(error instanceof Error ? error.message : 'Unable to update auction access.');
+    } finally {
+      this.loading = false;
+    }
   }
 }

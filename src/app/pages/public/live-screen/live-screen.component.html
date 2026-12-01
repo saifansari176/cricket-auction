@@ -11,75 +11,34 @@
     <!-- =====================================================
          HEADER
     ====================================================== -->
-    <header class="screen-header">
-
-      <!-- Cricbids Logo -->
-      <div class="brand-logo">
-        <img
-          src="/cricbids-logo.png"
-          alt="Cricbids Auction"
-        />
-      </div>
-
-      <!-- Auction Title -->
-      <div class="auction-heading">
-
-        <div class="auction-logo" *ngIf="loadedAuction.logo">
-          <img
-            [src]="loadedAuction.logo"
-            [alt]="loadedAuction.auctionName + ' logo'"
-          />
-        </div>
-
-        <div class="auction-title-text">
-          <h1>{{ loadedAuction.auctionName }}</h1>
-
-          <img
-            *ngIf="publicLiveViewEnabled; else completedStatus"
-            class="live-status-image"
-            src="/live.png"
-            alt="Live"
-          />
-          <ng-template #completedStatus>
-            <span class="live-status completed">COMPLETED</span>
-          </ng-template>
-        </div>
-
-      </div>
-
-      <!-- Stats -->
-      <div class="screen-stats">
-
-        <div class="stat-item">
-          <span class="stat-icon people-icon">
-            <span></span>
-            <span></span>
-          </span>
-
-          <div>
-             <small>AVAILABLE</small>
-            <strong>{{ availablePlayerCount }}</strong>
+    <header class="broadcast-header px-0">
+      <div class="brand-lockup">
+        <img src="/cricbids-logo.png" alt="Cricbids Auction" />
+        <span class="brand-divider"></span>
+        <div class="event-identity">
+          <div class="event-logo" *ngIf="loadedAuction.logo">
+            <img [src]="loadedAuction.logo" [alt]="loadedAuction.auctionName + ' logo'" />
+          </div>
+          <div class="event-copy">
+            <span class="eyebrow">LIVE AUCTION</span>
+            <h1>{{ loadedAuction.auctionName }}</h1>
           </div>
         </div>
-
-        <div class="stat-divider"></div>
-
-        <div class="stat-item">
-          <span class="stat-icon team-icon">
-            <span></span>
-            <span></span>
-          </span>
-
-          <div>
-            <small>TOTAL</small>
-            <strong>
-              {{ players.length | number:'2.0-0' }}
-            </strong>
-          </div>
-        </div>
-
       </div>
 
+      <div class="header-status">
+        <span class="live-indicator" [class.is-live]="publicLiveViewEnabled">
+          <i></i>{{ publicLiveViewEnabled ? 'ON AIR' : 'COMPLETED' }}
+        </span>
+        <div class="stat-block">
+          <span>PLAYERS LEFT</span>
+          <strong>{{ availablePlayerCount }}</strong>
+        </div>
+        <div class="stat-block">
+          <span>REGISTERED</span>
+          <strong>{{ players.length | number:'2.0-0' }}</strong>
+        </div>
+      </div>
     </header>
 
 

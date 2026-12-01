@@ -109,3 +109,122 @@
     flex: none;
   }
 }
+
+
+.user-access-search {
+  position: relative;
+}
+
+.user-search-suggestions {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  border: 1px solid #ced4da;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, .12);
+}
+
+.user-search-suggestion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #edf0f4;
+  background: #fff;
+  text-align: left;
+}
+
+.user-search-suggestion:last-child {
+  border-bottom: 0;
+}
+
+.user-search-suggestion:not(:disabled):hover {
+  background: #f5f8ff;
+}
+
+.user-search-suggestion:disabled {
+  background: #f8fafc;
+  cursor: default;
+  opacity: .7;
+}
+
+.suggestion-user-name {
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.suggestion-user-email,
+.suggestion-user-id {
+  color: #64748b;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.suggestion-action {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  color: #315fc4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-search-empty {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #e2e8f0;
+  border-top: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.selected-access-users {
+  margin-top: 12px;
+}
+
+.selected-access-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 12px;
+}
+
+.selected-access-user:last-child {
+  border-bottom: 0;
+}
+
+.selected-access-user span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.selected-access-user span small {
+  color: #64748b;
+}
+
+.selected-access-user button {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid #dc3545;
+  border-radius: 4px;
+  background: #fff;
+  color: #dc3545;
+  font-size: 11px;
+}
+
+.selected-access-user button:hover {
+  background: #dc3545;
+  color: #fff;
+}

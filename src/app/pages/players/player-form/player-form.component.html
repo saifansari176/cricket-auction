@@ -29,7 +29,7 @@
 
                     <div class="col-md-12 mb-3" *ngIf="isFieldVisible('photo')">
                         <label for="player-form-photo">Photo <span class="required-marker" aria-hidden="true">*</span></label>
-                        <img *ngIf="form.value.photo" [src]="form.value.photo" alt="Selected player photo" class="player-photo-preview mb-3">
+                        <img *ngIf="photoPreview || form.value.photo" [src]="photoPreview || form.value.photo" alt="Selected player photo" class="player-photo-preview mb-3">
 
                         <input id="player-form-photo" aria-required="true" aria-describedby="player-form-photo-error" [class.is-invalid]="form.controls.photo.invalid && form.controls.photo.touched" [attr.aria-invalid]="form.controls.photo.invalid && form.controls.photo.touched" (blur)="form.controls.photo.markAsTouched()" type="file" accept="image/*" class="form-control" [disabled]="uploadingPhoto || saving" (change)="onPhotoChange($event)">
                         <app-field-error [control]="form.controls.photo" label="Photo" fieldId="player-form-photo" />
@@ -64,9 +64,9 @@
 
                         <label for="player-form-jerseyNumber">Jersey Number <span class="required-marker" aria-hidden="true">*</span></label>
 
-                        <input id="player-form-jerseyNumber" aria-describedby="player-form-jerseyNumber-error" [class.is-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" [attr.aria-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" aria-required="true" type="tel" maxlength="3" class="form-control" formControlName="jerseyNumber"
+                        <input id="player-form-jerseyNumber" aria-describedby="player-form-jerseyNumber-error" [class.is-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" [attr.aria-invalid]="form.controls.jerseyNumber.invalid && form.controls.jerseyNumber.touched" aria-required="true" type="tel" maxlength="4" class="form-control" formControlName="jerseyNumber"
                             placeholder="Enter jersey number" (keypress)="allowOnlyNumbers($event)">
-                        <app-field-error [control]="form.controls.jerseyNumber" label="Jersey Number" fieldId="player-form-jerseyNumber" patternMessage="Jersey number must contain 1 to 3 digits." />
+                        <app-field-error [control]="form.controls.jerseyNumber" label="Jersey Number" fieldId="player-form-jerseyNumber" patternMessage="Jersey number must contain 1 to 4 digits." />
                     </div>
 
                     <div class="col-md-6 mb-3" *ngIf="isFieldVisible('playerType')">
@@ -203,7 +203,7 @@
 
                     <button class="btn btn-success btn-lg" type="submit" [disabled]="saving || uploadingPhoto" >
 
-                        {{saving ? 'Saving...' : (uploadingPhoto ? 'Uploading photo...' : (isEdit ? 'Update Player' : 'Submit Registration'))}}
+                        {{uploadingPhoto ? 'Uploading photo...' : (saving ? 'Saving...' : (isEdit ? 'Update Player' : 'Submit Registration'))}}
 
                     </button>
 

@@ -73,6 +73,9 @@ export interface AuctionSettings {
 
   createdByEmail?: string;
 
+  /** User IDs explicitly granted full management access by an admin. */
+  authorizedUserIds?: string[];
+
   playerFormFields?: PlayerFormFieldSettings;
 
 }
