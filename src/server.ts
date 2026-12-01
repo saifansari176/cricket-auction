@@ -150,10 +150,12 @@ type FirestoreRequest = {
 type AuctionOwnerData = {
   createdBy?: unknown;
   createdByEmail?: unknown;
+  authorizedUserIds?: unknown;
 };
 
-function ownsAuction(user: DecodedIdToken, auction: AuctionOwnerData | undefined): boolean {
+function canAccessAuction(user: DecodedIdToken, auction: AuctionOwnerData | undefined): boolean {
   if (auction?.['createdBy'] === user.uid) return true;
+  if (Array.isArray(auction?.['authorizedUserIds']) && auction['authorizedUserIds'].includes(user.uid)) return true;
   return user.email_verified === true
     && typeof user.email === 'string'
     && typeof auction?.['createdByEmail'] === 'string'
@@ -361,7 +363,7 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
     && body.id
     && ['getById', 'update'].includes(body.action)) {
     const auction = await firestore.doc(`auctions/${body.id}`).get();
-    if (ownsAuction(user, auction.data())) return user;
+    if (canAccessAuction(user, auction.data())) return user;
   }
   if (body.collection === 'users' && body.id === user.uid && ['getById', 'set', 'update'].includes(body.action)) return user;
   if (body.collection === `users/${user.uid}/preferences`
@@ -438,8 +440,31 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
     if (body.collection === 'auctions' && body.action === 'add' && user) payload['createdBy'] = user.uid;
     if (body.collection === 'auctions' && body.action === 'update' && user) {
       const existingAuction = await records.doc(body.id!).get();
-      payload['createdBy'] = existingAuction.data()?.['createdBy'] || user.uid;
-      payload['createdByEmail'] = existingAuction.data()?.['createdByEmail'] || user.email || '';
+      const existingData = existingAuction.data() || {};
+      const profile = await firestore.doc(`users/${user.uid}`).get();
+      const isAdmin = profile.data()?.['role'] === 'admin';
+      payload['createdBy'] = existingData['createdBy'] || user.uid;
+      payload['createdByEmail'] = existingData['createdByEmail'] || user.email || '';
+
+      // Only admins may change the explicit full-access user list.
+      if (!isAdmin || !Object.prototype.hasOwnProperty.call(payload, 'authorizedUserIds')) {
+        if (Array.isArray(existingData['authorizedUserIds'])) payload['authorizedUserIds'] = existingData['authorizedUserIds'];
+        else delete payload['authorizedUserIds'];
+      } else {
+        const requestedIds = payload['authorizedUserIds'];
+        if (!Array.isArray(requestedIds) || requestedIds.length > 100
+          || requestedIds.some((id) => typeof id !== 'string' || !id.trim())
+          || new Set(requestedIds).size !== requestedIds.length) {
+          throw new Error('Invalid auction access assignment.');
+        }
+        const assignedProfiles = await Promise.all(requestedIds.map((uid) => firestore.doc(`users/${uid}`).get()));
+        if (assignedProfiles.some((assigned) => !assigned.exists
+          || assigned.data()?.['active'] !== true
+          || assigned.data()?.['role'] !== 'user')) {
+          throw new Error('Only active standard users can be assigned to an auction.');
+        }
+        payload['authorizedUserIds'] = requestedIds;
+      }
     }
     if (body.collection === 'users' && body.id && user && body.id === user.uid && ['set', 'update'].includes(body.action)) {
       const existing = await records.doc(body.id).get();
@@ -471,7 +496,8 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
             records.where('createdBy', '==', user.uid).get(),
             ...(user.email_verified === true && user.email
               ? [records.where('createdByEmail', '==', user.email).get()]
-              : [])
+              : []),
+            records.where('authorizedUserIds', 'array-contains', user.uid).get()
           ])
           : [await records.get()];
         const entries = new Map(snapshots.flatMap((snapshot) => snapshot.docs)
