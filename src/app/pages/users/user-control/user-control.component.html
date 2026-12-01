@@ -133,14 +133,68 @@
       <input id="user-control-teamLimit" aria-describedby="user-control-teamLimit-error" [class.is-invalid]="accessForm.controls.teamLimit.invalid && accessForm.controls.teamLimit.touched" [attr.aria-invalid]="accessForm.controls.teamLimit.invalid && accessForm.controls.teamLimit.touched" aria-required="true" type="number" min="1" class="form-control" formControlName="teamLimit">
       <app-field-error [control]="accessForm.controls.teamLimit" label="Team Limit" fieldId="user-control-teamLimit" />
     </div>
-    <div class="mb-3">
-      <label class="form-label" for="user-control-assigned-users">Grant Full Access to Users</label>
-      <select id="user-control-assigned-users" class="form-select" formControlName="userIds" multiple size="6">
-        <option *ngFor="let user of assignableUsers" [ngValue]="user.uid">{{user.displayName}} ({{user.email}})</option>
-      </select>
-      <small class="hint">Hold Ctrl (Windows) or Command (Mac) to select multiple users. Assigned users can fully manage this auction.</small>
-      <p class="hint mb-0" *ngIf="assignableUsers.length === 0">No active standard users are available to assign.</p>
-    </div>
+    <section class="user-access-picker mb-3">
+      <div class="user-access-picker-heading">
+        <div>
+          <label class="form-label mb-1">Grant Full Access to Users</label>
+          <small class="hint d-block mb-0">Choose which active users can fully manage this auction.</small>
+        </div>
+        <span class="selected-count">{{selectedAssignedUsers.length}} selected</span>
+      </div>
+
+      <button
+        class="user-picker-toggle"
+        type="button"
+        [attr.aria-expanded]="userPickerExpanded"
+        aria-controls="user-access-picker-panel"
+        (click)="userPickerExpanded = !userPickerExpanded">
+        <span class="user-picker-toggle-copy">
+          <strong>{{selectedAssignedUsers.length ? selectedAssignedUsers.length + ' user(s) selected' : 'Select users'}}</strong>
+          <small>{{userPickerExpanded ? 'Click to collapse the user list' : 'Search and select users'}}</small>
+        </span>
+        <span class="user-picker-chevron" [class.expanded]="userPickerExpanded" aria-hidden="true">⌄</span>
+      </button>
+
+      <div id="user-access-picker-panel" class="user-picker-panel" *ngIf="userPickerExpanded">
+        <div class="user-picker-search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            class="form-control"
+            [(ngModel)]="assignableUserFilter"
+            [ngModelOptions]="{standalone: true}"
+            placeholder="Search by name, email or user ID"
+            aria-label="Search users to grant auction access">
+          <button *ngIf="assignableUserFilter" type="button" class="clear-user-search" (click)="assignableUserFilter = ''" aria-label="Clear search">×</button>
+        </div>
+
+        <div class="user-picker-options" *ngIf="filteredAssignableUsers.length; else noAssignableUsers">
+          <label class="user-picker-option" *ngFor="let user of filteredAssignableUsers">
+            <input
+              type="checkbox"
+              [checked]="isUserAssigned(user.uid)"
+              (change)="toggleAssignedUser(user.uid, $any($event.target).checked)">
+            <span class="user-picker-avatar">{{(user.displayName || user.email || 'U').charAt(0).toUpperCase()}}</span>
+            <span class="user-picker-user-details">
+              <strong>{{user.displayName || 'Unnamed user'}}</strong>
+              <small>{{user.email}}</small>
+              <small class="user-picker-user-id">ID: {{user.uid}}</small>
+            </span>
+            <span class="user-picker-role">USER</span>
+          </label>
+        </div>
+        <ng-template #noAssignableUsers>
+          <p class="user-picker-empty">{{assignableUserFilter ? 'No users match your search.' : 'No active standard users are available to assign.'}}</p>
+        </ng-template>
+      </div>
+
+      <div class="selected-user-list" *ngIf="selectedAssignedUsers.length">
+        <span class="selected-user-chip" *ngFor="let user of selectedAssignedUsers">
+          {{user.displayName || user.email}}
+          <button type="button" (click)="toggleAssignedUser(user.uid, false)" [attr.aria-label]="'Remove ' + (user.displayName || user.email)">×</button>
+        </span>
+      </div>
+    </section>
     <div class="mb-4">
       <label class="form-label" for="user-control-playerLimit">Player Limit <span class="required-marker" aria-hidden="true">*</span></label>
       <input id="user-control-playerLimit" aria-describedby="user-control-playerLimit-error" [class.is-invalid]="accessForm.controls.playerLimit.invalid && accessForm.controls.playerLimit.touched" [attr.aria-invalid]="accessForm.controls.playerLimit.invalid && accessForm.controls.playerLimit.touched" aria-required="true" type="number" min="1" class="form-control" formControlName="playerLimit">
