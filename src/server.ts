@@ -374,7 +374,7 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
 
   if (auctionId) {
     const auction = await firestore.doc(`auctions/${auctionId}`).get();
-    if (ownsAuction(user, auction.data())) return user;
+    if (canAccessAuction(user, auction.data())) return user;
   }
   if (body.collection === 'auctions' && body.action === 'add') return user;
   throw new Error('You do not have access to this auction.');
@@ -389,7 +389,7 @@ async function requireAuctionManager(req: express.Request, auctionId: string) {
   ]);
   if (!auction.exists) throw new Error('Auction not found.');
   if (profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
-  if (profile.data()?.['role'] === 'admin' || ownsAuction(user, auction.data())) return user;
+  if (profile.data()?.['role'] === 'admin' || canAccessAuction(user, auction.data())) return user;
   throw new Error('You do not have access to this auction.');
 }
 
