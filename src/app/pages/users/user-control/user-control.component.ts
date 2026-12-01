@@ -180,19 +180,26 @@ export class UserControlComponent implements OnInit {
   }
 
   async saveAuctionAccess(): Promise<void> {
-    if (!this.editingAuction?.id || this.accessForm.invalid) {
+    if (!this.editingAuction?.id || this.accessForm.invalid || this.loading) {
       this.accessForm.markAllAsTouched();
       return;
     }
 
-    await this.auctionService.updateAuctionAccess(
-      this.editingAuction.id,
-      Number(this.accessForm.value.teamLimit),
-      Number(this.accessForm.value.playerLimit),
-      (this.accessForm.value.userIds || []).filter((uid) => this.assignableUsers.some((user) => user.uid === uid))
-    );
-    await this.loadAuctions();
-    this.editingAuction = null;
-    this.message.success('Auction access updated successfully.');
+    this.loading = true;
+    try {
+      await this.auctionService.updateAuctionAccess(
+        this.editingAuction.id,
+        Number(this.accessForm.value.teamLimit),
+        Number(this.accessForm.value.playerLimit),
+        (this.accessForm.value.userIds || []).filter((uid) => this.assignableUsers.some((user) => user.uid === uid))
+      );
+      await this.loadAuctions();
+      this.editingAuction = null;
+      this.message.success('Auction access updated successfully.');
+    } catch (error: unknown) {
+      this.message.error(error instanceof Error ? error.message : 'Unable to update auction access.');
+    } finally {
+      this.loading = false;
+    }
   }
 }
