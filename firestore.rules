@@ -48,6 +48,8 @@ service cloud.firestore {
         && (
           isActiveAdmin()
           || get(/databases/$(database)/documents/auctions/$(auctionId)).data.createdBy == request.auth.uid
+          || ('authorizedUserIds' in get(/databases/$(database)/documents/auctions/$(auctionId)).data
+            && request.auth.uid in get(/databases/$(database)/documents/auctions/$(auctionId)).data.authorizedUserIds)
           || hasVerifiedEmail(get(/databases/$(database)/documents/auctions/$(auctionId)).data.createdByEmail)
         );
     }
