@@ -32,7 +32,6 @@ export class UserControlComponent implements OnInit {
   userFilter = '';
   auctionFilter = '';
   assignableUserFilter = '';
-  userPickerExpanded = false;
 
   form = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -179,12 +178,18 @@ export class UserControlComponent implements OnInit {
     return (this.accessForm.controls.userIds.value || []).includes(uid);
   }
 
-  toggleAssignedUser(uid: string, selected: boolean): void {
+  selectAssignableUser(user: AppUser): void {
+    if (!this.isUserAssigned(user.uid)) {
+      const currentIds = this.accessForm.controls.userIds.value || [];
+      this.accessForm.controls.userIds.setValue([...currentIds, user.uid]);
+      this.accessForm.controls.userIds.markAsDirty();
+    }
+    this.assignableUserFilter = '';
+  }
+
+  removeAssignableUser(uid: string): void {
     const currentIds = this.accessForm.controls.userIds.value || [];
-    const nextIds = selected
-      ? [...new Set([...currentIds, uid])]
-      : currentIds.filter((currentId) => currentId !== uid);
-    this.accessForm.controls.userIds.setValue(nextIds);
+    this.accessForm.controls.userIds.setValue(currentIds.filter((currentId) => currentId !== uid));
     this.accessForm.controls.userIds.markAsDirty();
   }
 
