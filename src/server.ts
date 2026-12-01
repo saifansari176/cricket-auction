@@ -437,7 +437,11 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
     const payload = body.data || {};
 
     // Never allow a client to assign an auction to a different owner.
-    if (body.collection === 'auctions' && body.action === 'add' && user) payload['createdBy'] = user.uid;
+    if (body.collection === 'auctions' && body.action === 'add' && user) {
+      payload['createdBy'] = user.uid;
+      // New auction access is assigned separately through the admin-only access workflow.
+      delete payload['authorizedUserIds'];
+    }
     if (body.collection === 'auctions' && body.action === 'update' && user) {
       const existingAuction = await records.doc(body.id!).get();
       const existingData = existingAuction.data() || {};
