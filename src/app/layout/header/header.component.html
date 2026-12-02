@@ -19,7 +19,7 @@
                 <a routerLink="/players" routerLinkActive="active">Player List</a>
                 <a routerLink="/players/add" routerLinkActive="active">Add Player</a>
                 <a routerLink="/auction/categories" routerLinkActive="active">Player Categories</a>
-                <a *ngIf="(currentUser$ | async) as user" [hidden]="!canManageSettings(user)" routerLink="/settings" routerLinkActive="active">Player Form Configuration</a>
+                <ng-container *ngIf="(currentUser$ | async) as user"><a *ngIf="canManageSettings(user)" routerLink="/settings" routerLinkActive="active">Player Form Configuration</a></ng-container>
                 <span class="nav-dropdown-heading">Teams</span>
                 <a routerLink="/teams" routerLinkActive="active">Team List</a>
                 <a routerLink="/teams/add" routerLinkActive="active">Add Team</a>
@@ -81,7 +81,7 @@
             <a routerLink="/players" routerLinkActive="active" (click)="closeMenu()">Player List</a>
             <a routerLink="/players/add" routerLinkActive="active" (click)="closeMenu()">Add Player</a>
             <a routerLink="/auction/categories" routerLinkActive="active" (click)="closeMenu()">Player Categories</a>
-            <a *ngIf="(currentUser$ | async) as user" [hidden]="!canManageSettings(user)" routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">Player Form Configuration</a>
+            <ng-container *ngIf="(currentUser$ | async) as user"><a *ngIf="canManageSettings(user)" routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">Player Form Configuration</a></ng-container>
             <span class="mobile-menu-heading">Teams</span>
             <a routerLink="/teams" routerLinkActive="active" (click)="closeMenu()">Team List</a>
             <a routerLink="/teams/add" routerLinkActive="active" (click)="closeMenu()">Add Team</a>
