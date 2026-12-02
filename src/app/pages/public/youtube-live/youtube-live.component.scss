@@ -955,3 +955,72 @@
     left: 3%;
   }
 }
+
+
+/* Single rotating brand lockup on the top-left. The opposite side is
+   intentionally left clear for the telecaster's own graphics. */
+.broadcast-branding {
+  position: fixed;
+  top: clamp(14px, 2.8vh, 34px);
+  right: auto;
+  left: 4.1%;
+  width: auto;
+  z-index: 20;
+  justify-content: flex-start;
+}
+
+.branding-rotation {
+  display: flex;
+  width: clamp(110px, 14vw, 220px);
+  height: clamp(42px, 6vh, 76px);
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.rotating-brand-logo {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 65%));
+  opacity: 1;
+  transition: opacity 450ms ease-in-out, transform 450ms ease-in-out;
+}
+
+.rotating-brand-logo:not(.show-tournament-logo) {
+  transform: scale(.96);
+}
+
+@media (max-width: 760px) {
+  .broadcast-branding {
+    top: 12px;
+    right: auto;
+    left: 3%;
+  }
+
+  .branding-rotation {
+    width: clamp(90px, 16vw, 150px);
+    height: clamp(34px, 6vh, 54px);
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .broadcast-branding {
+    top: 8px;
+    right: auto;
+    left: 3%;
+  }
+
+  .branding-rotation {
+    width: 90px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-brand-logo {
+    transition: none;
+  }
+}
