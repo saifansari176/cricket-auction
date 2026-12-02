@@ -34,7 +34,7 @@
             <a class="menu-item compact" routerLink="/teams" routerLinkActive="active"><span class="menu-icon">♜</span><span><strong>Team List</strong><small>View registered teams</small></span></a>
             <a class="menu-item compact" routerLink="/teams/add" routerLinkActive="active"><span class="menu-icon">＋</span><span><strong>Add Team</strong><small>Create a team profile</small></span></a>
           </div>
-          <a class="menu-item" *ngIf="currentUser$ | async as user" [class.hidden-item]="!canManageSettings(user)" routerLink="/settings" routerLinkActive="active">
+          <a class="menu-item" *ngIf="currentUser$ | async as user" [hidden]="!canManageSettings(user)" routerLink="/settings" routerLinkActive="active">
             <span class="menu-icon">☷</span><span><strong>Player Form Configuration</strong><small>Customize registration fields</small></span>
           </a>
         </div>
