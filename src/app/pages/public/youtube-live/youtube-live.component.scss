@@ -927,3 +927,31 @@
     max-height: 26px;
   }
 }
+
+
+/* Keep tournament title and official logo at the top of the full browser
+   source, not at the top of the bottom-anchored lower-third overlay. */
+.broadcast-branding {
+  position: fixed;
+  top: clamp(14px, 2.8vh, 34px);
+  right: 4.1%;
+  left: 4.1%;
+  width: auto;
+  z-index: 20;
+}
+
+@media (max-width: 760px) {
+  .broadcast-branding {
+    top: 12px;
+    right: 3%;
+    left: 3%;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .broadcast-branding {
+    top: 8px;
+    right: 3%;
+    left: 3%;
+  }
+}
