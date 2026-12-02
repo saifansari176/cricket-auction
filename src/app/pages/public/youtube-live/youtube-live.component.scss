@@ -894,3 +894,36 @@
     font-size: clamp(8px, 2vw, 11px);
   }
 }
+
+
+/* Use the repository's official Cricbids logo asset in the broadcast header. */
+.cricbids-watermark {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+}
+
+.cricbids-logo {
+  display: block;
+  width: clamp(76px, 8vw, 132px);
+  max-height: 48px;
+  height: auto;
+  object-fit: contain;
+  object-position: right center;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 55%));
+}
+
+@media (max-width: 760px) {
+  .cricbids-logo {
+    width: clamp(62px, 10vw, 92px);
+    max-height: 34px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .cricbids-logo {
+    width: 64px;
+    max-height: 26px;
+  }
+}
