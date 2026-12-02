@@ -1,35 +1,59 @@
 <div class="dashboard-page">
+  <section class="dashboard-heading">
+    <div class="dashboard-heading-copy">
+      <span class="dashboard-kicker">CRICBIDS · AUCTION OVERVIEW</span>
+      <h1>{{activeAuction?.auctionName || 'Auction Dashboard'}}</h1>
+      <p>Your auction at a glance. Monitor players, teams and bidding activity from one place.</p>
+    </div>
+    <div class="dashboard-heading-badge">
+      <span class="live-indicator"></span>
+      <span>Workspace overview</span>
+    </div>
+  </section>
+
   <div class="summary-grid">
     <button type="button" class="summary-card" [class.active]="activeList === 'players'" (click)="showList('players')">
-      <span>Total Players</span>
+      <span class="summary-card-icon" aria-hidden="true">♙</span>
+      <span class="summary-card-label">Total Players</span>
       <strong>{{players.length}}</strong>
+      <span class="summary-card-hint">View total players</span>
     </button>
 
     <button type="button" class="summary-card" [class.active]="activeList === 'teams'" (click)="showList('teams')">
-      <span>Total Teams</span>
+      <span class="summary-card-icon" aria-hidden="true">♜</span>
+      <span class="summary-card-label">Total Teams</span>
       <strong>{{teams.length}}</strong>
+      <span class="summary-card-hint">View total teams</span>
     </button>
 
     <button type="button" class="summary-card" [class.active]="activeList === 'available'"
       (click)="showList('available')">
-      <span>Available Players</span>
+      <span class="summary-card-icon" aria-hidden="true">◉</span>
+      <span class="summary-card-label">Available Players</span>
       <strong>{{availablePlayers.length}}</strong>
+      <span class="summary-card-hint">View available players</span>
     </button>
 
     <button type="button" class="summary-card" [class.active]="activeList === 'sold'" (click)="showList('sold')">
-      <span>Sold Players</span>
+      <span class="summary-card-icon" aria-hidden="true">✓</span>
+      <span class="summary-card-label">Sold Players</span>
       <strong>{{soldPlayers.length}}</strong>
+      <span class="summary-card-hint">View sold players</span>
     </button>
 
     <button type="button" class="summary-card" [class.active]="activeList === 'unsold'" (click)="showList('unsold')">
-      <span>Unsold Players</span>
+      <span class="summary-card-icon" aria-hidden="true">↻</span>
+      <span class="summary-card-label">Unsold Players</span>
       <strong>{{unsoldPlayers.length}}</strong>
+      <span class="summary-card-hint">View unsold players</span>
     </button>
 
     <button *ngIf="categoryPlayers.length > 0" type="button" class="summary-card" [class.active]="activeList === 'categoryPlayers'"
       (click)="showList('categoryPlayers')">
-      <span>Category Players</span>
+      <span class="summary-card-icon" aria-hidden="true">▤</span>
+      <span class="summary-card-label">Category Players</span>
       <strong>{{categoryPlayers.length}}</strong>
+      <span class="summary-card-hint">View category players</span>
     </button>
   </div>
 
