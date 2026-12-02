@@ -2,12 +2,12 @@
   <ng-container *ngIf="auction as loadedAuction; else missingState">
     <section class="broadcast-overlay" aria-live="polite">
       <header class="broadcast-branding" aria-label="Tournament branding">
-        <div class="tournament-label">
-          <span class="branding-kicker">LIVE AUCTION</span>
-          <strong>{{ loadedAuction.auctionName }}</strong>
-        </div>
-        <div class="cricbids-watermark" aria-label="Cricbids">
-          <img class="cricbids-logo" src="/cricbids-logo.png" alt="Cricbids">
+        <div class="branding-rotation" aria-live="off">
+          <img
+            class="rotating-brand-logo"
+            [class.show-tournament-logo]="showTournamentLogo"
+            [src]="activeBrandingLogo"
+            [alt]="activeBrandingAlt">
         </div>
       </header>
 
