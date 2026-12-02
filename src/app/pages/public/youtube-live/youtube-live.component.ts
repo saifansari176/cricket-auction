@@ -28,6 +28,8 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   private lastResultEventId = '';
   private resultTimer?: ReturnType<typeof setTimeout>;
   private teamRotationTimer?: ReturnType<typeof setInterval>;
+  private brandingRotationTimer?: ReturnType<typeof setInterval>;
+  showTournamentLogo = true;
   teamPageStart = 0;
 
   constructor(
@@ -44,6 +46,7 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     this.subscription?.();
     if (this.resultTimer) clearTimeout(this.resultTimer);
     if (this.teamRotationTimer) clearInterval(this.teamRotationTimer);
+    if (this.brandingRotationTimer) clearInterval(this.brandingRotationTimer);
   }
 
   get currentPlayer(): Player | undefined {
@@ -80,6 +83,7 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
       this.players = data.players;
       this.teams = data.teams;
       this.startTeamRotation();
+      this.startBrandingRotation();
       this.liveState = data.liveState;
       this.lastResultEventId = data.liveState?.resultEvent?.id || '';
       this.notFound = !data.auction;
@@ -122,6 +126,25 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
         this.teamPageStart = 0;
       }
     }, 7000);
+  }
+
+  private startBrandingRotation(): void {
+    if (this.brandingRotationTimer || !this.auction?.logo) return;
+    this.brandingRotationTimer = setInterval(() => {
+      this.showTournamentLogo = !this.showTournamentLogo;
+    }, 4000);
+  }
+
+  get activeBrandingLogo(): string {
+    return this.showTournamentLogo && this.auction?.logo
+      ? this.auction.logo
+      : '/cricbids-logo.png';
+  }
+
+  get activeBrandingAlt(): string {
+    return this.showTournamentLogo && this.auction?.logo
+      ? (this.auction.auctionName || 'Tournament logo')
+      : 'Cricbids';
   }
 
   private showResultEvent(event?: LiveAuctionResultEvent): void {
