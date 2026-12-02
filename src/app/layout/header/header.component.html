@@ -34,7 +34,7 @@
             </div>
         </div>
 
-        <div class="nav-group" *ngIf="(currentUser$ | async)?.role === 'admin'>
+        <div class="nav-group" *ngIf="(currentUser$ | async)?.role === 'admin'">
                 <button type="button" aria-haspopup="true">Administration <span aria-hidden="true">▾</span></button>
                 <div class="nav-dropdown">
                     <a routerLink="/users" routerLinkActive="active">User Management</a>
