@@ -1,6 +1,17 @@
 <main class="overlay-canvas" *ngIf="!loading; else loadingState">
   <ng-container *ngIf="auction as loadedAuction; else missingState">
     <section class="broadcast-overlay" aria-live="polite">
+      <header class="broadcast-branding" aria-label="Tournament branding">
+        <div class="tournament-label">
+          <span class="branding-kicker">LIVE AUCTION</span>
+          <strong>{{ loadedAuction.auctionName }}</strong>
+        </div>
+        <div class="cricbids-watermark" aria-label="Cricbids">
+          <span class="brand-mark">CB</span>
+          <span>CRICBIDS</span>
+        </div>
+      </header>
+
       <section class="player-card" aria-label="Current player">
         <h1>{{ currentPlayer ? (currentPlayer.firstName + ' ' + currentPlayer.lastName) : 'AUCTION STARTING SOON' }}</h1>
         <div class="player-meta">
