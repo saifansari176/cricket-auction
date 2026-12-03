@@ -109,6 +109,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
       this.zone.run(() => {
         if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
         this.lastLiveStateUpdatedAt = state.updatedAt;
+        this.dataLoadSequence++;
         this.showResultEvent(state.resultEvent);
         void this.applyLiveStateUpdate(state);
       });
