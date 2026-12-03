@@ -580,3 +580,27 @@
         backdrop-filter: none;
     }
 }
+
+
+/* Reference dashboard navigation */
+:host{min-height:92px}.app-header.reference-header{height:92px;padding:0 24px;gap:14px;background:#fff;border-bottom:1px solid #dbe6f5;box-shadow:0 5px 20px rgba(20,55,105,.08)}
+.reference-header .brand{min-width:225px;flex:0 0 auto}.reference-header .brand-mark{display:block;width:225px;height:78px;object-fit:contain;border-radius:0;padding:0!important}
+.reference-nav{flex:1;justify-content:center;gap:3px;padding:0}.reference-nav a,.reference-nav .nav-group>button{min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:12px;color:#102b54;font-size:clamp(13px,1vw,16px);font-weight:750;white-space:nowrap}
+.reference-nav .reference-dashboard-link{background:#1264cf;color:#fff}.reference-nav .reference-dashboard-link:hover,.reference-nav .reference-dashboard-link.active{background:#0757bd;color:#fff}
+.reference-nav .nav-group>button{border:0;background:transparent;cursor:pointer}.reference-nav .nav-group:hover>button,.reference-nav .nav-group:focus-within>button{background:#eaf3ff;color:#0757bd}
+.reference-nav .nav-symbol{font-size:22px;line-height:1;font-weight:800}.reference-nav .nav-caret{font-size:16px}.reference-nav-group{z-index:1300}
+.reference-dropdown{display:none;position:absolute;top:calc(100% + 7px);left:0;min-width:315px;padding:11px;border:1px solid #e0e9f5;border-radius:16px;background:#fff;box-shadow:0 18px 42px rgba(12,38,78,.18);z-index:1400}
+.reference-nav-group:hover .reference-dropdown,.reference-nav-group:focus-within .reference-dropdown{display:block}
+.reference-dropdown a,.reference-dropdown>button{width:100%;min-height:66px;display:flex;align-items:center;gap:12px;padding:9px 8px;border:0;border-radius:10px;background:transparent;color:#112c55;text-decoration:none;text-align:left;white-space:normal}
+.reference-dropdown a:hover,.reference-dropdown>button:hover{background:#f0f6ff;color:#0757bd}
+.reference-dropdown a>span:last-child,.reference-dropdown>button>span:last-child,.account-dropdown-heading>span:last-child{display:flex;flex-direction:column;gap:4px}
+.reference-dropdown strong{color:#102b54;font-size:15px;font-weight:800}.reference-dropdown small{color:#526781;font-size:13px;line-height:1.25}
+.dropdown-icon{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#e4f0ff;color:#075cbe;font-size:22px;font-weight:800}
+.reference-profile{flex:0 0 auto;border:0;background:transparent}.reference-profile .profile-trigger{min-height:54px;padding:5px 8px;border:0;border-radius:32px;background:#f5f8fc}
+.reference-profile .avatar{width:46px;height:46px;background:#124d9e;font-size:17px;font-weight:800}.reference-profile .account-text strong{max-width:105px}
+.reference-account-dropdown{display:block;top:calc(100% + 11px);right:0;left:auto;width:315px}.account-dropdown-heading{display:flex;align-items:center;gap:12px;padding:8px 8px 14px;border-bottom:1px solid #e4ebf4}
+.reference-account-dropdown .logout-btn{display:flex;align-items:center;gap:12px;margin-top:5px;background:transparent;color:#102b54;cursor:pointer}.reference-account-dropdown .logout-btn:hover{background:#fff1f1}
+.current-auction-bar{margin-top:92px}.reference-mobile-menu{top:100px;background:#fff;border:1px solid #dce6f3}.reference-mobile-menu a,.reference-mobile-menu .accordion-title{background:#f3f7fc;color:#15345f}.reference-mobile-menu .accordion-body a{background:#fff;color:#31506f}.reference-mobile-menu a.active,.reference-mobile-menu a:hover{background:#e4f0ff;color:#0757bd}
+@media(max-width:1360px){.reference-header .brand{min-width:185px}.reference-header .brand-mark{width:185px}.reference-nav{gap:0}.reference-nav a,.reference-nav .nav-group>button{padding:0 7px;font-size:13px}}
+@media(max-width:1180px){:host{min-height:82px}.app-header.reference-header{height:82px;flex-direction:row;align-items:center;padding:0 16px}.reference-header .brand{width:auto;min-width:0;height:76px}.reference-header .brand-home{position:static;transform:none;margin-left:50px}.reference-header .brand-mark{width:185px;height:68px}.reference-header .menu-btn{left:0;top:50%;transform:translateY(-50%)}.reference-header>.user{display:flex}.reference-header .profile-menu .account-text,.reference-header .profile-menu .profile-chevron{display:none}.reference-header .profile-menu .profile-trigger{padding:4px}.current-auction-bar{margin-top:82px}}
+@media(max-width:760px){:host{min-height:76px}.app-header.reference-header{height:76px;min-height:76px;padding:0 12px;flex-direction:row;align-items:center}.reference-header .brand{height:70px}.reference-header .brand-home{margin-left:48px}.reference-header .brand-mark{width:155px;height:62px}.reference-header .profile-menu .avatar{width:42px;height:42px}.reference-header .profile-menu{display:flex!important}.reference-account-dropdown{width:min(315px,calc(100vw - 24px))}.current-auction-bar{margin-top:76px}}
