@@ -646,3 +646,11 @@
 @media(max-width:1360px){.reference-header .brand{min-width:175px}.reference-header .brand-mark{width:175px}.reference-nav>a,.reference-nav .nav-group>button{padding:0 8px;font-size:13px;gap:7px}.reference-nav>a svg,.reference-nav .nav-group>button svg{width:19px;height:19px;flex-basis:19px}}
 @media(max-width:1180px){.reference-header .brand{min-width:0}.reference-header .brand-mark{width:185px}.reference-header .profile-menu .account-text,.reference-header .profile-menu .profile-chevron{display:none}.reference-header .profile-menu .profile-trigger{padding:4px}.reference-mobile-menu{top:82px;height:calc(100vh - 82px)}}
 @media(max-width:760px){.reference-header .brand-mark{width:155px}.reference-mobile-menu{top:76px;height:calc(100vh - 76px)}.reference-account-dropdown{width:min(300px,calc(100vw - 24px))}}
+
+
+/* Keep the pointer path continuous so dropdowns can animate without closing mid-hover. */
+.reference-nav{position:relative}
+.reference-nav-group .reference-dropdown{top:100%;margin-top:0;transform:translateY(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+.reference-nav-group.is-open .reference-dropdown{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+.reference-nav-group>button{transition:background-color .18s ease,color .18s ease}
+@media(prefers-reduced-motion:reduce){.reference-nav-group .reference-dropdown,.reference-nav-group>button{transition:none}}
