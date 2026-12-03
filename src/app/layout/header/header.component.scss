@@ -616,8 +616,10 @@
 .reference-nav .reference-dashboard-link svg{stroke-width:1.8}
 .reference-nav .nav-group>button{background:transparent;border:0;cursor:pointer}
 .reference-nav .nav-group.is-open>button,.reference-nav .nav-group>button:hover,.reference-nav .nav-group>button:focus-visible{background:#eaf3ff;color:#0757bd;outline:none}
-.reference-nav .nav-caret,.reference-profile .profile-chevron,.mobile-caret{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 1px 0 3px;transition:transform .18s ease}
-.reference-nav .nav-group.is-open .nav-caret,.reference-profile.open .profile-chevron,.mobile-caret.expanded{transform:rotate(225deg);margin-top:4px}
+.reference-nav .nav-caret{display:inline-block;flex:0 0 auto;margin-left:2px;font-size:16px;line-height:1;color:currentColor;transform:rotate(0);transition:transform .18s ease}
+.reference-nav .nav-group.is-open .nav-caret{transform:rotate(180deg)}
+.reference-profile .profile-chevron,.mobile-caret{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 1px 0 3px;transition:transform .18s ease}
+.reference-profile.open .profile-chevron,.mobile-caret.expanded{transform:rotate(225deg);margin-top:4px}
 .reference-nav-group{position:relative;z-index:1300}
 .reference-nav-group .reference-dropdown{display:block;top:calc(100% + 5px);left:0;min-width:300px;padding:10px;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(7px);transition:opacity .14s ease,transform .14s ease,visibility .14s}
 .reference-nav-group.is-open .reference-dropdown{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
