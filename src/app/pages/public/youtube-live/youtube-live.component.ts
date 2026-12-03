@@ -82,7 +82,6 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId);
       this.auction = data.auction;
-      if (requestSequence !== this.dataRefreshSequence) return;
       this.players = data.players;
       this.teams = data.teams;
       this.startTeamRotation();
@@ -113,6 +112,7 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     const requestSequence = ++this.dataRefreshSequence;
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId, true);
+      if (requestSequence !== this.dataRefreshSequence) return;
       this.players = data.players;
       this.teams = data.teams;
       if (this.teamPageStart >= this.teams.length) this.teamPageStart = 0;
