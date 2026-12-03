@@ -240,3 +240,36 @@
   .accordion-details span { display: flex; justify-content: space-between; color: #64748b; gap: 10px; }
   .accordion-details strong { color: #0f172a; text-align: right; }
 }
+
+
+/* Screenshot-inspired Cricbids dashboard */
+.dashboard-page.reference-dashboard{padding:0 0 28px;background:#f7faff;min-height:calc(100vh - 92px);color:#102b54}
+.dashboard-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;min-height:clamp(360px,43vw,485px);padding:50px clamp(24px,4vw,64px);overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(0,42,101,.82) 0%,rgba(0,68,135,.42) 48%,rgba(0,37,91,.48) 100%),url('/banner-poster.webp') center 48%/cover no-repeat}
+.dashboard-hero:after{content:"";position:absolute;z-index:-1;left:-4%;right:-4%;bottom:-48px;height:100px;background:#f7faff;border-radius:50% 50% 0 0/55% 55% 0 0;box-shadow:0 -12px 0 -4px rgba(30,178,245,.9)}
+.hero-copy{max-width:440px;text-shadow:0 3px 15px rgba(0,20,60,.3)}
+.hero-eyebrow{display:block;margin-bottom:2px;font-size:clamp(22px,2.4vw,34px);font-weight:500;letter-spacing:.01em}
+.hero-copy h1{margin:0;color:#fff;font-size:clamp(54px,6vw,88px);font-weight:850;letter-spacing:-.045em;line-height:1.02}
+.hero-copy p{margin:14px 0 0;font-size:clamp(20px,2vw,28px);font-weight:650;line-height:1.28}
+.hero-domain{display:inline-block;margin-top:18px;font-size:14px;font-weight:750;letter-spacing:.08em}
+.hero-message{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:12px 8% 0 0;transform:rotate(-5deg);font-family:"Segoe Script","Brush Script MT",cursive;font-weight:700;text-shadow:0 4px 12px rgba(0,20,60,.25)}
+.script-line{color:#fff;font-size:clamp(50px,6vw,88px);line-height:1.05;font-style:italic}
+.script-highlight{color:#35c8ff;font-size:clamp(48px,5.8vw,82px);line-height:1.02;font-style:italic;white-space:nowrap}
+.script-underline{width:75%;height:8px;margin-top:10px;border-bottom:5px solid #32c7ff;border-radius:50%;transform:rotate(-8deg)}
+.dashboard-shortcuts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:30px clamp(20px,2.3vw,38px) 26px}
+.shortcut-card{min-height:142px;display:flex;align-items:center;gap:18px;padding:20px 24px;border:1px solid rgba(43,91,151,.08);border-radius:22px;text-decoration:none;color:#102b54;box-shadow:0 5px 16px rgba(18,52,97,.04);transition:transform .2s ease,box-shadow .2s ease}
+.shortcut-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(18,52,97,.12)}
+.shortcut-dashboard{background:linear-gradient(120deg,#e8f1ff,#f1f6ff)}.shortcut-players{background:linear-gradient(120deg,#f2eaff,#faf5ff)}.shortcut-teams{background:linear-gradient(120deg,#e7f8ef,#f4fcf7)}.shortcut-auction{background:linear-gradient(120deg,#fff1d9,#fff9ef)}
+.shortcut-icon{flex:0 0 82px;width:82px;height:82px;display:grid;place-items:center;border-radius:50%;background:#2781e8;color:#fff;font-size:42px;font-weight:800}
+.shortcut-players .shortcut-icon{background:#7437e8}.shortcut-teams .shortcut-icon{background:#0b8c68}.shortcut-auction .shortcut-icon{background:#f4c45e;color:#714900}
+.shortcut-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}.shortcut-copy strong{font-size:clamp(17px,1.35vw,22px);font-weight:800}.shortcut-copy small{font-size:15px;color:#526781}
+.shortcut-arrow{font-size:38px;line-height:1;color:#1264cf;font-weight:400}.shortcut-players .shortcut-arrow{color:#7541d8}.shortcut-teams .shortcut-arrow{color:#0b8c68}
+.dashboard-data-section{padding:8px clamp(18px,2.3vw,38px) 22px}
+.dashboard-data-section .summary-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.dashboard-data-section .summary-card{border-radius:14px;border-color:#e1eaf5;box-shadow:0 3px 12px rgba(22,56,100,.04)}
+.dashboard-data-section .summary-card.active{border-color:#3983dc;box-shadow:0 8px 22px rgba(37,99,235,.12)}
+.dashboard-data-section .list-panel{border-radius:16px;border-color:#e1eaf5;box-shadow:0 5px 20px rgba(22,56,100,.04)}
+.dashboard-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px clamp(18px,2.3vw,38px) 0;padding:20px 4px;border-top:1px solid #e1eaf5;color:#718198;font-size:13px}
+.dashboard-footer strong{color:#164b8b;font-size:15px}.dashboard-footer a{color:#1769c2;text-decoration:none;font-weight:700}.dashboard-footer a:hover{text-decoration:underline}
+@media(max-width:1050px){.dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.shortcut-card{min-height:120px;padding:16px}.shortcut-icon{flex-basis:68px;width:68px;height:68px;font-size:34px}.hero-message{margin-right:3%}}
+@media(max-width:650px){.dashboard-page.reference-dashboard{padding-bottom:18px}.dashboard-hero{min-height:390px;padding:34px 22px;align-items:flex-start;flex-direction:column;justify-content:center;background-position:center}.hero-copy h1{font-size:58px}.hero-copy p{font-size:20px}.hero-message{align-self:flex-end;margin:22px 12px 0 0}.script-line{font-size:48px}.script-highlight{font-size:43px}.dashboard-shortcuts{grid-template-columns:1fr;gap:12px;padding:24px 16px}.shortcut-card{min-height:104px;border-radius:16px}.shortcut-icon{flex-basis:62px;width:62px;height:62px;font-size:31px}.shortcut-copy strong{font-size:18px}.shortcut-copy small{font-size:13px}.dashboard-data-section{padding:4px 14px 18px}.dashboard-footer{margin:8px 16px 0;justify-content:center;text-align:center;flex-direction:column;gap:7px}}
+@media(min-width:1600px){.dashboard-hero{min-height:500px}.dashboard-shortcuts{gap:24px;padding-top:34px}.shortcut-card{min-height:150px}}
