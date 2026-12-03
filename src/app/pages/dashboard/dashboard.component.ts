@@ -84,6 +84,10 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  startLiveAuction(): void {
+    this.auctionService.startCombinedAuction();
+  }
+
   showList(list: DashboardList): void {
     this.activeList = list;
     this.tableFilter = '';
