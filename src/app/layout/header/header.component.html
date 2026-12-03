@@ -19,7 +19,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 5.2-2 .9a7.7 7.7 0 0 1-.6 1.4l.8 2-1.8 1.8-2-.8a7.7 7.7 0 0 1-1.4.6l-.9 2h-2.6l-.9-2a7.7 7.7 0 0 1-1.4-.6l-2 .8-1.8-1.8.8-2a7.7 7.7 0 0 1-.6-1.4l-2-.9v-2.6l2-.9a7.7 7.7 0 0 1 .6-1.4l-.8-2 1.8-1.8 2 .8a7.7 7.7 0 0 1 1.4-.6l.9-2h2.6l.9 2a7.7 7.7 0 0 1 1.4.6l2-.8 1.8 1.8-.8 2a7.7 7.7 0 0 1 .6 1.4l2 .9z"/></svg>
         <span>Auction Setup</span><i class="nav-caret" aria-hidden="true"></i>
       </button>
-      <div class="nav-dropdown reference-dropdown" *ngIf="activeDesktopMenu === 'setup'">
+      <div class="nav-dropdown reference-dropdown" >
         <a routerLink="/auction-settings" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span><strong>Auction Settings</strong><small>Manage your auction details</small></span></a>
       </div>
     </div>
@@ -29,7 +29,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2z"/></svg>
         <span>Players</span><i class="nav-caret" aria-hidden="true"></i>
       </button>
-      <div class="nav-dropdown reference-dropdown" *ngIf="activeDesktopMenu === 'players'">
+      <div class="nav-dropdown reference-dropdown" >
         <a routerLink="/players" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2z"/></svg></span><span><strong>Player List</strong><small>Manage registered players</small></span></a>
         <a routerLink="/auction/categories" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><span><strong>Player Categories</strong><small>Organise player groups</small></span></a>
         <a routerLink="/players/add" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><strong>Add Player</strong><small>Register a new player</small></span></a>
@@ -41,7 +41,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7v10l9 4 9-4V7zm0 4 5 2v6l-5 2-5-2V9z"/></svg>
         <span>Teams</span><i class="nav-caret" aria-hidden="true"></i>
       </button>
-      <div class="nav-dropdown reference-dropdown" *ngIf="activeDesktopMenu === 'teams'">
+      <div class="nav-dropdown reference-dropdown" >
         <a routerLink="/teams" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M12 3 3 7v10l9 4 9-4V7zm0 4 5 2v6l-5 2-5-2V9z"/></svg></span><span><strong>Team List</strong><small>Manage auction teams</small></span></a>
         <a routerLink="/teams/add" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><strong>Add Team</strong><small>Create a new team</small></span></a>
       </div>
@@ -52,7 +52,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-2 2-6-6zM4 14l6 6-2 2-6-6zm12-3 2 2-9 9-2-2zM6 2l2-2 6 6-2 2z"/></svg>
         <span>Live Auction</span><i class="nav-caret" aria-hidden="true"></i>
       </button>
-      <div class="nav-dropdown reference-dropdown" *ngIf="activeDesktopMenu === 'auction'">
+      <div class="nav-dropdown reference-dropdown" >
         <a routerLink="/auction" (click)="startNormalAuction(); closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="m14 4 6 6-2 2-6-6zM4 14l6 6-2 2-6-6zm12-3 2 2-9 9-2-2zM6 2l2-2 6 6-2 2z"/></svg></span><span><strong>Live Auction</strong><small>Open the live auction room</small></span></a>
         <a routerLink="/auction-settings" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span><strong>Auction Management</strong><small>Configure auction settings</small></span></a>
         <a routerLink="/reports" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span><strong>Reports</strong><small>View auction summaries</small></span></a>
@@ -64,7 +64,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 8.5 9 10 5.2-1.5 9-5 9-10V6zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-5 11a5 5 0 0 1 10 0z"/></svg>
         <span>Administration</span><i class="nav-caret" aria-hidden="true"></i>
       </button>
-      <div class="nav-dropdown reference-dropdown reference-admin-dropdown" *ngIf="activeDesktopMenu === 'admin'">
+      <div class="nav-dropdown reference-dropdown reference-admin-dropdown" >
         <ng-container *ngIf="currentUser$ | async as user">
           <a *ngIf="user.role === 'admin'" routerLink="/users" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2z"/></svg></span><span><strong>User Control</strong><small>Manage user access</small></span></a>
           <a *ngIf="canManageSettings(user)" routerLink="/settings" (click)="closeAllMenus()"><span class="dropdown-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span><strong>Form Settings</strong><small>Configure forms and fields</small></span></a>
