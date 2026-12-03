@@ -84,6 +84,10 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  get isHomePage(): boolean {
+    return this.router.url.split('?')[0].replace(/\/+$/, '') === '/dashboard';
+  }
+
   startLiveAuction(): void {
     this.auctionService.startCombinedAuction();
   }
