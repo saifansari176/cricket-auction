@@ -28,7 +28,7 @@
       </div>
     </div>
     <div class="nav-group reference-nav-group">
-      <button type="button" (click)="startNormalAuction()"><span class="nav-symbol">⚒</span>Live Auction <span class="nav-caret">⌄</span></button>
+      <button type="button"><span class="nav-symbol">⚒</span>Live Auction <span class="nav-caret">⌄</span></button>
       <div class="nav-dropdown reference-dropdown">
         <a routerLink="/auction" (click)="startNormalAuction()"><span class="dropdown-icon">⚒</span><span><strong>Start Auction</strong><small>Open the live auction room</small></span></a>
         <a routerLink="/reports"><span class="dropdown-icon">▤</span><span><strong>Auction Reports</strong><small>View auction summaries</small></span></a>
@@ -37,8 +37,10 @@
     <div class="nav-group reference-nav-group">
       <button type="button"><span class="nav-symbol">♙</span>Administration <span class="nav-caret">⌄</span></button>
       <div class="nav-dropdown reference-dropdown">
-        <a *ngIf="currentUser$ | async as user" routerLink="/users"><span class="dropdown-icon">♙</span><span><strong>User Control</strong><small>Manage user access</small></span></a>
-        <a *ngIf="currentUser$ | async as user" routerLink="/settings"><span class="dropdown-icon">▤</span><span><strong>Form Configuration</strong><small>Configure forms &amp; fields</small></span></a>
+        <ng-container *ngIf="currentUser$ | async as user">
+          <a *ngIf="user.role === 'admin'" routerLink="/users"><span class="dropdown-icon">♙</span><span><strong>User Control</strong><small>Manage user access</small></span></a>
+          <a *ngIf="canManageSettings(user)" routerLink="/settings"><span class="dropdown-icon">▤</span><span><strong>Form Configuration</strong><small>Configure forms &amp; fields</small></span></a>
+        </ng-container>
         <a routerLink="/about-us"><span class="dropdown-icon">ⓘ</span><span><strong>About Us</strong><small>Know more about Cricbids</small></span></a>
       </div>
     </div>
@@ -65,6 +67,6 @@
   <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'players')"><button type="button" class="accordion-title" (click)="toggleSection('players')">Players <span>{{openSection === 'players' ? '−' : '+'}}</span></button><div class="accordion-body" *ngIf="openSection === 'players'"><a routerLink="/players">Player List</a><a routerLink="/auction/categories">Player Categories</a><a routerLink="/players/add">Add Player</a></div></div>
   <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'teams')"><button type="button" class="accordion-title" (click)="toggleSection('teams')">Teams <span>{{openSection === 'teams' ? '−' : '+'}}</span></button><div class="accordion-body" *ngIf="openSection === 'teams'"><a routerLink="/teams">Team List</a><a routerLink="/teams/add">Add Team</a></div></div>
   <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'auction')"><button type="button" class="accordion-title" (click)="toggleSection('auction')">Live Auction <span>{{openSection === 'auction' ? '−' : '+'}}</span></button><div class="accordion-body" *ngIf="openSection === 'auction'"><a routerLink="/auction" (click)="startNormalAuction()">Start Auction</a><a routerLink="/reports">Auction Reports</a></div></div>
-  <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'administration')"><button type="button" class="accordion-title" (click)="toggleSection('administration')">Administration <span>{{openSection === 'administration' ? '−' : '+'}}</span></button><div class="accordion-body" *ngIf="openSection === 'administration'"><a routerLink="/users">User Control</a><a routerLink="/settings">Form Configuration</a><a routerLink="/about-us">About Us</a></div></div>
+  <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'administration')"><button type="button" class="accordion-title" (click)="toggleSection('administration')">Administration <span>{{openSection === 'administration' ? '−' : '+'}}</span></button><div class="accordion-body" *ngIf="openSection === 'administration'"><ng-container *ngIf="currentUser$ | async as user"><a *ngIf="user.role === 'admin'" routerLink="/users">User Control</a><a *ngIf="canManageSettings(user)" routerLink="/settings">Form Configuration</a></ng-container><a routerLink="/about-us">About Us</a></div></div>
   <div class="menu-user menu-accordion" *ngIf="currentUser$ | async as user"><button type="button" class="account-chip mobile-profile-trigger" (click)="toggleSection('profile')" [attr.aria-expanded]="openSection === 'profile'"><span class="avatar">{{(user.displayName || user.email || 'U').charAt(0).toUpperCase()}}</span><span class="account-text"><strong>{{user.displayName || user.email}}</strong><small>{{user.role || 'Account'}}</small></span><span class="mobile-profile-chevron">{{openSection === 'profile' ? '−' : '+'}}</span></button><div class="accordion-body" *ngIf="openSection === 'profile'"><a routerLink="/about-us">About Us</a><a *ngIf="user.role === 'admin'" routerLink="/users">User Control</a><a *ngIf="canManageSettings(user)" routerLink="/settings">Form Configuration</a><button type="button" class="logout-btn" (click)="logout(); closeMenu()">Logout</button></div></div>
 </aside>
