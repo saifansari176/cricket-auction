@@ -17,7 +17,8 @@ export class HeaderComponent implements OnInit {
   currentUser$;
   menuOpen = false;
   profileOpen = false;
-  openSection = 'main';
+  openSection = '';
+  activeDesktopMenu = '';
   currentAuction: AuctionSettings | null = null;
 
   constructor(
@@ -26,26 +27,21 @@ export class HeaderComponent implements OnInit {
     private auctionService: AuctionService
   ) {
     this.currentUser$ = this.authService.currentUser$;
-
     this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        this.closeMenu();
-        this.openSection = 'main';
-      }
+      if (event instanceof NavigationEnd) this.closeAllMenus();
     });
   }
 
   async ngOnInit(): Promise<void> {
     const auction = await this.auctionService.get();
-
     this.currentAuction = auction;
-
     this.auctionService.activeAuction$.subscribe((activeAuction) => {
       this.currentAuction = activeAuction;
     });
   }
 
   async logout(): Promise<void> {
+    this.closeAllMenus();
     await this.authService.logout();
     await this.router.navigateByUrl('/login');
   }
@@ -60,6 +56,9 @@ export class HeaderComponent implements OnInit {
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
+    this.activeDesktopMenu = '';
+    this.profileOpen = false;
+    this.openSection = '';
   }
 
   toggleSection(section: string): void {
@@ -69,31 +68,40 @@ export class HeaderComponent implements OnInit {
   closeSectionOnFocusOut(event: FocusEvent, section: string): void {
     const nextFocusedElement = event.relatedTarget as Node | null;
     const accordion = event.currentTarget as HTMLElement;
-
-    if (this.openSection === section && !accordion.contains(nextFocusedElement)) {
-      this.openSection = '';
-    }
+    if (this.openSection === section && !accordion.contains(nextFocusedElement)) this.openSection = '';
   }
 
-  closeMenu(): void {
+  openDesktopMenu(menu: string): void {
+    if (this.menuOpen) return;
+    this.activeDesktopMenu = menu;
+    this.profileOpen = false;
+  }
+
+  toggleDesktopMenu(menu: string): void {
+    this.activeDesktopMenu = this.activeDesktopMenu === menu ? '' : menu;
+    this.profileOpen = false;
+  }
+
+  closeDesktopMenu(menu?: string): void {
+    if (!menu || this.activeDesktopMenu === menu) this.activeDesktopMenu = '';
+  }
+
+  closeAllMenus(): void {
     this.menuOpen = false;
+    this.profileOpen = false;
+    this.activeDesktopMenu = '';
+    this.openSection = '';
   }
 
   toggleProfile(): void {
     this.profileOpen = !this.profileOpen;
-  }
-
-  closeProfile(): void {
-    this.profileOpen = false;
+    this.activeDesktopMenu = '';
+    this.menuOpen = false;
   }
 
   closeProfileOnFocusOut(event: FocusEvent): void {
     const nextFocusedElement = event.relatedTarget as Node | null;
     const profile = event.currentTarget as HTMLElement;
-
-    if (!profile.contains(nextFocusedElement)) {
-      this.closeProfile();
-    }
+    if (!profile.contains(nextFocusedElement)) this.profileOpen = false;
   }
-
 }
