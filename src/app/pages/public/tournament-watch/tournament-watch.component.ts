@@ -38,6 +38,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   private resultAnimationTimer?: ReturnType<typeof setTimeout>;
   private lastResultEventId = '';
   private lastLiveStateUpdatedAt = '';
+  private dataLoadSequence = 0;
   private readonly soldBidsByTeam = new Map<string, AuctionBid[]>();
   private readonly spentByTeamId = new Map<string, number>();
   private readonly playerPhotoById = new Map<string, string>();
@@ -61,7 +62,8 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
   }
 
-  async load(showLoader = true, refreshMutableData = false): Promise<void> {
+  async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
+    const requestSequence = ++this.dataLoadSequence;
     if (!this.auctionId) {
       this.notFound = true;
       this.loading = false;
@@ -71,15 +73,16 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     if (showLoader) this.loading = true;
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId, refreshMutableData);
+      if (requestSequence !== this.dataLoadSequence) return;
       this.auction = data.auction;
       this.teams = data.teams;
       this.players = data.players;
       this.bids = data.bids.filter((bid) => bid.sold);
       this.refreshBidSummaries();
-      this.liveState = data.liveState;
-      if (!this.liveStateSubscription) this.lastResultEventId = data.liveState?.resultEvent?.id || '';
+      this.liveState = stateOverride || data.liveState;
+      if (!this.liveStateSubscription) this.lastResultEventId = this.liveState?.resultEvent?.id || '';
       this.refreshLiveReferences();
-      this.lastLiveStateUpdatedAt = data.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
+      this.lastLiveStateUpdatedAt = this.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
       this.notFound = !data.auction;
       if (this.publicLiveViewEnabled) {
         this.startLiveUpdates();
@@ -87,10 +90,12 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
         this.stopLiveUpdates();
       }
     } catch {
-      this.notFound = true;
+      if (!this.auction) this.notFound = true;
     } finally {
-      this.loading = false;
-      this.changeDetector.markForCheck();
+      if (requestSequence === this.dataLoadSequence) {
+        this.loading = false;
+        this.changeDetector.markForCheck();
+      }
     }
   }
 
@@ -120,7 +125,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
       || state.lastAction === 'undo';
 
     if (needsPlayerRefresh || needsTeamRefresh || needsDataRefresh) {
-      await this.load(false, true);
+      await this.load(false, true, state);
       return;
     }
 
@@ -150,7 +155,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
         this.resultAnimationVisible = false;
         this.changeDetector.markForCheck();
         this.resultAnimationTimer = undefined;
-      }, 4300);
+      }, 2200);
     });
   }
 
