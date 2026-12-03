@@ -62,6 +62,7 @@ export class AuctionService {
   selectedCategoryId$ = new BehaviorSubject<string>('');
   auctionScope$ = new BehaviorSubject<AuctionScope>('combined');
   private returnToDashboardAfterSale = false;
+  private readonly liveStateWriteQueues = new Map<string, Promise<void>>();
 
   setReturnToDashboardAfterSale(value: boolean): void {
     this.returnToDashboardAfterSale = value;
@@ -306,10 +307,25 @@ export class AuctionService {
   async saveLiveState(state: LiveAuctionState, auctionId?: string): Promise<void> {
     const id = auctionId || await this.getActiveAuctionId();
     if (!id) return;
-    await this.firebase.set(this.auctionCollection(id, 'liveState'), 'current', {
-      ...state,
-      updatedAt: new Date().toISOString()
-    });
+
+    // Keep writes from this app instance in invocation order. A slower earlier
+    // request must never finish after and overwrite a newer live auction state.
+    const previousWrite = this.liveStateWriteQueues.get(id) || Promise.resolve();
+    const nextWrite = previousWrite.catch(() => undefined).then(() =>
+      this.firebase.set(this.auctionCollection(id, 'liveState'), 'current', {
+        ...state,
+        updatedAt: new Date().toISOString()
+      })
+    );
+    this.liveStateWriteQueues.set(id, nextWrite);
+
+    try {
+      await nextWrite;
+    } finally {
+      if (this.liveStateWriteQueues.get(id) === nextWrite) {
+        this.liveStateWriteQueues.delete(id);
+      }
+    }
   }
 
   watchLiveState(auctionId: string, onChange: (state: LiveAuctionState | null) => void): Unsubscribe {
