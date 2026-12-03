@@ -656,3 +656,8 @@
 .reference-nav-group.is-open .reference-dropdown{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}
 .reference-nav-group>button{transition:background-color .18s ease,color .18s ease}
 @media(prefers-reduced-motion:reduce){.reference-nav-group .reference-dropdown,.reference-nav-group>button{transition:none}}
+
+
+/* Use the original downward triangle arrow used by the previous navigation. */
+.reference-nav .nav-caret{display:inline-block;width:auto;height:auto;flex:0 0 auto;margin:0 0 0 2px;border:0;transform:none;font-size:16px;font-weight:700;line-height:1;color:currentColor;transition:transform .18s ease}
+.reference-nav .nav-group.is-open .nav-caret{transform:rotate(180deg);margin:0 0 0 2px}
