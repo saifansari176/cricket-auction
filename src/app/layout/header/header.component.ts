@@ -77,11 +77,6 @@ export class HeaderComponent implements OnInit {
     this.profileOpen = false;
   }
 
-  toggleDesktopMenu(menu: string): void {
-    this.activeDesktopMenu = this.activeDesktopMenu === menu ? '' : menu;
-    this.profileOpen = false;
-  }
-
   closeDesktopMenu(menu?: string): void {
     if (!menu || this.activeDesktopMenu === menu) this.activeDesktopMenu = '';
   }
