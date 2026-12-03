@@ -710,3 +710,19 @@ app-public-footer.home-footer {
         overflow-wrap: anywhere;
     }
 }
+
+/* Cricbids branded welcome banner on the public home page */
+.dashboard-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;min-height:clamp(360px,43vw,485px);padding:50px clamp(24px,4vw,64px);overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(0,42,101,.82) 0%,rgba(0,68,135,.42) 48%,rgba(0,37,91,.48) 100%),url('/banner-poster.webp') center 48%/cover no-repeat}
+.dashboard-hero:after{content:"";position:absolute;z-index:0;left:-4%;right:-4%;bottom:-48px;height:100px;background:#f7faff;border-radius:50% 50% 0 0/55% 55% 0 0;box-shadow:0 -12px 0 -4px rgba(30,178,245,.9);pointer-events:none}
+.dashboard-hero .hero-copy{position:relative;z-index:1;max-width:440px;text-shadow:0 3px 15px rgba(0,20,60,.3)}
+.dashboard-hero .hero-eyebrow{display:block;margin-bottom:2px;font-size:clamp(22px,2.4vw,34px);font-weight:500;letter-spacing:.01em}
+.dashboard-hero .hero-copy h1{margin:0;color:#fff;font-size:clamp(54px,6vw,88px);font-weight:850;letter-spacing:-.045em;line-height:1.02}
+.dashboard-hero .hero-copy p{margin:14px 0 0;font-size:clamp(20px,2vw,28px);font-weight:650;line-height:1.28}
+.dashboard-hero .hero-domain{display:inline-block;margin-top:18px;font-size:14px;font-weight:750;letter-spacing:.08em}
+.dashboard-hero .hero-message{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:12px 8% 0 0;transform:rotate(-5deg);font-family:"Segoe Script","Brush Script MT",cursive;font-weight:700;text-shadow:0 4px 12px rgba(0,20,60,.25)}
+.dashboard-hero .script-line{color:#fff;font-size:clamp(50px,6vw,88px);line-height:1.05;font-style:italic}
+.dashboard-hero .script-highlight{color:#35c8ff;font-size:clamp(48px,5.8vw,82px);line-height:1.02;font-style:italic;white-space:nowrap}
+.dashboard-hero .script-underline{width:75%;height:8px;margin-top:10px;border-bottom:5px solid #32c7ff;border-radius:50%;transform:rotate(-8deg)}
+@media(max-width:1050px){.dashboard-hero .hero-message{margin-right:3%}}
+@media(max-width:650px){.dashboard-hero{min-height:390px;padding:34px 22px;align-items:flex-start;flex-direction:column;justify-content:center;background-position:center}.dashboard-hero .hero-copy h1{font-size:58px}.dashboard-hero .hero-copy p{font-size:20px}.dashboard-hero .hero-message{align-self:flex-end;margin:22px 12px 0 0}.dashboard-hero .script-line{font-size:48px}.dashboard-hero .script-highlight{font-size:43px}}
+@media(min-width:1600px){.dashboard-hero{min-height:500px}}
