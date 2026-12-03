@@ -262,6 +262,10 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
         this.actionHistory.push({ type: 'sold', playerId: soldPlayerId });
         this.lastResultEvent = this.createResultEvent('sold', soldBid, soldTeam.teamName);
         try {
+          // Publish the result while the sold player is still current so every
+          // connected screen can animate the same player before the next one loads.
+          await this.publishLiveState('sold');
+          await this.waitForResultAnimation();
           await this.loadTeams();
           await this.loadNextPlayer('sold');
         } catch (error) {
@@ -299,6 +303,9 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
         if (!updatedPlayer) throw new Error('This player could not be marked unsold.');
         this.actionHistory.push({ type: 'unsold', playerId: unsoldPlayerId });
         this.lastResultEvent = this.createResultEvent('unsold', this.currentBid, '');
+        // Keep the unsold player on every screen until its result animation ends.
+        await this.publishLiveState('unsold');
+        await this.waitForResultAnimation();
         await this.loadNextPlayer('unsold');
       });
     } catch (error) {
@@ -363,6 +370,10 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
       status: this.currentPlayer ? 'live' : 'completed',
       lastAction: action
     }, this.auction.activeAuctionId || this.auction.id);
+  }
+
+  private waitForResultAnimation(): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, 2200));
   }
 
   private createResultEvent(action: 'sold' | 'unsold', bidAmount: number, teamName: string): LiveAuctionResultEvent {
