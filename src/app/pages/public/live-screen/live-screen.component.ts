@@ -130,6 +130,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
     this.liveStateSubscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
       if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
       this.lastLiveStateUpdatedAt = state.updatedAt;
+      this.dataLoadSequence++;
       void this.applyLiveStateUpdate(state);
     });
   }
