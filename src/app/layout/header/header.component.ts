@@ -81,6 +81,10 @@ export class HeaderComponent implements OnInit {
     if (!menu || this.activeDesktopMenu === menu) this.activeDesktopMenu = '';
   }
 
+  closeMenu(): void {
+    this.closeAllMenus();
+  }
+
   closeAllMenus(): void {
     this.menuOpen = false;
     this.profileOpen = false;
