@@ -354,7 +354,18 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
   if (!user) throw new Error('Authentication is required.');
 
   const profile = await firestore.doc(`users/${user.uid}`).get();
-  if (!profile.exists || profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
+
+  // Allow a newly authenticated user to create only their own missing profile.
+  // The write handler below forces role=user and active=true for this bootstrap;
+  // all other requests still require an existing active profile.
+  const isOwnProfileBootstrap = !profile.exists
+    && body.collection === 'users'
+    && body.id === user.uid
+    && body.action === 'set';
+
+  if (!isOwnProfileBootstrap && (!profile.exists || profile.data()?.['active'] !== true)) {
+    throw new Error('This user account is inactive.');
+  }
   if (body.collection === 'auctions' && body.action === 'getAll') return user;
   const isAdmin = profile.data()?.['role'] === 'admin';
   if (isAdmin) return user;
