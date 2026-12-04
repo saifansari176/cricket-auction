@@ -40,9 +40,9 @@ export class SeoService {
       indexable: true
     },
     '/player-registration': {
-      title: 'Cricket Player Registration | Cricbids',
-      description: 'Register as a player for a cricket auction hosted on Cricbids.',
-      indexable: false
+      title: 'Online Cricket Player Registration for Tournaments | Cricbids',
+      description: 'Register for cricket tournaments online with Cricbids. Submit your player details and profile photo through a simple registration process shared by your tournament organiser.',
+      indexable: true
     },
     '/watch': {
       title: 'Watch Live Cricket Auctions | Cricbids',
@@ -69,7 +69,10 @@ export class SeoService {
 
     this.title.setTitle(seo.title);
     this.meta.updateTag({ name: 'description', content: seo.description });
-    this.meta.updateTag({ name: 'robots', content: seo.indexable ? 'index, follow' : 'noindex, nofollow' });
+    const hasAuctionRegistrationId = path === '/player-registration'
+      && !!new URL(url, this.siteUrl).searchParams.get('auctionId');
+    const indexable = seo.indexable && !hasAuctionRegistrationId;
+    this.meta.updateTag({ name: 'robots', content: indexable ? 'index, follow' : 'noindex, nofollow' });
 
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: 'Cricbids' });
@@ -106,12 +109,9 @@ export class SeoService {
       return `${this.siteUrl}/player-list`;
     }
 
-    // The auction ID selects the registration form, so retain only that meaningful parameter.
+    // Auction-specific registration forms are noindex; canonicalise to the public guide.
     if (path === '/player-registration') {
-      const auctionId = new URL(url, this.siteUrl).searchParams.get('auctionId');
-      if (auctionId) {
-        return `${this.siteUrl}${path}?auctionId=${encodeURIComponent(auctionId)}`;
-      }
+      return `${this.siteUrl}${path}`;
     }
 
     return `${this.siteUrl}${path}`;
