@@ -200,6 +200,21 @@ export class AppComponent implements OnDestroy {
     this.hiddenAt = 0;
   };
 
+  private isAuctionOverlayRoute(): boolean {
+    const path = isPlatformBrowser(this.platformId)
+      ? window.location.pathname
+      : this.router.url.split('?')[0];
+    return /^\\/auction-overlay\\/[^/]+\\/?$/.test(path);
+  }
+
+  get showStartupCover(): boolean {
+    return !this.initialPageReady && !this.isAuctionOverlayRoute();
+  }
+
+  get showGlobalLoader(): boolean {
+    return !this.isAuctionOverlayRoute();
+  }
+
   get showShell(): boolean {
     const publicPaths = ['/', '/login', '/player-registration', '/player-list', '/watch', '/live-screen', '/youtube-live', '/auction-overlay', '/how-it-works', '/coming-auctions', '/past-auctions'];
     return !publicPaths.some((path) => path === '/' ? this.router.url === '/' : this.router.url.startsWith(path));
