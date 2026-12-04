@@ -6,6 +6,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender
   },
   {
+    path: 'cricket-auction-software',
+    renderMode: RenderMode.Prerender
+  },
+  {
     path: 'how-it-works',
     renderMode: RenderMode.Prerender
   },
