@@ -1,4 +1,35 @@
-<div class="public-registration">
+<section *ngIf="showLandingPage" class="player-registration-landing">
+  <app-public-header />
+  <main>
+    <section class="registration-hero">
+      <p class="registration-eyebrow">CRICBIDS · PLAYER REGISTRATION</p>
+      <h1>Online Cricket Player Registration for Tournaments</h1>
+      <p>Register for your cricket tournament through a simple online form shared by the organiser. Submit your player details and profile photo, then let the tournament team manage the auction preparation.</p>
+      <a class="registration-cta" routerLink="/coming-auctions">Explore upcoming tournaments</a>
+    </section>
+    <section class="registration-info">
+      <h2>How player registration works</h2>
+      <ol>
+        <li><strong>Get your tournament link</strong><span>Ask the tournament organiser for the Cricbids player-registration link.</span></li>
+        <li><strong>Enter your player details</strong><span>Open the link and provide the details requested for that tournament.</span></li>
+        <li><strong>Submit your profile photo</strong><span>Upload a clear player photo and complete any registration steps configured by the organiser.</span></li>
+        <li><strong>Registration is recorded</strong><span>Your details are submitted to the selected tournament for organiser review and auction preparation.</span></li>
+      </ol>
+    </section>
+    <section class="registration-note">
+      <h2>Already have a registration link?</h2>
+      <p>Open the unique link shared by your tournament organiser. It takes you directly to the correct tournament's registration form.</p>
+      <a routerLink="/how-it-works">Learn how Cricbids works</a>
+    </section>
+  </main>
+  <footer class="registration-landing-footer">
+    <a routerLink="/">Cricbids home</a>
+    <a routerLink="/cricket-auction-software">Cricket auction software</a>
+    <a routerLink="/coming-auctions">Upcoming auctions</a>
+  </footer>
+</section>
+
+<div *ngIf="!showLandingPage" class="public-registration">
   <div class="registration-card">
     <div class="registration-header">
       <img *ngIf="auction?.logo" [src]="auction?.logo" alt="Auction logo">
