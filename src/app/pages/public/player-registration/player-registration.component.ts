@@ -3,7 +3,8 @@ import { FieldErrorComponent } from '../../../shared/validation/field-error.comp
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PublicHeaderComponent } from '../../../shared/public-header/public-header.component';
 
 import { AuctionSettings } from '../../../core/models/auction-settings';
 import { PlayerFormField } from '../../../core/models/auction-settings';
@@ -21,7 +22,7 @@ import { PaymentService } from '../../../core/services/payment.service';
 @Component({
   selector: 'app-player-registration',
   standalone: true,
-  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, ImageCropperComponent],
+  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, ImageCropperComponent, PublicHeaderComponent, RouterLink],
   templateUrl: './player-registration.component.html',
   styleUrl: './player-registration.component.scss'
 })
@@ -35,6 +36,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
   private categoryService = inject(PlayerCategoryService);
   private paymentService = inject(PaymentService);
 
+  showLandingPage = false;
   auction: AuctionSettings | null = null;
   registrationEnabled = false;
   loading = true;
@@ -74,10 +76,10 @@ export class PlayerRegistrationComponent implements OnDestroy {
   async ngOnInit(): Promise<void> {
     try {
       const auctionId = this.route.snapshot.queryParamMap.get('auctionId') || '';
-      const auction = auctionId
-        ? await this.auctionService.getAuctionById(auctionId)
-        : await this.auctionService.get();
+      this.showLandingPage = !auctionId;
+      if (!auctionId) return;
 
+      const auction = await this.auctionService.getAuctionById(auctionId);
       this.auction = auction;
       this.configureFieldValidators();
       this.categories = this.isFieldVisible('category')
