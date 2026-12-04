@@ -2,6 +2,8 @@ import { nonBlank } from '../../../shared/validation/validators';
 import { FieldErrorComponent } from '../../../shared/validation/field-error.component';
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { PLATFORM_ID } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PublicHeaderComponent } from '../../../shared/public-header/public-header.component';
@@ -27,6 +29,7 @@ import { PaymentService } from '../../../core/services/payment.service';
   styleUrl: './player-registration.component.scss'
 })
 export class PlayerRegistrationComponent implements OnDestroy {
+  private platformId = inject(PLATFORM_ID);
   private fb = inject(FormBuilder);
   private auctionService = inject(AuctionService);
   private playerService = inject(PlayerService);
@@ -77,7 +80,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
     try {
       const auctionId = this.route.snapshot.queryParamMap.get('auctionId') || '';
       this.showLandingPage = !auctionId;
-      if (!auctionId) return;
+      if (!auctionId || !isPlatformBrowser(this.platformId)) return;
 
       const auction = await this.auctionService.getAuctionById(auctionId);
       this.auction = auction;
