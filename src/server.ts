@@ -1502,6 +1502,9 @@ app.use((req, res, next) => {
 
       const { html, indexable } = applyRequestSeo(await response.text(), req);
       const headers = new Headers(response.headers);
+      headers.delete('content-length');
+      headers.delete('content-encoding');
+      headers.delete('etag');
       headers.set('content-type', contentType);
       headers.set('x-robots-tag', indexable ? 'index, follow' : 'noindex, nofollow');
       const seoResponse = new Response(html, {
