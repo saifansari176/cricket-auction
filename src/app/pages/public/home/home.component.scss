@@ -483,7 +483,7 @@ app-public-footer.home-footer {
     text-decoration: underline;
 }
 
-.seo-intro > p:last-child {
+.seo-intro > p:not(.seo-eyebrow) {
     max-width: 760px;
     margin: 20px auto 0;
     color: #475569;
