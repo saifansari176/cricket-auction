@@ -20,8 +20,8 @@ export class SeoService {
       indexable: true
     },
     '/cricket-auction-software': {
-      title: 'Cricket Auction Software for Tournaments | Cricbids',
-      description: 'Manage cricket player registration, teams, budgets, categories and live bidding in one place with Cricbids cricket auction software.',
+      title: 'Cricket Player Auction Platform for Tournaments | Cricbids',
+      description: 'Run your cricket player auction online with Cricbids. Manage player registration, teams, budgets, categories and live bidding in one platform.',
       indexable: true
     },
     '/how-it-works': {
