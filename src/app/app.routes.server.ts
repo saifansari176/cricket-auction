@@ -10,6 +10,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender
   },
   {
+    path: 'player-registration',
+    renderMode: RenderMode.Prerender
+  },
+  {
     path: 'how-it-works',
     renderMode: RenderMode.Prerender
   },
