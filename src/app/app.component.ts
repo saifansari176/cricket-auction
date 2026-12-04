@@ -204,7 +204,7 @@ export class AppComponent implements OnDestroy {
     const path = isPlatformBrowser(this.platformId)
       ? window.location.pathname
       : this.router.url.split('?')[0];
-    return /^\\/auction-overlay\\/[^/]+\\/?$/.test(path);
+    return /^\/auction-overlay\/[^/]+\/?$/.test(path);
   }
 
   get showStartupCover(): boolean {
