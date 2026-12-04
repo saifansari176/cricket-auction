@@ -168,8 +168,8 @@ export class SeoService {
       return {
         title: 'Watch Live Cricket Auction | Cricbids',
         description: 'Watch live cricket auction bids, teams, players, and results on Cricbids.',
-        // Auction-specific watch pages are dynamic; the public watch landing page is indexable.
-        indexable: true
+        // Auction-specific watch pages are dynamic; only the public watch landing page is indexable.
+        indexable: false
       };
     }
 
@@ -177,7 +177,8 @@ export class SeoService {
       return {
         title: 'Live Cricket Auction Screen | Cricbids',
         description: 'Follow the live player, current bid, teams, and auction activity on Cricbids.',
-        indexable: true
+        // Auction-specific live screens are dynamic and should not be indexed.
+        indexable: false
       };
     }
 
