@@ -26,6 +26,8 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   private auctionId = '';
   private subscription?: Unsubscribe;
   private lastResultEventId = '';
+  private dataRefreshSequence = 0;
+  private lastLiveStateUpdatedAt = '';
   private resultTimer?: ReturnType<typeof setTimeout>;
   private teamRotationTimer?: ReturnType<typeof setInterval>;
   private brandingRotationTimer?: ReturnType<typeof setInterval>;
@@ -85,11 +87,13 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
       this.startTeamRotation();
       this.startBrandingRotation();
       this.liveState = data.liveState;
+      this.lastLiveStateUpdatedAt = data.liveState?.updatedAt || '';
       this.lastResultEventId = data.liveState?.resultEvent?.id || '';
       this.notFound = !data.auction;
       if (data.auction?.publicLiveViewEnabled === true) {
         this.subscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
-          if (!state) return;
+          if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
+          this.lastLiveStateUpdatedAt = state.updatedAt;
           this.liveState = state;
           this.showResultEvent(state.resultEvent);
           if (state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
@@ -105,13 +109,14 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   }
 
   private async refreshTeamsAndPlayers(): Promise<void> {
+    const requestSequence = ++this.dataRefreshSequence;
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId, true);
+      if (requestSequence !== this.dataRefreshSequence) return;
       this.players = data.players;
       this.teams = data.teams;
       if (this.teamPageStart >= this.teams.length) this.teamPageStart = 0;
       this.startTeamRotation();
-      if (data.liveState) this.liveState = data.liveState;
     } catch {
       // Keep the last displayed auction state when a background refresh fails.
     }
@@ -156,6 +161,6 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     this.resultTimer = setTimeout(() => {
       this.resultVisible = false;
       this.resultTimer = undefined;
-    }, 4300);
+    }, 2200);
   }
 }

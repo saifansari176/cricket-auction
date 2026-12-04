@@ -31,6 +31,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   private updateAnimationTimer?: ReturnType<typeof setTimeout>;
   private resultAnimationTimer?: ReturnType<typeof setTimeout>;
   private lastLiveStateUpdatedAt = '';
+  private dataLoadSequence = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -49,7 +50,8 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
     if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
   }
 
-  async load(showLoader = true, resultAction?: LiveScreenAction, refreshMutableData = false): Promise<void> {
+  async load(showLoader = true, resultAction?: LiveScreenAction, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
+    const requestSequence = ++this.dataLoadSequence;
     if (!this.auctionId) {
       this.notFound = true;
       this.loading = false;
@@ -63,12 +65,13 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       const data = showLoader
         ? await request()
         : await this.loadingService.withoutLoader(request);
+      if (requestSequence !== this.dataLoadSequence) return;
       this.auction = data.auction;
       this.players = data.players;
       this.teams = data.teams;
       this.bids = data.bids.filter((bid) => bid.sold);
-      this.liveState = data.liveState;
-      this.lastLiveStateUpdatedAt = data.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
+      this.liveState = stateOverride || data.liveState;
+      this.lastLiveStateUpdatedAt = this.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
       this.notFound = !data.auction;
 
       if (this.publicLiveViewEnabled) {
@@ -81,9 +84,9 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
         this.stopLiveUpdates();
       }
     } catch {
-      this.notFound = true;
+      if (!this.auction) this.notFound = true;
     } finally {
-      this.loading = false;
+      if (requestSequence === this.dataLoadSequence) this.loading = false;
     }
   }
 
@@ -127,6 +130,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
     this.liveStateSubscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
       if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
       this.lastLiveStateUpdatedAt = state.updatedAt;
+      this.dataLoadSequence++;
       void this.applyLiveStateUpdate(state);
     });
   }
@@ -146,7 +150,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       || state.lastAction === 'undo';
 
     if (needsPlayerRefresh || needsTeamRefresh || needsDataRefresh) {
-      await this.load(false, state.lastAction, true);
+      await this.load(false, state.lastAction, true, state);
       return;
     }
 
