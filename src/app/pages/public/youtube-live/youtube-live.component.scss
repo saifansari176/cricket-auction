@@ -709,8 +709,9 @@
   }
 
   .portrait-frame img {
+    object-fit: cover;
+    object-position: center top;
     transform: none;
-    object-position: center 50%;
   }
 }
 
