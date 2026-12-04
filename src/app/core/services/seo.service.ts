@@ -86,6 +86,8 @@ export class SeoService {
       this.document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
+
+    this.updateStructuredData(path);
   }
 
   private normalisePath(url: string): string {
@@ -99,6 +101,52 @@ export class SeoService {
       return `${this.siteUrl}/player-list`;
     }
     return `${this.siteUrl}${path}`;
+  }
+
+  private updateStructuredData(path: string): void {
+    const scriptId = 'cricbids-structured-data';
+    let script = this.document.head.querySelector<HTMLScriptElement>(`#${scriptId}`);
+
+    if (path !== '/') {
+      script?.remove();
+      return;
+    }
+
+    if (!script) {
+      script = this.document.createElement('script');
+      script.id = scriptId;
+      script.type = 'application/ld+json';
+      this.document.head.appendChild(script);
+    }
+
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${this.siteUrl}/#organization`,
+          name: 'Cricbids',
+          url: `${this.siteUrl}/`,
+          logo: this.defaultImage
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${this.siteUrl}/#website`,
+          name: 'Cricbids',
+          url: `${this.siteUrl}/`,
+          publisher: { '@id': `${this.siteUrl}/#organization` }
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Cricbids',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          url: `${this.siteUrl}/`,
+          description: this.pages['/'].description,
+          publisher: { '@id': `${this.siteUrl}/#organization` }
+        }
+      ]
+    });
   }
 
   private publicAuctionPage(path: string): PageSeo | undefined {
