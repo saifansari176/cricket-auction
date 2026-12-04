@@ -1046,6 +1046,15 @@
   animation: brand-logo-fade-in 500ms ease both;
 }
 
+/* Keep mobile player faces visible by anchoring portraits to the top.
+   This final override also wins over the later broadcast polish image rule. */
+@media (max-width: 760px) {
+  .portrait-frame img {
+    object-position: center top;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rotating-brand-logo.show-tournament-logo,
   .rotating-brand-logo:not(.show-tournament-logo) {
