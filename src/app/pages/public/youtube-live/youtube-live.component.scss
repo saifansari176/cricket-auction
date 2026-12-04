@@ -397,9 +397,9 @@
 }
 
 @keyframes result-reveal {
-  0% { opacity: 0; transform: translate(-50%, 26px) scale(.72); }
+  0% { opacity: 1; transform: translate(-50%, 26px) scale(.72); }
   12%, 72% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  86%, 100% { opacity: 0; transform: translate(-50%, -10px) scale(.96); }
+  86%, 100% { opacity: 1; transform: translate(-50%, -10px) scale(.96); }
 }
 
 @media (max-width: 760px) {
