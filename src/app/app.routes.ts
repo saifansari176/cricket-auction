@@ -17,6 +17,12 @@ export const routes: Routes = [
   },
 
   {
+    path: 'cricket-auction-software',
+    loadComponent: () =>
+      import('./pages/public/cricket-auction-software/cricket-auction-software.component').then((m) => m.CricketAuctionSoftwareComponent),
+  },
+
+  {
     path: 'how-it-works',
     loadComponent: () =>
       import('./pages/public/how-it-works/how-it-works.component').then((m) => m.HowItWorksComponent),
