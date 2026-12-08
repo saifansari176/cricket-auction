@@ -35,7 +35,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   expandedMobileTeamId: string | null = null;
   private auctionId = '';
   private liveStateSubscription?: Unsubscribe;
-  private resultAnimationTimer?: ReturnType<typeof setTimeout>;
+  private resultPlayerId = '';
   private lastResultEventId = '';
   private lastLiveStateUpdatedAt = '';
   private dataLoadSequence = 0;
@@ -59,7 +59,6 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopLiveUpdates();
-    if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
   }
 
   async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
@@ -129,6 +128,12 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   }
 
   private async applyLiveStateUpdate(state: LiveAuctionState): Promise<void> {
+    // Keep the result overlay visible until the authoritative live state points
+    // to a different player. This ties the animation to the actual transition.
+    if (this.resultAnimationVisible && this.resultPlayerId && state.currentPlayerId !== this.resultPlayerId) {
+      this.resultAnimationVisible = false;
+      this.resultPlayerId = '';
+    }
     // Update the displayed player immediately; team/player refreshes must not
     // hold the live-state transition behind a slower public data request.
     this.liveState = state;
@@ -161,6 +166,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     if (!event?.id || event.id === this.lastResultEventId) return;
 
     this.lastResultEventId = event.id;
+    this.resultPlayerId = this.liveState?.currentPlayerId || '';
     this.resultEvent = event;
     this.resultAnimationVisible = false;
 
@@ -169,11 +175,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     requestAnimationFrame(() => {
       this.resultAnimationVisible = true;
       this.changeDetector.markForCheck();
-      this.resultAnimationTimer = setTimeout(() => {
-        this.resultAnimationVisible = false;
-        this.changeDetector.markForCheck();
-        this.resultAnimationTimer = undefined;
-      }, 2200);
+
     });
   }
 
