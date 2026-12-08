@@ -1430,12 +1430,116 @@ app.use(
 /**
  * Handle all other requests by rendering the Angular application.
  */
+function escapeHtmlAttribute(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function upsertHeadTag(html: string, matcher: RegExp, tag: string): string {
+  if (matcher.test(html)) return html.replace(matcher, tag);
+  return html.replace('</head>', `  ${tag}\n</head>`);
+}
+
+function applyRequestSeo(html: string, req: express.Request): { html: string; indexable: boolean } {
+  const requestUrl = new URL(req.originalUrl || req.url, 'https://www.cricbids.com');
+  const path = requestUrl.pathname.replace(/\/$/, '') || '/';
+  const auctionRegistration = path === '/player-registration'
+    && !!requestUrl.searchParams.get('auctionId');
+
+  const pageSeo: Record<string, { title: string; description: string }> = {
+    '/': {
+      title: 'Cricbids | Cricket Auction Software',
+      description: 'Run professional cricket, football, and tennis auctions online. Register players, manage teams, and conduct live auctions with Cricbids.'
+    },
+    '/cricket-auction-software': {
+      title: 'Cricket Player Auction Platform for Tournaments | Cricbids',
+      description: 'Run your cricket player auction online with Cricbids. Manage player registration, teams, budgets, categories and live bidding in one platform.'
+    },
+    '/how-it-works': {
+      title: 'How Cricbids Works | Run a Cricket Auction Online',
+      description: 'Learn how to set up teams, register players, and run a smooth live cricket auction with Cricbids.'
+    },
+    '/past-auctions': {
+      title: 'Past Cricket Auctions | Cricbids',
+      description: 'Browse completed cricket auctions hosted with Cricbids.'
+    },
+    '/coming-auctions': {
+      title: 'Upcoming Cricket Auctions | Cricbids',
+      description: 'Find upcoming cricket auctions and share player registration links with Cricbids.'
+    },
+    '/player-registration': {
+      title: 'Online Cricket Player Registration for Tournaments | Cricbids',
+      description: 'Register for cricket tournaments online with Cricbids. Submit your player details and profile photo through a simple registration process shared by your tournament organiser.'
+    },
+    '/watch': {
+      title: 'Watch Live Cricket Auctions | Cricbids',
+      description: 'Watch live cricket auctions, follow player bids, view teams, and see results on Cricbids.'
+    }
+  };
+
+  const dynamicPublicRoute = /^\/(?:watch|live-screen|youtube-live|auction-overlay|player-list)\//.test(path);
+  const seo = pageSeo[path] ?? (path.startsWith('/watch/')
+    ? { title: 'Watch Live Cricket Auction | Cricbids', description: 'Watch live cricket auction bids, teams, players, and results on Cricbids.' }
+    : path.startsWith('/live-screen/')
+      ? { title: 'Live Cricket Auction Screen | Cricbids', description: 'Follow the live player, current bid, teams, and auction activity on Cricbids.' }
+      : path.startsWith('/player-list/')
+        ? { title: 'Available Cricket Players | Cricbids', description: 'Browse the available players for this Cricbids auction.' }
+        : path.startsWith('/auction-overlay/') || path.startsWith('/youtube-live/')
+          ? { title: 'Live Auction Telecast Overlay | Cricbids', description: 'Live player, bid, and team details for cricket auction telecasts.' }
+          : { title: 'Cricbids | Cricket Auction Software', description: 'Run professional sports auctions online with Cricbids.' });
+
+  const indexable = !!pageSeo[path] && !auctionRegistration && !dynamicPublicRoute;
+  const canonicalPath = path.startsWith('/player-list/') ? '/player-list' : path;
+  const canonicalUrl = `https://www.cricbids.com${canonicalPath}`;
+  const title = escapeHtmlAttribute(seo.title);
+  const description = escapeHtmlAttribute(seo.description);
+  const robots = indexable ? 'index, follow' : 'noindex, nofollow';
+  const canonical = escapeHtmlAttribute(canonicalUrl);
+
+  html = upsertHeadTag(html, /<title\b[^>]*>[\s\S]*?<\/title>/i, `<title>${title}</title>`);
+  html = upsertHeadTag(html, /<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i, `<meta name="description" content="${description}">`);
+  html = upsertHeadTag(html, /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i, `<meta name="robots" content="${robots}">`);
+  html = upsertHeadTag(html, /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${canonical}">`);
+  html = upsertHeadTag(html, /<meta\b(?=[^>]*\bproperty=["']og:title["'])[^>]*>/i, `<meta property="og:title" content="${title}">`);
+  html = upsertHeadTag(html, /<meta\b(?=[^>]*\bproperty=["']og:description["'])[^>]*>/i, `<meta property="og:description" content="${description}">`);
+  html = upsertHeadTag(html, /<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*>/i, `<meta property="og:url" content="${canonical}">`);
+  html = upsertHeadTag(html, /<meta\b(?=[^>]*\bname=["']twitter:title["'])[^>]*>/i, `<meta name="twitter:title" content="${title}">`);
+  html = upsertHeadTag(html, /<meta\b(?=[^>]*\bname=["']twitter:description["'])[^>]*>/i, `<meta name="twitter:description" content="${description}">`);
+
+  return { html, indexable };
+}
+
+/**
+ * Handle all other requests by rendering the Angular application.
+ */
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then(async (response) => {
+      if (!response) {
+        next();
+        return;
+      }
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('text/html')) {
+        await writeResponseToNodeResponse(response, res);
+        return;
+      }
+
+      const { html, indexable } = applyRequestSeo(await response.text(), req);
+      const headers = new Headers(response.headers);
+      headers.delete('content-length');
+      headers.delete('content-encoding');
+      headers.delete('etag');
+      headers.set('content-type', contentType);
+      headers.set('x-robots-tag', indexable ? 'index, follow' : 'noindex, nofollow');
+      const seoResponse = new Response(html, {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+      });
+      await writeResponseToNodeResponse(seoResponse, res);
+    })
     .catch(next);
 });
 

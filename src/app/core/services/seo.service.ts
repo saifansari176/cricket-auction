@@ -11,11 +11,17 @@ interface PageSeo {
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   private readonly siteUrl = 'https://www.cricbids.com';
+  private readonly defaultImage = `${this.siteUrl}/cricbids-logo.png`;
 
   private readonly pages: Record<string, PageSeo> = {
     '/': {
       title: 'Cricbids | Cricket Auction Software',
       description: 'Run professional cricket, football, and tennis auctions online. Register players, manage teams, and conduct live auctions with Cricbids.',
+      indexable: true
+    },
+    '/cricket-auction-software': {
+      title: 'Cricket Player Auction Platform for Tournaments | Cricbids',
+      description: 'Run your cricket player auction online with Cricbids. Manage player registration, teams, budgets, categories and live bidding in one platform.',
       indexable: true
     },
     '/how-it-works': {
@@ -34,8 +40,8 @@ export class SeoService {
       indexable: true
     },
     '/player-registration': {
-      title: 'Cricket Player Registration | Cricbids',
-      description: 'Register as a player for a cricket auction hosted on Cricbids.',
+      title: 'Online Cricket Player Registration for Tournaments | Cricbids',
+      description: 'Register for cricket tournaments online with Cricbids. Submit your player details and profile photo through a simple registration process shared by your tournament organiser.',
       indexable: true
     },
     '/watch': {
@@ -63,10 +69,23 @@ export class SeoService {
 
     this.title.setTitle(seo.title);
     this.meta.updateTag({ name: 'description', content: seo.description });
-    this.meta.updateTag({ name: 'robots', content: seo.indexable ? 'index, follow' : 'noindex, nofollow' });
+    const hasAuctionRegistrationId = path === '/player-registration'
+      && !!new URL(url, this.siteUrl).searchParams.get('auctionId');
+    const indexable = seo.indexable && !hasAuctionRegistrationId;
+    this.meta.updateTag({ name: 'robots', content: indexable ? 'index, follow' : 'noindex, nofollow' });
+
+    this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:site_name', content: 'Cricbids' });
     this.meta.updateTag({ property: 'og:title', content: seo.title });
     this.meta.updateTag({ property: 'og:description', content: seo.description });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.meta.updateTag({ property: 'og:image', content: this.defaultImage });
+    this.meta.updateTag({ property: 'og:image:alt', content: 'Cricbids cricket auction platform logo' });
+
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:title', content: seo.title });
+    this.meta.updateTag({ name: 'twitter:description', content: seo.description });
+    this.meta.updateTag({ name: 'twitter:image', content: this.defaultImage });
 
     let canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -75,6 +94,8 @@ export class SeoService {
       this.document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
+
+    this.updateStructuredData(path);
   }
 
   private normalisePath(url: string): string {
@@ -83,22 +104,63 @@ export class SeoService {
   }
 
   private canonicalUrl(url: string, path: string): string {
-    // Public player lists use a private share token. Do not put that token in
-    // canonical or social metadata, where crawlers could retain it.
+    // Public player lists use a private share token; never expose it in canonical metadata.
     if (path.startsWith('/player-list/')) {
       return `${this.siteUrl}/player-list`;
     }
 
-    // A registration form is tied to one tournament. Keep its public auction
-    // id in the canonical URL so it can be discovered as its own form page.
+    // Auction-specific registration forms are noindex; canonicalise to the public guide.
     if (path === '/player-registration') {
-      const auctionId = new URL(url, this.siteUrl).searchParams.get('auctionId');
-      if (auctionId) {
-        return `${this.siteUrl}${path}?auctionId=${encodeURIComponent(auctionId)}`;
-      }
+      return `${this.siteUrl}${path}`;
     }
 
     return `${this.siteUrl}${path}`;
+  }
+
+  private updateStructuredData(path: string): void {
+    const scriptId = 'cricbids-structured-data';
+    let script = this.document.head.querySelector<HTMLScriptElement>(`#${scriptId}`);
+
+    if (path !== '/') {
+      script?.remove();
+      return;
+    }
+
+    if (!script) {
+      script = this.document.createElement('script');
+      script.id = scriptId;
+      script.type = 'application/ld+json';
+      this.document.head.appendChild(script);
+    }
+
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${this.siteUrl}/#organization`,
+          name: 'Cricbids',
+          url: `${this.siteUrl}/`,
+          logo: this.defaultImage
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${this.siteUrl}/#website`,
+          name: 'Cricbids',
+          url: `${this.siteUrl}/`,
+          publisher: { '@id': `${this.siteUrl}/#organization` }
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Cricbids',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          url: `${this.siteUrl}/`,
+          description: this.pages['/'].description,
+          publisher: { '@id': `${this.siteUrl}/#organization` }
+        }
+      ]
+    });
   }
 
   private publicAuctionPage(path: string): PageSeo | undefined {
@@ -106,7 +168,8 @@ export class SeoService {
       return {
         title: 'Watch Live Cricket Auction | Cricbids',
         description: 'Watch live cricket auction bids, teams, players, and results on Cricbids.',
-        indexable: true
+        // Auction-specific watch pages are dynamic; only the public watch landing page is indexable.
+        indexable: false
       };
     }
 
@@ -114,7 +177,8 @@ export class SeoService {
       return {
         title: 'Live Cricket Auction Screen | Cricbids',
         description: 'Follow the live player, current bid, teams, and auction activity on Cricbids.',
-        indexable: true
+        // Auction-specific live screens are dynamic and should not be indexed.
+        indexable: false
       };
     }
 
@@ -130,7 +194,7 @@ export class SeoService {
       return {
         title: 'Available Cricket Players | Cricbids',
         description: 'Browse the available players for this Cricbids auction.',
-        // The URL is a private, share-only link and must never be indexed.
+        // Share-token URLs are private links and must never be indexed.
         indexable: false
       };
     }
