@@ -170,7 +170,6 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     this.resultEvent = event;
     this.resultAnimationVisible = false;
 
-    if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
 
     requestAnimationFrame(() => {
       this.resultAnimationVisible = true;
