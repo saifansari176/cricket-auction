@@ -74,12 +74,24 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId, refreshMutableData);
       if (requestSequence !== this.dataLoadSequence) return;
+      const previousCurrentPlayer = this.currentPlayer;
+      const previousHighestTeam = this.highestTeam;
       this.auction = data.auction;
       this.teams = data.teams;
       this.players = data.players;
+      this.liveState = stateOverride || data.liveState;
+      // Keep the player/team referenced by the latest live-state document on
+      // screen if a mutable-data refresh briefly returns an incomplete snapshot.
+      if (this.liveState?.currentPlayerId && previousCurrentPlayer?.id === this.liveState.currentPlayerId
+        && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.players = [...this.players, previousCurrentPlayer];
+      }
+      if (this.liveState?.highestTeamId && previousHighestTeam?.id === this.liveState.highestTeamId
+        && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
+        this.teams = [...this.teams, previousHighestTeam];
+      }
       this.bids = data.bids.filter((bid) => bid.sold);
       this.refreshBidSummaries();
-      this.liveState = stateOverride || data.liveState;
       if (!this.liveStateSubscription) this.lastResultEventId = this.liveState?.resultEvent?.id || '';
       this.refreshLiveReferences();
       this.lastLiveStateUpdatedAt = this.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
