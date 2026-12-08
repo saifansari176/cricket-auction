@@ -77,11 +77,18 @@ export class PlayerRegistrationComponent implements OnDestroy {
   }
 
   async ngOnInit(): Promise<void> {
-    try {
-      const auctionId = this.route.snapshot.queryParamMap.get('auctionId') || '';
-      this.showLandingPage = !auctionId;
-      if (!auctionId || !isPlatformBrowser(this.platformId)) return;
+    const auctionId = this.route.snapshot.queryParamMap.get('auctionId') || '';
+    this.showLandingPage = !auctionId;
 
+    if (!auctionId) {
+      this.loading = false;
+      return;
+    }
+
+    // Keep the loading state during SSR until the browser verifies registration status.
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    try {
       const auction = await this.auctionService.getAuctionById(auctionId);
       this.auction = auction;
       this.configureFieldValidators();
