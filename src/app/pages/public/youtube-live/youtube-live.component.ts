@@ -93,14 +93,10 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
         this.subscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
           if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
           this.lastLiveStateUpdatedAt = state.updatedAt;
-          // Keep the result overlay visible until the next player's live state
-          // arrives, rather than hiding it on a fixed-duration timer.
-          if (this.resultVisible && this.resultPlayerId && state.currentPlayerId !== this.resultPlayerId) {
-            this.resultVisible = false;
-            this.resultPlayerId = '';
-          }
-          this.liveState = state;
+          // Capture the result against the player currently on screen before
+          // applying the incoming live state for the next player.
           this.showResultEvent(state.resultEvent);
+          this.liveState = state;
           if (state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
             void this.refreshTeamsAndPlayers();
           }
@@ -122,6 +118,14 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
       const highestTeam = this.highestTeam;
       this.players = data.players;
       this.teams = data.teams;
+      // Stop the result animation only after the next player's record is present
+      // in the successful public tournament API response.
+      if (this.resultVisible && this.resultPlayerId && this.liveState?.currentPlayerId
+        && this.liveState.currentPlayerId !== this.resultPlayerId
+        && this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.resultVisible = false;
+        this.resultPlayerId = '';
+      }
       // Preserve the live-state referenced records if a background refresh
       // temporarily returns an incomplete player/team collection.
       if (this.liveState?.currentPlayerId && currentPlayer && currentPlayer.id === this.liveState.currentPlayerId
