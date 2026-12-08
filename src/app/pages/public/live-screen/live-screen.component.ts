@@ -76,11 +76,11 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       this.liveState = stateOverride || data.liveState;
       // A background collection refresh must not blank the authoritative player
       // while that player document is briefly absent from the refreshed snapshot.
-      if (this.liveState?.currentPlayerId && previousCurrentPlayer?.id === this.liveState.currentPlayerId
+      if (this.liveState?.currentPlayerId && previousCurrentPlayer && previousCurrentPlayer.id === this.liveState.currentPlayerId
         && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
         this.players = [...this.players, previousCurrentPlayer];
       }
-      if (this.liveState?.highestTeamId && previousHighestTeam?.id === this.liveState.highestTeamId
+      if (this.liveState?.highestTeamId && previousHighestTeam && previousHighestTeam.id === this.liveState.highestTeamId
         && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
         this.teams = [...this.teams, previousHighestTeam];
       }
@@ -141,7 +141,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
     if (this.liveStateSubscription || !this.auctionId) return;
 
     this.liveStateSubscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
-      if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
+      if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
       this.lastLiveStateUpdatedAt = state.updatedAt;
       this.dataLoadSequence++;
       this.showResultEvent(state.resultEvent);
