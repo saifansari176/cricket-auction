@@ -141,8 +141,10 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     this.liveState = state;
     this.refreshLiveReferences();
     this.changeDetector.markForCheck();
-    const needsPlayerRefresh = !!state.currentPlayerId
-      && !this.players.some((player) => player.id === state.currentPlayerId);
+    const nextPlayerPending = !!this.resultAnimationVisible && !!this.resultPlayerId
+      && !!state.currentPlayerId && state.currentPlayerId !== this.resultPlayerId;
+    const needsPlayerRefresh = nextPlayerPending || (!!state.currentPlayerId
+      && !this.players.some((player) => player.id === state.currentPlayerId));
     const needsTeamRefresh = !!state.highestTeamId
       && !this.teams.some((team) => team.id === state.highestTeamId);
     const needsDataRefresh = state.lastAction === 'sold'
