@@ -73,6 +73,14 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       this.teams = data.teams;
       this.bids = data.bids.filter((bid) => bid.sold);
       this.liveState = stateOverride || data.liveState;
+      // Stop the result animation only after the next player's record is present
+      // in the successful public tournament API response.
+      if (this.resultAnimation && this.resultPlayerId && this.liveState?.currentPlayerId
+        && this.liveState.currentPlayerId !== this.resultPlayerId
+        && this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.resultAnimation = null;
+        this.resultPlayerId = '';
+      }
       // A background collection refresh must not blank the authoritative player
       // while that player document is briefly absent from the refreshed snapshot.
       if (this.liveState?.currentPlayerId && previousCurrentPlayer && previousCurrentPlayer.id === this.liveState.currentPlayerId
@@ -154,12 +162,6 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
    * newly selected player or team is not already known to this screen.
    */
   private async applyLiveStateUpdate(state: LiveAuctionState): Promise<void> {
-    // Keep the result overlay visible until the authoritative live state points
-    // to a different player. This ties the animation to the actual transition.
-    if (this.resultAnimation && this.resultPlayerId && state.currentPlayerId !== this.resultPlayerId) {
-      this.resultAnimation = null;
-      this.resultPlayerId = '';
-    }
     // Switch to the authoritative next player immediately. Refresh supporting
     // collections in the background so a slow read cannot delay the screen.
     this.liveState = state;
