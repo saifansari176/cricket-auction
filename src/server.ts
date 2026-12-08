@@ -382,40 +382,25 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
 
 async function requireAuctionManager(
   req: express.Request,
-  auctionId: string,
-  onTiming?: (stage: string, durationMs: number) => void
+  auctionId: string
 ) {
   const header = req.header('authorization') || '';
   if (!header.startsWith('Bearer ')) throw new Error('Authentication is required.');
 
   const auth = getAdminAuth(adminApp);
-  const authStartedAt = Date.now();
   // Verify the JWT signature and standard claims locally before using its UID.
   const user = await auth.verifyIdToken(header.slice(7));
-  onTiming?.('auth_token_verification', Date.now() - authStartedAt);
 
   // Keep the revocation/disabled-account check on every protected auction action.
   // Run that Auth lookup alongside the existing Firestore authorization reads so
   // the independent network round trips do not add their durations together.
-  const parallelChecksStartedAt = Date.now();
-  const revocationStartedAt = Date.now();
-  const profileReadsStartedAt = Date.now();
-  const [authUser, profile, auction] = await Promise.all([
-    auth.getUser(user.uid).then((record) => {
-      onTiming?.('auth_revocation_check', Date.now() - revocationStartedAt);
-      return record;
-    }),
+  const [authUser, [profile, auction]] = await Promise.all([
+    auth.getUser(user.uid),
     Promise.all([
       firestore.doc(`users/${user.uid}`).get(),
       firestore.doc(`auctions/${auctionId}`).get()
-    ]).then(([profileSnapshot, auctionSnapshot]) => {
-      onTiming?.('profile_auction_reads', Date.now() - profileReadsStartedAt);
-      return [profileSnapshot, auctionSnapshot] as const;
-    })
-  ]).then(([record, [profileSnapshot, auctionSnapshot]]) => [
-    record, profileSnapshot, auctionSnapshot
-  ] as const);
-  onTiming?.('parallel_authorization_checks', Date.now() - parallelChecksStartedAt);
+    ])
+  ]);
 
   if (authUser.disabled) throw new Error('This user account is disabled.');
   if (authUser.tokensValidAfterTime) {
@@ -842,13 +827,9 @@ app.post(
 /** Atomically marks an available player as Unsold. */
 app.post('/api/auctions/:auctionId/players/:playerId/mark-unsold', async (req, res) => {
   const { auctionId, playerId } = req.params;
-  const requestStartedAt = Date.now();
-  const logTiming = (stage: string, durationMs: number) =>
-    console.info(`[auction-performance] mark-unsold stage=${stage} duration_ms=${durationMs}`);
   try {
-    await requireAuctionManager(req, auctionId, logTiming);
+    await requireAuctionManager(req, auctionId);
     const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
-    const transactionStartedAt = Date.now();
     const player = await firestore.runTransaction((transaction) =>
       transaction.get(playerRef).then((snapshot) => {
         if (!snapshot.exists) throw new Error('Player no longer exists.');
@@ -864,16 +845,11 @@ app.post('/api/auctions/:auctionId/players/:playerId/mark-unsold', async (req, r
         return { ...currentPlayer, id: playerId, status: 'Unsold', soldToTeamId: '', soldPrice: 0 };
       })
     );
-    logTiming('firestore_transaction', Date.now() - transactionStartedAt);
-    const cacheStartedAt = Date.now();
     clearPublicDataCache(auctionId);
-    logTiming('cache_invalidation', Date.now() - cacheStartedAt);
     res.json(player);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to mark player unsold.';
     res.status(/Authentication|access/.test(message) ? 403 : 400).json({ error: message });
-  } finally {
-    logTiming('total_handler', Date.now() - requestStartedAt);
   }
 });
 
@@ -918,14 +894,10 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
   const playerId = typeof req.body?.playerId === 'string' ? req.body.playerId : '';
   const teamId = typeof req.body?.teamId === 'string' ? req.body.teamId : '';
   const bidAmount = Number(req.body?.bidAmount);
-  const requestStartedAt = Date.now();
-  const logTiming = (stage: string, durationMs: number) =>
-    console.info(`[auction-performance] sold stage=${stage} duration_ms=${durationMs}`);
   try {
-    await requireAuctionManager(req, auctionId, logTiming);
+    await requireAuctionManager(req, auctionId);
     if (!playerId || !teamId || !Number.isFinite(bidAmount) || bidAmount <= 0) throw new Error('Valid player, team, and bid are required.');
 
-    const transactionStartedAt = Date.now();
     const result = await firestore.runTransaction((transaction) => {
       const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
       const teamRef = firestore.doc(`auctions/${auctionId}/teams/${teamId}`);
@@ -985,16 +957,11 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
         };
       });
     });
-    logTiming('firestore_transaction', Date.now() - transactionStartedAt);
-    const cacheStartedAt = Date.now();
     clearPublicDataCache(auctionId);
-    logTiming('cache_invalidation', Date.now() - cacheStartedAt);
     res.status(201).json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to record sale.';
     res.status(/Authentication|access/.test(message) ? 403 : 400).json({ error: message });
-  } finally {
-    logTiming('total_handler', Date.now() - requestStartedAt);
   }
 });
 
