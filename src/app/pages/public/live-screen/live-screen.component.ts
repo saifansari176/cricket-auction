@@ -155,6 +155,9 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
    * newly selected player or team is not already known to this screen.
    */
   private async applyLiveStateUpdate(state: LiveAuctionState): Promise<void> {
+    // Switch to the authoritative next player immediately. Refresh supporting
+    // collections in the background so a slow read cannot delay the screen.
+    this.liveState = state;
     const needsPlayerRefresh = !!state.currentPlayerId
       && !this.players.some((player) => player.id === state.currentPlayerId);
     const needsTeamRefresh = !!state.highestTeamId
