@@ -92,7 +92,7 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
       this.notFound = !data.auction;
       if (data.auction?.publicLiveViewEnabled === true) {
         this.subscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
-          if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
+          if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
           this.lastLiveStateUpdatedAt = state.updatedAt;
           this.liveState = state;
           this.showResultEvent(state.resultEvent);
@@ -119,11 +119,11 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
       this.teams = data.teams;
       // Preserve the live-state referenced records if a background refresh
       // temporarily returns an incomplete player/team collection.
-      if (this.liveState?.currentPlayerId && currentPlayer?.id === this.liveState.currentPlayerId
+      if (this.liveState?.currentPlayerId && currentPlayer && currentPlayer.id === this.liveState.currentPlayerId
         && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
         this.players = [...this.players, currentPlayer];
       }
-      if (this.liveState?.highestTeamId && highestTeam?.id === this.liveState.highestTeamId
+      if (this.liveState?.highestTeamId && highestTeam && highestTeam.id === this.liveState.highestTeamId
         && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
         this.teams = [...this.teams, highestTeam];
       }
