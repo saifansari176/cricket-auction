@@ -35,7 +35,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   expandedMobileTeamId: string | null = null;
   private auctionId = '';
   private liveStateSubscription?: Unsubscribe;
-  private resultAnimationTimer?: ReturnType<typeof setTimeout>;
+  private resultPlayerId = '';
   private lastResultEventId = '';
   private lastLiveStateUpdatedAt = '';
   private dataLoadSequence = 0;
@@ -59,7 +59,6 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopLiveUpdates();
-    if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
   }
 
   async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
@@ -74,12 +73,32 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId, refreshMutableData);
       if (requestSequence !== this.dataLoadSequence) return;
+      const previousCurrentPlayer = this.currentPlayer;
+      const previousHighestTeam = this.highestTeam;
       this.auction = data.auction;
       this.teams = data.teams;
       this.players = data.players;
+      this.liveState = stateOverride || data.liveState;
+      // Stop the result animation only after the next player's record is present
+      // in the successful public tournament API response.
+      if (this.resultAnimationVisible && this.resultPlayerId && this.liveState?.currentPlayerId
+        && this.liveState.currentPlayerId !== this.resultPlayerId
+        && this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.resultAnimationVisible = false;
+        this.resultPlayerId = '';
+      }
+      // Keep the player/team referenced by the latest live-state document on
+      // screen if a mutable-data refresh briefly returns an incomplete snapshot.
+      if (this.liveState?.currentPlayerId && previousCurrentPlayer && previousCurrentPlayer.id === this.liveState.currentPlayerId
+        && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.players = [...this.players, previousCurrentPlayer];
+      }
+      if (this.liveState?.highestTeamId && previousHighestTeam && previousHighestTeam.id === this.liveState.highestTeamId
+        && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
+        this.teams = [...this.teams, previousHighestTeam];
+      }
       this.bids = data.bids.filter((bid) => bid.sold);
       this.refreshBidSummaries();
-      this.liveState = stateOverride || data.liveState;
       if (!this.liveStateSubscription) this.lastResultEventId = this.liveState?.resultEvent?.id || '';
       this.refreshLiveReferences();
       this.lastLiveStateUpdatedAt = this.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
@@ -107,7 +126,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId) || this.liveStateSubscription || !this.auctionId) return;
     this.liveStateSubscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
       this.zone.run(() => {
-        if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
+        if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
         this.lastLiveStateUpdatedAt = state.updatedAt;
         this.dataLoadSequence++;
         this.showResultEvent(state.resultEvent);
@@ -117,8 +136,15 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   }
 
   private async applyLiveStateUpdate(state: LiveAuctionState): Promise<void> {
-    const needsPlayerRefresh = !!state.currentPlayerId
-      && !this.players.some((player) => player.id === state.currentPlayerId);
+    // Update the displayed player immediately; team/player refreshes must not
+    // hold the live-state transition behind a slower public data request.
+    this.liveState = state;
+    this.refreshLiveReferences();
+    this.changeDetector.markForCheck();
+    const nextPlayerPending = !!this.resultAnimationVisible && !!this.resultPlayerId
+      && !!state.currentPlayerId && state.currentPlayerId !== this.resultPlayerId;
+    const needsPlayerRefresh = nextPlayerPending || (!!state.currentPlayerId
+      && !this.players.some((player) => player.id === state.currentPlayerId));
     const needsTeamRefresh = !!state.highestTeamId
       && !this.teams.some((team) => team.id === state.highestTeamId);
     const needsDataRefresh = state.lastAction === 'sold'
@@ -144,19 +170,15 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     if (!event?.id || event.id === this.lastResultEventId) return;
 
     this.lastResultEventId = event.id;
+    this.resultPlayerId = this.liveState?.currentPlayerId || '';
     this.resultEvent = event;
     this.resultAnimationVisible = false;
 
-    if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
 
     requestAnimationFrame(() => {
       this.resultAnimationVisible = true;
       this.changeDetector.markForCheck();
-      this.resultAnimationTimer = setTimeout(() => {
-        this.resultAnimationVisible = false;
-        this.changeDetector.markForCheck();
-        this.resultAnimationTimer = undefined;
-      }, 2200);
+
     });
   }
 
