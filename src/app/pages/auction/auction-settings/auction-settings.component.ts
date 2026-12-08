@@ -416,7 +416,7 @@ export class AuctionSettingsComponent {
 
     }
 
-    const confirmed = await this.message.confirm(`Delete "${auction.auctionName}"?`, 'Delete Auction', 'Delete');
+    const confirmed = await this.message.confirm(`Permanently delete "${auction.auctionName}"? This removes its players, teams, bids, categories, settings, and auction-owned photos/logos. This action cannot be undone.`, 'Permanently Delete Auction', 'Delete Permanently');
 
     if (!confirmed) {
 
