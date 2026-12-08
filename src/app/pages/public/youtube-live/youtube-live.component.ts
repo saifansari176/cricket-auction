@@ -97,7 +97,9 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
           // applying the incoming live state for the next player.
           this.showResultEvent(state.resultEvent);
           this.liveState = state;
-          if (state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
+          const nextPlayerPending = this.resultVisible && !!this.resultPlayerId
+            && !!state.currentPlayerId && state.currentPlayerId !== this.resultPlayerId;
+          if (nextPlayerPending || state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
             void this.refreshTeamsAndPlayers();
           }
         });
