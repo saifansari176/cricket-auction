@@ -79,6 +79,14 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
       this.teams = data.teams;
       this.players = data.players;
       this.liveState = stateOverride || data.liveState;
+      // Stop the result animation only after the next player's record is present
+      // in the successful public tournament API response.
+      if (this.resultAnimationVisible && this.resultPlayerId && this.liveState?.currentPlayerId
+        && this.liveState.currentPlayerId !== this.resultPlayerId
+        && this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.resultAnimationVisible = false;
+        this.resultPlayerId = '';
+      }
       // Keep the player/team referenced by the latest live-state document on
       // screen if a mutable-data refresh briefly returns an incomplete snapshot.
       if (this.liveState?.currentPlayerId && previousCurrentPlayer && previousCurrentPlayer.id === this.liveState.currentPlayerId
@@ -128,12 +136,6 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   }
 
   private async applyLiveStateUpdate(state: LiveAuctionState): Promise<void> {
-    // Keep the result overlay visible until the authoritative live state points
-    // to a different player. This ties the animation to the actual transition.
-    if (this.resultAnimationVisible && this.resultPlayerId && state.currentPlayerId !== this.resultPlayerId) {
-      this.resultAnimationVisible = false;
-      this.resultPlayerId = '';
-    }
     // Update the displayed player immediately; team/player refreshes must not
     // hold the live-state transition behind a slower public data request.
     this.liveState = state;
