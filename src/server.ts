@@ -420,6 +420,9 @@ async function requireAuctionManager(
   if (authUser.disabled) throw new Error('This user account is disabled.');
   if (authUser.tokensValidAfterTime) {
     const tokensValidAfterMs = Date.parse(authUser.tokensValidAfterTime);
+    if (!Number.isFinite(tokensValidAfterMs)) {
+      throw new Error('Unable to verify Firebase token revocation status.');
+    }
     if (user.auth_time * 1000 < tokensValidAfterMs) {
       throw new Error('Firebase ID token has been revoked.');
     }
