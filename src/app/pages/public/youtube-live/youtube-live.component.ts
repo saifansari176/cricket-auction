@@ -28,7 +28,7 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   private lastResultEventId = '';
   private dataRefreshSequence = 0;
   private lastLiveStateUpdatedAt = '';
-  private resultTimer?: ReturnType<typeof setTimeout>;
+  private resultPlayerId = '';
   private teamRotationTimer?: ReturnType<typeof setInterval>;
   private brandingRotationTimer?: ReturnType<typeof setInterval>;
   showTournamentLogo = true;
@@ -46,7 +46,6 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subscription?.();
-    if (this.resultTimer) clearTimeout(this.resultTimer);
     if (this.teamRotationTimer) clearInterval(this.teamRotationTimer);
     if (this.brandingRotationTimer) clearInterval(this.brandingRotationTimer);
   }
@@ -94,6 +93,12 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
         this.subscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
           if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
           this.lastLiveStateUpdatedAt = state.updatedAt;
+          // Keep the result overlay visible until the next player's live state
+          // arrives, rather than hiding it on a fixed-duration timer.
+          if (this.resultVisible && this.resultPlayerId && state.currentPlayerId !== this.resultPlayerId) {
+            this.resultVisible = false;
+            this.resultPlayerId = '';
+          }
           this.liveState = state;
           this.showResultEvent(state.resultEvent);
           if (state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
@@ -167,12 +172,9 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   private showResultEvent(event?: LiveAuctionResultEvent): void {
     if (!event?.id || event.id === this.lastResultEventId) return;
     this.lastResultEventId = event.id;
+    this.resultPlayerId = this.liveState?.currentPlayerId || '';
     this.resultEvent = event;
     this.resultVisible = true;
-    if (this.resultTimer) clearTimeout(this.resultTimer);
-    this.resultTimer = setTimeout(() => {
-      this.resultVisible = false;
-      this.resultTimer = undefined;
-    }, 2200);
+
   }
 }
