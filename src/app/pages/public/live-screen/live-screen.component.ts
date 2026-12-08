@@ -29,7 +29,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   private auctionId = '';
   private liveStateSubscription?: Unsubscribe;
   private updateAnimationTimer?: ReturnType<typeof setTimeout>;
-  private resultAnimationTimer?: ReturnType<typeof setTimeout>;
+  private resultPlayerId = '';
   private lastLiveStateUpdatedAt = '';
   private lastResultEventId = '';
   private dataLoadSequence = 0;
@@ -48,7 +48,6 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopLiveUpdates();
     if (this.updateAnimationTimer) clearTimeout(this.updateAnimationTimer);
-    if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
   }
 
   async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
@@ -155,6 +154,12 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
    * newly selected player or team is not already known to this screen.
    */
   private async applyLiveStateUpdate(state: LiveAuctionState): Promise<void> {
+    // Keep the result overlay visible until the authoritative live state points
+    // to a different player. This ties the animation to the actual transition.
+    if (this.resultAnimation && this.resultPlayerId && state.currentPlayerId !== this.resultPlayerId) {
+      this.resultAnimation = null;
+      this.resultPlayerId = '';
+    }
     // Switch to the authoritative next player immediately. Refresh supporting
     // collections in the background so a slow read cannot delay the screen.
     this.liveState = state;
@@ -192,6 +197,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   private showResultEvent(event?: LiveAuctionResultEvent): void {
     if (!event?.id || event.id === this.lastResultEventId) return;
     this.lastResultEventId = event.id;
+    this.resultPlayerId = this.liveState?.currentPlayerId || '';
     this.playResultAnimation(event.action);
   }
 
@@ -199,8 +205,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
     this.resultAnimation = null;
     requestAnimationFrame(() => {
       this.resultAnimation = action;
-      if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
-      this.resultAnimationTimer = setTimeout(() => this.resultAnimation = null, 2200);
+
     });
   }
 }
