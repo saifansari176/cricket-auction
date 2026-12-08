@@ -28,7 +28,7 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   private lastResultEventId = '';
   private dataRefreshSequence = 0;
   private lastLiveStateUpdatedAt = '';
-  private resultTimer?: ReturnType<typeof setTimeout>;
+  private resultPlayerId = '';
   private teamRotationTimer?: ReturnType<typeof setInterval>;
   private brandingRotationTimer?: ReturnType<typeof setInterval>;
   showTournamentLogo = true;
@@ -46,7 +46,6 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subscription?.();
-    if (this.resultTimer) clearTimeout(this.resultTimer);
     if (this.teamRotationTimer) clearInterval(this.teamRotationTimer);
     if (this.brandingRotationTimer) clearInterval(this.brandingRotationTimer);
   }
@@ -92,11 +91,15 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
       this.notFound = !data.auction;
       if (data.auction?.publicLiveViewEnabled === true) {
         this.subscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
-          if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
+          if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
           this.lastLiveStateUpdatedAt = state.updatedAt;
-          this.liveState = state;
+          // Capture the result against the player currently on screen before
+          // applying the incoming live state for the next player.
           this.showResultEvent(state.resultEvent);
-          if (state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
+          this.liveState = state;
+          const nextPlayerPending = this.resultVisible && !!this.resultPlayerId
+            && !!state.currentPlayerId && state.currentPlayerId !== this.resultPlayerId;
+          if (nextPlayerPending || state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
             void this.refreshTeamsAndPlayers();
           }
         });
@@ -113,8 +116,28 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId, true);
       if (requestSequence !== this.dataRefreshSequence) return;
+      const currentPlayer = this.currentPlayer;
+      const highestTeam = this.highestTeam;
       this.players = data.players;
       this.teams = data.teams;
+      // Stop the result animation only after the next player's record is present
+      // in the successful public tournament API response.
+      if (this.resultVisible && this.resultPlayerId && this.liveState?.currentPlayerId
+        && this.liveState.currentPlayerId !== this.resultPlayerId
+        && this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.resultVisible = false;
+        this.resultPlayerId = '';
+      }
+      // Preserve the live-state referenced records if a background refresh
+      // temporarily returns an incomplete player/team collection.
+      if (this.liveState?.currentPlayerId && currentPlayer && currentPlayer.id === this.liveState.currentPlayerId
+        && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.players = [...this.players, currentPlayer];
+      }
+      if (this.liveState?.highestTeamId && highestTeam && highestTeam.id === this.liveState.highestTeamId
+        && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
+        this.teams = [...this.teams, highestTeam];
+      }
       if (this.teamPageStart >= this.teams.length) this.teamPageStart = 0;
       this.startTeamRotation();
     } catch {
@@ -155,12 +178,9 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   private showResultEvent(event?: LiveAuctionResultEvent): void {
     if (!event?.id || event.id === this.lastResultEventId) return;
     this.lastResultEventId = event.id;
+    this.resultPlayerId = this.liveState?.currentPlayerId || '';
     this.resultEvent = event;
     this.resultVisible = true;
-    if (this.resultTimer) clearTimeout(this.resultTimer);
-    this.resultTimer = setTimeout(() => {
-      this.resultVisible = false;
-      this.resultTimer = undefined;
-    }, 2200);
+
   }
 }

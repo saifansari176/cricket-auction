@@ -63,6 +63,7 @@ export class AuctionService {
   auctionScope$ = new BehaviorSubject<AuctionScope>('combined');
   private returnToDashboardAfterSale = false;
   private readonly liveStateWriteQueues = new Map<string, Promise<void>>();
+  private readonly liveStateUpdatedAt = new Map<string, string>();
 
   setReturnToDashboardAfterSale(value: boolean): void {
     this.returnToDashboardAfterSale = value;
@@ -311,12 +312,20 @@ export class AuctionService {
     // Keep writes from this app instance in invocation order. A slower earlier
     // request must never finish after and overwrite a newer live auction state.
     const previousWrite = this.liveStateWriteQueues.get(id) || Promise.resolve();
-    const nextWrite = previousWrite.catch(() => undefined).then(() =>
-      this.firebase.set(this.auctionCollection(id, 'liveState'), 'current', {
+    const nextWrite = previousWrite.catch(() => undefined).then(() => {
+      // Ensure consecutive state changes from this controller have distinct,
+      // strictly increasing timestamps, even when they happen in one millisecond.
+      const now = Date.now();
+      const previousTimestamp = Date.parse(this.liveStateUpdatedAt.get(id) || '');
+      const updatedAt = new Date(Number.isFinite(previousTimestamp) && now <= previousTimestamp
+        ? previousTimestamp + 1
+        : now).toISOString();
+      this.liveStateUpdatedAt.set(id, updatedAt);
+      return this.firebase.set(this.auctionCollection(id, 'liveState'), 'current', {
         ...state,
-        updatedAt: new Date().toISOString()
-      })
-    );
+        updatedAt
+      });
+    });
     this.liveStateWriteQueues.set(id, nextWrite);
 
     try {

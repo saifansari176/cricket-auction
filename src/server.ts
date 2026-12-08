@@ -380,13 +380,39 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
   throw new Error('You do not have access to this auction.');
 }
 
-async function requireAuctionManager(req: express.Request, auctionId: string) {
-  const user = await authenticatedUser(req);
-  if (!user) throw new Error('Authentication is required.');
-  const [profile, auction] = await Promise.all([
-    firestore.doc(`users/${user.uid}`).get(),
-    firestore.doc(`auctions/${auctionId}`).get()
+async function requireAuctionManager(
+  req: express.Request,
+  auctionId: string
+) {
+  const header = req.header('authorization') || '';
+  if (!header.startsWith('Bearer ')) throw new Error('Authentication is required.');
+
+  const auth = getAdminAuth(adminApp);
+  // Verify the JWT signature and standard claims locally before using its UID.
+  const user = await auth.verifyIdToken(header.slice(7));
+
+  // Keep the revocation/disabled-account check on every protected auction action.
+  // Run that Auth lookup alongside the existing Firestore authorization reads so
+  // the independent network round trips do not add their durations together.
+  const [authUser, [profile, auction]] = await Promise.all([
+    auth.getUser(user.uid),
+    Promise.all([
+      firestore.doc(`users/${user.uid}`).get(),
+      firestore.doc(`auctions/${auctionId}`).get()
+    ])
   ]);
+
+  if (authUser.disabled) throw new Error('This user account is disabled.');
+  if (authUser.tokensValidAfterTime) {
+    const tokensValidAfterMs = Date.parse(authUser.tokensValidAfterTime);
+    if (!Number.isFinite(tokensValidAfterMs)) {
+      throw new Error('Unable to verify Firebase token revocation status.');
+    }
+    if (user.auth_time * 1000 < tokensValidAfterMs) {
+      throw new Error('Firebase ID token has been revoked.');
+    }
+  }
+
   if (!auction.exists) throw new Error('Auction not found.');
   if (profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
   if (profile.data()?.['role'] === 'admin' || canAccessAuction(user, auction.data())) return user;
