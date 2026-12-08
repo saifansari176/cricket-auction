@@ -380,13 +380,21 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
   throw new Error('You do not have access to this auction.');
 }
 
-async function requireAuctionManager(req: express.Request, auctionId: string) {
+async function requireAuctionManager(
+  req: express.Request,
+  auctionId: string,
+  onTiming?: (stage: string, durationMs: number) => void
+) {
+  const authStartedAt = Date.now();
   const user = await authenticatedUser(req);
+  onTiming?.('auth_token_verification', Date.now() - authStartedAt);
   if (!user) throw new Error('Authentication is required.');
+  const accessReadsStartedAt = Date.now();
   const [profile, auction] = await Promise.all([
     firestore.doc(`users/${user.uid}`).get(),
     firestore.doc(`auctions/${auctionId}`).get()
   ]);
+  onTiming?.('profile_auction_reads', Date.now() - accessReadsStartedAt);
   if (!auction.exists) throw new Error('Auction not found.');
   if (profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
   if (profile.data()?.['role'] === 'admin' || canAccessAuction(user, auction.data())) return user;
@@ -801,9 +809,13 @@ app.post(
 /** Atomically marks an available player as Unsold. */
 app.post('/api/auctions/:auctionId/players/:playerId/mark-unsold', async (req, res) => {
   const { auctionId, playerId } = req.params;
+  const requestStartedAt = Date.now();
+  const logTiming = (stage: string, durationMs: number) =>
+    console.info(`[auction-performance] mark-unsold stage=${stage} duration_ms=${durationMs}`);
   try {
-    await requireAuctionManager(req, auctionId);
+    await requireAuctionManager(req, auctionId, logTiming);
     const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
+    const transactionStartedAt = Date.now();
     const player = await firestore.runTransaction((transaction) =>
       transaction.get(playerRef).then((snapshot) => {
         if (!snapshot.exists) throw new Error('Player no longer exists.');
@@ -819,11 +831,16 @@ app.post('/api/auctions/:auctionId/players/:playerId/mark-unsold', async (req, r
         return { ...currentPlayer, id: playerId, status: 'Unsold', soldToTeamId: '', soldPrice: 0 };
       })
     );
+    logTiming('firestore_transaction', Date.now() - transactionStartedAt);
+    const cacheStartedAt = Date.now();
     clearPublicDataCache(auctionId);
+    logTiming('cache_invalidation', Date.now() - cacheStartedAt);
     res.json(player);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to mark player unsold.';
     res.status(/Authentication|access/.test(message) ? 403 : 400).json({ error: message });
+  } finally {
+    logTiming('total_handler', Date.now() - requestStartedAt);
   }
 });
 
@@ -868,10 +885,14 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
   const playerId = typeof req.body?.playerId === 'string' ? req.body.playerId : '';
   const teamId = typeof req.body?.teamId === 'string' ? req.body.teamId : '';
   const bidAmount = Number(req.body?.bidAmount);
+  const requestStartedAt = Date.now();
+  const logTiming = (stage: string, durationMs: number) =>
+    console.info(`[auction-performance] sold stage=${stage} duration_ms=${durationMs}`);
   try {
-    await requireAuctionManager(req, auctionId);
+    await requireAuctionManager(req, auctionId, logTiming);
     if (!playerId || !teamId || !Number.isFinite(bidAmount) || bidAmount <= 0) throw new Error('Valid player, team, and bid are required.');
 
+    const transactionStartedAt = Date.now();
     const result = await firestore.runTransaction((transaction) => {
       const playerRef = firestore.doc(`auctions/${auctionId}/players/${playerId}`);
       const teamRef = firestore.doc(`auctions/${auctionId}/teams/${teamId}`);
@@ -931,11 +952,16 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
         };
       });
     });
+    logTiming('firestore_transaction', Date.now() - transactionStartedAt);
+    const cacheStartedAt = Date.now();
     clearPublicDataCache(auctionId);
+    logTiming('cache_invalidation', Date.now() - cacheStartedAt);
     res.status(201).json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to record sale.';
     res.status(/Authentication|access/.test(message) ? 403 : 400).json({ error: message });
+  } finally {
+    logTiming('total_handler', Date.now() - requestStartedAt);
   }
 });
 
