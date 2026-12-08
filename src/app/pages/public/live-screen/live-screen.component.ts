@@ -5,7 +5,7 @@ import { AuctionSettings } from '../../../core/models/auction-settings';
 import { AuctionBid } from '../../../core/models/bid';
 import { Player } from '../../../core/models/player';
 import { Team } from '../../../core/models/team';
-import { AuctionService, LiveAuctionState, LiveScreenAction } from '../../../core/services/auction.service';
+import { AuctionService, LiveAuctionResultEvent, LiveAuctionState } from '../../../core/services/auction.service';
 import { LoadingService } from '../../../core/services/loading.service';
 import { Unsubscribe } from 'firebase/firestore';
 
@@ -31,6 +31,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   private updateAnimationTimer?: ReturnType<typeof setTimeout>;
   private resultAnimationTimer?: ReturnType<typeof setTimeout>;
   private lastLiveStateUpdatedAt = '';
+  private lastResultEventId = '';
   private dataLoadSequence = 0;
 
   constructor(
@@ -50,7 +51,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
     if (this.resultAnimationTimer) clearTimeout(this.resultAnimationTimer);
   }
 
-  async load(showLoader = true, resultAction?: LiveScreenAction, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
+  async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
     const requestSequence = ++this.dataLoadSequence;
     if (!this.auctionId) {
       this.notFound = true;
@@ -66,19 +67,31 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
         ? await request()
         : await this.loadingService.withoutLoader(request);
       if (requestSequence !== this.dataLoadSequence) return;
+      const previousCurrentPlayer = this.currentPlayer;
+      const previousHighestTeam = this.highestTeam;
       this.auction = data.auction;
       this.players = data.players;
       this.teams = data.teams;
       this.bids = data.bids.filter((bid) => bid.sold);
       this.liveState = stateOverride || data.liveState;
+      // A background collection refresh must not blank the authoritative player
+      // while that player document is briefly absent from the refreshed snapshot.
+      if (this.liveState?.currentPlayerId && previousCurrentPlayer?.id === this.liveState.currentPlayerId
+        && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.players = [...this.players, previousCurrentPlayer];
+      }
+      if (this.liveState?.highestTeamId && previousHighestTeam?.id === this.liveState.highestTeamId
+        && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
+        this.teams = [...this.teams, previousHighestTeam];
+      }
       this.lastLiveStateUpdatedAt = this.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
+      if (!this.liveStateSubscription) this.lastResultEventId = this.liveState?.resultEvent?.id || this.lastResultEventId;
       this.notFound = !data.auction;
 
       if (this.publicLiveViewEnabled) {
         this.startLiveUpdates();
         if (!showLoader) {
           this.playUpdateAnimation();
-          if (resultAction === 'sold' || resultAction === 'unsold') this.playResultAnimation(resultAction);
         }
       } else {
         this.stopLiveUpdates();
@@ -131,6 +144,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
       this.lastLiveStateUpdatedAt = state.updatedAt;
       this.dataLoadSequence++;
+      this.showResultEvent(state.resultEvent);
       void this.applyLiveStateUpdate(state);
     });
   }
@@ -150,15 +164,12 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       || state.lastAction === 'undo';
 
     if (needsPlayerRefresh || needsTeamRefresh || needsDataRefresh) {
-      await this.load(false, state.lastAction, true, state);
+      await this.load(false, true, state);
       return;
     }
 
     this.liveState = state;
     this.playUpdateAnimation();
-    if (state.lastAction === 'sold' || state.lastAction === 'unsold') {
-      this.playResultAnimation(state.lastAction);
-    }
   }
 
   private stopLiveUpdates(): void {
@@ -173,6 +184,12 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       if (this.updateAnimationTimer) clearTimeout(this.updateAnimationTimer);
       this.updateAnimationTimer = setTimeout(() => this.updating = false, 650);
     });
+  }
+
+  private showResultEvent(event?: LiveAuctionResultEvent): void {
+    if (!event?.id || event.id === this.lastResultEventId) return;
+    this.lastResultEventId = event.id;
+    this.playResultAnimation(event.action);
   }
 
   private playResultAnimation(action: 'sold' | 'unsold'): void {
