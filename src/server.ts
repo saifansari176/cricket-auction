@@ -506,7 +506,7 @@ async function isAssetReferencedOutsideAuction(auctionId: string, downloadUrl: s
     firestore.collection('auctionSettings').where('logo', '==', downloadUrl).get()
   ]);
 
-  const belongsToAuction = (document: FirebaseFirestore.QueryDocumentSnapshot, collectionName: 'players' | 'teams') => {
+  const belongsToAuction = (document: QueryDocumentSnapshot, collectionName: 'players' | 'teams') => {
     const path = document.ref.path;
     return path.startsWith('auctions/')
       ? path.startsWith(`auctions/${auctionId}/${collectionName}/`)
