@@ -129,6 +129,11 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   }
 
   private async applyLiveStateUpdate(state: LiveAuctionState): Promise<void> {
+    // Update the displayed player immediately; team/player refreshes must not
+    // hold the live-state transition behind a slower public data request.
+    this.liveState = state;
+    this.refreshLiveReferences();
+    this.changeDetector.markForCheck();
     const needsPlayerRefresh = !!state.currentPlayerId
       && !this.players.some((player) => player.id === state.currentPlayerId);
     const needsTeamRefresh = !!state.highestTeamId
