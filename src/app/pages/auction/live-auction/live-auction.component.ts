@@ -265,13 +265,12 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
           // Publish the result while the sold player is still current so every
           // connected screen can animate the same player before the next one loads.
           await this.publishLiveState('sold');
-          // Fetch the next candidate while public screens play the result
-          // animation, so the player can switch as soon as it finishes.
-          const nextPlayersRequest = this.playerService.getAvailablePlayers();
-          const teamsRequest = this.loadTeams();
-          await this.waitForResultAnimation();
-          const nextPlayers = await nextPlayersRequest;
-          await teamsRequest;
+          // Keep the result animation visible while the next-player request is
+          // in flight. Advance only after the API returns the next candidates.
+          const [nextPlayers] = await Promise.all([
+            this.playerService.getAvailablePlayers(),
+            this.loadTeams()
+          ]);
           await this.loadNextPlayer('sold', nextPlayers);
         } catch (error) {
           console.error('Sale recorded, but the live auction could not advance.', error);
@@ -310,10 +309,8 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
         this.lastResultEvent = this.createResultEvent('unsold', this.currentBid, '');
         // Keep the unsold player on every screen until its result animation ends.
         await this.publishLiveState('unsold');
-        // Preload the next available player during the result animation.
-        const nextPlayersRequest = this.playerService.getAvailablePlayers();
-        await this.waitForResultAnimation();
-        const nextPlayers = await nextPlayersRequest;
+        // Keep the result animation visible until the next-player API responds.
+        const nextPlayers = await this.playerService.getAvailablePlayers();
         await this.loadNextPlayer('unsold', nextPlayers);
       });
     } catch (error) {
@@ -378,10 +375,6 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
       status: this.currentPlayer ? 'live' : 'completed',
       lastAction: action
     }, this.auction.activeAuctionId || this.auction.id);
-  }
-
-  private waitForResultAnimation(): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, 2200));
   }
 
   private createResultEvent(action: 'sold' | 'unsold', bidAmount: number, teamName: string): LiveAuctionResultEvent {
