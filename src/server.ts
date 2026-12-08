@@ -459,7 +459,7 @@ function firebaseStorageObjectPath(downloadUrl: string): string | null {
   try {
     const url = new URL(downloadUrl);
     if (url.protocol !== 'https:' || url.hostname !== 'firebasestorage.googleapis.com') return null;
-    const match = url.pathname.match(/^\\/v0\\/b\\/([^/]+)\\/o\\/(.+)$/);
+    const match = url.pathname.match(/^\/v0\/b\/([^/]+)\/o\/(.+)$/);
     if (!match || match[1] !== auctionStorageBucket.name) return null;
     const objectPath = decodeURIComponent(match[2]);
     return objectPath && !objectPath.split('/').some((part) => part === '.' || part === '..')
