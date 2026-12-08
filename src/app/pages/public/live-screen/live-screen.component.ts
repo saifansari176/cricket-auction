@@ -165,8 +165,10 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
     // Switch to the authoritative next player immediately. Refresh supporting
     // collections in the background so a slow read cannot delay the screen.
     this.liveState = state;
-    const needsPlayerRefresh = !!state.currentPlayerId
-      && !this.players.some((player) => player.id === state.currentPlayerId);
+    const nextPlayerPending = !!this.resultAnimation && !!this.resultPlayerId
+      && !!state.currentPlayerId && state.currentPlayerId !== this.resultPlayerId;
+    const needsPlayerRefresh = nextPlayerPending || (!!state.currentPlayerId
+      && !this.players.some((player) => player.id === state.currentPlayerId));
     const needsTeamRefresh = !!state.highestTeamId
       && !this.teams.some((team) => team.id === state.highestTeamId);
     const needsDataRefresh = state.lastAction === 'sold'
