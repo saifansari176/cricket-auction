@@ -385,16 +385,46 @@ async function requireAuctionManager(
   auctionId: string,
   onTiming?: (stage: string, durationMs: number) => void
 ) {
+  const header = req.header('authorization') || '';
+  if (!header.startsWith('Bearer ')) throw new Error('Authentication is required.');
+
+  const auth = getAdminAuth(adminApp);
   const authStartedAt = Date.now();
-  const user = await authenticatedUser(req);
+  // Verify the JWT signature and standard claims locally before using its UID.
+  const user = await auth.verifyIdToken(header.slice(7));
   onTiming?.('auth_token_verification', Date.now() - authStartedAt);
-  if (!user) throw new Error('Authentication is required.');
-  const accessReadsStartedAt = Date.now();
-  const [profile, auction] = await Promise.all([
-    firestore.doc(`users/${user.uid}`).get(),
-    firestore.doc(`auctions/${auctionId}`).get()
-  ]);
-  onTiming?.('profile_auction_reads', Date.now() - accessReadsStartedAt);
+
+  // Keep the revocation/disabled-account check on every protected auction action.
+  // Run that Auth lookup alongside the existing Firestore authorization reads so
+  // the independent network round trips do not add their durations together.
+  const parallelChecksStartedAt = Date.now();
+  const revocationStartedAt = Date.now();
+  const profileReadsStartedAt = Date.now();
+  const [authUser, profile, auction] = await Promise.all([
+    auth.getUser(user.uid).then((record) => {
+      onTiming?.('auth_revocation_check', Date.now() - revocationStartedAt);
+      return record;
+    }),
+    Promise.all([
+      firestore.doc(`users/${user.uid}`).get(),
+      firestore.doc(`auctions/${auctionId}`).get()
+    ]).then(([profileSnapshot, auctionSnapshot]) => {
+      onTiming?.('profile_auction_reads', Date.now() - profileReadsStartedAt);
+      return [profileSnapshot, auctionSnapshot] as const;
+    })
+  ]).then(([record, [profileSnapshot, auctionSnapshot]]) => [
+    record, profileSnapshot, auctionSnapshot
+  ] as const);
+  onTiming?.('parallel_authorization_checks', Date.now() - parallelChecksStartedAt);
+
+  if (authUser.disabled) throw new Error('This user account is disabled.');
+  if (authUser.tokensValidAfterTime) {
+    const tokensValidAfterMs = Date.parse(authUser.tokensValidAfterTime);
+    if (user.auth_time * 1000 < tokensValidAfterMs) {
+      throw new Error('Firebase ID token has been revoked.');
+    }
+  }
+
   if (!auction.exists) throw new Error('Auction not found.');
   if (profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
   if (profile.data()?.['role'] === 'admin' || canAccessAuction(user, auction.data())) return user;
