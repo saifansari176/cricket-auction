@@ -113,8 +113,20 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     try {
       const data = await this.auctionService.getPublicTournament(this.auctionId, true);
       if (requestSequence !== this.dataRefreshSequence) return;
+      const currentPlayer = this.currentPlayer;
+      const highestTeam = this.highestTeam;
       this.players = data.players;
       this.teams = data.teams;
+      // Preserve the live-state referenced records if a background refresh
+      // temporarily returns an incomplete player/team collection.
+      if (this.liveState?.currentPlayerId && currentPlayer?.id === this.liveState.currentPlayerId
+        && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
+        this.players = [...this.players, currentPlayer];
+      }
+      if (this.liveState?.highestTeamId && highestTeam?.id === this.liveState.highestTeamId
+        && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
+        this.teams = [...this.teams, highestTeam];
+      }
       if (this.teamPageStart >= this.teams.length) this.teamPageStart = 0;
       this.startTeamRotation();
     } catch {
