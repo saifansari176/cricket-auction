@@ -82,11 +82,11 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
       this.liveState = stateOverride || data.liveState;
       // Keep the player/team referenced by the latest live-state document on
       // screen if a mutable-data refresh briefly returns an incomplete snapshot.
-      if (this.liveState?.currentPlayerId && previousCurrentPlayer?.id === this.liveState.currentPlayerId
+      if (this.liveState?.currentPlayerId && previousCurrentPlayer && previousCurrentPlayer.id === this.liveState.currentPlayerId
         && !this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
         this.players = [...this.players, previousCurrentPlayer];
       }
-      if (this.liveState?.highestTeamId && previousHighestTeam?.id === this.liveState.highestTeamId
+      if (this.liveState?.highestTeamId && previousHighestTeam && previousHighestTeam.id === this.liveState.highestTeamId
         && !this.teams.some((team) => team.id === this.liveState?.highestTeamId)) {
         this.teams = [...this.teams, previousHighestTeam];
       }
@@ -119,7 +119,7 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId) || this.liveStateSubscription || !this.auctionId) return;
     this.liveStateSubscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
       this.zone.run(() => {
-        if (!state?.updatedAt || state.updatedAt === this.lastLiveStateUpdatedAt) return;
+        if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
         this.lastLiveStateUpdatedAt = state.updatedAt;
         this.dataLoadSequence++;
         this.showResultEvent(state.resultEvent);
