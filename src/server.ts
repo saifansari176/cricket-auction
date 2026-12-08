@@ -506,14 +506,18 @@ async function isAssetReferencedOutsideAuction(auctionId: string, downloadUrl: s
     firestore.collection('auctionSettings').where('logo', '==', downloadUrl).get()
   ]);
 
-  if (players.docs.some((document) =>
-    !document.ref.path.startsWith(`auctions/${auctionId}/`) && document.data()['auctionId'] !== auctionId
-  )) return true;
-  if (teams.docs.some((document) =>
-    !document.ref.path.startsWith(`auctions/${auctionId}/`) && document.data()['auctionId'] !== auctionId
-  )) return true;
+  const belongsToAuction = (document: FirebaseFirestore.QueryDocumentSnapshot, collectionName: 'players' | 'teams') => {
+    const path = document.ref.path;
+    return path.startsWith('auctions/')
+      ? path.startsWith(`auctions/${auctionId}/${collectionName}/`)
+      : document.data()['auctionId'] === auctionId;
+  };
+  if (players.docs.some((document) => !belongsToAuction(document, 'players'))) return true;
+  if (teams.docs.some((document) => !belongsToAuction(document, 'teams'))) return true;
   if (auctions.docs.some((document) => document.id !== auctionId)) return true;
-  if (settings.docs.some((document) => document.id !== auctionId)) return true;
+  if (settings.docs.some((document) =>
+    document.id !== auctionId && document.data()['activeAuctionId'] !== auctionId
+  )) return true;
   return false;
 }
 
