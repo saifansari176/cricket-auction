@@ -29,11 +29,6 @@ export class SeoService {
       description: 'Learn how to set up teams, register players, and run a smooth live cricket auction with Cricbids.',
       indexable: true
     },
-    '/past-auctions': {
-      title: 'Past Cricket Auctions | Cricbids',
-      description: 'Browse completed cricket auctions hosted with Cricbids.',
-      indexable: true
-    },
     '/coming-auctions': {
       title: 'Upcoming Cricket Auctions | Cricbids',
       description: 'Find upcoming cricket auctions and share player registration links with Cricbids.',

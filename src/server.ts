@@ -1575,10 +1575,6 @@ function applyRequestSeo(html: string, req: express.Request): { html: string; in
       title: 'How Cricbids Works | Run a Cricket Auction Online',
       description: 'Learn how to set up teams, register players, and run a smooth live cricket auction with Cricbids.'
     },
-    '/past-auctions': {
-      title: 'Past Cricket Auctions | Cricbids',
-      description: 'Browse completed cricket auctions hosted with Cricbids.'
-    },
     '/coming-auctions': {
       title: 'Upcoming Cricket Auctions | Cricbids',
       description: 'Find upcoming cricket auctions and share player registration links with Cricbids.'

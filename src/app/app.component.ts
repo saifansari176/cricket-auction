@@ -129,7 +129,7 @@ export class AppComponent implements OnDestroy {
     return [
       '/', '/login', '/player-registration', '/player-list', '/watch',
       '/live-screen', '/youtube-live', '/auction-overlay', '/cricket-auction-software', '/how-it-works',
-      '/coming-auctions', '/past-auctions'
+      '/coming-auctions'
     ].some((route) => route === '/'
       ? path === '/'
       : path === route || path.startsWith(route + '/'));
@@ -216,7 +216,7 @@ export class AppComponent implements OnDestroy {
   }
 
   get showShell(): boolean {
-    const publicPaths = ['/', '/login', '/player-registration', '/player-list', '/watch', '/live-screen', '/youtube-live', '/auction-overlay', '/cricket-auction-software', '/how-it-works', '/coming-auctions', '/past-auctions'];
+    const publicPaths = ['/', '/login', '/player-registration', '/player-list', '/watch', '/live-screen', '/youtube-live', '/auction-overlay', '/cricket-auction-software', '/how-it-works', '/coming-auctions'];
     return !publicPaths.some((path) => path === '/' ? this.router.url === '/' : this.router.url.startsWith(path));
   }
 

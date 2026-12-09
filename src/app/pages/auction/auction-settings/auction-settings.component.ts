@@ -96,7 +96,7 @@ export class AuctionSettingsComponent {
 
     organizerName: ['', [Validators.required, nonBlank]],
 
-    organizerContact: ['', [Validators.required, Validators.pattern(/^\+?[0-9\s()-]{7,20}$/)]],
+    organizerContact: ['', [Validators.required, Validators.maxLength(10), Validators.pattern(/^\+?[0-9\s()-]{7,20}$/)]],
 
     pointsPerTeam: [0, [Validators.required, Validators.min(1)]],
 

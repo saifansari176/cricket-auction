@@ -35,12 +35,6 @@ export const routes: Routes = [
   },
 
   {
-    path: 'past-auctions',
-    loadComponent: () =>
-      import('./pages/public/past-auctions/past-auctions.component').then((m) => m.PastAuctionsComponent),
-  },
-
-  {
     path: 'player-registration',
     loadComponent: () =>
       import('./pages/public/player-registration/player-registration.component').then((m) => m.PlayerRegistrationComponent),

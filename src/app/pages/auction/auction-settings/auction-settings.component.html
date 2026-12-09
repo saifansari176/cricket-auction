@@ -181,7 +181,7 @@
 
         <div>
           <label class="form-label" for="auction-settings-organizerContact">Organizer Contact Number <span class="required-marker" aria-hidden="true">*</span></label>
-          <input id="auction-settings-organizerContact" aria-describedby="auction-settings-organizerContact-error" [class.is-invalid]="form.controls.organizerContact.invalid && form.controls.organizerContact.touched" [attr.aria-invalid]="form.controls.organizerContact.invalid && form.controls.organizerContact.touched" aria-required="true" type="tel" maxlength="20" class="form-control" formControlName="organizerContact" autocomplete="tel">
+          <input id="auction-settings-organizerContact" aria-describedby="auction-settings-organizerContact-error" [class.is-invalid]="form.controls.organizerContact.invalid && form.controls.organizerContact.touched" [attr.aria-invalid]="form.controls.organizerContact.invalid && form.controls.organizerContact.touched" aria-required="true" type="tel" maxlength="10" class="form-control" formControlName="organizerContact" autocomplete="tel">
           <small id="auction-settings-organizerContact-error" class="field-error" *ngIf="fieldError(form.controls.organizerContact, 'Organizer Contact Number', 'Enter a valid phone number.') as error">{{error}}</small>
         </div>
 
