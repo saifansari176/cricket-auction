@@ -132,10 +132,18 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
   get nextBid(): number {
     if (!this.auction || !this.currentPlayer) return 0;
 
-    // The opening bidder buys at the player's base price. Every later bid increases it.
-    return this.highestTeam
+    // The opening bidder starts at base price; the final increment is capped at the category maximum.
+    const proposedBid = this.highestTeam
       ? this.currentBid + this.currentPlayerBidIncrease
       : this.currentBid;
+    return this.currentPlayerMaximumBid > 0
+      ? Math.min(proposedBid, this.currentPlayerMaximumBid)
+      : proposedBid;
+  }
+
+  get currentPlayerMaximumBid(): number {
+    const category = this.categories.find((item) => item.id === this.currentPlayer?.categoryId);
+    return Math.max(0, Number(category?.maximumBid || 0));
   }
 
   get currentPlayerBidIncrease(): number {
@@ -153,6 +161,8 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
   canBid(team: Team): boolean {
     if (!this.auction || !this.currentPlayer || !team.id) return false;
     if (Number(team.playersBought || 0) >= Number(this.auction.playersPerTeam || 0)) return false;
+    if (this.highestTeam && this.currentPlayerMaximumBid > 0
+      && this.currentBid >= this.currentPlayerMaximumBid) return false;
 
     return this.nextBid <= this.getMaxAllowedBid(team);
   }
@@ -393,7 +403,7 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
     const playersPerTeam = Number(this.auction?.playersPerTeam || 0);
     const playersBought = Number(team.playersBought || 0);
     const remainingPoints = Number(team.remainingPoints || 0);
-    const reservePrice = Number(this.auction?.basePlayerPrice || this.auction?.minimumBid || 0);
+    const reservePrice = Number(this.auction?.basePlayerPrice || 0);
     const remainingSlotsAfterThisPlayer = Math.max(0, playersPerTeam - (playersBought + 1));
     const reserveAmount = remainingSlotsAfterThisPlayer * reservePrice;
 
