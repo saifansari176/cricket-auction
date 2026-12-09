@@ -409,7 +409,7 @@ export class PlayerFormComponent implements OnDestroy {
   }
 
   private getAuctionBaseBid(): number {
-    return Number(this.auction?.basePlayerPrice ?? this.auction?.minimumBid ?? 0);
+    return Number(this.auction?.basePlayerPrice ?? 0);
   }
 
   // =========================================
