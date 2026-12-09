@@ -1040,14 +1040,15 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
         if (liveState['currentPlayerId'] !== playerId) throw new Error('The selected player has changed. Refresh the auction before selling.');
         if (liveState['highestTeamId'] !== teamId) throw new Error('The highest-bidding team has changed. Refresh the auction before selling.');
         const categoryId = typeof player['categoryId'] === 'string' ? player['categoryId'] : '';
+        let maximumBid = Number(auction['maximumBid'] || 0);
         if (categoryId) {
           const categorySnapshot = await transaction.get(firestore.doc(`auctions/${auctionId}/categories/${categoryId}`));
           if (categorySnapshot.exists) {
-            const maximumBid = Number(categorySnapshot.data()?.['maximumBid'] || 0);
-            if (maximumBid > 0 && bidAmount > maximumBid) {
-              throw new Error(`This category has a maximum bid of ${maximumBid}.`);
-            }
+            maximumBid = Number(categorySnapshot.data()?.['maximumBid'] || 0);
           }
+        }
+        if (maximumBid > 0 && bidAmount > maximumBid) {
+          throw new Error(`The maximum bid for this player is ${maximumBid}.`);
         }
         if (!Number.isFinite(Number(liveState['currentBid']))
           || Number(liveState['currentBid']) !== bidAmount) {
