@@ -507,7 +507,7 @@ export class DashboardComponent implements OnInit {
         ...player,
         categoryId: '',
         categoryName: '',
-        baseBid: Number(this.activeAuction?.basePlayerPrice ?? this.activeAuction?.minimumBid ?? 0),
+        baseBid: Number(this.activeAuction?.basePlayerPrice ?? 0),
         bidIncreaseBy: Number(this.activeAuction?.bidIncreaseBy || 0)
       });
       delete this.categoryActionSelections[player.id];
