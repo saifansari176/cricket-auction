@@ -36,7 +36,7 @@
         </div>
         <div>
           <span>Base Price</span>
-          <strong>{{activeAuction.basePlayerPrice || activeAuction.minimumBid}}</strong>
+          <strong>{{activeAuction.basePlayerPrice}}</strong>
         </div>
       </div>
     </section>
@@ -92,7 +92,7 @@
             <td>{{auction.auctionDate | date:'mediumDate'}}</td>
             <td>{{auction.pointsPerTeam}}</td>
             <td>{{auction.playersPerTeam}}</td>
-            <td>{{auction.basePlayerPrice || auction.minimumBid}}</td>
+            <td>{{auction.basePlayerPrice}}</td>
             <td>{{auction.bidIncreaseBy}}</td>
             <td *ngIf="isAdmin">{{auction.createdByEmail || '-'}}</td>
             <td class="action-cell">
@@ -204,12 +204,6 @@
         </div>
 
         <div>
-          <label class="form-label" for="auction-settings-minimumBid">Minimum Bid <span class="required-marker" aria-hidden="true">*</span></label>
-          <input id="auction-settings-minimumBid" aria-describedby="auction-settings-minimumBid-error" [class.is-invalid]="form.controls.minimumBid.invalid && form.controls.minimumBid.touched" [attr.aria-invalid]="form.controls.minimumBid.invalid && form.controls.minimumBid.touched" aria-required="true" type="number" class="form-control" formControlName="minimumBid" (focus)="clearDefaultZero('minimumBid')">
-          <small id="auction-settings-minimumBid-error" class="field-error" *ngIf="fieldError(form.controls.minimumBid, 'Minimum Bid') as error">{{error}}</small>
-        </div>
-
-        <div>
           <label class="form-label" for="auction-settings-bidIncreaseBy">Bid Increase By <span class="required-marker" aria-hidden="true">*</span></label>
           <input id="auction-settings-bidIncreaseBy" aria-describedby="auction-settings-bidIncreaseBy-error" [class.is-invalid]="form.controls.bidIncreaseBy.invalid && form.controls.bidIncreaseBy.touched" [attr.aria-invalid]="form.controls.bidIncreaseBy.invalid && form.controls.bidIncreaseBy.touched" aria-required="true" type="number" class="form-control" formControlName="bidIncreaseBy" (focus)="clearDefaultZero('bidIncreaseBy')">
           <small id="auction-settings-bidIncreaseBy-error" class="field-error" *ngIf="fieldError(form.controls.bidIncreaseBy, 'Bid Increase By') as error">{{error}}</small>
@@ -227,7 +221,7 @@
         </div>
         <div>
           <span>Opening Bid</span>
-          <strong>{{form.value.basePlayerPrice || form.value.minimumBid || 0}}</strong>
+          <strong>{{form.value.basePlayerPrice || 0}}</strong>
         </div>
       </div>
 
