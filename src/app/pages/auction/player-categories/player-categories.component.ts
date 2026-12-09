@@ -55,7 +55,7 @@ export class PlayerCategoriesComponent {
     const auction = await this.auctionService.get();
     this.auctionId = auction?.activeAuctionId || auction?.id || '';
     this.auctionName = auction?.auctionName || 'Selected Auction';
-    this.regularBasePrice = Number(auction?.basePlayerPrice ?? auction?.minimumBid ?? 0);
+    this.regularBasePrice = Number(auction?.basePlayerPrice ?? 0);
     this.auctionBidIncreaseBy = Number(auction?.bidIncreaseBy || 0);
     await this.loadCategories();
     await this.loadPlayers();
