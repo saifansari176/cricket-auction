@@ -100,8 +100,6 @@ export class AuctionSettingsComponent {
 
     pointsPerTeam: [0, [Validators.required, Validators.min(1)]],
 
-    minimumBid: [0, [Validators.required, Validators.min(1)]],
-
     bidIncreaseBy: [0, [Validators.required, Validators.min(1)]],
 
     playersPerTeam: [0, [Validators.required, Validators.min(1), wholeNumber]],
@@ -169,7 +167,7 @@ export class AuctionSettingsComponent {
 
     return this.auctions.filter((auction) => [
       auction.auctionName, auction.auctionDate, auction.createdByEmail,
-      auction.pointsPerTeam, auction.playersPerTeam, auction.basePlayerPrice, auction.minimumBid
+      auction.pointsPerTeam, auction.playersPerTeam, auction.basePlayerPrice
     ].some((value) => String(value ?? '').toLowerCase().includes(filter)));
   }
 
@@ -192,8 +190,6 @@ export class AuctionSettingsComponent {
       organizerContact: auction.organizerContact || '',
 
       pointsPerTeam: Number(auction.pointsPerTeam),
-
-      minimumBid: Number(auction.minimumBid),
 
       bidIncreaseBy: Number(auction.bidIncreaseBy),
 
@@ -354,8 +350,6 @@ export class AuctionSettingsComponent {
       organizerContact: '',
 
       pointsPerTeam: 0,
-
-      minimumBid: 0,
 
       bidIncreaseBy: 0,
 
@@ -656,8 +650,6 @@ export class AuctionSettingsComponent {
       organizerContact: this.form.value.organizerContact?.trim() || '',
 
       pointsPerTeam: Number(this.form.value.pointsPerTeam),
-
-      minimumBid: Number(this.form.value.minimumBid),
 
       bidIncrement: Number(this.form.value.bidIncreaseBy),
 
