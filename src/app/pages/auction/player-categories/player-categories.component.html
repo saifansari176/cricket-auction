@@ -35,6 +35,17 @@
         </div>
 
         <div class="field">
+          <label for="player-categories-maximumBid">Maximum Bid <span class="required-marker" aria-hidden="true">*</span></label>
+          <input id="player-categories-maximumBid" aria-describedby="player-categories-maximumBid-error"
+            [class.is-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched"
+            [attr.aria-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched"
+            class="form-control" type="number" min="1" formControlName="maximumBid" placeholder="Maximum bid amount"
+            (focus)="clearDefaultZero('maximumBid')">
+          <app-field-error [control]="form.controls.maximumBid" label="Maximum Bid"
+            fieldId="player-categories-maximumBid" />
+        </div>
+
+        <div class="field">
           <label for="player-categories-bidIncreaseBy">Bid Increase By</label>
           <input id="player-categories-bidIncreaseBy" aria-describedby="player-categories-bidIncreaseBy-error"
             [class.is-invalid]="form.controls.bidIncreaseBy.invalid && form.controls.bidIncreaseBy.touched"
@@ -68,6 +79,7 @@
             <th>#</th>
             <th>Category</th>
             <th>Base Price</th>
+            <th>Maximum Bid</th>
             <th>Players</th>
             <th>Action</th>
           </tr>
@@ -77,6 +89,7 @@
               <td>{{i + 1}}</td>
               <td>{{category.name}}</td>
               <td>{{category.basePrice}}</td>
+              <td>{{category.maximumBid || '—'}}</td>
               <td>{{getPlayersForCategory(category.id).length}}</td>
               <td class="category-actions"><button class="btn btn-primary btn-sm" type="button"
                   (click)="toggleCategory(category)">⏷ Players List</button><button class="btn btn-success btn-sm"
@@ -130,7 +143,7 @@
     </div>
     <div *ngIf="categories.length; else empty" class="category-list mobile-category-list">
       <details *ngFor="let category of categories" class="category-accordion" (toggle)="selectCategory(category)">
-        <summary><span><strong>{{category.name}}</strong><small>Base price: {{category.basePrice}} ·
+        <summary><span><strong>{{category.name}}</strong><small>Base price: {{category.basePrice}} · Maximum bid: {{category.maximumBid || '—'}} ·
               {{getPlayersForCategory(category.id).length}} players</small></span></summary>
         <div class="assigned-players">
           <div *ngFor="let player of getPlayersForCategory(category.id)" class="assigned-player">
