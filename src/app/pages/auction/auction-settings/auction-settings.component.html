@@ -204,8 +204,8 @@
         </div>
 
         <div>
-          <label class="form-label" for="auction-settings-maximumBid">Maximum Bid (Default Players) <span class="required-marker" aria-hidden="true">*</span></label>
-          <input id="auction-settings-maximumBid" aria-describedby="auction-settings-maximumBid-error" [class.is-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched" [attr.aria-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched" aria-required="true" type="number" min="1" class="form-control" formControlName="maximumBid" (focus)="clearDefaultZero('maximumBid')">
+          <label class="form-label" for="auction-settings-maximumBid">Maximum Bid (Default Players)</label>
+          <input id="auction-settings-maximumBid" aria-describedby="auction-settings-maximumBid-error" [class.is-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched" [attr.aria-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched" type="number" min="0" class="form-control" formControlName="maximumBid" (focus)="clearDefaultZero('maximumBid')">
           <small id="auction-settings-maximumBid-error" class="field-error" *ngIf="fieldError(form.controls.maximumBid, 'Maximum Bid') as error">{{error}}</small>
           <small class="text-muted">Players without a category use this limit. Category players use their category's Maximum Bid.</small>
         </div>
