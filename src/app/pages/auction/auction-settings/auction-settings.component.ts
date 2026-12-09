@@ -110,7 +110,7 @@ export class AuctionSettingsComponent {
 
     basePlayerPrice: [0, [Validators.required, Validators.min(1)]],
 
-    maximumBid: [0, [Validators.required, Validators.min(1)]],
+    maximumBid: [0, [Validators.min(0)]],
 
   });
 
@@ -645,7 +645,7 @@ export class AuctionSettingsComponent {
 
     const basePlayerPrice = Number(this.form.value.basePlayerPrice);
     const maximumBid = Number(this.form.value.maximumBid);
-    if (maximumBid < basePlayerPrice) {
+    if (maximumBid > 0 && maximumBid < basePlayerPrice) {
       this.form.controls.maximumBid.setErrors({ belowBasePrice: true });
       this.form.controls.maximumBid.markAsTouched();
       this.message.warning('Maximum Bid must be equal to or higher than Base Player Price.');
