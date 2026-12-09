@@ -143,7 +143,7 @@ export class LiveAuctionComponent implements OnInit, OnDestroy {
 
   get currentPlayerMaximumBid(): number {
     const category = this.categories.find((item) => item.id === this.currentPlayer?.categoryId);
-    return Math.max(0, Number(category?.maximumBid || 0));
+    return Math.max(0, Number(category?.maximumBid ?? this.auction?.maximumBid ?? 0));
   }
 
   get currentPlayerBidIncrease(): number {
