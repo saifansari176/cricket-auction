@@ -24,33 +24,33 @@
         </div>
 
         <div class="field">
-          <label for="player-categories-basePrice">Base Price</label>
+          <label for="player-categories-basePrice">Base Price <span class="required-marker" aria-hidden="true">*</span></label>
           <input id="player-categories-basePrice" aria-describedby="player-categories-basePrice-error"
             [class.is-invalid]="form.controls.basePrice.invalid && form.controls.basePrice.touched"
             [attr.aria-invalid]="form.controls.basePrice.invalid && form.controls.basePrice.touched"
-            class="form-control" type="number" formControlName="basePrice" placeholder="Base price"
+            aria-required="true" class="form-control" type="number" min="1" formControlName="basePrice" placeholder="Base price"
             (focus)="clearDefaultZero('basePrice')">
           <app-field-error [control]="form.controls.basePrice" label="Base Price"
             fieldId="player-categories-basePrice" />
         </div>
 
         <div class="field">
-          <label for="player-categories-maximumBid">Maximum Bid <span class="required-marker" aria-hidden="true">*</span></label>
+          <label for="player-categories-maximumBid">Maximum Bid</label>
           <input id="player-categories-maximumBid" aria-describedby="player-categories-maximumBid-error"
             [class.is-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched"
             [attr.aria-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched"
-            class="form-control" type="number" min="1" formControlName="maximumBid" placeholder="Maximum bid amount"
+            class="form-control" type="number" min="0" formControlName="maximumBid" placeholder="Maximum bid amount"
             (focus)="clearDefaultZero('maximumBid')">
           <app-field-error [control]="form.controls.maximumBid" label="Maximum Bid"
             fieldId="player-categories-maximumBid" />
         </div>
 
         <div class="field">
-          <label for="player-categories-bidIncreaseBy">Bid Increase By</label>
+          <label for="player-categories-bidIncreaseBy">Bid Increase By <span class="required-marker" aria-hidden="true">*</span></label>
           <input id="player-categories-bidIncreaseBy" aria-describedby="player-categories-bidIncreaseBy-error"
             [class.is-invalid]="form.controls.bidIncreaseBy.invalid && form.controls.bidIncreaseBy.touched"
             [attr.aria-invalid]="form.controls.bidIncreaseBy.invalid && form.controls.bidIncreaseBy.touched"
-            class="form-control" type="number" formControlName="bidIncreaseBy" placeholder="Bid increase amount"
+            aria-required="true" class="form-control" type="number" min="1" formControlName="bidIncreaseBy" placeholder="Bid increase amount"
             (focus)="clearDefaultZero('bidIncreaseBy')">
           <app-field-error [control]="form.controls.bidIncreaseBy" label="Bid Increase By"
             fieldId="player-categories-bidIncreaseBy" />
@@ -159,7 +159,9 @@
           </div>
           <p *ngIf="getPlayersForCategory(category.id).length === 0" class="empty-state">No players added to this
             category yet.</p>
-          <div class="accordion-actions"><button class="btn btn-success btn-sm" type="button"
+          <div class="accordion-actions"><button class="btn btn-primary btn-sm" type="button"
+              [disabled]="getPlayersForCategory(category.id).length === 0"
+              (click)="selectCategory(category); downloadCategoryPlayers()">Download List</button><button class="btn btn-success btn-sm" type="button"
               [disabled]="getPlayersForCategory(category.id).length === 0"
               (click)="selectCategory(category); startCategoryAuction()">Start Category Auction</button><button
               class="btn btn-warning btn-sm" type="button" (click)="edit(category)">Edit</button><button
