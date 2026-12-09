@@ -521,8 +521,7 @@ async function isAssetReferencedOutsideAuction(auctionId: string, downloadUrl: s
   return false;
 }
 
-async function deleteAuctionStorageAssets(auctionId: string): Promise<void> {
-  const urls = await collectAuctionAssetUrls(auctionId);
+async function deleteAuctionStorageAssets(auctionId: string, urls: string[]): Promise<void> {
   for (const url of urls) {
     const objectPath = firebaseStorageObjectPath(url);
     // Never delete external URLs, objects in another bucket, or unrecognized URL formats.
@@ -775,8 +774,9 @@ app.post('/api/auctions/:auctionId/delete', async (req, res) => {
   try {
     await requireAuctionAdmin(req, auctionId);
 
-    // Remove only auction-owned Storage assets. Shared assets and unknown URL formats are retained.
-    await deleteAuctionStorageAssets(auctionId);
+    // Capture asset URLs while auction records still exist. Do not delete Storage files yet:
+    // a Firestore failure must not leave the auction partially stripped of its images.
+    const auctionAssetUrls = await collectAuctionAssetUrls(auctionId);
 
     // recursiveDelete removes every nested collection/document, including future subcollections.
     await firestore.recursiveDelete(firestore.doc(`auctions/${auctionId}`));
@@ -803,6 +803,15 @@ app.post('/api/auctions/:auctionId/delete', async (req, res) => {
 
     clearPublicDataCache(auctionId);
     publicAuctionsCache.delete(publicAuctionsCacheKey);
+
+    // Firestore deletion is complete. Storage cleanup is best-effort so a Storage
+    // outage cannot make the UI report that the already-deleted auction still exists.
+    try {
+      await deleteAuctionStorageAssets(auctionId, auctionAssetUrls);
+    } catch (storageError) {
+      console.error(`Auction ${auctionId} was deleted from Firestore, but some Storage assets could not be removed:`, storageError);
+    }
+
     res.status(204).end();
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to delete auction.';
