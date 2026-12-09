@@ -416,7 +416,7 @@ export class AuctionSettingsComponent {
 
     }
 
-    const confirmed = await this.message.confirm(`Delete "${auction.auctionName}"?`, 'Delete Auction', 'Delete');
+    const confirmed = await this.message.confirm(`Permanently delete "${auction.auctionName}"? This removes its players, teams, bids, categories, settings, and auction-owned photos/logos. This action cannot be undone.`, 'Permanently Delete Auction', 'Delete Permanently');
 
     if (!confirmed) {
 
@@ -448,9 +448,18 @@ export class AuctionSettingsComponent {
 
     } catch (error) {
 
-      console.error(error);
+      console.error('Unable to delete auction:', error);
 
-      this.message.error('Unable to delete auction.');
+      const responseError = error && typeof error === 'object' && 'error' in error
+        ? (error as { error?: unknown }).error
+        : null;
+      const serverMessage = responseError && typeof responseError === 'object' && 'error' in responseError
+        ? (responseError as { error?: unknown }).error
+        : null;
+      const errorMessage = typeof serverMessage === 'string' && serverMessage.trim()
+        ? serverMessage
+        : 'Unable to delete auction. Please check the server logs for details.';
+      this.message.error(errorMessage);
 
     }
 

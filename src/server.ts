@@ -14,6 +14,7 @@ import { applicationDefault, cert, getApps, initializeApp as initializeAdminApp 
 import { getAuth as getAdminAuth } from 'firebase-admin/auth';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import { getFirestore, type QueryDocumentSnapshot } from 'firebase-admin/firestore';
+import { getStorage as getAdminStorage } from 'firebase-admin/storage';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -26,6 +27,7 @@ const adminApp = getApps()[0] || initializeAdminApp({
   credential: serviceAccount ? cert(JSON.parse(serviceAccount)) : applicationDefault()
 });
 const firestore = getFirestore(adminApp);
+const auctionStorageBucket = getAdminStorage(adminApp).bucket('saifcricketauction.firebasestorage.app');
 const razorpayKeyId = process.env['RAZORPAY_KEY_ID'];
 const razorpayKeySecret = process.env['RAZORPAY_KEY_SECRET'];
 const razorpay = razorpayKeyId && razorpayKeySecret
@@ -419,6 +421,24 @@ async function requireAuctionManager(
   throw new Error('You do not have access to this auction.');
 }
 
+async function requireAuctionAdmin(req: express.Request, auctionId: string) {
+  const header = req.header('authorization') || '';
+  if (!header.startsWith('Bearer ')) throw new Error('Authentication is required.');
+
+  const user = await getAdminAuth(adminApp).verifyIdToken(header.slice(7), true);
+  const [profile, auction] = await Promise.all([
+    firestore.doc(`users/${user.uid}`).get(),
+    firestore.doc(`auctions/${auctionId}`).get()
+  ]);
+
+  if (!auction.exists) throw new Error('Auction not found.');
+  if (profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
+  if (profile.data()?.['role'] !== 'admin') {
+    throw new Error('Only administrators can permanently delete auctions.');
+  }
+  return user;
+}
+
 async function deleteCollectionInBatches(collectionPath: string, auctionId?: string): Promise<void> {
   const collection = firestore.collection(collectionPath);
 
@@ -432,6 +452,81 @@ async function deleteCollectionInBatches(collectionPath: string, auctionId?: str
     const batch = firestore.batch();
     snapshot.docs.forEach((document) => batch.delete(document.ref));
     await batch.commit();
+  }
+}
+
+function firebaseStorageObjectPath(downloadUrl: string): string | null {
+  try {
+    const url = new URL(downloadUrl);
+    if (url.protocol !== 'https:' || url.hostname !== 'firebasestorage.googleapis.com') return null;
+    const match = url.pathname.match(/^\/v0\/b\/([^/]+)\/o\/(.+)$/);
+    if (!match || match[1] !== auctionStorageBucket.name) return null;
+    const objectPath = decodeURIComponent(match[2]);
+    return objectPath && !objectPath.split('/').some((part) => part === '.' || part === '..')
+      ? objectPath
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function addAssetUrl(target: Set<string>, value: unknown): void {
+  if (typeof value === 'string' && value.startsWith('https://')) target.add(value);
+}
+
+async function collectAuctionAssetUrls(auctionId: string): Promise<string[]> {
+  const auctionRef = firestore.doc(`auctions/${auctionId}`);
+  const [auction, settings, nestedPlayers, nestedTeams, legacyPlayers, legacyTeams] = await Promise.all([
+    auctionRef.get(),
+    firestore.doc(`auctionSettings/${auctionId}`).get(),
+    firestore.collection(`auctions/${auctionId}/players`).get(),
+    firestore.collection(`auctions/${auctionId}/teams`).get(),
+    firestore.collection('players').where('auctionId', '==', auctionId).get(),
+    firestore.collection('teams').where('auctionId', '==', auctionId).get()
+  ]);
+
+  const urls = new Set<string>();
+  addAssetUrl(urls, auction.data()?.['logo']);
+  addAssetUrl(urls, settings.data()?.['logo']);
+  for (const snapshot of [nestedPlayers, legacyPlayers]) {
+    snapshot.docs.forEach((document) => addAssetUrl(urls, document.data()['photo']));
+  }
+  for (const snapshot of [nestedTeams, legacyTeams]) {
+    snapshot.docs.forEach((document) => addAssetUrl(urls, document.data()['logo']));
+  }
+  return [...urls];
+}
+
+/** Keep a Storage object if any record outside the auction still references it. */
+async function isAssetReferencedOutsideAuction(auctionId: string, downloadUrl: string): Promise<boolean> {
+  const [players, teams, auctions, settings] = await Promise.all([
+    firestore.collectionGroup('players').where('photo', '==', downloadUrl).get(),
+    firestore.collectionGroup('teams').where('logo', '==', downloadUrl).get(),
+    firestore.collection('auctions').where('logo', '==', downloadUrl).get(),
+    firestore.collection('auctionSettings').where('logo', '==', downloadUrl).get()
+  ]);
+
+  const belongsToAuction = (document: QueryDocumentSnapshot, collectionName: 'players' | 'teams') => {
+    const path = document.ref.path;
+    return path.startsWith('auctions/')
+      ? path.startsWith(`auctions/${auctionId}/${collectionName}/`)
+      : document.data()['auctionId'] === auctionId;
+  };
+  if (players.docs.some((document) => !belongsToAuction(document, 'players'))) return true;
+  if (teams.docs.some((document) => !belongsToAuction(document, 'teams'))) return true;
+  if (auctions.docs.some((document) => document.id !== auctionId)) return true;
+  if (settings.docs.some((document) =>
+    document.id !== auctionId && document.data()['activeAuctionId'] !== auctionId
+  )) return true;
+  return false;
+}
+
+async function deleteAuctionStorageAssets(auctionId: string, urls: string[]): Promise<void> {
+  for (const url of urls) {
+    const objectPath = firebaseStorageObjectPath(url);
+    // Never delete external URLs, objects in another bucket, or unrecognized URL formats.
+    if (!objectPath || await isAssetReferencedOutsideAuction(auctionId, url)) continue;
+    await auctionStorageBucket.file(objectPath).delete({ ignoreNotFound: true });
   }
 }
 
@@ -672,38 +767,60 @@ app.post('/api/public/auctions', publicRateLimit('public-auctions', 60, 60_000),
   }
 });
 
-/** Deletes an auction and its legacy records after verifying ownership. */
+/** Permanently deletes an auction and its owned data; restricted to active admins. */
 app.post('/api/auctions/:auctionId/delete', async (req, res) => {
   const { auctionId } = req.params;
 
   try {
-    const user = await requireAuctionManager(req, auctionId);
+    await requireAuctionAdmin(req, auctionId);
+
+    // Capture asset URLs while auction records still exist. Do not delete Storage files yet:
+    // a Firestore failure must not leave the auction partially stripped of its images.
+    const auctionAssetUrls = await collectAuctionAssetUrls(auctionId);
+
+    // recursiveDelete removes every nested collection/document, including future subcollections.
+    await firestore.recursiveDelete(firestore.doc(`auctions/${auctionId}`));
+
+    // Remove records created by the older flat-collection data model.
     await Promise.all([
-      ...['teams', 'players', 'bids', 'categories'].map((name) =>
-        deleteCollectionInBatches(`auctions/${auctionId}/${name}`)
-      ),
       ...['teams', 'players', 'bids', 'playerCategories'].map((name) =>
         deleteCollectionInBatches(name, auctionId)
-      )
+      ),
+      firestore.doc(`auctionSettings/${auctionId}`).delete()
     ]);
 
-    await firestore.doc(`auctionSettings/${auctionId}`).delete();
-    const legacySelectionIds = [
-      `current_${user.uid}`,
-      ...(await firestore.doc(`users/${user.uid}`).get()).data()?.['role'] === 'admin' ? ['current'] : []
-    ];
-    await Promise.all(legacySelectionIds.map(async (id) => {
-      const selection = firestore.doc(`auctionSettings/${id}`);
-      const snapshot = await selection.get();
-      if (snapshot.data()?.['activeAuctionId'] === auctionId) await selection.delete();
-    }));
+    // Clear only selection documents that point to this auction; keep user profiles intact.
+    // Legacy global selections are stored in auctionSettings. Per-user preferences
+    // live at users/{uid}/preferences/current; they are intentionally not queried
+    // with collectionGroup here because that requires an extra Firestore index.
+    // The client clears its own stale preference automatically when the auction is missing.
+    const legacySelections = await firestore.collection('auctionSettings')
+      .where('activeAuctionId', '==', auctionId)
+      .get();
+    const selections = legacySelections.docs;
+    for (let offset = 0; offset < selections.length; offset += 400) {
+      const batch = firestore.batch();
+      selections.slice(offset, offset + 400).forEach((document) => batch.delete(document.ref));
+      await batch.commit();
+    }
 
-    await firestore.doc(`auctions/${auctionId}`).delete();
+    clearPublicDataCache(auctionId);
     publicAuctionsCache.delete(publicAuctionsCacheKey);
+
+    // Firestore deletion is complete. Storage cleanup is best-effort so a Storage
+    // outage cannot make the UI report that the already-deleted auction still exists.
+    try {
+      await deleteAuctionStorageAssets(auctionId, auctionAssetUrls);
+    } catch (storageError) {
+      console.error(`Auction ${auctionId} was deleted from Firestore, but some Storage assets could not be removed:`, storageError);
+    }
+
     res.status(204).end();
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to delete auction.';
-    const status = /Authentication|access/.test(message) ? 403 : /not found/i.test(message) ? 404 : 400;
+    const status = /Authentication|access|administrator|inactive/i.test(message)
+      ? 403
+      : /not found/i.test(message) ? 404 : 400;
     res.status(status).json({ error: message });
   }
 });
