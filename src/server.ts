@@ -210,7 +210,7 @@ function publicAuction(data: Record<string, unknown>) {
   const safe = pickPublicFields(data, [
     'id', 'auctionName', 'auctionDate', 'logo', 'organizerName', 'organizerContact',
     'pointsPerTeam', 'playersPerTeam', 'basePlayerPrice', 'bidIncrement',
-    'minimumBid', 'bidIncreaseBy', 'registrationLinkEnabled',
+    'bidIncreaseBy', 'registrationLinkEnabled',
     'registrationPaymentEnabled', 'registrationPaymentAmount',
     'publicLiveViewEnabled', 'publicPlayerListEnabled', 'publicPlayerListSlug', 'isActive'
   ]);
@@ -242,7 +242,7 @@ function publicTeam(data: Record<string, unknown>) {
 }
 
 function publicCategory(data: Record<string, unknown>) {
-  return pickPublicFields(data, ['id', 'auctionId', 'name', 'basePrice', 'bidIncreaseBy']);
+  return pickPublicFields(data, ['id', 'auctionId', 'name', 'basePrice', 'maximumBid', 'bidIncreaseBy']);
 }
 
 function publicLiveState(data: Record<string, unknown>) {
@@ -925,7 +925,7 @@ app.post(
         transaction.set(playerRef, {
           auctionId, firstName, lastName, mobile, jerseyNumber, playerType, currentTeam,
           categoryId, categoryName: String(category?.['name'] || ''), tshirtSize, trouserSize, note, photo,
-          baseBid: Number(category?.['basePrice'] ?? auction['basePlayerPrice'] ?? auction['minimumBid'] ?? 0),
+          baseBid: Number(category?.['basePrice'] ?? auction['basePlayerPrice'] ?? 0),
           bidIncreaseBy: Number(category?.['bidIncreaseBy'] ?? auction['bidIncreaseBy'] ?? 0),
           paymentRequired, paymentOrderId, paymentId, paymentAmount: paymentRequired ? expectedAmount / 100 : 0,
           paymentPaidAt: paymentRequired ? new Date().toISOString() : '',
@@ -1025,7 +1025,7 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
         transaction.get(teamRef),
         transaction.get(auctionRef),
         transaction.get(liveStateRef)
-      ]).then(([playerSnapshot, teamSnapshot, auctionSnapshot, liveStateSnapshot]) => {
+      ]).then(async ([playerSnapshot, teamSnapshot, auctionSnapshot, liveStateSnapshot]) => {
         if (!playerSnapshot.exists || !teamSnapshot.exists || !auctionSnapshot.exists) {
           throw new Error('Player, team, or auction no longer exists.');
         }
@@ -1039,6 +1039,16 @@ app.post('/api/auctions/:auctionId/sales', async (req, res) => {
         if (player['status'] !== 'Available') throw new Error('This player is no longer available.');
         if (liveState['currentPlayerId'] !== playerId) throw new Error('The selected player has changed. Refresh the auction before selling.');
         if (liveState['highestTeamId'] !== teamId) throw new Error('The highest-bidding team has changed. Refresh the auction before selling.');
+        const categoryId = typeof player['categoryId'] === 'string' ? player['categoryId'] : '';
+        if (categoryId) {
+          const categorySnapshot = await transaction.get(firestore.doc(`auctions/${auctionId}/categories/${categoryId}`));
+          if (categorySnapshot.exists) {
+            const maximumBid = Number(categorySnapshot.data()?.['maximumBid'] || 0);
+            if (maximumBid > 0 && bidAmount > maximumBid) {
+              throw new Error(`This category has a maximum bid of ${maximumBid}.`);
+            }
+          }
+        }
         if (!Number.isFinite(Number(liveState['currentBid']))
           || Number(liveState['currentBid']) !== bidAmount) {
           throw new Error('The current bid has changed. Refresh the auction before selling.');
@@ -1164,8 +1174,10 @@ app.post('/api/auctions/:auctionId/categories/:categoryId/apply', async (req, re
   const { auctionId, categoryId } = req.params;
   const categoryName = typeof req.body?.categoryName === 'string' ? req.body.categoryName.trim() : '';
   const basePrice = Number(req.body?.basePrice);
+  const maximumBid = Number(req.body?.maximumBid);
   const bidIncreaseBy = Number(req.body?.bidIncreaseBy);
   if (!categoryName || !Number.isFinite(basePrice) || basePrice < 0
+    || !Number.isFinite(maximumBid) || maximumBid < basePrice || maximumBid <= 0
     || !Number.isFinite(bidIncreaseBy) || bidIncreaseBy < 0) {
     res.status(400).json({ error: 'Valid category details are required.' });
     return;
@@ -1179,6 +1191,7 @@ app.post('/api/auctions/:auctionId/categories/:categoryId/apply', async (req, re
       auctionId,
       name: categoryName,
       basePrice,
+      maximumBid,
       bidIncreaseBy,
       updatedAt: new Date().toISOString()
     };
@@ -1246,7 +1259,7 @@ app.post('/api/auctions/:auctionId/categories/:categoryId/delete', async (req, r
             throw new CategoryTransactionWriteLimitError();
           }
           const auction = auctionSnapshot.data() || {};
-          const regularBasePrice = Number(auction['basePlayerPrice'] ?? auction['minimumBid'] ?? 0);
+          const regularBasePrice = Number(auction['basePlayerPrice'] ?? 0);
           const regularBidIncrease = Number(auction['bidIncreaseBy'] ?? 0);
           transaction.delete(categorySnapshot.ref);
           for (const player of players.docs) {
@@ -1273,7 +1286,7 @@ app.post('/api/auctions/:auctionId/categories/:categoryId/delete', async (req, r
         await updatePlayersWithBulkWriter(players.docs, {
           categoryId: '',
           categoryName: '',
-          baseBid: Number(auction['basePlayerPrice'] ?? auction['minimumBid'] ?? 0),
+          baseBid: Number(auction['basePlayerPrice'] ?? 0),
           bidIncreaseBy: Number(auction['bidIncreaseBy'] ?? 0)
         });
         await categoryRef.delete();
