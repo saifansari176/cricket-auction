@@ -46,9 +46,9 @@ export class PlayerCategoriesComponent {
 
   form = this.fb.group({
     name: ['', [Validators.required, nonBlank]],
-    basePrice: [0, [Validators.min(0)]],
-    maximumBid: [0, [Validators.required, Validators.min(1)]],
-    bidIncreaseBy: [0, [Validators.min(0)]]
+    basePrice: [0, [Validators.required, Validators.min(1)]],
+    maximumBid: [0, [Validators.min(0)]],
+    bidIncreaseBy: [0, [Validators.required, Validators.min(1)]]
   });
 
   async ngOnInit(): Promise<void> {
@@ -150,7 +150,7 @@ export class PlayerCategoriesComponent {
 
     const basePrice = Number(this.form.value.basePrice || 0);
     const maximumBid = Number(this.form.value.maximumBid || 0);
-    if (maximumBid < basePrice) {
+    if (maximumBid > 0 && maximumBid < basePrice) {
       this.form.controls.maximumBid.setErrors({ belowBasePrice: true });
       this.form.controls.maximumBid.markAsTouched();
       this.message.warning('Maximum Bid must be equal to or higher than Base Price.');
