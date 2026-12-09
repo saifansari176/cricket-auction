@@ -2,7 +2,7 @@
   <div class="page-header">
     <div>
       <h2>Player Categories</h2>
-      <p>{{auctionName}} — set separate base prices for each player group.</p>
+      <p>{{auctionName}} — set base prices, maximum bids and increments for each player group.</p>
     </div>
   </div>
 
@@ -99,7 +99,7 @@
                   class="btn btn-danger btn-sm" type="button" (click)="delete(category)">Delete</button></td>
             </tr>
             <tr *ngIf="selectedCategory?.id === category.id" class="expanded-category-row">
-              <td colspan="5">
+              <td colspan="6">
                 <div class="expanded-category-header"><strong>{{category.name}} Players</strong><button
                     class="btn btn-primary btn-sm" type="button"
                     [disabled]="getPlayersForCategory(category.id).length === 0"
