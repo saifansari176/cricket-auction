@@ -43,7 +43,8 @@ export interface AuctionSettings {
 
   bidIncrement:number;
 
-  minimumBid:number;
+  /** @deprecated Legacy field retained only for older saved auctions. */
+  minimumBid?: number;
   
   bidIncreaseBy:number;
 
