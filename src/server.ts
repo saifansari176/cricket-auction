@@ -790,11 +790,14 @@ app.post('/api/auctions/:auctionId/delete', async (req, res) => {
     ]);
 
     // Clear only selection documents that point to this auction; keep user profiles intact.
-    const [legacySelections, userSelections] = await Promise.all([
-      firestore.collection('auctionSettings').where('activeAuctionId', '==', auctionId).get(),
-      firestore.collectionGroup('preferences').where('activeAuctionId', '==', auctionId).get()
-    ]);
-    const selections = [...legacySelections.docs, ...userSelections.docs];
+    // Legacy global selections are stored in auctionSettings. Per-user preferences
+    // live at users/{uid}/preferences/current; they are intentionally not queried
+    // with collectionGroup here because that requires an extra Firestore index.
+    // The client clears its own stale preference automatically when the auction is missing.
+    const legacySelections = await firestore.collection('auctionSettings')
+      .where('activeAuctionId', '==', auctionId)
+      .get();
+    const selections = legacySelections.docs;
     for (let offset = 0; offset < selections.length; offset += 400) {
       const batch = firestore.batch();
       selections.slice(offset, offset + 400).forEach((document) => batch.delete(document.ref));
