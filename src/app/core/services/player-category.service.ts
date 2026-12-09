@@ -33,6 +33,7 @@ export class PlayerCategoryService {
         {
           categoryName: payload.name,
           basePrice: payload.basePrice,
+          maximumBid: payload.maximumBid,
           bidIncreaseBy: payload.bidIncreaseBy
         }
       );
