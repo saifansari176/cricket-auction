@@ -133,23 +133,16 @@
   align-items: center;
   justify-content: center;
   color: #b9c9df;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
   line-height: 1;
-}
-
- .chevron svg {
-  display: block;
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  transform-origin: center;
   transition: transform .18s ease;
 }
 
-.nav-entry.menu-active > .nav-link .chevron svg,
-.profile-menu.open .chevron svg {
+.nav-entry.menu-active > .nav-link .chevron,
+.profile-menu.open .chevron {
   transform: rotate(180deg);
 }
 
