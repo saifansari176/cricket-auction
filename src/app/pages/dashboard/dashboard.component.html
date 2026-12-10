@@ -70,7 +70,7 @@
         <a routerLink="/auction-settings">View All <span>→</span></a>
       </header>
       <div class="recent-auction-list" *ngIf="recentAuctions.length; else noRecentAuctions">
-        <button type="button" class="recent-auction-row" *ngFor="let auction of recentAuctions" (click)="openRecentAuction(auction)">
+        <div class="recent-auction-row" *ngFor="let auction of recentAuctions">
           <span class="recent-auction-logo">
             <img *ngIf="auction.logo" [src]="auction.logo" [alt]="auction.auctionName + ' logo'">
             <span *ngIf="!auction.logo">🏆</span>
@@ -80,7 +80,7 @@
             <small><span>▦</span> {{auction.auctionDate | date:'MMM dd, yyyy'}}</small>
           </span>
           <span class="auction-status" [class.status-active]="auction.isActive">{{auction.isActive ? 'Active' : 'Saved'}}</span>
-        </button>
+        </div>
       </div>
       <ng-template #noRecentAuctions>
         <div class="recent-empty">No saved auctions found. Create your first auction to get started.</div>
