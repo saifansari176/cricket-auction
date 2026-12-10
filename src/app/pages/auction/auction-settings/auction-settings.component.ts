@@ -1,6 +1,7 @@
 import { nonBlank, wholeNumber } from '../../../shared/validation/validators';
 import { fieldError } from '../../../shared/validation/field-error.component';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
 import { Component, inject } from '@angular/core';
 import {
   FormBuilder,
@@ -51,6 +52,7 @@ export class AuctionSettingsComponent {
   readonly fieldError = fieldError;
 
   private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
 
   private auctionService = inject(AuctionService);
   private playerService = inject(PlayerService);
@@ -140,6 +142,10 @@ export class AuctionSettingsComponent {
       }
 
       if (!this.selectedAuctionId && this.auctions.length === 0 && !this.isAdmin) {
+        this.createNewAuction();
+      }
+
+      if (this.route.snapshot.queryParamMap.get('create') === 'true') {
         this.createNewAuction();
       }
 
