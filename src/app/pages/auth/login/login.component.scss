@@ -295,26 +295,30 @@ app-public-header {
   overflow: visible;
 }
 
-.password-toggle .eye-pupil {
-  transform-box: fill-box;
+.password-toggle .eye-open,
+.password-toggle .eye-closed {
   transform-origin: center;
-  transition: transform 220ms ease;
+  transition: opacity 180ms ease, transform 220ms ease;
 }
 
-.password-toggle .eye-slash {
-  stroke-dasharray: 28;
-  stroke-dashoffset: 0;
+.password-toggle .eye-open {
   opacity: 1;
-  transition: stroke-dashoffset 260ms ease, opacity 180ms ease;
+  transform: scale(1);
 }
 
-.password-toggle .eye-icon.is-visible .eye-pupil {
-  transform: scale(1.18);
-}
-
-.password-toggle .eye-icon.is-visible .eye-slash {
-  stroke-dashoffset: 28;
+.password-toggle .eye-closed {
   opacity: 0;
+  transform: scale(.82);
+}
+
+.password-toggle .eye-icon.is-visible .eye-open {
+  opacity: 0;
+  transform: scale(.82);
+}
+
+.password-toggle .eye-icon.is-visible .eye-closed {
+  opacity: 1;
+  transform: scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
