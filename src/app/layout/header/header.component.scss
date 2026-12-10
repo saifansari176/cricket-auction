@@ -117,6 +117,15 @@
   flex: 0 0 auto;
 }
 
+.nav-entry::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
 .nav-entry.menu-active > .nav-link .chevron,
 .profile-menu.open .chevron {
   transform: rotate(180deg);
@@ -124,7 +133,7 @@
 
 .mega-menu {
   position: absolute;
-  top: calc(100% + 13px);
+  top: calc(100% + 10px);
   left: 0;
   z-index: 1300;
   display: grid;
