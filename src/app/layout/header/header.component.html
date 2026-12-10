@@ -1,9 +1,8 @@
-<header class="app-header" *ngIf="!router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
+<header class="app-header" *ngIf="!router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard')">
   <a class="brand-home" routerLink="/dashboard" aria-label="Cricbids dashboard">
     <img src="/cricbids-logo.png" class="brand-mark" alt="CRICBIDS">
-    <img *ngIf="currentAuction?.logo" [src]="currentAuction?.logo" class="tournament-mark" [alt]="currentAuction?.auctionName || 'Tournament logo'">
     <span class="brand-divider" aria-hidden="true"></span>
-    <span class="brand-caption">CRICKET AUCTION<br>MANAGEMENT</span>
+    <span class="brand-caption">www.cricbids.com</span>
   </a>
 
   <button type="button" class="mobile-menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation">
@@ -27,7 +26,13 @@
         </div>
         <div class="mega-links">
           <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
-            <span class="item-icon">⚙</span><span><strong>Auction Settings</strong><small>Configure auction details</small></span>
+            <span class="item-icon">▤</span><span><strong>Auction List</strong><small>View all auctions</small></span>
+          </a>
+          <a routerLink="/auction-settings" (click)="closeDesktopMenu()">
+            <span class="item-icon">✚</span><span><strong>Create Auction</strong><small>Start a new auction</small></span>
+          </a>
+          <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
+            <span class="item-icon">⚙</span><span><strong>Auction Settings</strong><small>Configure auction settings</small></span>
           </a>
           <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeDesktopMenu()">
             <span class="item-icon">▶</span><span><strong>Live Auction</strong><small>Run live bidding</small></span>
@@ -63,7 +68,17 @@
       </div>
     </div>
 
-    <a class="nav-link" routerLink="/reports" routerLinkActive="active"><span class="nav-symbol">▥</span><span>Reports</span></a>
+    <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'reports'" (mouseenter)="desktopMenuOpen = 'reports'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
+      <button type="button" class="nav-link" (click)="toggleDesktopMenu('reports')" [attr.aria-expanded]="desktopMenuOpen === 'reports'">
+        <span class="nav-symbol">▥</span><span>Reports</span><span class="chevron">{{desktopMenuOpen === 'reports' ? '⌃' : '⌄'}}</span>
+      </button>
+      <div class="mega-menu compact-menu" *ngIf="desktopMenuOpen === 'reports'">
+        <div class="mega-intro"><span class="mega-icon">▥</span><strong>Reports</strong><p>Review auction performance.</p></div>
+        <div class="mega-links">
+          <a routerLink="/reports" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">▤</span><span><strong>Auction Reports</strong><small>View auction insights</small></span></a>
+        </div>
+      </div>
+    </div>
 
     <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'admin'" (mouseenter)="desktopMenuOpen = 'admin'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('admin')" [attr.aria-expanded]="desktopMenuOpen === 'admin'">
@@ -74,6 +89,18 @@
         <div class="mega-links">
           <a *ngIf="(currentUser$ | async)?.role === 'admin'" routerLink="/users" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">♙</span><span><strong>User Control</strong><small>Manage user access</small></span></a>
           <a *ngIf="canManageSettings(currentUser$ | async)" routerLink="/settings" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">☷</span><span><strong>Form Settings</strong><small>Configure registration form</small></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-entry help-entry" [class.menu-active]="desktopMenuOpen === 'help'" (mouseenter)="desktopMenuOpen = 'help'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
+      <button type="button" class="nav-link" (click)="toggleDesktopMenu('help')" [attr.aria-expanded]="desktopMenuOpen === 'help'">
+        <span class="nav-symbol">?</span><span>Help</span><span class="chevron">{{desktopMenuOpen === 'help' ? '⌃' : '⌄'}}</span>
+      </button>
+      <div class="mega-menu compact-menu help-menu" *ngIf="desktopMenuOpen === 'help'">
+        <div class="mega-intro"><span class="mega-icon">?</span><strong>Help & Support</strong><p>Find information about Cricbids.</p></div>
+        <div class="mega-links">
+          <a routerLink="/about-us" (click)="closeDesktopMenu()"><span class="item-icon">ⓘ</span><span><strong>About Cricbids</strong><small>Learn more about the platform</small></span></a>
         </div>
       </div>
     </div>
@@ -105,7 +132,9 @@
   <section class="drawer-section">
     <button type="button" class="drawer-section-trigger" (click)="toggleSection('auction')" [attr.aria-expanded]="openSection === 'auction'"><span>⚒ &nbsp; Auction Management</span><b>{{openSection === 'auction' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'auction'">
-      <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeMenu()">Auction Settings</a>
+      <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeMenu()">Auction List</a>
+      <a routerLink="/auction-settings" (click)="closeMenu()">Create Auction</a>
+      <a routerLink="/auction-settings" (click)="closeMenu()">Auction Settings</a>
       <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeMenu()">Live Auction</a>
     </div>
   </section>
@@ -125,6 +154,7 @@
     </div>
   </section>
   <a class="drawer-link" routerLink="/reports" routerLinkActive="active" (click)="closeMenu()">▥ <span>Reports</span></a>
+  <a class="drawer-link" routerLink="/about-us" (click)="closeMenu()">? <span>Help</span></a>
   <section class="drawer-section">
     <button type="button" class="drawer-section-trigger" (click)="toggleSection('admin')" [attr.aria-expanded]="openSection === 'admin'"><span>⚙ &nbsp; Administration</span><b>{{openSection === 'admin' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'admin'">
