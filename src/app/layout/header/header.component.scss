@@ -84,9 +84,9 @@
   overflow: visible;
 }
 
-.nav-link {
+ .nav-link {
   min-height: 48px;
-  min-width: 0;
+  min-width: max-content;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -138,7 +138,7 @@
   height: 100%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -168,19 +168,13 @@
 
 .nav-entry {
   position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.nav-entry > .nav-link > span:nth-child(2) {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex: 0 0 auto;
+  min-width: max-content;
 }
 
 .nav-entry > .nav-link {
-  width: 100%;
-  min-width: 0;
+  width: auto;
+  min-width: max-content;
 }
 
 .nav-entry::after {
