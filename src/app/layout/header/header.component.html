@@ -1,4 +1,4 @@
-<header class="app-header" *ngIf="!router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard')">
+<header class="app-header" *ngIf="!router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
   <a class="brand-home" routerLink="/dashboard" aria-label="Cricbids dashboard">
     <img src="/cricbids-logo.png" class="brand-mark" alt="CRICBIDS">
     <span class="brand-divider" aria-hidden="true"></span>
@@ -168,6 +168,6 @@
   </div>
 </aside>
 
-<div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
+<div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard')">
   <strong>{{currentAuction?.auctionName}}</strong>
 </div>
