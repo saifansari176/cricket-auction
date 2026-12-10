@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuctionBid } from '../../core/models/bid';
 import { Player } from '../../core/models/player';
 import { Team } from '../../core/models/team';
@@ -19,7 +19,7 @@ type DashboardList = 'players' | 'teams' | 'available' | 'sold' | 'unsold' | 'ca
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
@@ -41,6 +41,11 @@ export class DashboardComponent implements OnInit {
   playerFilter = '';
   teamFilter = '';
   activeAuction: AuctionSettings | null = null;
+  auctions: AuctionSettings[] = [];
+
+  get recentAuctions(): AuctionSettings[] {
+    return this.auctions.slice(0, 2);
+  }
   paymentSummaryLoading = false;
 
   constructor(
@@ -64,7 +69,7 @@ export class DashboardComponent implements OnInit {
     this.loading = true;
 
     try {
-      const [players, teams, soldPlayers, auction] = await Promise.all([
+      const [players, teams, soldPlayers, auction, auctions] = await Promise.all([
         this.playerService.getPlayers(),
         this.teamService.getTeams(),
         this.auctionService.getSoldPlayers(),
@@ -72,6 +77,7 @@ export class DashboardComponent implements OnInit {
       ]);
 
       this.activeAuction = auction;
+      this.auctions = auctions;
       this.players = await this.syncPaymentAmounts(players, auction?.activeAuctionId || auction?.id || '');
       this.teams = teams;
       this.soldPlayers = soldPlayers;
@@ -82,6 +88,17 @@ export class DashboardComponent implements OnInit {
     } finally {
       this.loading = false;
     }
+  }
+
+  goToLiveAuction(): void {
+    this.auctionService.startCombinedAuction();
+    this.router.navigate(['/auction']);
+  }
+
+  async openRecentAuction(auction: AuctionSettings): Promise<void> {
+    if (!auction.id) return;
+    await this.auctionService.setActiveAuction(auction.id);
+    await this.router.navigate(['/dashboard']);
   }
 
   showList(list: DashboardList): void {
