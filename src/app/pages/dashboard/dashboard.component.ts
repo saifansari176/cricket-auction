@@ -73,7 +73,8 @@ export class DashboardComponent implements OnInit {
         this.playerService.getPlayers(),
         this.teamService.getTeams(),
         this.auctionService.getSoldPlayers(),
-        this.auctionService.get()
+        this.auctionService.get(),
+        this.auctionService.getAuctions()
       ]);
 
       this.activeAuction = auction;
