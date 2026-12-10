@@ -1177,9 +1177,10 @@ app.post('/api/auctions/:auctionId/categories/:categoryId/apply', async (req, re
   const basePrice = Number(req.body?.basePrice);
   const maximumBid = Number(req.body?.maximumBid);
   const bidIncreaseBy = Number(req.body?.bidIncreaseBy);
-  if (!categoryName || !Number.isFinite(basePrice) || basePrice < 0
-    || !Number.isFinite(maximumBid) || maximumBid < basePrice || maximumBid <= 0
-    || !Number.isFinite(bidIncreaseBy) || bidIncreaseBy < 0) {
+  if (!categoryName || !Number.isFinite(basePrice) || basePrice < 1
+    || !Number.isFinite(maximumBid) || maximumBid < 0
+    || (maximumBid > 0 && maximumBid < basePrice)
+    || !Number.isFinite(bidIncreaseBy) || bidIncreaseBy < 1) {
     res.status(400).json({ error: 'Valid category details are required.' });
     return;
   }
