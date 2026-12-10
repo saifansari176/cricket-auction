@@ -42,9 +42,14 @@
           <input id="login-password" aria-describedby="login-password-error" [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched" [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched" aria-required="true" [type]="showPassword ? 'text' : 'password'" class="form-control" formControlName="password" placeholder="Minimum 6 characters">
           <button class="password-toggle" type="button" (click)="togglePasswordVisibility()" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'" [attr.title]="showPassword ? 'Hide password' : 'Show password'">
             <svg class="eye-icon" [class.is-visible]="showPassword" viewBox="0 0 24 24" aria-hidden="true">
-              <path class="eye-outline" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-              <circle class="eye-pupil" cx="12" cy="12" r="3" />
-              <path class="eye-slash" d="M3 3l18 18" />
+              <g class="eye-open">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </g>
+              <g class="eye-closed">
+                <path d="M3 12c2.2 3.2 5.2 5 9 5s6.8-1.8 9-5" />
+                <path d="M5 8.5 3.5 6.8M9 6.2 8.5 4M15 6.2l.5-2.2M19 8.5l1.5-1.7" />
+              </g>
             </svg>
           </button>
         </div>
