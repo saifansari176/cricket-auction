@@ -41,9 +41,13 @@ export interface AuctionSettings {
 
   basePlayerPrice:number;
 
+  /** Maximum bid for players who are not assigned to a category. */
+  maximumBid?: number;
+
   bidIncrement:number;
 
-  minimumBid:number;
+  /** @deprecated Legacy field retained only for older saved auctions. */
+  minimumBid?: number;
   
   bidIncreaseBy:number;
 

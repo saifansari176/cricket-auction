@@ -100,8 +100,6 @@ export class AuctionSettingsComponent {
 
     pointsPerTeam: [0, [Validators.required, Validators.min(1)]],
 
-    minimumBid: [0, [Validators.required, Validators.min(1)]],
-
     bidIncreaseBy: [0, [Validators.required, Validators.min(1)]],
 
     playersPerTeam: [0, [Validators.required, Validators.min(1), wholeNumber]],
@@ -111,6 +109,8 @@ export class AuctionSettingsComponent {
     playerLimit: [10, [Validators.required, Validators.min(1), wholeNumber]],
 
     basePlayerPrice: [0, [Validators.required, Validators.min(1)]],
+
+    maximumBid: [0, [Validators.min(0)]],
 
   });
 
@@ -169,7 +169,7 @@ export class AuctionSettingsComponent {
 
     return this.auctions.filter((auction) => [
       auction.auctionName, auction.auctionDate, auction.createdByEmail,
-      auction.pointsPerTeam, auction.playersPerTeam, auction.basePlayerPrice, auction.minimumBid
+      auction.pointsPerTeam, auction.playersPerTeam, auction.basePlayerPrice
     ].some((value) => String(value ?? '').toLowerCase().includes(filter)));
   }
 
@@ -193,8 +193,6 @@ export class AuctionSettingsComponent {
 
       pointsPerTeam: Number(auction.pointsPerTeam),
 
-      minimumBid: Number(auction.minimumBid),
-
       bidIncreaseBy: Number(auction.bidIncreaseBy),
 
       playersPerTeam: Number(auction.playersPerTeam),
@@ -204,6 +202,8 @@ export class AuctionSettingsComponent {
       playerLimit: Number(auction.playerLimit ?? 10),
 
       basePlayerPrice: Number(auction.basePlayerPrice),
+
+      maximumBid: Number(auction.maximumBid || 0),
 
     });
 
@@ -355,8 +355,6 @@ export class AuctionSettingsComponent {
 
       pointsPerTeam: 0,
 
-      minimumBid: 0,
-
       bidIncreaseBy: 0,
 
       playersPerTeam: 0,
@@ -366,6 +364,8 @@ export class AuctionSettingsComponent {
       playerLimit: 10,
 
       basePlayerPrice: 0,
+
+      maximumBid: 0,
 
     });
 
@@ -643,6 +643,15 @@ export class AuctionSettingsComponent {
 
     }
 
+    const basePlayerPrice = Number(this.form.value.basePlayerPrice);
+    const maximumBid = Number(this.form.value.maximumBid);
+    if (maximumBid > 0 && maximumBid < basePlayerPrice) {
+      this.form.controls.maximumBid.setErrors({ belowBasePrice: true });
+      this.form.controls.maximumBid.markAsTouched();
+      this.message.warning('Maximum Bid must be equal to or higher than Base Player Price.');
+      return;
+    }
+
     const settings: AuctionSettings = {
 
       logo: this.form.value.logo || '',
@@ -657,8 +666,6 @@ export class AuctionSettingsComponent {
 
       pointsPerTeam: Number(this.form.value.pointsPerTeam),
 
-      minimumBid: Number(this.form.value.minimumBid),
-
       bidIncrement: Number(this.form.value.bidIncreaseBy),
 
       bidIncreaseBy: Number(this.form.value.bidIncreaseBy),
@@ -669,7 +676,9 @@ export class AuctionSettingsComponent {
 
       playerLimit: Number(this.form.value.playerLimit),
 
-      basePlayerPrice: Number(this.form.value.basePlayerPrice),
+      basePlayerPrice,
+
+      maximumBid,
 
     };
     try {

@@ -3,5 +3,6 @@ export interface PlayerCategory {
   auctionId: string;
   name: string;
   basePrice: number;
+  maximumBid?: number;
   bidIncreaseBy?: number;
 }

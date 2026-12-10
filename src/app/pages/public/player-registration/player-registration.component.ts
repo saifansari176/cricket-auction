@@ -131,7 +131,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
       categoryName: this.getSelectedCategory()?.name || '',
       tshirtSize: this.form.value.tshirtSize || '',
       trouserSize: this.form.value.trouserSize || '',
-      baseBid: Number(this.getSelectedCategory()?.basePrice ?? this.auction?.basePlayerPrice ?? this.auction?.minimumBid ?? 0),
+      baseBid: Number(this.getSelectedCategory()?.basePrice ?? this.auction?.basePlayerPrice ?? 0),
       bidIncreaseBy: Number(this.getSelectedCategory()?.bidIncreaseBy ?? this.auction?.bidIncreaseBy ?? 0),
       note: this.form.value.note || '',
       photo: '',

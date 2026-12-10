@@ -36,7 +36,7 @@
         </div>
         <div>
           <span>Base Price</span>
-          <strong>{{activeAuction.basePlayerPrice || activeAuction.minimumBid}}</strong>
+          <strong>{{activeAuction.basePlayerPrice}}</strong>
         </div>
       </div>
     </section>
@@ -92,7 +92,7 @@
             <td>{{auction.auctionDate | date:'mediumDate'}}</td>
             <td>{{auction.pointsPerTeam}}</td>
             <td>{{auction.playersPerTeam}}</td>
-            <td>{{auction.basePlayerPrice || auction.minimumBid}}</td>
+            <td>{{auction.basePlayerPrice}}</td>
             <td>{{auction.bidIncreaseBy}}</td>
             <td *ngIf="isAdmin">{{auction.createdByEmail || '-'}}</td>
             <td class="action-cell">
@@ -122,7 +122,7 @@
     <div *ngIf="!loading && auctions.length > 0" class="mobile-auction-list">
       <details *ngFor="let auction of filteredAuctions" [open]="selectedAuctionId === auction.id" class="auction-accordion">
         <summary><img *ngIf="auction.logo" [src]="auction.logo" alt=""><span *ngIf="!auction.logo" class="logo-placeholder">Logo</span><span><strong>{{auction.auctionName}}</strong><small>{{auction.auctionDate | date:'mediumDate'}}</small></span></summary>
-        <div class="auction-details"><span>Points / Team <strong>{{auction.pointsPerTeam}}</strong></span><span>Players / Team <strong>{{auction.playersPerTeam}}</strong></span><span>Base Price <strong>{{auction.basePlayerPrice || auction.minimumBid}}</strong></span><div class="action-cell"><button type="button" class="btn btn-success btn-sm" *ngIf="selectedAuctionId !== auction.id" (click)="activateAuction(auction)">Select</button><button type="button" class="btn btn-warning btn-sm" (click)="editAuction(auction)">Edit</button><button *ngIf="isAdmin" type="button" class="btn btn-danger btn-sm" (click)="deleteAuction(auction)">Delete</button><button type="button" class="btn btn-primary btn-sm" (click)="playerRegistrationFormPopup(auction)">Share Link</button></div></div>
+        <div class="auction-details"><span>Points / Team <strong>{{auction.pointsPerTeam}}</strong></span><span>Players / Team <strong>{{auction.playersPerTeam}}</strong></span><span>Base Price <strong>{{auction.basePlayerPrice}}</strong></span><div class="action-cell"><button type="button" class="btn btn-success btn-sm" *ngIf="selectedAuctionId !== auction.id" (click)="activateAuction(auction)">Select</button><button type="button" class="btn btn-warning btn-sm" (click)="editAuction(auction)">Edit</button><button *ngIf="isAdmin" type="button" class="btn btn-danger btn-sm" (click)="deleteAuction(auction)">Delete</button><button type="button" class="btn btn-primary btn-sm" (click)="playerRegistrationFormPopup(auction)">Share Link</button></div></div>
       </details>
     </div>
     <div *ngIf="!loading && auctions.length > 0 && filteredAuctions.length === 0" class="empty-state">
@@ -204,9 +204,10 @@
         </div>
 
         <div>
-          <label class="form-label" for="auction-settings-minimumBid">Minimum Bid <span class="required-marker" aria-hidden="true">*</span></label>
-          <input id="auction-settings-minimumBid" aria-describedby="auction-settings-minimumBid-error" [class.is-invalid]="form.controls.minimumBid.invalid && form.controls.minimumBid.touched" [attr.aria-invalid]="form.controls.minimumBid.invalid && form.controls.minimumBid.touched" aria-required="true" type="number" class="form-control" formControlName="minimumBid" (focus)="clearDefaultZero('minimumBid')">
-          <small id="auction-settings-minimumBid-error" class="field-error" *ngIf="fieldError(form.controls.minimumBid, 'Minimum Bid') as error">{{error}}</small>
+          <label class="form-label" for="auction-settings-maximumBid">Maximum Bid (Default Players)</label>
+          <input id="auction-settings-maximumBid" aria-describedby="auction-settings-maximumBid-error" [class.is-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched" [attr.aria-invalid]="form.controls.maximumBid.invalid && form.controls.maximumBid.touched" type="number" min="0" class="form-control" formControlName="maximumBid" (focus)="clearDefaultZero('maximumBid')">
+          <small id="auction-settings-maximumBid-error" class="field-error" *ngIf="fieldError(form.controls.maximumBid, 'Maximum Bid') as error">{{error}}</small>
+          <small class="text-muted">Players without a category use this limit. Category players use their category's Maximum Bid.</small>
         </div>
 
         <div>
@@ -227,7 +228,7 @@
         </div>
         <div>
           <span>Opening Bid</span>
-          <strong>{{form.value.basePlayerPrice || form.value.minimumBid || 0}}</strong>
+          <strong>{{form.value.basePlayerPrice || 0}}</strong>
         </div>
       </div>
 

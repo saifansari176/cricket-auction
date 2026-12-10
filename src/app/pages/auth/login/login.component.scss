@@ -243,3 +243,87 @@ app-public-header {
     margin: -65px -16px 32px
   }
 }
+
+
+.password-input {
+  position: relative;
+}
+
+.password-input .form-control,
+.password-input .form-control.is-invalid {
+  padding-right: 44px;
+}
+
+.password-input .form-control.is-invalid {
+  background-image: none;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: #1d4ed8;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.password-toggle .eye-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.password-toggle .eye-open,
+.password-toggle .eye-closed {
+  transform-origin: center;
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+
+.password-toggle .eye-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.password-toggle .eye-closed {
+  opacity: 0;
+  transform: scale(.82);
+}
+
+.password-toggle .eye-icon.is-visible .eye-open {
+  opacity: 0;
+  transform: scale(.82);
+}
+
+.password-toggle .eye-icon.is-visible .eye-closed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .password-toggle .eye-pupil,
+  .password-toggle .eye-slash {
+    transition: none;
+  }
+}

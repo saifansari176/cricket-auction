@@ -334,7 +334,7 @@ get categories(): string[] {
       this.playerService.getPlayers(),
       this.auctionService.get()
     ]);
-    const baseBid = Number(auction?.basePlayerPrice ?? auction?.minimumBid ?? 0);
+    const baseBid = Number(auction?.basePlayerPrice ?? 0);
 
     let imported = 0;
     let skipped = 0;

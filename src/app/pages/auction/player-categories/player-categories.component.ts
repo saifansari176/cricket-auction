@@ -46,15 +46,16 @@ export class PlayerCategoriesComponent {
 
   form = this.fb.group({
     name: ['', [Validators.required, nonBlank]],
-    basePrice: [0, [Validators.min(0)]],
-    bidIncreaseBy: [0, [Validators.min(0)]]
+    basePrice: [0, [Validators.required, Validators.min(1)]],
+    maximumBid: [0, [Validators.min(0)]],
+    bidIncreaseBy: [0, [Validators.required, Validators.min(1)]]
   });
 
   async ngOnInit(): Promise<void> {
     const auction = await this.auctionService.get();
     this.auctionId = auction?.activeAuctionId || auction?.id || '';
     this.auctionName = auction?.auctionName || 'Selected Auction';
-    this.regularBasePrice = Number(auction?.basePlayerPrice ?? auction?.minimumBid ?? 0);
+    this.regularBasePrice = Number(auction?.basePlayerPrice ?? 0);
     this.auctionBidIncreaseBy = Number(auction?.bidIncreaseBy || 0);
     await this.loadCategories();
     await this.loadPlayers();
@@ -122,16 +123,17 @@ export class PlayerCategoriesComponent {
     this.form.patchValue({
       name: category.name,
       basePrice: category.basePrice,
+      maximumBid: Number(category.maximumBid || 0),
       bidIncreaseBy: Number(category.bidIncreaseBy || 0)
     });
   }
 
   cancel(): void {
     this.editingCategory = null;
-    this.form.reset({ name: '', basePrice: 0, bidIncreaseBy: 0 });
+    this.form.reset({ name: '', basePrice: 0, maximumBid: 0, bidIncreaseBy: 0 });
   }
 
-  clearDefaultZero(controlName: 'basePrice' | 'bidIncreaseBy'): void {
+  clearDefaultZero(controlName: 'basePrice' | 'maximumBid' | 'bidIncreaseBy'): void {
     const control = this.form.get(controlName);
 
     if (Number(control?.value || 0) === 0) {
@@ -146,13 +148,23 @@ export class PlayerCategoriesComponent {
       return;
     }
 
+    const basePrice = Number(this.form.value.basePrice || 0);
+    const maximumBid = Number(this.form.value.maximumBid || 0);
+    if (maximumBid > 0 && maximumBid < basePrice) {
+      this.form.controls.maximumBid.setErrors({ belowBasePrice: true });
+      this.form.controls.maximumBid.markAsTouched();
+      this.message.warning('Maximum Bid must be equal to or higher than Base Price.');
+      return;
+    }
+
     this.saving = true;
     try {
       await this.categoryService.saveCategory({
         id: this.editingCategory?.id,
         auctionId: this.auctionId,
         name: this.form.value.name || '',
-        basePrice: Number(this.form.value.basePrice || 0),
+        basePrice,
+        maximumBid,
         bidIncreaseBy: Number(this.form.value.bidIncreaseBy || 0)
       });
       this.message.success(this.editingCategory ? 'Category updated successfully.' : 'Category added successfully.');
