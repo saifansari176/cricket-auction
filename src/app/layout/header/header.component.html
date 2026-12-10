@@ -13,31 +13,31 @@
 
   <nav class="desktop-nav" aria-label="Main navigation">
     <a class="nav-link dashboard-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <span class="nav-symbol">⌂</span><span>Dashboard</span>
+      <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Dashboard</span>
     </a>
 
     <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'auction'" (mouseenter)="desktopMenuOpen = 'auction'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('auction')" [attr.aria-expanded]="desktopMenuOpen === 'auction'">
-        <span class="nav-symbol">⚒</span><span>Auction Management</span><span class="chevron" aria-hidden="true">▾</span>
+        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5 5 5M4 20l8-8m-5-5 5-5 7 7-5 5zM2 22h14"/></svg></span><span>Auction Management</span><span class="chevron" aria-hidden="true">▾</span>
       </button>
       <div class="mega-menu auction-menu" *ngIf="desktopMenuOpen === 'auction'">
         <div class="mega-intro">
-          <span class="mega-icon">⚒</span>
+          <span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5 5 5M4 20l8-8m-5-5 5-5 7 7-5 5zM2 22h14"/></svg></span>
           <strong>Auction Management</strong>
           <p>Manage your auctions efficiently.</p>
         </div>
         <div class="mega-links">
           <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
-            <span class="item-icon">▤</span><span><strong>Auction List</strong><small>View all auctions</small></span>
+            <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6V2H9zM8 10h8M8 14h8M8 18h5"/></svg></span><span><strong>Auction List</strong><small>View all auctions</small></span>
           </a>
           <a routerLink="/auction-settings" [queryParams]="{ create: true }" (click)="closeDesktopMenu()">
-            <span class="item-icon">✚</span><span><strong>Create Auction</strong><small>Start a new auction</small></span>
+            <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/></svg></span><span><strong>Create Auction</strong><small>Start a new auction</small></span>
           </a>
           <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
-            <span class="item-icon">⚙</span><span><strong>Auction Settings</strong><small>Configure auction settings</small></span>
+            <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4L7.5 15a8 8 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.2a8 8 0 0 1-.1 1.9Z"/></svg></span><span><strong>Auction Settings</strong><small>Configure auction settings</small></span>
           </a>
           <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeDesktopMenu()">
-            <span class="item-icon">▶</span><span><strong>Live Auction</strong><small>Run live bidding</small></span>
+            <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 12 7-12 7z"/></svg></span><span><strong>Live Auction</strong><small>Run live bidding</small></span>
           </a>
         </div>
       </div>
@@ -45,64 +45,64 @@
 
     <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'players'" (mouseenter)="desktopMenuOpen = 'players'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('players')" [attr.aria-expanded]="desktopMenuOpen === 'players'">
-        <span class="nav-symbol">♟</span><span>Players</span><span class="chevron" aria-hidden="true">▾</span>
+        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span>Players</span><span class="chevron" aria-hidden="true">▾</span>
       </button>
       <div class="mega-menu compact-menu" *ngIf="desktopMenuOpen === 'players'">
-        <div class="mega-intro"><span class="mega-icon">♟</span><strong>Players</strong><p>Manage your player pool.</p></div>
+        <div class="mega-intro"><span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><strong>Players</strong><p>Manage your player pool.</p></div>
         <div class="mega-links">
-          <a routerLink="/players" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">☷</span><span><strong>Player List</strong><small>View and manage players</small></span></a>
-          <a routerLink="/players/add" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">＋</span><span><strong>Add Player</strong><small>Register a player</small></span></a>
-          <a routerLink="/auction/categories" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">▦</span><span><strong>Player Categories</strong><small>Manage player categories</small></span></a>
+          <a routerLink="/players" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span><strong>Player List</strong><small>View and manage players</small></span></a>
+          <a routerLink="/players/add" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span><strong>Add Player</strong><small>Register a player</small></span></a>
+          <a routerLink="/auction/categories" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span><strong>Player Categories</strong><small>Manage player categories</small></span></a>
         </div>
       </div>
     </div>
 
     <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'teams'" (mouseenter)="desktopMenuOpen = 'teams'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('teams')" [attr.aria-expanded]="desktopMenuOpen === 'teams'">
-        <span class="nav-symbol">⬟</span><span>Teams</span><span class="chevron" aria-hidden="true">▾</span>
+        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Teams</span><span class="chevron" aria-hidden="true">▾</span>
       </button>
       <div class="mega-menu compact-menu" *ngIf="desktopMenuOpen === 'teams'">
-        <div class="mega-intro"><span class="mega-icon">⬟</span><strong>Teams</strong><p>Manage tournament teams.</p></div>
+        <div class="mega-intro"><span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Teams</strong><p>Manage tournament teams.</p></div>
         <div class="mega-links">
-          <a routerLink="/teams" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">☷</span><span><strong>Team List</strong><small>View and manage teams</small></span></a>
-          <a routerLink="/teams/add" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">＋</span><span><strong>Add Team</strong><small>Create a new team</small></span></a>
+          <a routerLink="/teams" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span><strong>Team List</strong><small>View and manage teams</small></span></a>
+          <a routerLink="/teams/add" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span><strong>Add Team</strong><small>Create a new team</small></span></a>
         </div>
       </div>
     </div>
 
     <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'reports'" (mouseenter)="desktopMenuOpen = 'reports'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('reports')" [attr.aria-expanded]="desktopMenuOpen === 'reports'">
-        <span class="nav-symbol">▥</span><span>Reports</span><span class="chevron" aria-hidden="true">▾</span>
+        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg></span><span>Reports</span><span class="chevron" aria-hidden="true">▾</span>
       </button>
       <div class="mega-menu compact-menu" *ngIf="desktopMenuOpen === 'reports'">
-        <div class="mega-intro"><span class="mega-icon">▥</span><strong>Reports</strong><p>Review auction performance.</p></div>
+        <div class="mega-intro"><span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg></span><strong>Reports</strong><p>Review auction performance.</p></div>
         <div class="mega-links">
-          <a routerLink="/reports" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">▤</span><span><strong>Auction Reports</strong><small>View auction insights</small></span></a>
+          <a routerLink="/reports" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6V2H9zM8 10h8M8 14h8M8 18h5"/></svg></span><span><strong>Auction Reports</strong><small>View auction insights</small></span></a>
         </div>
       </div>
     </div>
 
     <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'admin'" (mouseenter)="desktopMenuOpen = 'admin'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('admin')" [attr.aria-expanded]="desktopMenuOpen === 'admin'">
-        <span class="nav-symbol">⚙</span><span>Administration</span><span class="chevron" aria-hidden="true">▾</span>
+        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4L7.5 15a8 8 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.2a8 8 0 0 1-.1 1.9Z"/></svg></span><span>Administration</span><span class="chevron" aria-hidden="true">▾</span>
       </button>
       <div class="mega-menu compact-menu admin-menu" *ngIf="desktopMenuOpen === 'admin'">
-        <div class="mega-intro"><span class="mega-icon">⚙</span><strong>Administration</strong><p>Manage access and settings.</p></div>
+        <div class="mega-intro"><span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4L7.5 15a8 8 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.2a8 8 0 0 1-.1 1.9Z"/></svg></span><strong>Administration</strong><p>Manage access and settings.</p></div>
         <div class="mega-links">
-          <a *ngIf="(currentUser$ | async)?.role === 'admin'" routerLink="/users" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">♙</span><span><strong>User Control</strong><small>Manage user access</small></span></a>
-          <a *ngIf="canManageSettings(currentUser$ | async)" routerLink="/settings" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">☷</span><span><strong>Form Settings</strong><small>Configure registration form</small></span></a>
+          <a *ngIf="(currentUser$ | async)?.role === 'admin'" routerLink="/users" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>User Control</strong><small>Manage user access</small></span></a>
+          <a *ngIf="canManageSettings(currentUser$ | async)" routerLink="/settings" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span><strong>Form Settings</strong><small>Configure registration form</small></span></a>
         </div>
       </div>
     </div>
 
     <div class="nav-entry help-entry" [class.menu-active]="desktopMenuOpen === 'help'" (mouseenter)="desktopMenuOpen = 'help'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('help')" [attr.aria-expanded]="desktopMenuOpen === 'help'">
-        <span class="nav-symbol">?</span><span>Help</span><span class="chevron" aria-hidden="true">▾</span>
+        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg></span><span>Help</span><span class="chevron" aria-hidden="true">▾</span>
       </button>
       <div class="mega-menu compact-menu help-menu" *ngIf="desktopMenuOpen === 'help'">
-        <div class="mega-intro"><span class="mega-icon">?</span><strong>Help & Support</strong><p>Find information about Cricbids.</p></div>
+        <div class="mega-intro"><span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg></span><strong>Help & Support</strong><p>Find information about Cricbids.</p></div>
         <div class="mega-links">
-          <a routerLink="/about-us" (click)="closeDesktopMenu()"><span class="item-icon">ⓘ</span><span><strong>About Cricbids</strong><small>Learn more about the platform</small></span></a>
+          <a routerLink="/about-us" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span><strong>About Cricbids</strong><small>Learn more about the platform</small></span></a>
         </div>
       </div>
     </div>
@@ -110,7 +110,7 @@
 
   <div class="profile-menu" *ngIf="currentUser$ | async as user" [class.open]="profileOpen" (focusout)="closeProfileOnFocusOut($event)">
     <button type="button" class="profile-trigger" (click)="toggleProfile()" [attr.aria-expanded]="profileOpen" aria-haspopup="menu">
-      <span class="avatar" aria-hidden="true">♙</span>
+      <span class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
       <span class="profile-copy"><strong>{{user.displayName || user.email}}</strong><small>{{user.role === 'admin' ? 'Administrator' : 'Organizer'}}</small></span>
       <span class="chevron" aria-hidden="true">▾</span>
     </button>
@@ -129,10 +129,10 @@
     <img src="/cricbids-logo.png" alt="CRICBIDS">
     <button type="button" (click)="closeMenu()" aria-label="Close navigation">×</button>
   </div>
-  <a class="drawer-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">⌂ <span>Dashboard</span></a>
+  <a class="drawer-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span> <span>Dashboard</span></a>
 
   <section class="drawer-section">
-    <button type="button" class="drawer-section-trigger" (click)="toggleSection('auction')" [attr.aria-expanded]="openSection === 'auction'"><span>⚒ &nbsp; Auction Management</span><b>{{openSection === 'auction' ? '−' : '+'}}</b></button>
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('auction')" [attr.aria-expanded]="openSection === 'auction'"><span><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5 5 5M4 20l8-8m-5-5 5-5 7 7-5 5zM2 22h14"/></svg></span> Auction Management</span><b>{{openSection === 'auction' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'auction'">
       <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeMenu()">Auction List</a>
       <a routerLink="/auction-settings" [queryParams]="{ create: true }" (click)="closeMenu()">Create Auction</a>
@@ -141,7 +141,7 @@
     </div>
   </section>
   <section class="drawer-section">
-    <button type="button" class="drawer-section-trigger" (click)="toggleSection('players')" [attr.aria-expanded]="openSection === 'players'"><span>♟ &nbsp; Players</span><b>{{openSection === 'players' ? '−' : '+'}}</b></button>
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('players')" [attr.aria-expanded]="openSection === 'players'"><span><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6M16 3.1a4 4 0 0 1 0 7.8"/></svg></span> Players</span><b>{{openSection === 'players' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'players'">
       <a routerLink="/players" routerLinkActive="active" (click)="closeMenu()">Player List</a>
       <a routerLink="/players/add" routerLinkActive="active" (click)="closeMenu()">Add Player</a>
@@ -149,23 +149,23 @@
     </div>
   </section>
   <section class="drawer-section">
-    <button type="button" class="drawer-section-trigger" (click)="toggleSection('teams')" [attr.aria-expanded]="openSection === 'teams'"><span>⬟ &nbsp; Teams</span><b>{{openSection === 'teams' ? '−' : '+'}}</b></button>
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('teams')" [attr.aria-expanded]="openSection === 'teams'"><span><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span> Teams</span><b>{{openSection === 'teams' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'teams'">
       <a routerLink="/teams" routerLinkActive="active" (click)="closeMenu()">Team List</a>
       <a routerLink="/teams/add" routerLinkActive="active" (click)="closeMenu()">Add Team</a>
     </div>
   </section>
-  <a class="drawer-link" routerLink="/reports" routerLinkActive="active" (click)="closeMenu()">▥ <span>Reports</span></a>
-  <a class="drawer-link" routerLink="/about-us" (click)="closeMenu()">? <span>Help</span></a>
+  <a class="drawer-link" routerLink="/reports" routerLinkActive="active" (click)="closeMenu()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg></span> <span>Reports</span></a>
+  <a class="drawer-link" routerLink="/about-us" (click)="closeMenu()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg></span> <span>Help</span></a>
   <section class="drawer-section">
-    <button type="button" class="drawer-section-trigger" (click)="toggleSection('admin')" [attr.aria-expanded]="openSection === 'admin'"><span>⚙ &nbsp; Administration</span><b>{{openSection === 'admin' ? '−' : '+'}}</b></button>
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('admin')" [attr.aria-expanded]="openSection === 'admin'"><span><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4L7.5 15a8 8 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.2a8 8 0 0 1-.1 1.9Z"/></svg></span> Administration</span><b>{{openSection === 'admin' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'admin'">
       <a *ngIf="(currentUser$ | async)?.role === 'admin'" routerLink="/users" routerLinkActive="active" (click)="closeMenu()">User Control</a>
       <a *ngIf="canManageSettings(currentUser$ | async)" routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">Form Settings</a>
     </div>
   </section>
   <div class="drawer-account" *ngIf="currentUser$ | async as user">
-    <div class="drawer-user"><span class="avatar">♙</span><span><strong>{{user.displayName || user.email}}</strong><small>{{user.role === 'admin' ? 'Administrator' : 'Organizer'}}</small></span></div>
+    <div class="drawer-user"><span class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>{{user.displayName || user.email}}</strong><small>{{user.role === 'admin' ? 'Administrator' : 'Organizer'}}</small></span></div>
     <button type="button" class="logout-btn" (click)="logout()">Logout</button>
   </div>
 </aside>
