@@ -79,7 +79,7 @@
             <strong>{{auction.auctionName}}</strong>
             <small><span>▦</span> {{auction.auctionDate | date:'MMM dd, yyyy'}}</small>
           </span>
-          <span class="auction-status" [class.status-active]="auction.isActive">{{auction.isActive ? 'Active' : 'Saved'}}</span>
+          <span class="auction-status" [class.status-active]="auction.isActive">{{auction.isActive ? 'Active' : 'Completed'}}</span>
         </div>
       </div>
       <ng-template #noRecentAuctions>
