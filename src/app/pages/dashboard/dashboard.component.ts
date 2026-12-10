@@ -96,12 +96,6 @@ export class DashboardComponent implements OnInit {
     this.router.navigate(['/auction']);
   }
 
-  async openRecentAuction(auction: AuctionSettings): Promise<void> {
-    if (!auction.id) return;
-    await this.auctionService.setActiveAuction(auction.id);
-    await this.router.navigate(['/dashboard']);
-  }
-
   showList(list: DashboardList): void {
     this.activeList = list;
     this.tableFilter = '';
