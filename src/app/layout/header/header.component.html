@@ -1,8 +1,10 @@
 <header class="app-header" *ngIf="!router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
   <a class="brand-home" routerLink="/dashboard" aria-label="Cricbids dashboard">
-    <img src="/cricbids-logo.png" class="brand-mark" alt="CRICBIDS">
+    <span class="brand-lockup">
+      <img src="/cricbids-logo.png" class="brand-mark" alt="CRICBIDS">
+      <span class="brand-caption">www.cricbids.com</span>
+    </span>
     <span class="brand-divider" aria-hidden="true"></span>
-    <span class="brand-caption">www.cricbids.com</span>
   </a>
 
   <button type="button" class="mobile-menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation">
