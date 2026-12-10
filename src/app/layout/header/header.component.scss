@@ -1,6 +1,6 @@
 :host {
   display: block;
-  min-height: 82px;
+  min-height: 96px;
   position: relative;
   z-index: 1100;
 }
@@ -9,7 +9,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 1100;
-  min-height: 82px;
+  min-height: 96px;
   width: 100%;
   padding: 0 clamp(16px, 2.4vw, 38px);
   display: flex;
@@ -25,10 +25,18 @@
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: 0;
-  min-width: 220px;
+  gap: 24px;
+  min-width: 240px;
   color: #fff;
   text-decoration: none;
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 210px;
 }
 
 .brand-mark {
@@ -56,8 +64,8 @@
 
 .brand-caption {
   color: #c6d3e7;
-  margin-left: 74px;
-  margin-top: -3px;
+  margin-left: 70px;
+  margin-top: -2px;
   color: #e8eef8;
   font-size: 10px;
   font-weight: 500;
@@ -443,9 +451,10 @@
 
 @media (max-width: 1370px) {
   .app-header { gap: 10px; padding-inline: 16px; }
-  .brand-home { min-width: 175px; gap: 0; }
+  .brand-home { min-width: 190px; gap: 12px; }
+  .brand-lockup { min-width: 165px; }
   .brand-mark { width: 150px; max-height: 44px; }
-  .brand-caption { display: block; margin-left: 65px; font-size: 9px; }
+  .brand-caption { display: block; margin-left: 62px; font-size: 9px; }
   .brand-divider { display: none; }
   .nav-link { gap: 6px; padding-inline: 9px; font-size: 12px; }
   .profile-trigger { max-width: 180px; }
