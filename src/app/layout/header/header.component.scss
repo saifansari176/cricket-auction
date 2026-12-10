@@ -13,7 +13,7 @@
   width: 100%;
   padding: 0 clamp(16px, 2.4vw, 38px);
   display: grid;
-  grid-template-columns: minmax(205px, 240px) minmax(0, 1fr) minmax(190px, 220px);
+  grid-template-columns: 230px minmax(0, 1fr) 220px;
   align-items: center;
   gap: clamp(10px, 1vw, 18px);
   color: #fff;
@@ -27,7 +27,7 @@
   align-items: center;
   flex: 0 0 auto;
   gap: 24px;
-  min-width: 240px;
+  min-width: 0;
   color: #fff;
   text-decoration: none;
 }
@@ -37,7 +37,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-width: 210px;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -79,8 +79,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(2px, .35vw, 7px);
+  gap: 4px;
   min-width: 0;
+  overflow: visible;
 }
 
 .nav-link {
@@ -135,13 +136,13 @@
   line-height: 1;
 }
 
-.chevron svg {
+ .chevron svg {
   display: block;
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform .18s ease;
@@ -154,7 +155,13 @@
 
 .nav-entry {
   position: relative;
-  flex: 0 0 auto;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.nav-entry > .nav-link {
+  width: 100%;
+  min-width: 0;
 }
 
 .nav-entry::after {
@@ -211,8 +218,8 @@
 }
 
 @keyframes menu-enter {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 .mega-intro {
@@ -321,7 +328,9 @@
 
 .profile-menu {
   position: relative;
-  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  justify-self: end;
 }
 
 .profile-trigger {
@@ -466,8 +475,8 @@
   text-shadow: 0 0 5px rgba(255,255,255,.55), 0 0 13px #4fc3ff, 0 0 22px rgba(79,195,255,.55);
 }
 
-@media (max-width: 1370px) {
-  .app-header { grid-template-columns: minmax(165px, 190px) minmax(0, 1fr) 180px; gap: 8px; padding-inline: 16px; }
+@media (max-width: 1450px) {
+  .app-header { grid-template-columns: minmax(155px, 180px) minmax(0, 1fr) 175px; gap: 8px; padding-inline: 16px; }
   .brand-home { min-width: 0; gap: 12px; }
   .brand-lockup { min-width: 165px; }
   .brand-mark { width: 150px; max-height: 44px; }
@@ -477,7 +486,7 @@
   .profile-trigger { max-width: 180px; }
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1450px) {
   :host { min-height: 74px; }
   .app-header { min-height: 74px; padding-inline: 18px; }
   .desktop-nav, .app-header > .profile-menu { display: none; }
