@@ -30,7 +30,7 @@
           <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
             <span class="item-icon">▤</span><span><strong>Auction List</strong><small>View all auctions</small></span>
           </a>
-          <a routerLink="/auction-settings" (click)="closeDesktopMenu()">
+          <a routerLink="/auction-settings" [queryParams]="{ create: true }" (click)="closeDesktopMenu()">
             <span class="item-icon">✚</span><span><strong>Create Auction</strong><small>Start a new auction</small></span>
           </a>
           <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
@@ -135,7 +135,7 @@
     <button type="button" class="drawer-section-trigger" (click)="toggleSection('auction')" [attr.aria-expanded]="openSection === 'auction'"><span>⚒ &nbsp; Auction Management</span><b>{{openSection === 'auction' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'auction'">
       <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeMenu()">Auction List</a>
-      <a routerLink="/auction-settings" (click)="closeMenu()">Create Auction</a>
+      <a routerLink="/auction-settings" [queryParams]="{ create: true }" (click)="closeMenu()">Create Auction</a>
       <a routerLink="/auction-settings" (click)="closeMenu()">Auction Settings</a>
       <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeMenu()">Live Auction</a>
     </div>
