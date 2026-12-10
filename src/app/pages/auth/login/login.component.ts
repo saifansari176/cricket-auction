@@ -32,6 +32,7 @@ export class LoginComponent {
   isRegistering = false;
   phoneMode = false;
   otpSent = false;
+  showPassword = false;
   private phoneConfirmation: ConfirmationResult | null = null;
 
   form = this.fb.group({
@@ -71,6 +72,10 @@ export class LoginComponent {
 
   get phone() { return this.form.controls.phone; }
   get otp() { return this.form.controls.otp; }
+
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
+  }
 
   setRegisterMode(isRegistering: boolean): void {
     this.isRegistering = isRegistering;
