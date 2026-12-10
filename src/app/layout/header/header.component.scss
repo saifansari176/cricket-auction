@@ -33,9 +33,19 @@
 
 .brand-mark {
   display: block;
-  width: 164px;
+  width: 124px;
   max-height: 62px;
   object-fit: contain;
+}
+
+.tournament-mark {
+  display: block;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: rgba(255,255,255,.08);
 }
 
 .brand-divider {
@@ -382,27 +392,36 @@
   align-items: center;
   justify-content: center;
   margin-top: 82px;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 8px 18px;
   overflow: hidden;
-  background: linear-gradient(135deg, #091b35 0%, #12315f 35%, #1e4d8f 70%, #0c1e39 100%);
-  border: 1px solid rgba(255,255,255,.18);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(44,112,198,.42), transparent 58%),
+    linear-gradient(105deg, #071a35 0%, #102b52 28%, #163d72 52%, #102b52 76%, #071a35 100%);
+  border: 1px solid rgba(255,255,255,.16);
   box-shadow: 0 10px 30px rgba(0,0,0,.2), inset 0 1px 1px rgba(255,255,255,.2);
 }
 
 .current-auction-bar strong {
   color: #fff;
-  font-size: clamp(15px, 2vw, 24px);
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(17px, 1.65vw, 27px);
+  font-weight: 900;
+  letter-spacing: 1.35px;
+  line-height: 1.2;
   text-align: center;
+  text-overflow: ellipsis;
   text-transform: uppercase;
-  text-shadow: 0 0 8px rgba(255,255,255,.3), 0 0 15px #4fc3ff;
+  white-space: nowrap;
+  text-shadow: 0 0 5px rgba(255,255,255,.55), 0 0 13px #4fc3ff, 0 0 22px rgba(79,195,255,.55);
 }
 
 @media (max-width: 1370px) {
   .app-header { gap: 10px; padding-inline: 16px; }
   .brand-home { min-width: 175px; gap: 10px; }
-  .brand-mark { width: 138px; }
+  .brand-mark { width: 116px; }
+  .tournament-mark { width: 38px; height: 38px; flex-basis: 38px; }
   .brand-caption, .brand-divider { display: none; }
   .nav-link { gap: 6px; padding-inline: 9px; font-size: 12px; }
   .profile-trigger { max-width: 180px; }
@@ -414,6 +433,7 @@
   .desktop-nav, .app-header > .profile-menu { display: none; }
   .brand-home { min-width: 0; margin: 0 auto; }
   .brand-mark { width: 150px; max-height: 54px; }
+  .tournament-mark { display: none; }
   .mobile-menu-toggle {
     display: flex;
     position: absolute;
