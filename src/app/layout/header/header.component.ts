@@ -80,7 +80,7 @@ export class HeaderComponent implements OnInit {
   }
 
   toggleDesktopMenu(menu: string): void {
-    this.desktopMenuOpen = this.desktopMenuOpen === menu ? '' : menu;
+    this.desktopMenuOpen = menu;
   }
 
   closeDesktopMenu(): void {
