@@ -37,6 +37,13 @@ export class PlayerCategoryService {
           bidIncreaseBy: payload.bidIncreaseBy
         }
       );
+
+      // This API updates the auction's category and its assigned players directly,
+      // outside FirebaseService's normal write methods. Invalidate both cached reads
+      // so the page reloads the latest values immediately after a successful save.
+      this.firebase.clearReadCache(this.auctionCollection(auctionId));
+      this.firebase.clearReadCache(this.auctionService.auctionCollection(auctionId, 'players'));
+
       await this.syncLegacyCategory(payload);
       return;
     }
