@@ -1,143 +1,148 @@
 <header class="app-header" *ngIf="!router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
-    <div class="brand">
-        <button type="button" class="menu-btn" (click)="toggleMenu()" aria-label="Open menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+  <a class="brand-home" routerLink="/dashboard" aria-label="Cricbids dashboard">
+    <img src="/cricbids-logo.png" class="brand-mark" alt="CRICBIDS">
+    <span class="brand-divider" aria-hidden="true"></span>
+    <span class="brand-caption">CRICKET AUCTION<br>MANAGEMENT</span>
+  </a>
 
-        <a class="brand-home" routerLink="/dashboard" aria-label="Go to dashboard">
-            <img src="/cricbids-logo.png" class="brand-mark py-1" alt="CRICBIDS logo">
-        </a>
+  <button type="button" class="mobile-menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a class="nav-link dashboard-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <span class="nav-symbol">⌂</span><span>Dashboard</span>
+    </a>
+
+    <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'auction'" (mouseenter)="desktopMenuOpen = 'auction'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
+      <button type="button" class="nav-link" (click)="toggleDesktopMenu('auction')" [attr.aria-expanded]="desktopMenuOpen === 'auction'">
+        <span class="nav-symbol">⚒</span><span>Auction Management</span><span class="chevron">⌄</span>
+      </button>
+      <div class="mega-menu auction-menu" *ngIf="desktopMenuOpen === 'auction'">
+        <div class="mega-intro">
+          <span class="mega-icon">⚒</span>
+          <strong>Auction Management</strong>
+          <p>Manage your auctions efficiently.</p>
+        </div>
+        <div class="mega-links">
+          <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
+            <span class="item-icon">⚙</span><span><strong>Auction Settings</strong><small>Configure auction details</small></span>
+          </a>
+          <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeDesktopMenu()">
+            <span class="item-icon">▶</span><span><strong>Live Auction</strong><small>Run live bidding</small></span>
+          </a>
+          <a routerLink="/reports" routerLinkActive="active" (click)="closeDesktopMenu()">
+            <span class="item-icon">▥</span><span><strong>Reports</strong><small>Review auction activity</small></span>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <nav class="desktop-nav">
-        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-
-        <div class="nav-group">
-            <button type="button">Players <span>▾</span></button>
-            <div class="nav-dropdown">
-                <a routerLink="/players" routerLinkActive="active">Player List</a>
-                <a routerLink="/auction/categories" routerLinkActive="active">Player Categories</a>
-                <a routerLink="/players/add" routerLinkActive="active">Add Player</a>
-            </div>
+    <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'players'" (mouseenter)="desktopMenuOpen = 'players'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
+      <button type="button" class="nav-link" (click)="toggleDesktopMenu('players')" [attr.aria-expanded]="desktopMenuOpen === 'players'">
+        <span class="nav-symbol">♟</span><span>Players</span><span class="chevron">⌄</span>
+      </button>
+      <div class="mega-menu compact-menu" *ngIf="desktopMenuOpen === 'players'">
+        <div class="mega-intro"><span class="mega-icon">♟</span><strong>Players</strong><p>Manage your player pool.</p></div>
+        <div class="mega-links">
+          <a routerLink="/players" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">☷</span><span><strong>Player List</strong><small>View and manage players</small></span></a>
+          <a routerLink="/players/add" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">＋</span><span><strong>Add Player</strong><small>Register a player</small></span></a>
+          <a routerLink="/auction/categories" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">▦</span><span><strong>Player Categories</strong><small>Manage player categories</small></span></a>
         </div>
-
-        <div class="nav-group">
-            <button type="button">Teams <span>▾</span></button>
-            <div class="nav-dropdown">
-                <a routerLink="/teams" routerLinkActive="active">Team List</a>
-                <a routerLink="/teams/add" routerLinkActive="active">Add Team</a>
-            </div>
-        </div>
-
-        <div class="nav-group">
-            <button type="button">Auction <span>▾</span></button>
-            <div class="nav-dropdown">
-                <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction()">Live Auction</a>
-                <!-- <a routerLink="/auction/categories" routerLinkActive="active">Categories</a> -->
-                <a routerLink="/auction-settings" routerLinkActive="active">Auction Management</a>
-                <a routerLink="/reports" routerLinkActive="active">Reports</a>
-            </div>
-        </div>
-    </nav>
-
-    <div class="user profile-menu" *ngIf="currentUser$ | async as user" [class.open]="profileOpen" (focusout)="closeProfileOnFocusOut($event)">
-        <button type="button" class="account-chip profile-trigger" (click)="toggleProfile()" [attr.aria-expanded]="profileOpen" aria-haspopup="menu">
-            <span class="avatar" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 12a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Zm0 2.1c-4.04 0-7.3 2.24-7.3 5v1.4h14.6v-1.4c0-2.76-3.26-5-7.3-5Z"/></svg>
-            </span>
-            <span class="account-text">
-                <strong>{{user.displayName || user.email}}</strong>
-                <small *ngIf="user.role === 'admin'">{{user.role}}</small>
-            </span>
-            <span class="profile-chevron" aria-hidden="true">⌄</span>
-        </button>
-
-        <div class="profile-dropdown" *ngIf="profileOpen" role="menu">
-            <a *ngIf="user.role === 'admin'" routerLink="/users" role="menuitem" (click)="closeProfile()">User Control</a>
-            <a *ngIf="canManageSettings(user)" routerLink="/settings" role="menuitem" (click)="closeProfile()">Form Settings</a>
-            <a routerLink="/about-us" role="menuitem" (click)="closeProfile()">About Us</a>
-            <button type="button" class="logout-btn" role="menuitem" (click)="logout()">Logout</button>
-        </div>
+      </div>
     </div>
+
+    <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'teams'" (mouseenter)="desktopMenuOpen = 'teams'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
+      <button type="button" class="nav-link" (click)="toggleDesktopMenu('teams')" [attr.aria-expanded]="desktopMenuOpen === 'teams'">
+        <span class="nav-symbol">⬟</span><span>Teams</span><span class="chevron">⌄</span>
+      </button>
+      <div class="mega-menu compact-menu" *ngIf="desktopMenuOpen === 'teams'">
+        <div class="mega-intro"><span class="mega-icon">⬟</span><strong>Teams</strong><p>Manage tournament teams.</p></div>
+        <div class="mega-links">
+          <a routerLink="/teams" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">☷</span><span><strong>Team List</strong><small>View and manage teams</small></span></a>
+          <a routerLink="/teams/add" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">＋</span><span><strong>Add Team</strong><small>Create a new team</small></span></a>
+        </div>
+      </div>
+    </div>
+
+    <a class="nav-link" routerLink="/reports" routerLinkActive="active"><span class="nav-symbol">▥</span><span>Reports</span></a>
+
+    <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'admin'" (mouseenter)="desktopMenuOpen = 'admin'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
+      <button type="button" class="nav-link" (click)="toggleDesktopMenu('admin')" [attr.aria-expanded]="desktopMenuOpen === 'admin'">
+        <span class="nav-symbol">⚙</span><span>Administration</span><span class="chevron">⌄</span>
+      </button>
+      <div class="mega-menu compact-menu admin-menu" *ngIf="desktopMenuOpen === 'admin'">
+        <div class="mega-intro"><span class="mega-icon">⚙</span><strong>Administration</strong><p>Manage access and settings.</p></div>
+        <div class="mega-links">
+          <a *ngIf="(currentUser$ | async)?.role === 'admin'" routerLink="/users" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">♙</span><span><strong>User Control</strong><small>Manage user access</small></span></a>
+          <a *ngIf="canManageSettings(currentUser$ | async)" routerLink="/settings" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">☷</span><span><strong>Form Settings</strong><small>Configure registration form</small></span></a>
+          <a routerLink="/about-us" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon">ⓘ</span><span><strong>About Us</strong><small>Learn about Cricbids</small></span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="profile-menu" *ngIf="currentUser$ | async as user" [class.open]="profileOpen" (focusout)="closeProfileOnFocusOut($event)">
+    <button type="button" class="profile-trigger" (click)="toggleProfile()" [attr.aria-expanded]="profileOpen" aria-haspopup="menu">
+      <span class="avatar" aria-hidden="true">♙</span>
+      <span class="profile-copy"><strong>{{user.displayName || user.email}}</strong><small>{{user.role === 'admin' ? 'Administrator' : 'Organizer'}}</small></span>
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="profile-dropdown" *ngIf="profileOpen" role="menu">
+      <a routerLink="/about-us" role="menuitem" (click)="closeProfile()">About Us</a>
+      <a *ngIf="user.role === 'admin'" routerLink="/users" role="menuitem" (click)="closeProfile()">User Control</a>
+      <a *ngIf="canManageSettings(user)" routerLink="/settings" role="menuitem" (click)="closeProfile()">Form Settings</a>
+      <button type="button" class="logout-btn" role="menuitem" (click)="logout()">Logout</button>
+    </div>
+  </div>
 </header>
 
-<div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
-    <strong>{{currentAuction?.auctionName}}</strong>
-</div>
+<div class="mobile-backdrop" *ngIf="menuOpen" (click)="closeMenu()"></div>
+<aside class="mobile-drawer" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
+  <div class="drawer-heading">
+    <img src="/cricbids-logo.png" alt="CRICBIDS">
+    <button type="button" (click)="closeMenu()" aria-label="Close navigation">×</button>
+  </div>
+  <a class="drawer-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">⌂ <span>Dashboard</span></a>
 
-<div class="menu-backdrop" *ngIf="menuOpen" (click)="closeMenu()"></div>
-
-<aside class="menu-panel" [class.open]="menuOpen">
-    <!-- <div class="menu-panel-header">
-        <div>
-            <h3>Cricbids</h3>
-            <p>Navigation</p>
-        </div>
-        <button type="button" class="close-btn" (click)="closeMenu()" aria-label="Close menu">×</button>
-    </div> -->
-
-    <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
-    <a routerLink="/auction-settings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Auction Settings</a>
-    <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'players')">
-    <button type="button" class="accordion-title" (click)="toggleSection('players')">
-        Players
-        <span>{{openSection === 'players' ? '−' : '+'}}</span>
-    </button>
-    <div class="accordion-body" *ngIf="openSection === 'players'">
-        <a routerLink="/players" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Player List</a>
-        <a routerLink="/auction/categories" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Player Categories</a>
-        <a routerLink="/players/add" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Add Player</a>
+  <section class="drawer-section">
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('auction')" [attr.aria-expanded]="openSection === 'auction'"><span>⚒ &nbsp; Auction Management</span><b>{{openSection === 'auction' ? '−' : '+'}}</b></button>
+    <div class="drawer-submenu" *ngIf="openSection === 'auction'">
+      <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeMenu()">Auction Settings</a>
+      <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeMenu()">Live Auction</a>
+      <a routerLink="/reports" routerLinkActive="active" (click)="closeMenu()">Reports</a>
     </div>
-
+  </section>
+  <section class="drawer-section">
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('players')" [attr.aria-expanded]="openSection === 'players'"><span>♟ &nbsp; Players</span><b>{{openSection === 'players' ? '−' : '+'}}</b></button>
+    <div class="drawer-submenu" *ngIf="openSection === 'players'">
+      <a routerLink="/players" routerLinkActive="active" (click)="closeMenu()">Player List</a>
+      <a routerLink="/players/add" routerLinkActive="active" (click)="closeMenu()">Add Player</a>
+      <a routerLink="/auction/categories" routerLinkActive="active" (click)="closeMenu()">Player Categories</a>
     </div>
-
-    <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'teams')">
-    <button type="button" class="accordion-title" (click)="toggleSection('teams')">
-        Teams
-        <span>{{openSection === 'teams' ? '−' : '+'}}</span>
-    </button>
-    <div class="accordion-body" *ngIf="openSection === 'teams'">
-        <a routerLink="/teams" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Team List</a>
-        <a routerLink="/teams/add" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Add Team</a>
+  </section>
+  <section class="drawer-section">
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('teams')" [attr.aria-expanded]="openSection === 'teams'"><span>⬟ &nbsp; Teams</span><b>{{openSection === 'teams' ? '−' : '+'}}</b></button>
+    <div class="drawer-submenu" *ngIf="openSection === 'teams'">
+      <a routerLink="/teams" routerLinkActive="active" (click)="closeMenu()">Team List</a>
+      <a routerLink="/teams/add" routerLinkActive="active" (click)="closeMenu()">Add Team</a>
     </div>
-
+  </section>
+  <a class="drawer-link" routerLink="/reports" routerLinkActive="active" (click)="closeMenu()">▥ <span>Reports</span></a>
+  <section class="drawer-section">
+    <button type="button" class="drawer-section-trigger" (click)="toggleSection('admin')" [attr.aria-expanded]="openSection === 'admin'"><span>⚙ &nbsp; Administration</span><b>{{openSection === 'admin' ? '−' : '+'}}</b></button>
+    <div class="drawer-submenu" *ngIf="openSection === 'admin'">
+      <a *ngIf="(currentUser$ | async)?.role === 'admin'" routerLink="/users" routerLinkActive="active" (click)="closeMenu()">User Control</a>
+      <a *ngIf="canManageSettings(currentUser$ | async)" routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">Form Settings</a>
+      <a routerLink="/about-us" routerLinkActive="active" (click)="closeMenu()">About Us</a>
     </div>
-
-    <div class="menu-accordion" (focusout)="closeSectionOnFocusOut($event, 'auction')">
-    <button type="button" class="accordion-title" (click)="toggleSection('auction')">
-        Auction
-        <span>{{openSection === 'auction' ? '−' : '+'}}</span>
-    </button>
-    <div class="accordion-body" *ngIf="openSection === 'auction'">
-        <a routerLink="/auction" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="startNormalAuction()">Live Auction</a>
-        <a routerLink="/auction-settings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Auction Management</a>
-        <a routerLink="/reports" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Reports</a>
-    </div>
-
-    </div>
-
-    <div class="menu-user menu-accordion" *ngIf="currentUser$ | async as user"
-        (focusout)="closeSectionOnFocusOut($event, 'profile')">
-        <button type="button" class="account-chip mobile-profile-trigger" (click)="toggleSection('profile')"
-            [attr.aria-expanded]="openSection === 'profile'">
-            <span class="avatar">{{(user.displayName || user.email || 'U').charAt(0)}}</span>
-            <span class="account-text">
-                <strong>{{user.displayName || user.email}}</strong>
-                <small *ngIf="user.role === 'admin'">{{user.role}}</small>
-            </span>
-            <span class="mobile-profile-chevron" aria-hidden="true">{{openSection === 'profile' ? '−' : '+'}}</span>
-        </button>
-
-        <div class="accordion-body" *ngIf="openSection === 'profile'">
-            <a routerLink="/about-us" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">About Us</a>
-            <a *ngIf="user.role === 'admin'" routerLink="/users" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">User Control</a>
-            <a *ngIf="canManageSettings(user)" routerLink="/settings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Form Settings</a>
-
-            <button type="button" class="logout-btn" (click)="logout(); closeMenu()">
-                Logout
-            </button>
-        </div>
-    </div>
+  </section>
+  <div class="drawer-account" *ngIf="currentUser$ | async as user">
+    <div class="drawer-user"><span class="avatar">♙</span><span><strong>{{user.displayName || user.email}}</strong><small>{{user.role === 'admin' ? 'Administrator' : 'Organizer'}}</small></span></div>
+    <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+  </div>
 </aside>
+
+<div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
+  <strong>{{currentAuction?.auctionName}}</strong>
+</div>
