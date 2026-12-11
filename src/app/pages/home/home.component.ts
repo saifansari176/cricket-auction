@@ -14,8 +14,19 @@ import { AuctionService } from '../../core/services/auction.service';
 export class HomeComponent implements OnInit {
   auctions: AuctionSettings[] = [];
 
-  get recentAuctions(): AuctionSettings[] {
-    return this.auctions.slice(0, 2);
+  get upcomingAuctions(): AuctionSettings[] {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayKey = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, '0'),
+      String(today.getDate()).padStart(2, '0')
+    ].join('-');
+
+    return this.auctions
+      .filter(auction => auction.auctionDate >= todayKey)
+      .sort((a, b) => a.auctionDate.localeCompare(b.auctionDate))
+      .slice(0, 2);
   }
 
   constructor(
@@ -27,7 +38,7 @@ export class HomeComponent implements OnInit {
     try {
       this.auctions = await this.auctionService.getAuctions();
     } catch (error) {
-      console.error('Unable to load recent auctions on the home page.', error);
+      console.error('Unable to load upcoming auctions on the home page.', error);
     }
   }
 
