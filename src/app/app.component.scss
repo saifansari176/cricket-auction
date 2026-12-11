@@ -37,9 +37,11 @@ body{
     to { transform: rotate(-360deg); }
 }
 
-.content{
+.content {
+    display: flex;
     min-width: 0;
-    padding: 0 0 104px;
+    min-height: 100vh;
+    flex-direction: column;
 }
 
 .whatsapp-contact {
@@ -70,11 +72,9 @@ body{
 
 
 .app-footer {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 1100;
+    position: static;
+    z-index: auto;
+    margin-top: auto;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -128,10 +128,6 @@ body{
 }
 
 @media (max-width: 640px) {
-    .content {
-        padding-bottom: 156px;
-    }
-
     .app-footer {
         align-items: flex-start;
         flex-direction: column;
