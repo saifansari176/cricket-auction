@@ -29,7 +29,7 @@
         </button>
       </div>
 
-      <div class="table-responsive">
+      <div class="table-responsive desktop-user-table">
       <table class="table table-bordered table-hover align-middle">
         <thead class="table-dark text-center">
           <tr>
@@ -54,6 +54,27 @@
           <tr *ngIf="!filteredUsers.length"><td colspan="5" class="empty-state">No users match your search.</td></tr>
         </tbody>
       </table>
+      </div>
+
+      <div class="mobile-user-list">
+        <details class="user-accordion" *ngFor="let user of filteredUsers">
+          <summary>
+            <span class="user-accordion-copy">
+              <strong>{{user.displayName || 'Unnamed user'}}</strong>
+              <small>{{user.email}}</small>
+            </span>
+            <span class="role-label" [class.admin-role]="user.role === 'admin'">{{user.role === 'admin' ? 'Admin' : 'User'}}</span>
+          </summary>
+          <div class="user-accordion-details">
+            <div><span>Status</span><strong class="status-label" [class.status-inactive]="!user.active"><span class="status-dot"></span>{{user.active ? 'Active' : 'Inactive'}}</strong></div>
+            <div><span>Email</span><strong class="user-email-value">{{user.email}}</strong></div>
+            <div class="user-accordion-actions">
+              <button class="btn btn-sm btn-edit" type="button" (click)="edit(user)">Edit User</button>
+              <button class="btn btn-sm btn-delete" type="button" (click)="delete(user)">Delete User</button>
+            </div>
+          </div>
+        </details>
+        <div *ngIf="!filteredUsers.length" class="empty-state">No users match your search.</div>
       </div>
     </section>
   </div>
@@ -121,7 +142,7 @@
 
     <div class="mb-3"><input type="search" class="form-control" [(ngModel)]="auctionFilter" placeholder="Search auctions"></div>
 
-    <div class="table-responsive">
+    <div class="table-responsive desktop-access-table">
       <table class="table table-bordered table-hover align-middle">
         <thead class="table-dark text-center">
           <tr><th>Auction</th><th>Owner</th><th>Assigned Users</th><th>Team Limit</th><th>Player Limit</th><th>Action</th></tr>
@@ -137,6 +158,21 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="mobile-access-list">
+      <details class="access-accordion" *ngFor="let auction of filteredAuctions">
+        <summary>
+          <span><strong>{{auction.auctionName}}</strong><small>{{auction.createdByEmail || auction.createdBy}}</small></span>
+          <span class="access-count">{{(auction.authorizedUserIds || []).length}} users</span>
+        </summary>
+        <div class="access-accordion-details">
+          <div><span>Team Limit</span><strong>{{auction.teamLimit ?? 2}}</strong></div>
+          <div><span>Player Limit</span><strong>{{auction.playerLimit ?? 10}}</strong></div>
+          <button class="btn btn-primary btn-sm" type="button" (click)="editAuctionAccess(auction)">Manage Access</button>
+        </div>
+      </details>
+      <div *ngIf="!filteredAuctions.length" class="empty-state">No auctions match your search.</div>
     </div>
 
   </section>
