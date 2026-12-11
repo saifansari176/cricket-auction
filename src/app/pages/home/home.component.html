@@ -66,11 +66,11 @@
 
     <article class="feature-panel recent-feature">
       <header class="feature-panel-header">
-        <h2><span class="recent-trophy">🏆</span> Recent Auctions</h2>
+        <h2><span class="recent-trophy">🏆</span> Upcoming Auctions</h2>
         <a routerLink="/auction-settings">View All <span>→</span></a>
       </header>
-      <div class="recent-auction-list" *ngIf="recentAuctions.length; else noRecentAuctions">
-        <div class="recent-auction-row" *ngFor="let auction of recentAuctions">
+      <div class="recent-auction-list" *ngIf="upcomingAuctions.length; else noUpcomingAuctions">
+        <div class="recent-auction-row" *ngFor="let auction of upcomingAuctions">
           <span class="recent-auction-logo">
             <img *ngIf="auction.logo" [src]="auction.logo" [alt]="auction.auctionName + ' logo'">
             <span *ngIf="!auction.logo">🏆</span>
@@ -82,8 +82,8 @@
           <span class="auction-status" [class.status-active]="auction.isActive">{{auction.isActive ? 'Active' : 'Completed'}}</span>
         </div>
       </div>
-      <ng-template #noRecentAuctions>
-        <div class="recent-empty">No saved auctions found. Create your first auction to get started.</div>
+      <ng-template #noUpcomingAuctions>
+        <div class="recent-empty">No upcoming auctions scheduled. Create an auction to get started.</div>
       </ng-template>
     </article>
   </section>
