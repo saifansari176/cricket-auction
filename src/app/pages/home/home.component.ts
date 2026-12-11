@@ -35,6 +35,22 @@ export class HomeComponent implements OnInit {
       .slice(0, 2);
   }
 
+  getAuctionStatus(auction: AuctionSettings): 'Active' | 'Upcoming' | 'Completed' {
+    if (auction.isActive) {
+      return 'Active';
+    }
+
+    const auctionDate = (auction.auctionDate || '').slice(0, 10);
+    const now = new Date();
+    const todayKey = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, '0'),
+      String(now.getDate()).padStart(2, '0')
+    ].join('-');
+
+    return auctionDate && auctionDate >= todayKey ? 'Upcoming' : 'Completed';
+  }
+
   constructor(
     private auctionService: AuctionService,
     private authService: AuthService,

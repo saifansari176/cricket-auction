@@ -342,6 +342,16 @@
   background: #d5f7e5;
 }
 
+.auction-status.status-upcoming {
+  color: #1762bd;
+  background: #e3efff;
+}
+
+.auction-status.status-completed {
+  color: #64748b;
+  background: #edf0f4;
+}
+
 .recent-empty {
   display: grid;
   min-height: 216px;
