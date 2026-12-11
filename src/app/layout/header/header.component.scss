@@ -13,7 +13,7 @@
   width: 100%;
   padding: 0 clamp(20px, 1.8vw, 32px);
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr) 286px;
+  grid-template-columns: minmax(115px, 170px) minmax(0, 1fr) minmax(220px, 286px);
   align-items: center;
   gap: 10px;
   color: #fff;
@@ -42,8 +42,9 @@
 
 .brand-mark {
   display: block;
-  width: 220px;
-  max-height: 66px;
+  width: 100%;
+  max-width: 170px;
+  max-height: 58px;
   object-fit: contain;
 }
 
@@ -81,7 +82,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(8px, .8vw, 18px);
+  gap: clamp(4px, .45vw, 10px);
   width: 100%;
   min-width: 0;
   overflow: visible;
@@ -100,7 +101,7 @@
   background: transparent;
   color: #eaf1fc;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -124,9 +125,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
   color: #d7e6ff;
   line-height: 1;
 }
@@ -220,14 +221,7 @@
   transform: translateX(-50%);
 }
 
-.help-menu {
-  right: 0;
-  left: auto;
-  transform: none;
-}
-
-.admin-menu,
-.help-menu {
+.admin-menu {
   right: 0;
   left: auto;
   transform: none;
@@ -511,28 +505,28 @@
 }
 
 @media (min-width: 1451px) {
-  .brand-lockup { width: 220px; }
-  .brand-caption { font-size: 12px; }
-  .nav-link { font-size: 15px; }
+  .brand-lockup { width: clamp(115px, 9vw, 170px); }
+  .brand-caption { font-size: 11px; }
+  .nav-link { font-size: 14px; }
 }
 @media (min-width: 1251px) and (max-width: 1450px) {
   .app-header {
-    grid-template-columns: 150px minmax(0, 1fr) 220px;
+    grid-template-columns: 135px minmax(0, 1fr) 220px;
     gap: 8px;
     padding-inline: 14px;
   }
-  .brand-home { gap: 10px; }
-  .brand-lockup { width: 132px; }
-  .brand-mark { width: 132px; max-height: 52px; }
+  .brand-home { gap: 8px; }
+  .brand-lockup { width: 120px; }
+  .brand-mark { width: 120px; max-height: 48px; }
   .brand-caption { margin: -1px 0 0; font-size: 9px; text-align: center; }
-  .desktop-nav { justify-content: space-between; gap: 2px; }
-  .nav-link { min-height: 44px; gap: 5px; padding-inline: 4px; font-size: 12px; }
-  .nav-symbol { width: 20px; height: 20px; flex-basis: 20px; }
+  .desktop-nav { justify-content: space-between; gap: 1px; }
+  .nav-link { min-height: 44px; gap: 4px; padding-inline: 3px; font-size: 11px; }
+  .nav-symbol { width: 18px; height: 18px; flex-basis: 18px; }
   .chevron { flex-basis: 10px; font-size: 14px; }
-  .profile-menu { padding-left: 12px; }
-  .profile-trigger { min-height: 48px; max-width: 208px; gap: 7px; padding-inline: 8px; }
+  .profile-menu { padding-left: 10px; }
+  .profile-trigger { min-height: 46px; max-width: 208px; gap: 6px; padding-inline: 7px; }
   .avatar { width: 34px; height: 34px; flex-basis: 34px; }
-  .profile-copy strong { max-width: 105px; font-size: 11px; }
+  .profile-copy strong { max-width: 100px; font-size: 10px; }
   .profile-copy small { font-size: 9px; }
 }
 
