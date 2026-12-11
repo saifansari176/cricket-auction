@@ -515,6 +515,27 @@
   .brand-caption { font-size: 12px; }
   .nav-link { font-size: 15px; }
 }
+@media (min-width: 1251px) and (max-width: 1450px) {
+  .app-header {
+    grid-template-columns: 150px minmax(0, 1fr) 220px;
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .brand-home { gap: 10px; }
+  .brand-lockup { width: 132px; }
+  .brand-mark { width: 132px; max-height: 52px; }
+  .brand-caption { margin: -1px 0 0; font-size: 9px; text-align: center; }
+  .desktop-nav { justify-content: space-between; gap: 2px; }
+  .nav-link { min-height: 44px; gap: 5px; padding-inline: 4px; font-size: 12px; }
+  .nav-symbol { width: 20px; height: 20px; flex-basis: 20px; }
+  .chevron { flex-basis: 10px; font-size: 14px; }
+  .profile-menu { padding-left: 12px; }
+  .profile-trigger { min-height: 48px; max-width: 208px; gap: 7px; padding-inline: 8px; }
+  .avatar { width: 34px; height: 34px; flex-basis: 34px; }
+  .profile-copy strong { max-width: 105px; font-size: 11px; }
+  .profile-copy small { font-size: 9px; }
+}
+
 @media (max-width: 1250px) {
   :host { min-height: 74px; }
   .app-header { min-height: 74px; padding-inline: 18px; }
