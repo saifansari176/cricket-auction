@@ -736,18 +736,17 @@
   display: block;
   margin-bottom: 10px;
   overflow: hidden;
-  border: 1px solid #e1e8f0;
-  border-radius: 11px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
   background: #fff;
 }
 
 .user-accordion summary,
 .access-accordion summary {
   display: flex;
-  min-height: 66px;
   align-items: center;
-  gap: 10px;
-  padding: 12px 13px;
+  gap: 12px;
+  padding: 10px;
   list-style: none;
   cursor: pointer;
 }
@@ -759,22 +758,16 @@
 
 .user-accordion summary::after,
 .access-accordion summary::after {
-  content: '+';
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #edf4fc;
-  color: #2868a9;
-  font-size: 17px;
-  font-weight: 700;
+  content: '⏷';
+  margin-left: auto;
+  color: #475569;
+  font-size: 20px;
+  transition: transform .2s ease;
 }
 
 .user-accordion[open] summary::after,
 .access-accordion[open] summary::after {
-  content: '−';
+  transform: rotate(180deg);
 }
 
 .user-accordion-copy,
@@ -803,9 +796,9 @@
 .access-accordion-details {
   display: grid;
   gap: 10px;
-  padding: 12px 14px 14px;
-  border-top: 1px solid #edf1f6;
-  background: #fbfcfe;
+  padding: 12px;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
 }
 
 .user-accordion-details > div:not(.user-accordion-actions),
@@ -883,6 +876,6 @@
 
   .user-accordion summary,
   .access-accordion summary {
-    min-height: 62px;
+    
   }
 }
