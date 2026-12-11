@@ -136,7 +136,7 @@
             <summary>
                 <span class="team-accordion-logo">
                     <img *ngIf="team.logo" [src]="team.logo" [alt]="team.teamName + ' logo'">
-                    <span *ngIf="!team.logo">{{team.teamName?.charAt(0) || 'T'}}</span>
+                    <span *ngIf="!team.logo">{{team.teamName.charAt(0) || 'T'}}</span>
                 </span>
                 <span class="team-accordion-title">
                     <strong>{{team.teamName}}</strong>
