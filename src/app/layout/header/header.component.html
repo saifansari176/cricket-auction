@@ -160,7 +160,20 @@
   </div>
 </aside>
 
-<div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard') && !router.url.includes('/home')">
-  <span class="auction-status"><span class="status-dot" aria-hidden="true"></span> CURRENT AUCTION</span>
-  <span class="auction-title">{{currentAuction?.auctionName}}</span>
-</div>
+<section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard') && !router.url.includes('/home')" aria-label="Current auction">
+  <div class="auction-banner-inner">
+    <span class="auction-status"><span class="status-dot" aria-hidden="true"></span> CURRENT AUCTION</span>
+    <span class="auction-banner-divider" aria-hidden="true"></span>
+    <span class="auction-trophy" aria-hidden="true">
+      <svg viewBox="0 0 64 72" focusable="false">
+        <path d="M18 8h28v13c0 13-5 21-14 24-9-3-14-11-14-24V8Z" />
+        <path d="M18 14H7v7c0 10 6 16 16 17M46 14h11v7c0 10-6 16-16 17M32 45v12M21 62h22M24 57h16" />
+        <path d="M25 17h14v8c0 6-3 10-7 12-4-2-7-6-7-12v-8Z" />
+      </svg>
+    </span>
+    <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
+    <svg class="auction-batsman" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <path d="M72 13 94 3l4 7-22 12M65 25l-9 19 12 13 18-7 10-23-10-8-12 5-9 1ZM57 44 38 55 26 78l9 5 19-19 17-9M70 57l18 13 8 24-10 3-16-19-13-8M51 62 42 88l-2 24h11l8-25 11-14M85 69l15-31 6 3-13 34M26 78l-14 5 3 7 13-7" />
+    </svg>
+  </div>
+</section>
