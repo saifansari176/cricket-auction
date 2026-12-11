@@ -1,20 +1,27 @@
 <div class="user-page">
   <div class="page-header">
     <div>
-      <h2>User Control</h2>
-      <p>Manage app roles for Firebase Auth users.</p>
+      <span class="page-eyebrow">ADMINISTRATION</span>
+      <h2>Manage Users</h2>
+      <p>Create user accounts, manage roles and control auction access.</p>
     </div>
 
-    <div class="tab-actions">
-      <button class="btn btn-primary" type="button" [class.active-tab]="activeTab === 'users'" (click)="activeTab = 'users'">Users</button>
-      <button class="btn btn-outline-primary" type="button" [class.active-tab]="activeTab === 'auction-access'" (click)="activeTab = 'auction-access'">User Auction Access</button>
+    <div class="tab-actions" role="tablist" aria-label="User management sections">
+      <button class="tab-button" type="button" role="tab" [attr.aria-selected]="activeTab === 'users'" [class.active-tab]="activeTab === 'users'" (click)="activeTab = 'users'">Users</button>
+      <button class="tab-button" type="button" role="tab" [attr.aria-selected]="activeTab === 'auction-access'" [class.active-tab]="activeTab === 'auction-access'" (click)="activeTab = 'auction-access'">Auction Access</button>
     </div>
   </div>
 
   <div class="user-layout" *ngIf="activeTab === 'users'">
     <section class="form-panel">
-      <h3>{{editingUser ? 'Edit User' : 'Add User'}}</h3>
-      <p class="hint">{{editingUser ? 'Update user role and status.' : 'Create login access with email and password.'}}</p>
+      <div class="panel-heading">
+        <div>
+          <span class="section-eyebrow">USER ACCOUNT</span>
+          <h3>{{editingUser ? 'Edit User' : 'Add New User'}}</h3>
+          <p class="hint">{{editingUser ? 'Update account details, role and status.' : 'Create login credentials for a new user.'}}</p>
+        </div>
+        <span class="panel-icon">{{editingUser ? '✎' : '+'}}</span>
+      </div>
 
       <form [formGroup]="form" (ngSubmit)="save()">
         <p class="required-fields-hint">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
@@ -51,16 +58,27 @@
           <span class="form-check-label">Active</span>
         </label>
 
-        <button class="btn btn-success w-100" type="submit" [disabled]="loading">
-          {{loading ? 'Saving...' : 'Save User'}}
-        </button>
+        <div class="form-actions">
+          <button *ngIf="editingUser" class="btn btn-light" type="button" (click)="newUser()" [disabled]="loading">Cancel</button>
+          <button class="btn btn-primary" type="submit" [disabled]="loading">
+            {{loading ? 'Saving...' : editingUser ? 'Save Changes' : 'Create User'}}
+          </button>
+        </div>
       </form>
     </section>
 
     <section class="list-panel">
-      <h3>Registered Users</h3>
-
-      <div class="mb-3"><input type="search" class="form-control" [(ngModel)]="userFilter" placeholder="Search users"></div>
+      <div class="list-heading">
+        <div>
+          <span class="section-eyebrow">DIRECTORY</span>
+          <h3>Registered Users <span class="record-count">{{filteredUsers.length}}</span></h3>
+          <p class="hint">View and manage user accounts registered in Cricbids.</p>
+        </div>
+        <label class="search-box">
+          <span class="visually-hidden">Search users</span>
+          <input type="search" class="form-control" [(ngModel)]="userFilter" placeholder="Search by name, email or role">
+        </label>
+      </div>
 
       <div class="table-responsive">
       <table class="table table-bordered table-hover align-middle">
@@ -77,13 +95,14 @@
           <tr *ngFor="let user of filteredUsers">
             <td>{{user.displayName}}</td>
             <td>{{user.email}}</td>
-            <td>{{user.role}}</td>
-            <td>{{user.active ? 'Active' : 'Inactive'}}</td>
-            <td>
-              <button class="btn btn-warning btn-sm me-2" type="button" (click)="edit(user)">Edit</button>
-              <button class="btn btn-danger btn-sm" type="button" (click)="delete(user)">Delete</button>
+            <td><span class="role-label" [class.admin-role]="user.role === 'admin'">{{user.role === 'admin' ? 'Admin' : 'User'}}</span></td>
+            <td><span class="status-label" [class.status-inactive]="!user.active"><span class="status-dot"></span>{{user.active ? 'Active' : 'Inactive'}}</span></td>
+            <td class="user-actions">
+              <button class="btn btn-sm btn-edit" type="button" (click)="edit(user)">Edit</button>
+              <button class="btn btn-sm btn-delete" type="button" (click)="delete(user)">Delete</button>
             </td>
           </tr>
+          <tr *ngIf="!filteredUsers.length"><td colspan="5" class="empty-state">No users match your search.</td></tr>
         </tbody>
       </table>
       </div>
@@ -91,8 +110,9 @@
   </div>
 
   <section class="list-panel" *ngIf="activeTab === 'auction-access'">
-    <h3>User Auction Access</h3>
-    <p class="hint">Assign registered users full management access to an auction, and configure its team and player limits.</p>
+    <span class="section-eyebrow">PERMISSIONS</span>
+    <h3>Auction Access</h3>
+    <p class="hint">Choose which users can manage each auction and set its team and player limits.</p>
 
     <div class="mb-3"><input type="search" class="form-control" [(ngModel)]="auctionFilter" placeholder="Search auctions"></div>
 
