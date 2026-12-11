@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuctionBid } from '../../core/models/bid';
 import { Player } from '../../core/models/player';
 import { Team } from '../../core/models/team';
@@ -19,7 +19,7 @@ type DashboardList = 'players' | 'teams' | 'available' | 'sold' | 'unsold' | 'ca
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
