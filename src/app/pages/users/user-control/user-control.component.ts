@@ -26,6 +26,7 @@ export class UserControlComponent implements OnInit {
   users: AppUser[] = [];
   loading = false;
   editingUser: AppUser | null = null;
+  showUserForm = false;
   activeTab: 'users' | 'auction-access' = 'users';
   auctions: AuctionSettings[] = [];
   editingAuction: AuctionSettings | null = null;
@@ -58,8 +59,14 @@ export class UserControlComponent implements OnInit {
     this.loading = false;
   }
 
+  openNewUser(): void {
+    this.newUser();
+    this.showUserForm = true;
+  }
+
   edit(user: AppUser): void {
     this.editingUser = user;
+    this.showUserForm = true;
     this.form.controls.password.clearValidators();
     this.form.controls.password.updateValueAndValidity();
     this.form.patchValue({
@@ -72,6 +79,7 @@ export class UserControlComponent implements OnInit {
   }
 
   newUser(): void {
+    this.showUserForm = false;
     this.editingUser = null;
     this.form.controls.password.setValidators([Validators.required, Validators.minLength(6)]);
     this.form.controls.password.updateValueAndValidity();
