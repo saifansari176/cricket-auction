@@ -164,21 +164,7 @@
   <div class="auction-banner-inner">
     <span class="auction-status"><span class="status-dot" aria-hidden="true"></span> CURRENT AUCTION</span>
     <span class="auction-banner-divider" aria-hidden="true"></span>
-    <span class="auction-trophy" aria-hidden="true">
-      <svg viewBox="0 0 64 72" focusable="false">
-        <path d="M18 8h28v13c0 13-5 21-14 24-9-3-14-11-14-24V8Z" />
-        <path d="M18 14H7v7c0 10 6 16 16 17M46 14h11v7c0 10-6 16-16 17M32 45v12M21 62h22M24 57h16" />
-        <path d="M25 17h14v8c0 6-3 10-7 12-4-2-7-6-7-12v-8Z" />
-      </svg>
-    </span>
+    <img class="auction-logo" [src]="currentAuction?.logo || '/cricbids-logo.png'" [alt]="currentAuction?.auctionName + ' logo'" />
     <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
-    <img
-      class="auction-banner-photo"
-      src="https://images.pexels.com/photos/30671896/pexels-photo-30671896.jpeg?cs=srgb&dl=pexels-shootsaga-30671896.jpg&fm=jpg"
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-    />
   </div>
 </section>
