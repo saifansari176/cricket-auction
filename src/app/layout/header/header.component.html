@@ -70,17 +70,9 @@
       </div>
     </div>
 
-    <div class="nav-entry" [class.menu-active]="desktopMenuOpen === 'reports'" (mouseenter)="desktopMenuOpen = 'reports'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
-      <button type="button" class="nav-link" (click)="toggleDesktopMenu('reports')" [attr.aria-expanded]="desktopMenuOpen === 'reports'">
-        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg></span><span>Reports</span><span class="chevron" aria-hidden="true">▾</span>
-      </button>
-      <div class="mega-menu compact-menu" *ngIf="desktopMenuOpen === 'reports'">
-        <div class="mega-intro"><span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg></span><strong>Reports</strong><p>Review auction performance.</p></div>
-        <div class="mega-links">
-          <a routerLink="/reports" routerLinkActive="active" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6V2H9zM8 10h8M8 14h8M8 18h5"/></svg></span><span><strong>Auction Reports</strong><small>View auction insights</small></span></a>
-        </div>
-      </div>
-    </div>
+    <a class="nav-link" routerLink="/reports" routerLinkActive="active">
+      <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg></span><span>Reports</span>
+    </a>
 
     <div *ngIf="(currentUser$ | async)?.role === 'admin' || canManageSettings(currentUser$ | async)" class="nav-entry" [class.menu-active]="desktopMenuOpen === 'admin'" (mouseenter)="desktopMenuOpen = 'admin'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
       <button type="button" class="nav-link" (click)="toggleDesktopMenu('admin')" [attr.aria-expanded]="desktopMenuOpen === 'admin'">
