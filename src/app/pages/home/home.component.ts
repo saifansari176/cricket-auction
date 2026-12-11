@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuctionSettings } from '../../core/models/auction-settings';
 import { AuctionService } from '../../core/services/auction.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-home',
@@ -13,8 +14,13 @@ import { AuctionService } from '../../core/services/auction.service';
 })
 export class HomeComponent implements OnInit {
   auctions: AuctionSettings[] = [];
+  isAdmin = false;
 
-  get upcomingAuctions(): AuctionSettings[] {
+  get displayedAuctions(): AuctionSettings[] {
+    if (!this.isAdmin) {
+      return this.auctions.slice(0, 2);
+    }
+
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const todayKey = [
@@ -24,18 +30,21 @@ export class HomeComponent implements OnInit {
     ].join('-');
 
     return this.auctions
-      .filter(auction => auction.auctionDate >= todayKey)
+      .filter(auction => (auction.auctionDate || '').slice(0, 10) >= todayKey)
       .sort((a, b) => a.auctionDate.localeCompare(b.auctionDate))
       .slice(0, 2);
   }
 
   constructor(
     private auctionService: AuctionService,
+    private authService: AuthService,
     private router: Router
   ) { }
 
   async ngOnInit(): Promise<void> {
     try {
+      const user = await this.authService.waitForUser();
+      this.isAdmin = this.authService.isAdmin(user);
       this.auctions = await this.auctionService.getAuctions();
     } catch (error) {
       console.error('Unable to load upcoming auctions on the home page.', error);
