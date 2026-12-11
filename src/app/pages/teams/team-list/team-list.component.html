@@ -35,7 +35,7 @@
         <input type="search" class="form-control" [(ngModel)]="teamFilter" placeholder="Search teams">
     </div>
 
-    <div class="table-responsive">
+    <div class="table-responsive desktop-team-table">
     <table class="table table-bordered table-hover">
 
         <thead class="table-dark text-center">
@@ -129,6 +129,32 @@
         </tbody>
 
     </table>
+    </div>
+
+    <div class="mobile-team-list">
+        <details class="team-accordion" *ngFor="let team of filteredTeams; let i=index">
+            <summary>
+                <span class="team-accordion-logo">
+                    <img *ngIf="team.logo" [src]="team.logo" [alt]="team.teamName + ' logo'">
+                    <span *ngIf="!team.logo">{{team.teamName?.charAt(0) || 'T'}}</span>
+                </span>
+                <span class="team-accordion-title">
+                    <strong>{{team.teamName}}</strong>
+                    <small>{{team.ownerName || 'Owner not set'}}</small>
+                </span>
+                <span class="team-players-count">{{team.playersBought || 0}} players</span>
+            </summary>
+            <div class="team-accordion-details">
+                <div><span>Total Points</span><strong>{{team.totalPoints}}</strong></div>
+                <div><span>Remaining Points</span><strong>{{team.remainingPoints}}</strong></div>
+                <div><span>Players Bought</span><strong>{{team.playersBought || 0}}</strong></div>
+                <div class="team-accordion-actions">
+                    <a [routerLink]="['/teams/edit',team.id!]" class="btn btn-warning btn-sm">Edit Team</a>
+                    <button class="btn btn-danger btn-sm" type="button" (click)="deleteTeam(team.id!)">Delete Team</button>
+                </div>
+            </div>
+        </details>
+        <div *ngIf="!filteredTeams.length" class="empty-team-state">No teams found.</div>
     </div>
 
 </div>
