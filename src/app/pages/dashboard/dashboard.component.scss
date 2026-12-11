@@ -240,3 +240,67 @@
   .accordion-details span { display: flex; justify-content: space-between; color: #64748b; gap: 10px; }
   .accordion-details strong { color: #0f172a; text-align: right; }
 }
+
+
+.mobile-team-list {
+  display: none;
+}
+
+@media (max-width: 576px) {
+  .mobile-team-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mobile-team-card {
+    padding: 13px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .mobile-team-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #edf1f6;
+  }
+
+  .mobile-team-heading strong {
+    min-width: 0;
+    color: #173452;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-team-heading > span {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #edf4fc;
+    color: #2868a9;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .mobile-team-stats {
+    display: grid;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .mobile-team-stats > span {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .mobile-team-stats strong {
+    color: #1f344e;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
