@@ -13,14 +13,61 @@
   </div>
 
   <div class="user-layout" *ngIf="activeTab === 'users'">
-    <section class="form-panel">
+    <section class="list-panel user-directory-panel">
+      <div class="list-heading">
+        <div>
+          <span class="section-eyebrow">DIRECTORY</span>
+          <h3>Registered Users <span class="record-count">{{filteredUsers.length}}</span></h3>
+          <p class="hint">View and manage user accounts registered in Cricbids.</p>
+        </div>
+        <label class="search-box">
+          <span class="visually-hidden">Search users</span>
+          <input type="search" class="form-control" [(ngModel)]="userFilter" placeholder="Search by name, email or role">
+        </label>
+      </div>
+        <button class="btn btn-primary add-user-button" type="button" (click)="openNewUser()">
+          <span aria-hidden="true">+</span> Add User
+        </button>
+      </div>
+
+      <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td>{{user.displayName}}</td>
+            <td>{{user.email}}</td>
+            <td><span class="role-label" [class.admin-role]="user.role === 'admin'">{{user.role === 'admin' ? 'Admin' : 'User'}}</span></td>
+            <td><span class="status-label" [class.status-inactive]="!user.active"><span class="status-dot"></span>{{user.active ? 'Active' : 'Inactive'}}</span></td>
+            <td class="user-actions">
+              <button class="btn btn-sm btn-edit" type="button" (click)="edit(user)">Edit</button>
+              <button class="btn btn-sm btn-delete" type="button" (click)="delete(user)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="!filteredUsers.length"><td colspan="5" class="empty-state">No users match your search.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section
+  </div>
+
+  <div class="user-modal-backdrop" *ngIf="showUserForm" (click)="newUser()">
+    <section class="form-panel user-form-modal" role="dialog" aria-modal="true" aria-labelledby="user-form-title" (click)="$event.stopPropagation()">
       <div class="panel-heading">
         <div>
           <span class="section-eyebrow">USER ACCOUNT</span>
-          <h3>{{editingUser ? 'Edit User' : 'Add New User'}}</h3>
+          <h3 id="user-form-title">{{editingUser ? 'Edit User' : 'Add New User'}}</h3>
           <p class="hint">{{editingUser ? 'Update account details, role and status.' : 'Create login credentials for a new user.'}}</p>
         </div>
-        <span class="panel-icon">{{editingUser ? '✎' : '+'}}</span>
+        <button class="modal-close" type="button" aria-label="Close" (click)="newUser()">×</button>
       </div>
 
       <form [formGroup]="form" (ngSubmit)="save()">
@@ -59,53 +106,12 @@
         </label>
 
         <div class="form-actions">
-          <button *ngIf="editingUser" class="btn btn-light" type="button" (click)="newUser()" [disabled]="loading">Cancel</button>
+          <button class="btn btn-light" type="button" (click)="newUser()" [disabled]="loading">Cancel</button>
           <button class="btn btn-primary" type="submit" [disabled]="loading">
             {{loading ? 'Saving...' : editingUser ? 'Save Changes' : 'Create User'}}
           </button>
         </div>
       </form>
-    </section>
-
-    <section class="list-panel">
-      <div class="list-heading">
-        <div>
-          <span class="section-eyebrow">DIRECTORY</span>
-          <h3>Registered Users <span class="record-count">{{filteredUsers.length}}</span></h3>
-          <p class="hint">View and manage user accounts registered in Cricbids.</p>
-        </div>
-        <label class="search-box">
-          <span class="visually-hidden">Search users</span>
-          <input type="search" class="form-control" [(ngModel)]="userFilter" placeholder="Search by name, email or role">
-        </label>
-      </div>
-
-      <div class="table-responsive">
-      <table class="table table-bordered table-hover align-middle">
-        <thead class="table-dark text-center">
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let user of filteredUsers">
-            <td>{{user.displayName}}</td>
-            <td>{{user.email}}</td>
-            <td><span class="role-label" [class.admin-role]="user.role === 'admin'">{{user.role === 'admin' ? 'Admin' : 'User'}}</span></td>
-            <td><span class="status-label" [class.status-inactive]="!user.active"><span class="status-dot"></span>{{user.active ? 'Active' : 'Inactive'}}</span></td>
-            <td class="user-actions">
-              <button class="btn btn-sm btn-edit" type="button" (click)="edit(user)">Edit</button>
-              <button class="btn btn-sm btn-delete" type="button" (click)="delete(user)">Delete</button>
-            </td>
-          </tr>
-          <tr *ngIf="!filteredUsers.length"><td colspan="5" class="empty-state">No users match your search.</td></tr>
-        </tbody>
-      </table>
-      </div>
     </section>
   </div>
 
