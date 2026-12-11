@@ -327,31 +327,6 @@
 
 .recent-auction-info small span { margin-right: 5px; }
 
-.auction-status {
-  flex: 0 0 auto;
-  padding: 8px 14px;
-  border-radius: 30px;
-  color: #36506f;
-  background: #e6eefb;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.auction-status.status-active {
-  color: #16844a;
-  background: #d5f7e5;
-}
-
-.auction-status.status-upcoming {
-  color: #1762bd;
-  background: #e3efff;
-}
-
-.auction-status.status-completed {
-  color: #64748b;
-  background: #edf0f4;
-}
-
 .recent-empty {
   display: grid;
   min-height: 216px;
@@ -395,7 +370,6 @@
   .recent-auction-logo { flex-basis: 48px; width: 48px; height: 48px; font-size: 30px; }
   .recent-auction-info strong { font-size: 12px; }
   .recent-auction-info small { font-size: 11px; }
-  .auction-status { padding: 6px 9px; font-size: 10px; }
 }
 
 @media (max-width: 420px) {
