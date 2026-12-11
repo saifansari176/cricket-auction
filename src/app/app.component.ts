@@ -216,8 +216,26 @@ export class AppComponent implements OnDestroy {
   }
 
   get showShell(): boolean {
-    const publicPaths = ['/', '/login', '/player-registration', '/player-list', '/watch', '/live-screen', '/youtube-live', '/auction-overlay', '/cricket-auction-software', '/how-it-works', '/coming-auctions'];
-    return !publicPaths.some((path) => path === '/' ? this.router.url === '/' : this.router.url.startsWith(path));
+    const currentPath = this.router.url.split(/[?#]/)[0].replace(/\\/+$/, '') || '/';
+    const routesWithoutAppNavigation = [
+      '/',
+      '/login',
+      '/player-registration',
+      '/player-list',
+      '/watch',
+      '/live-screen',
+      '/youtube-live',
+      '/auction-overlay',
+      '/cricket-auction-software',
+      '/how-it-works',
+      '/coming-auctions'
+    ];
+
+    return !routesWithoutAppNavigation.some((route) =>
+      route === '/'
+        ? currentPath === '/'
+        : currentPath === route || currentPath.startsWith(route + '/')
+    );
   }
 
   get showPublicContact(): boolean {
