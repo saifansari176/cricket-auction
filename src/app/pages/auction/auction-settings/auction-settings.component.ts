@@ -141,6 +141,10 @@ export class AuctionSettingsComponent {
         await this.loadPaymentSummary(this.activeAuction);
       }
 
+      if (this.route.snapshot.queryParamMap.get('share') === 'true' && this.activeAuction) {
+        this.shareAuction = this.activeAuction;
+      }
+
       if (!this.selectedAuctionId && this.auctions.length === 0 && !this.isAdmin) {
         this.createNewAuction();
       }
