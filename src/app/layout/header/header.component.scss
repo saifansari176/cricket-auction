@@ -475,6 +475,7 @@
 .current-auction-bar {
   position: relative;
   z-index: 1;
+  isolation: isolate;
   display: block;
   margin-top: 96px;
   padding: 12px clamp(16px, 3vw, 48px);
@@ -482,6 +483,29 @@
   border-bottom: 1px solid rgba(184, 214, 248, .32);
   background: linear-gradient(100deg, #071d39 0%, #0b2c55 52%, #082347 100%);
   box-shadow: 0 5px 16px rgba(4, 23, 49, .16);
+}
+
+.current-auction-bar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  background:
+    repeating-linear-gradient(176deg, transparent 0 18px, rgba(120,185,245,.045) 19px 20px, transparent 21px 38px),
+    radial-gradient(ellipse at 50% 100%, transparent 0 32%, rgba(1,13,31,.32) 74%);
+}
+
+.current-auction-bar::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(48deg, transparent 0 3.5%, rgba(19,135,232,.78) 3.6% 4.5%, transparent 4.6% 6.2%, rgba(19,135,232,.35) 6.3% 7%, transparent 7.1%),
+    linear-gradient(132deg, transparent 0 93%, rgba(19,135,232,.78) 93.1% 94%, transparent 94.1% 95.8%, rgba(19,135,232,.35) 95.9% 96.6%, transparent 96.7%);
 }
 
 .auction-banner-inner {
