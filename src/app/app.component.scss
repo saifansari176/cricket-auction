@@ -67,3 +67,77 @@ body{
 .whatsapp-contact:hover {
     background: #1ebc59;
 }
+
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 76px;
+    margin-top: 28px;
+    padding: 14px clamp(18px, 3vw, 42px);
+    border-top: 1px solid #dce4ef;
+    background: #fff;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.footer-brand img {
+    display: block;
+    width: 112px;
+    max-height: 34px;
+    object-fit: contain;
+}
+
+.footer-brand span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-meta a {
+    color: #254a78;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-meta a:hover {
+    color: #1264d6;
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .app-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 16px;
+    }
+
+    .footer-brand {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .footer-meta {
+        justify-content: flex-start;
+        gap: 10px 16px;
+        font-size: 12px;
+    }
+}
