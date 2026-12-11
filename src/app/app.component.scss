@@ -39,7 +39,7 @@ body{
 
 .content{
     min-width: 0;
-    padding: 0;
+    padding: 0 0 104px;
 }
 
 .whatsapp-contact {
@@ -70,12 +70,18 @@ body{
 
 
 .app-footer {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1100;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 18px;
     min-height: 76px;
-    margin-top: 28px;
+    margin-top: 0;
     padding: 14px clamp(18px, 3vw, 42px);
     border-top: 1px solid #dce4ef;
     background: #fff;
@@ -122,6 +128,10 @@ body{
 }
 
 @media (max-width: 640px) {
+    .content {
+        padding-bottom: 156px;
+    }
+
     .app-footer {
         align-items: flex-start;
         flex-direction: column;
