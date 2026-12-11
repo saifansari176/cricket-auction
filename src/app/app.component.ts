@@ -27,6 +27,7 @@ import { PlayerService } from './core/services/player.service';
 })
 export class AppComponent implements OnDestroy {
   title = 'cricket-auction';
+  readonly currentYear = new Date().getFullYear();
   private readonly navigationSubscription: Subscription;
   private readonly dataPreloadSubscriptions = new Subscription();
   private hiddenAt = 0;
