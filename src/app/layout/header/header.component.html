@@ -161,5 +161,6 @@
 </aside>
 
 <div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard') && !router.url.includes('/home')">
-  <strong>{{currentAuction?.auctionName}}</strong>
+  <span class="auction-status"><span class="status-dot" aria-hidden="true"></span> CURRENT AUCTION</span>
+  <span class="auction-title">{{currentAuction?.auctionName}}</span>
 </div>
