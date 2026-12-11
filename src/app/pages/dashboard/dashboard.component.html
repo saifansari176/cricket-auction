@@ -329,17 +329,17 @@
     </div>
 
     <div *ngIf="activeList === 'teams'" class="mobile-team-list">
-      <article *ngFor="let team of filteredTeams; trackBy: trackByTeam" class="mobile-team-card">
-        <div class="mobile-team-heading">
-          <strong>{{team.teamName}}</strong>
-          <span>{{team.playersBought || 0}} Players</span>
+      <details *ngFor="let team of filteredTeams; trackBy: trackByTeam" class="dashboard-team-accordion">
+        <summary>
+          <span><strong>{{team.teamName}}</strong><small>{{team.ownerName || 'Owner not set'}}</small></span>
+          <span class="dashboard-team-count">{{team.playersBought || 0}} players</span>
+        </summary>
+        <div class="dashboard-team-details">
+          <div><span>Total Points</span><strong>{{team.totalPoints}}</strong></div>
+          <div><span>Remaining Points</span><strong>{{team.remainingPoints}}</strong></div>
+          <div><span>Players Bought</span><strong>{{team.playersBought || 0}}</strong></div>
         </div>
-        <div class="mobile-team-stats">
-          <span>Owner <strong>{{team.ownerName || '—'}}</strong></span>
-          <span>Total Points <strong>{{team.totalPoints}}</strong></span>
-          <span>Remaining <strong>{{team.remainingPoints}}</strong></span>
-        </div>
-      </article>
+      </details>
     </div>
 
     <div *ngIf="!loading && activeFilteredCount === 0" class="empty-state">
