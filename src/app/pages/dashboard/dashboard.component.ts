@@ -41,11 +41,6 @@ export class DashboardComponent implements OnInit {
   playerFilter = '';
   teamFilter = '';
   activeAuction: AuctionSettings | null = null;
-  auctions: AuctionSettings[] = [];
-
-  get recentAuctions(): AuctionSettings[] {
-    return this.auctions.slice(0, 2);
-  }
   paymentSummaryLoading = false;
 
   constructor(
@@ -69,17 +64,15 @@ export class DashboardComponent implements OnInit {
     this.loading = true;
 
     try {
-      const [players, teams, soldPlayers, auction, auctions] = await Promise.all([
+      const [players, teams, soldPlayers, auction] = await Promise.all([
         this.playerService.getPlayers(),
         this.teamService.getTeams(),
         this.auctionService.getSoldPlayers(),
-        this.auctionService.get(),
-        this.auctionService.getAuctions()
+        this.auctionService.get()
       ]);
 
       this.activeAuction = auction;
-      this.auctions = auctions;
-      this.players = await this.syncPaymentAmounts(players, auction?.activeAuctionId || auction?.id || '');
+       this.players = await this.syncPaymentAmounts(players, auction?.activeAuctionId || auction?.id || '');
       this.teams = teams;
       this.soldPlayers = soldPlayers;
       this.availablePlayers = players.filter((player) => this.isPlayerStatus(player, 'Available'));
