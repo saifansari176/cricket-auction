@@ -607,19 +607,17 @@
   box-shadow: 0 0 10px rgba(255,196,55,.42);
 }
 
-.auction-batsman {
+.auction-banner-photo {
   position: absolute;
-  right: 5.5%;
-  bottom: -13px;
-  width: 116px;
-  height: 116px;
-  color: rgba(79, 169, 244, .3);
-  fill: rgba(79, 169, 244, .18);
-  stroke: currentColor;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 12px rgba(29,132,223,.18));
+  top: 0;
+  right: 0;
+  width: min(35%, 480px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: .72;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 18%, #000 58%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 18%, #000 58%);
   pointer-events: none;
 }
 
@@ -629,7 +627,7 @@
   .auction-status { min-height: 42px; padding-inline: 16px; font-size: 11px; }
   .auction-trophy { flex-basis: 48px; width: 48px; height: 58px; }
   .auction-title { max-width: 60vw; font-size: clamp(17px, 2.2vw, 27px); }
-  .auction-batsman { right: 2%; width: 94px; height: 94px; }
+  .auction-banner-photo { width: 32%; opacity: .58; }
 }
 
 @media (max-width: 640px) {
@@ -660,7 +658,7 @@
     overflow-wrap: anywhere;
   }
   .auction-title::after { width: 72%; height: 2px; margin: 6px auto 0; }
-  .auction-batsman { right: -10px; bottom: -24px; width: 78px; height: 78px; opacity: .5; }
+  .auction-banner-photo { width: 42%; opacity: .38; }
 }
 @media (min-width: 1451px) {
   .brand-lockup { width: clamp(115px, 9vw, 170px); }
