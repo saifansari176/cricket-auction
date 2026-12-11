@@ -216,7 +216,7 @@ export class AppComponent implements OnDestroy {
   }
 
   get showShell(): boolean {
-    const currentPath = this.router.url.split(/[?#]/)[0].replace(/\\/+$/, '') || '/';
+    const currentPath = this.router.url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
     const routesWithoutAppNavigation = [
       '/',
       '/login',
