@@ -229,6 +229,7 @@ export class AppComponent implements OnDestroy {
       '/cricket-auction-software',
       '/how-it-works',
       '/coming-auctions'
+      '/auction',
     ];
 
     return !routesWithoutAppNavigation.some((route) =>
