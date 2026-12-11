@@ -79,12 +79,6 @@
             <strong>{{auction.auctionName}}</strong>
             <small><span>▦</span> {{auction.auctionDate | date:'MMM dd, yyyy'}}</small>
           </span>
-          <span class="auction-status"
-            [class.status-active]="getAuctionStatus(auction) === 'Active'"
-            [class.status-upcoming]="getAuctionStatus(auction) === 'Upcoming'"
-            [class.status-completed]="getAuctionStatus(auction) === 'Completed'">
-            {{getAuctionStatus(auction)}}
-          </span>
         </div>
       </div>
       <ng-template #noUpcomingAuctions>
