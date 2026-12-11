@@ -95,17 +95,7 @@
       </div>
     </div>
 
-    <div class="nav-entry help-entry" [class.menu-active]="desktopMenuOpen === 'help'" (mouseenter)="desktopMenuOpen = 'help'" (mouseleave)="closeDesktopMenu()" (focusout)="closeDesktopMenuOnFocusOut($event)">
-      <button type="button" class="nav-link" (click)="toggleDesktopMenu('help')" [attr.aria-expanded]="desktopMenuOpen === 'help'">
-        <span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg></span><span>Help</span><span class="chevron" aria-hidden="true">▾</span>
-      </button>
-      <div class="mega-menu compact-menu help-menu" *ngIf="desktopMenuOpen === 'help'">
-        <div class="mega-intro"><span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg></span><strong>Help & Support</strong><p>Find information about Cricbids.</p></div>
-        <div class="mega-links">
-          <a routerLink="/about-us" (click)="closeDesktopMenu()"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span><strong>About Cricbids</strong><small>Learn more about the platform</small></span></a>
-        </div>
-      </div>
-    </div>
+
   </nav>
 
   <div class="profile-menu" *ngIf="currentUser$ | async as user" [class.open]="profileOpen" (focusout)="closeProfileOnFocusOut($event)">
@@ -156,7 +146,7 @@
     </div>
   </section>
   <a class="drawer-link" routerLink="/reports" routerLinkActive="active" (click)="closeMenu()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg></span> <span>Reports</span></a>
-  <a class="drawer-link" routerLink="/about-us" (click)="closeMenu()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg></span> <span>Help</span></a>
+  <a class="drawer-link" routerLink="/about-us" (click)="closeMenu()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg></span> <span>About Us</span></a>
   <section class="drawer-section">
     <button type="button" class="drawer-section-trigger" (click)="toggleSection('admin')" [attr.aria-expanded]="openSection === 'admin'"><span><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4L7.5 15a8 8 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.2a8 8 0 0 1-.1 1.9Z"/></svg></span> Administration</span><b>{{openSection === 'admin' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'admin'">
