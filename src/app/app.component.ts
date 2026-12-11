@@ -171,9 +171,8 @@ export class AppComponent implements OnDestroy {
       const user = await this.authService.waitForUser();
       if (!user?.active || sequence !== this.landingNavigationSequence || this.router.url.split('?')[0] !== '/') return;
 
-      const activeAuctionId = await this.auctionService.getActiveAuctionId();
       if (sequence === this.landingNavigationSequence && this.router.url.split('?')[0] === '/') {
-        await this.router.navigateByUrl(activeAuctionId ? '/dashboard' : '/auction-settings');
+        await this.router.navigateByUrl('/home');
       }
     } catch (error) {
       console.error('Unable to redirect the signed-in user from the home page.', error);
