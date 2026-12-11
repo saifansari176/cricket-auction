@@ -575,6 +575,17 @@
   overflow-wrap: anywhere;
 }
 
+.auction-title::after {
+  content: '';
+  display: block;
+  width: min(78%, 420px);
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #f6bd27 14%, #fff2a6 48%, #ffd34d 78%, transparent 100%);
+  box-shadow: 0 0 5px rgba(255, 205, 58, .9), 0 0 13px rgba(255, 190, 30, .62);
+}
+
 @media (max-width: 1250px) {
   .current-auction-bar { margin-top: 74px; padding: 10px 18px; }
   .auction-banner-inner { gap: 16px; }
