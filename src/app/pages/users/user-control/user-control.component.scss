@@ -724,3 +724,165 @@
     padding: 0 9px;
   }
 }
+
+
+.mobile-user-list,
+.mobile-access-list {
+  display: none;
+}
+
+.user-accordion,
+.access-accordion {
+  display: block;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid #e1e8f0;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.user-accordion summary,
+.access-accordion summary {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.user-accordion summary::-webkit-details-marker,
+.access-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.user-accordion summary::after,
+.access-accordion summary::after {
+  content: '+';
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf4fc;
+  color: #2868a9;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.user-accordion[open] summary::after,
+.access-accordion[open] summary::after {
+  content: '−';
+}
+
+.user-accordion-copy,
+.access-accordion summary > span:first-child {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 4px;
+}
+
+.user-accordion-copy strong,
+.access-accordion summary strong {
+  overflow-wrap: anywhere;
+  color: #1b3455;
+  font-size: 13px;
+}
+
+.user-accordion-copy small,
+.access-accordion summary small {
+  overflow-wrap: anywhere;
+  color: #74849a;
+  font-size: 11px;
+}
+
+.user-accordion-details,
+.access-accordion-details {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid #edf1f6;
+  background: #fbfcfe;
+}
+
+.user-accordion-details > div:not(.user-accordion-actions),
+.access-accordion-details > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: #718198;
+  font-size: 12px;
+}
+
+.user-accordion-details > div > strong,
+.access-accordion-details > div > strong {
+  color: #243c59;
+  text-align: right;
+}
+
+.user-email-value {
+  max-width: 68%;
+  overflow-wrap: anywhere;
+}
+
+.user-accordion-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.user-accordion-actions .btn,
+.access-accordion-details > .btn {
+  min-height: 40px;
+  margin: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.access-count {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #edf4fc;
+  color: #2868a9;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .desktop-user-table,
+  .desktop-access-table {
+    display: none;
+  }
+
+  .mobile-user-list,
+  .mobile-access-list {
+    display: block;
+  }
+
+  .user-directory-panel .list-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .user-directory-panel .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .user-directory-panel .add-user-button {
+    width: 100%;
+  }
+
+  .user-accordion summary,
+  .access-accordion summary {
+    min-height: 62px;
+  }
+}
