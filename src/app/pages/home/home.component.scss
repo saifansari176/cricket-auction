@@ -285,11 +285,9 @@
   color: #0b2042;
   background: #fff;
   text-align: left;
-  cursor: pointer;
 }
 
 .recent-auction-row:last-child { border-bottom: 0; }
-.recent-auction-row:hover .recent-auction-info strong { color: #1264d6; }
 
 .recent-auction-logo {
   display: grid;
