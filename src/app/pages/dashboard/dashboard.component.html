@@ -328,6 +328,20 @@
       </details>
     </div>
 
+    <div *ngIf="activeList === 'teams'" class="mobile-team-list">
+      <article *ngFor="let team of filteredTeams; trackBy: trackByTeam" class="mobile-team-card">
+        <div class="mobile-team-heading">
+          <strong>{{team.teamName}}</strong>
+          <span>{{team.playersBought || 0}} Players</span>
+        </div>
+        <div class="mobile-team-stats">
+          <span>Owner <strong>{{team.ownerName || '—'}}</strong></span>
+          <span>Total Points <strong>{{team.totalPoints}}</strong></span>
+          <span>Remaining <strong>{{team.remainingPoints}}</strong></span>
+        </div>
+      </article>
+    </div>
+
     <div *ngIf="!loading && activeFilteredCount === 0" class="empty-state">
       No records matched your filter.
     </div>
