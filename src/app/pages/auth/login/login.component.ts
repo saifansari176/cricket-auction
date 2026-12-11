@@ -244,7 +244,6 @@ export class LoginComponent {
   }
 
   private async navigateAfterLogin(): Promise<void> {
-    const activeAuctionId = await this.auctionService.getActiveAuctionId();
-    await this.router.navigateByUrl(activeAuctionId ? '/dashboard' : '/auction-settings');
+    await this.router.navigateByUrl('/home');
   }
 }
