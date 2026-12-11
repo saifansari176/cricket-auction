@@ -1,5 +1,5 @@
 <header class="app-header" *ngIf="!router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')">
-  <a class="brand-home" routerLink="/dashboard" aria-label="Cricbids dashboard">
+  <a class="brand-home" routerLink="/home" aria-label="Cricbids home">
     <span class="brand-lockup">
       <img src="/cricbids-logo.png" class="brand-mark" alt="CRICBIDS">
       <span class="brand-caption">www.cricbids.com</span>
@@ -160,6 +160,6 @@
   </div>
 </aside>
 
-<div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard')">
+<div class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard') && !router.url.includes('/home')">
   <strong>{{currentAuction?.auctionName}}</strong>
 </div>
