@@ -27,3 +27,65 @@
   height: 120px;
   object-fit: contain;
 }
+
+
+@media (max-width: 767.98px) {
+  :host {
+    display: block;
+    min-width: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 14px !important;
+    padding-inline: 12px;
+  }
+
+  .container > .card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+  }
+
+  .container > .card > .text-center {
+    padding: 20px 14px !important;
+  }
+
+  .container > .card > .card-body {
+    padding: 16px 14px;
+  }
+
+  .button-group {
+    gap: 8px;
+  }
+
+  .button-group .btn {
+    flex: 1 1 130px;
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea,
+  .form-control,
+  .form-select {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding-inline: 8px;
+  }
+
+  .container > .card > .card-body {
+    padding: 13px 11px;
+  }
+
+  .container > .card > .text-center h2 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+}
