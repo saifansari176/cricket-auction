@@ -677,15 +677,16 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
           && body.id === user.uid) {
           const existing = await entry.get();
           if (!existing.exists) {
-            await firestore.runTransaction(async (transaction) => {
-              const profileSnapshot = await transaction.get(entry);
-              if (!profileSnapshot.exists) {
-                payload['role'] = 'user';
-                payload['active'] = true;
-                payload['uid'] = user.uid;
-                transaction.set(entry, payload);
-              }
-            });
+            await firestore.runTransaction((transaction) =>
+              transaction.get(entry).then((profileSnapshot) => {
+                if (!profileSnapshot.exists) {
+                  payload['role'] = 'user';
+                  payload['active'] = true;
+                  payload['uid'] = user.uid;
+                  transaction.set(entry, payload);
+                }
+              })
+            );
           } else {
             await entry.set(payload);
           }
