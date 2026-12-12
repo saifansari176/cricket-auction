@@ -63,7 +63,15 @@ export class AuthService {
   }
 
   async sendPasswordReset(email: string): Promise<void> {
-    await this.loading.track(() => sendPasswordResetEmail(auth, email));
+    await this.loading.track(async () => {
+      try {
+        await sendPasswordResetEmail(auth, email);
+      } catch (error) {
+        // Keep the response neutral so the form does not reveal whether an email is registered.
+        if (typeof error === 'object' && error !== null && 'code' in error && (error as { code?: string }).code === 'auth/user-not-found') return;
+        throw error;
+      }
+    });
   }
 
   async loginWithGoogle(): Promise<AppUser> {
