@@ -26,6 +26,10 @@ export class UserControlComponent implements OnInit {
   users: AppUser[] = [];
   loading = false;
   editingUser: AppUser | null = null;
+  passwordUser: AppUser | null = null;
+  newPassword = '';
+  confirmPassword = '';
+  changingPassword = false;
   activeTab: 'users' | 'auction-access' = 'users';
   auctions: AuctionSettings[] = [];
   editingAuction: AuctionSettings | null = null;
@@ -129,6 +133,44 @@ export class UserControlComponent implements OnInit {
     }
 
     this.loading = false;
+  }
+
+  openPasswordChange(user: AppUser): void {
+    this.passwordUser = user;
+    this.newPassword = '';
+    this.confirmPassword = '';
+  }
+
+  closePasswordChange(): void {
+    if (this.changingPassword) return;
+    this.passwordUser = null;
+    this.newPassword = '';
+    this.confirmPassword = '';
+  }
+
+  async changePassword(): Promise<void> {
+    if (!this.passwordUser || this.changingPassword) return;
+    if (this.newPassword.length < 6 || this.newPassword.length > 128) {
+      this.message.error('Password must be between 6 and 128 characters.');
+      return;
+    }
+    if (this.newPassword !== this.confirmPassword) {
+      this.message.error('Passwords do not match.');
+      return;
+    }
+
+    this.changingPassword = true;
+    try {
+      await this.authService.changeUserPassword(this.passwordUser.uid, this.newPassword);
+      this.message.success(`Password changed for ${this.passwordUser.displayName || this.passwordUser.email}.`);
+      this.passwordUser = null;
+      this.newPassword = '';
+      this.confirmPassword = '';
+    } catch (error: unknown) {
+      this.message.error(error instanceof Error ? error.message : 'Unable to change password.');
+    } finally {
+      this.changingPassword = false;
+    }
   }
 
   async delete(user: AppUser): Promise<void> {
