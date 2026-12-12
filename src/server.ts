@@ -357,8 +357,13 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
 
   const profile = await firestore.doc(`users/${user.uid}`).get();
 
-  // Allow a first-time Google sign-in to create only its own missing profile.
-  // The request handler below forces role=user and active=true for this bootstrap.
+  // Let an authenticated user check only their own profile during recovery.
+  // This distinguishes an incomplete signup from an existing account without
+  // exposing another user's profile or allowing inactive users into the app.
+  if (body.collection === 'users' && body.id === user.uid && body.action === 'getById') return user;
+
+  // Allow first-time sign-in methods to create only their own missing profile.
+  // The request handler forces role=user and active=true for this bootstrap.
   const isOwnProfileBootstrap = body.collection === 'users'
     && body.id === user.uid
     && body.action === 'set'
