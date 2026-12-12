@@ -5,10 +5,16 @@
     <p class="required-fields-hint">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
     <div class="brand"><img class="brand-logo" src="/cricbids-logo.png" alt="Cricbids logo">
       <h1>Cricbids</h1>
-      <p>{{isRegistering ? 'Create your account' : 'Sign in to continue'}}</p>
+      <p>{{isResettingPassword ? 'Reset your password' : (isRegistering ? 'Create your account' : 'Sign in to continue')}}</p>
     </div>
     <div class="alert alert-danger" *ngIf="errorMessage">{{errorMessage}}</div>
     <div class="alert alert-success" *ngIf="successMessage">{{successMessage}}</div>
+    <ng-container *ngIf="isResettingPassword; else normalLogin">
+      <p class="text-muted mb-3">Enter your registered email address and we’ll send you a secure password reset link.</p>
+      <button class="btn btn-primary w-100" type="button" [disabled]="loading || email.invalid" (click)="sendPasswordReset()">{{loading ? 'Sending link...' : 'Send reset link'}}</button>
+      <button class="btn btn-link w-100 mt-2" type="button" (click)="setForgotPasswordMode(false)" [disabled]="loading">Back to login</button>
+    </ng-container>
+    <ng-template #normalLogin>
     <ng-container *ngIf="phoneMode; else emailLogin">
       <div class="mb-3"><label class="form-label" for="login-phone">Phone Number <span class="required-marker" aria-hidden="true">*</span></label>
         <div class="phone-input"><span>+91</span><input id="login-phone" aria-describedby="login-phone-error" [class.is-invalid]="form.controls.phone.invalid && form.controls.phone.touched" [attr.aria-invalid]="form.controls.phone.invalid && form.controls.phone.touched" aria-required="true" type="tel" inputmode="numeric" maxlength="10"
@@ -36,7 +42,7 @@
           placeholder="admin@example.com">
       <app-field-error [control]="form.controls.email" label="Email" fieldId="login-email" />
       </div>
-      <div class="mb-3">
+      <div class="mb-3" *ngIf="!isResettingPassword">
         <label class="form-label" for="login-password">Password <span class="required-marker" aria-hidden="true">*</span></label>
         <div class="password-input">
           <input id="login-password" aria-describedby="login-password-error" [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched" [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched" aria-required="true" [type]="showPassword ? 'text' : 'password'" class="form-control" formControlName="password" placeholder="Minimum 6 characters">
@@ -59,12 +65,14 @@
           class="form-control"
           formControlName="confirmPassword" placeholder="Re-enter your password">
       <app-field-error [control]="form.controls.confirmPassword" label="Confirm Password" fieldId="login-confirmPassword" />
-      </div><button class="btn btn-primary w-100" type="submit" [disabled]="loading">{{loading ? (isRegistering ?
+      </div><button *ngIf="!isResettingPassword" class="btn btn-primary w-100" type="submit" [disabled]="loading">{{loading ? (isRegistering ?
         'Creating account...' : 'Signing in...') : (isRegistering ? 'Register' : 'Login')}}</button><button
         class="btn btn-link w-100 mt-2" type="button" (click)="setRegisterMode(!isRegistering)"
         [disabled]="loading">{{isRegistering ? 'Already have an account? Login' : 'New here? Register'}}</button>
     </ng-template>
-    <div class="social-login" *ngIf="!isRegistering && !phoneMode">
+    <div class="text-center mt-2" *ngIf="!isRegistering && !phoneMode"><button class="btn btn-link btn-sm" type="button" (click)="setForgotPasswordMode(true)" [disabled]="loading">Forgot password?</button></div>
+    </ng-template>
+    <div class="social-login" *ngIf="!isRegistering && !phoneMode && !isResettingPassword">
       <div class="divider"><span>or continue with</span></div><button class="google-button w-100" type="button"
         [disabled]="loading" (click)="loginWithGoogle()"><svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4"
