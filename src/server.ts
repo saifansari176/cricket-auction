@@ -677,16 +677,17 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
           && body.id === user.uid) {
           const existing = await entry.get();
           if (!existing.exists) {
-            await firestore.runTransaction((transaction) =>
-              transaction.get(entry).then((profileSnapshot) => {
-                if (!profileSnapshot.exists) {
-                  payload['role'] = 'user';
-                  payload['active'] = true;
-                  payload['uid'] = user.uid;
-                  transaction.set(entry, payload);
-                }
-              })
-            );
+            // Atomically create the first profile without a transaction callback.
+            // This avoids transaction callback contract issues and prevents overwriting
+            // a profile if two first-login requests arrive at the same time.
+            try {
+              await entry.create(payload);
+            } catch (error) {
+              const code = (error as { code?: number | string })?.code;
+              if (code !== 6 && code !== '6' && code !== 'already-exists') throw error;
+              const racedProfile = await entry.get();
+              if (!racedProfile.exists) throw error;
+            }
           } else {
             await entry.set(payload);
           }
