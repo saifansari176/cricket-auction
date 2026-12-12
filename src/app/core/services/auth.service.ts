@@ -28,6 +28,7 @@ import { LoadingService } from './loading.service';
 export class AuthService {
   private usersCollection = 'users';
   private ready = false;
+  private registrationInProgress = false;
   private readyResolver!: () => void;
   private readyPromise = new Promise<void>((resolve) => {
     this.readyResolver = resolve;
@@ -39,7 +40,7 @@ export class AuthService {
     onAuthStateChanged(auth, async (firebaseUser) => {
       try {
         if (!firebaseUser) this.firebase.clearReadCache();
-        const appUser = firebaseUser
+        const appUser = firebaseUser && !this.registrationInProgress
           ? await this.loading.withoutLoader(() => this.loadOrCreateProfile(firebaseUser))
           : null;
         this.currentUser$.next(appUser);
@@ -107,25 +108,53 @@ export class AuthService {
 
   async register(email: string, password: string, displayName: string): Promise<AppUser> {
     return this.loading.track(async () => {
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
-      await updateProfile(credential.user, { displayName });
+      this.registrationInProgress = true;
+      try {
+        let firebaseUser: User;
 
-      const now = new Date().toISOString();
-      const profile: AppUser = {
-        uid: credential.user.uid,
-        email,
-        displayName,
-        // The server assigns the first account as admin and all later accounts as users.
-        role: 'user',
-        active: true,
-        createdAt: now,
-        updatedAt: now
-      };
+        try {
+          const credential = await createUserWithEmailAndPassword(auth, email, password);
+          firebaseUser = credential.user;
+          await updateProfile(firebaseUser, { displayName });
+        } catch (error) {
+          const code = typeof error === 'object' && error !== null && 'code' in error
+            ? String((error as { code?: unknown }).code || '')
+            : '';
+          if (code !== 'auth/email-already-in-use') throw error;
 
-      await this.firebase.set(this.usersCollection, credential.user.uid, profile);
-      const appUser = { ...profile, id: credential.user.uid };
-      this.currentUser$.next(appUser);
-      return appUser;
+          // A previous registration may have created the Auth account but failed
+          // before its Firestore profile was saved. Sign in and recover only that
+          // incomplete account; do not turn an existing account into a new signup.
+          const credential = await signInWithEmailAndPassword(auth, email, password);
+          firebaseUser = credential.user;
+          const existingProfile = await this.firebase.getById<AppUser>(this.usersCollection, firebaseUser.uid, true);
+          if (existingProfile) {
+            await signOut(auth);
+            throw error;
+          }
+          if (!firebaseUser.displayName) await updateProfile(firebaseUser, { displayName });
+        }
+
+        const now = new Date().toISOString();
+        const profile: AppUser = {
+          uid: firebaseUser.uid,
+          email: firebaseUser.email || email,
+          displayName: firebaseUser.displayName || displayName,
+          role: 'user',
+          active: true,
+          createdAt: now,
+          updatedAt: now
+        };
+
+        // The server creates a missing profile atomically and preserves the
+        // server-controlled role/active fields if another request won the race.
+        await this.firebase.set(this.usersCollection, firebaseUser.uid, profile);
+        const appUser = { ...profile, id: firebaseUser.uid };
+        this.currentUser$.next(appUser);
+        return appUser;
+      } finally {
+        this.registrationInProgress = false;
+      }
     });
   }
 
