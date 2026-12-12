@@ -356,6 +356,15 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
   if (!user) throw new Error('Authentication is required.');
 
   const profile = await firestore.doc(`users/${user.uid}`).get();
+
+  // Allow a first-time Google sign-in to create only its own missing profile.
+  // The request handler below forces role=user and active=true for this bootstrap.
+  const isOwnProfileBootstrap = body.collection === 'users'
+    && body.id === user.uid
+    && body.action === 'set'
+    && !profile.exists;
+  if (isOwnProfileBootstrap) return user;
+
   if (!profile.exists || profile.data()?.['active'] !== true) throw new Error('This user account is inactive.');
   if (body.collection === 'auctions' && body.action === 'getAll') return user;
   const isAdmin = profile.data()?.['role'] === 'admin';
