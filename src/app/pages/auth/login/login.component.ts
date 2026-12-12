@@ -96,7 +96,7 @@ export class LoginComponent {
     this.phoneMode = false;
     this.errorMessage = '';
     this.successMessage = '';
-    this.password.clearValidators();
+    this.password.setValidators(isResetting ? [] : [Validators.required, Validators.minLength(6)]);
     this.password.updateValueAndValidity();
   }
 
