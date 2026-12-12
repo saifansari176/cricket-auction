@@ -30,6 +30,7 @@ export class LoginComponent {
   errorMessage = '';
   successMessage = '';
   isRegistering = false;
+  isResettingPassword = false;
   phoneMode = false;
   otpSent = false;
   showPassword = false;
@@ -78,6 +79,7 @@ export class LoginComponent {
   }
 
   setRegisterMode(isRegistering: boolean): void {
+    this.isResettingPassword = false;
     this.isRegistering = isRegistering;
     this.errorMessage = '';
     this.successMessage = '';
@@ -86,6 +88,34 @@ export class LoginComponent {
     this.confirmPassword.setValidators(isRegistering ? [Validators.required, matchesControl(this.password)] : []);
     this.displayName.updateValueAndValidity();
     this.confirmPassword.updateValueAndValidity();
+  }
+
+  setForgotPasswordMode(isResetting: boolean): void {
+    this.isResettingPassword = isResetting;
+    this.isRegistering = false;
+    this.phoneMode = false;
+    this.errorMessage = '';
+    this.successMessage = '';
+    this.password.clearValidators();
+    this.password.updateValueAndValidity();
+  }
+
+  async sendPasswordReset(): Promise<void> {
+    if (this.loading) return;
+    this.email.markAsTouched();
+    if (this.email.invalid) return;
+
+    this.loading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+    try {
+      await this.authService.sendPasswordReset(this.email.value || '');
+      this.successMessage = 'If an account exists for this email, a password reset link has been sent.';
+    } catch (error: unknown) {
+      this.errorMessage = this.getLoginErrorMessage(this.getErrorCode(error), this.getErrorMessage(error));
+    } finally {
+      this.loading = false;
+    }
   }
 
   setPhoneMode(phoneMode: boolean): void {
@@ -193,8 +223,11 @@ export class LoginComponent {
     switch (code) {
       case 'auth/invalid-email':
         return 'Please enter a valid email address.';
-      case 'auth/invalid-credential':
       case 'auth/user-not-found':
+        return 'If an account exists for this email, a password reset link will be sent.';
+      case 'auth/missing-email':
+        return 'Please enter your email address.';
+      case 'auth/invalid-credential':
       case 'auth/wrong-password':
         return 'Invalid email or password.';
       case 'auth/too-many-requests':
