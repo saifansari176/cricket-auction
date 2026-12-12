@@ -74,6 +74,10 @@ export class AuthService {
     });
   }
 
+  async changeUserPassword(uid: string, password: string): Promise<void> {
+    await this.loading.track(() => this.firebase.post<void>(`/api/admin/users/${encodeURIComponent(uid)}/password`, { password }));
+  }
+
   async loginWithGoogle(): Promise<AppUser> {
     return this.loading.track(async () => {
       const provider = new GoogleAuthProvider();
