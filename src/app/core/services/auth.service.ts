@@ -11,6 +11,7 @@ import {
   signInWithEmailAndPassword,
   signInWithPhoneNumber,
   signInWithPopup,
+  sendPasswordResetEmail,
   signOut,
   updateProfile
 } from 'firebase/auth';
@@ -59,6 +60,10 @@ export class AuthService {
       const credential = await signInWithEmailAndPassword(auth, email, password);
       return this.completeSignIn(credential.user);
     });
+  }
+
+  async sendPasswordReset(email: string): Promise<void> {
+    await this.loading.track(() => sendPasswordResetEmail(auth, email));
   }
 
   async loginWithGoogle(): Promise<AppUser> {
