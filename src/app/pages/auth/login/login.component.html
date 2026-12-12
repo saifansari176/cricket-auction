@@ -11,7 +11,8 @@
     <div class="alert alert-success" *ngIf="successMessage">{{successMessage}}</div>
     <ng-container *ngIf="isResettingPassword; else normalLogin">
       <p class="text-muted mb-3">Enter your registered email address and we’ll send you a secure password reset link.</p>
-      <button class="btn btn-primary w-100" type="button" [disabled]="loading || email.invalid" (click)="sendPasswordReset()">{{loading ? 'Sending link...' : 'Send reset link'}}</button>
+      <div class="mb-3"><label class="form-label" for="reset-email">Email <span class="required-marker" aria-hidden="true">*</span></label><input id="reset-email" type="email" class="form-control" formControlName="email" [class.is-invalid]="email.invalid && email.touched" aria-describedby="reset-email-error" placeholder="name@example.com"><app-field-error [control]="email" label="Email" fieldId="reset-email" /></div>
+      <button class="btn btn-primary w-100" type="button" [disabled]="loading" (click)="sendPasswordReset()">{{loading ? 'Sending link...' : 'Send reset link'}}</button>
       <button class="btn btn-link w-100 mt-2" type="button" (click)="setForgotPasswordMode(false)" [disabled]="loading">Back to login</button>
     </ng-container>
     <ng-template #normalLogin>
