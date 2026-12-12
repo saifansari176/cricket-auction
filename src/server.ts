@@ -730,6 +730,50 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
   }
 };
 
+/** Allows an active admin to set a password for an existing Firebase Auth user. */
+app.post('/api/admin/users/:uid/password', async (req, res) => {
+  const { uid } = req.params;
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+  try {
+    const header = req.header('authorization') || '';
+    if (!header.startsWith('Bearer ')) throw new Error('Authentication is required.');
+
+    const auth = getAdminAuth(adminApp);
+    const adminToken = await auth.verifyIdToken(header.slice(7), true);
+    const adminProfile = await firestore.doc(`users/${adminToken.uid}`).get();
+    if (!adminProfile.exists
+      || adminProfile.data()?.['active'] !== true
+      || adminProfile.data()?.['role'] !== 'admin') {
+      res.status(403).json({ error: 'Only active administrators can change user passwords.' });
+      return;
+    }
+
+    if (!uid || uid === adminToken.uid) {
+      res.status(400).json({ error: 'Select a valid user account.' });
+      return;
+    }
+    if (password.length < 6 || password.length > 128) {
+      res.status(400).json({ error: 'Password must be between 6 and 128 characters.' });
+      return;
+    }
+
+    const targetProfile = await firestore.doc(`users/${uid}`).get();
+    if (!targetProfile.exists) {
+      res.status(404).json({ error: 'User profile not found.' });
+      return;
+    }
+
+    await auth.updateUser(uid, { password });
+    await auth.revokeRefreshTokens(uid);
+    res.json({ success: true });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unable to change user password.';
+    const status = /Authentication|administrator|access/i.test(message) ? 403 : /not found/i.test(message) ? 404 : 400;
+    res.status(status).json({ error: message });
+  }
+});
+
 app.post('/api/data/{*path}', handleFirestoreRequest);
 // Kept temporarily for browsers that still have the prior frontend bundle cached.
 app.post('/api/firestore', handleFirestoreRequest);
