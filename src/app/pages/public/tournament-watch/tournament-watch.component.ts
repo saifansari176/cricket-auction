@@ -103,7 +103,9 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
       this.refreshLiveReferences();
       this.lastLiveStateUpdatedAt = this.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
       this.notFound = !data.auction;
-      if (this.publicLiveViewEnabled) {
+      // A completed auction is a read-only snapshot. Do not keep a live
+      // Firestore listener open after the final state has been received.
+      if (this.publicLiveViewEnabled && this.liveState?.status !== 'completed') {
         this.startLiveUpdates();
       } else {
         this.stopLiveUpdates();
@@ -128,13 +130,22 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
   }
 
   private startLiveUpdates(): void {
-    if (!isPlatformBrowser(this.platformId) || this.liveStateSubscription || !this.auctionId) return;
+    if (!isPlatformBrowser(this.platformId)
+      || this.liveStateSubscription
+      || !this.auctionId
+      || this.liveState?.status === 'completed') return;
+
     this.liveStateSubscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
       this.zone.run(() => {
         if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
         this.lastLiveStateUpdatedAt = state.updatedAt;
         this.dataLoadSequence++;
         this.showResultEvent(state.resultEvent);
+
+        // Process the final event once, then close the listener. If the
+        // completion update also contains a sale/undo action, applyLiveStateUpdate
+        // performs one final collection refresh before load() keeps it closed.
+        if (state.status === 'completed') this.stopLiveUpdates();
         void this.applyLiveStateUpdate(state);
       });
     });
