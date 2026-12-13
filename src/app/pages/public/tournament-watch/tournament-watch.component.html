@@ -20,22 +20,21 @@
     </header>
 
     <section class="live-card" *ngIf="publicLiveViewEnabled">
-  <div *ngIf="resultAnimationVisible && resultEvent" class="result-event-card"
-    [class.sold-result]="resultEvent.action === 'sold'"
-    [class.unsold-result]="resultEvent.action === 'unsold'">
-    <img class="result-player-photo" [src]="resultEvent.playerPhoto || '/cricbids-logo.png'"
-      [alt]="resultEvent.playerName">
-    <div class="result-player-info">
-      <span class="result-kicker">AUCTION RESULT</span>
-      <h2>{{ resultEvent.playerName }}</h2>
-      <strong class="result-status">{{ resultEvent.action === 'sold' ? 'SOLD' : 'UNSOLD' }}</strong>
-      <p *ngIf="resultEvent.action === 'sold'">
-        {{ resultEvent.teamName }} <span>•</span> {{ resultEvent.bidAmount | number:'1.0-0' }} Pts
-      </p>
-      <p *ngIf="resultEvent.action === 'unsold'">Returned to the player pool</p>
-    </div>
-    <span class="result-check" aria-hidden="true">{{ resultEvent.action === 'sold' ? '✓' : '↩' }}</span>
-  </div>
+      <div *ngIf="resultAnimationVisible && resultEvent" class="result-event-card"
+        [class.sold-result]="resultEvent.action === 'sold'" [class.unsold-result]="resultEvent.action === 'unsold'">
+        <img class="result-player-photo" [src]="resultEvent.playerPhoto || '/cricbids-logo.png'"
+          [alt]="resultEvent.playerName">
+        <div class="result-player-info">
+          <span class="result-kicker">AUCTION RESULT</span>
+          <h2>{{ resultEvent.playerName }}</h2>
+          <strong class="result-status">{{ resultEvent.action === 'sold' ? 'SOLD' : 'UNSOLD' }}</strong>
+          <p *ngIf="resultEvent.action === 'sold'">
+            {{ resultEvent.teamName }} <span>•</span> {{ resultEvent.bidAmount | number:'1.0-0' }} Pts
+          </p>
+          <p *ngIf="resultEvent.action === 'unsold'">Returned to the player pool</p>
+        </div>
+        <span class="result-check" aria-hidden="true">{{ resultEvent.action === 'sold' ? '✓' : '↩' }}</span>
+      </div>
       <div *ngIf="currentPlayer; else waiting" class="live-player">
         <div class="player-profile featured-player">
           <img class="player-image" [src]="currentPlayer.photo || '/cricbids-logo.png'"
@@ -43,7 +42,8 @@
           <div>
             <p class="eyebrow">CURRENT PLAYER</p>
             <h2>{{ currentPlayer.firstName }} {{ currentPlayer.lastName }}</h2>
-            <div class="player-details" *ngIf="currentPlayer.playerType || currentPlayer.currentTeam || currentPlayer.note">
+            <div class="player-details"
+              *ngIf="currentPlayer.playerType || currentPlayer.currentTeam || currentPlayer.note">
               <div class="player-detail" *ngIf="currentPlayer.playerType">
                 <small>Player type</small>
                 <span>{{ currentPlayer.playerType }}</span>
@@ -70,13 +70,14 @@
           <span>CURRENT BID</span>
           <strong>{{ (liveState?.currentBid ||
             currentPlayer.baseBid) |
-            number:'1.0-0' }} Pts</strong></div>
-          <div class="current-bid live-bid bid-panel" *ngIf="highestTeam; else noBid">
-            <div>
-              <span class="eyebrow">HIGHEST BID</span>
-              <strong>{{ highestTeam.teamName }}</strong>
-            </div>
+            number:'1.0-0' }} Pts</strong>
+        </div>
+        <div class="current-bid live-bid bid-panel" *ngIf="highestTeam; else noBid">
+          <div>
+            <span class="eyebrow">HIGHEST BID</span>
+            <strong>{{ highestTeam.teamName }}</strong>
           </div>
+        </div>
         <ng-template #noBid>
           <div class="highest-bid no-bid"><span>HIGHEST BID</span><b>Waiting for a bid</b></div>
         </ng-template>
@@ -99,35 +100,44 @@
       <div class="section-title">
         <div>
           <p class="eyebrow">TOURNAMENT REPORT</p>
-            <h2>Team squads &amp; budget</h2>
+          <h2>Team squads &amp; budget</h2>
         </div><button class="refresh-button" type="button" [disabled]="!publicLiveViewEnabled" (click)="load(false)">
           <img style="width: 100px; height: auto;" src="/cricbids-logo.png" class="brand-mark py-1" alt="CRICBIDS logo">
           <span>Refresh</span></button>
       </div>
       <div class="accordion d-lg-none" id="teamsAccordion">
-        <div class="accordion-item team mobile-team-card" *ngFor="let team of teams; let index = index; trackBy: trackById">
+        <div class="accordion-item team mobile-team-card"
+          *ngFor="let team of teams; let index = index; trackBy: trackById">
           <h3 class="accordion-header">
-            <button class="accordion-button" [class.collapsed]="expandedMobileTeamId !== (team.id || index.toString())" type="button"
-              (click)="toggleMobileTeam(team.id || index.toString())" [attr.aria-expanded]="expandedMobileTeamId === (team.id || index.toString())">
-              <span class="team-header"><img [src]="team.logo || '/cricbids-logo.png'" [alt]="team.teamName" loading="lazy" decoding="async">
+            <button class="accordion-button" [class.collapsed]="expandedMobileTeamId !== (team.id || index.toString())"
+              type="button" (click)="toggleMobileTeam(team.id || index.toString())"
+              [attr.aria-expanded]="expandedMobileTeamId === (team.id || index.toString())">
+              <span class="team-header"><img [src]="team.logo || '/cricbids-logo.png'" [alt]="team.teamName"
+                  loading="lazy" decoding="async">
                 <span>
                   <strong>{{ team.teamName }}</strong>
                   <span class="team-stats">
-                    <span><b>{{ soldForTeam(team).length }}</b> players • <b>{{ spentByTeam(team) | number:'1.0-0' }} Pts</b> spent</span>
-                    <span class="remaining"><b>{{ remainingPlayers(team) }}</b> players • <b>{{ remainingAmount(team) | number:'1.0-0' }} Pts</b> remaining</span>
+                    <span><b>{{ soldForTeam(team).length }}</b> players • <b>{{ spentByTeam(team) | number:'1.0-0' }}
+                        Pts</b> spent</span>
+                    <span class="remaining"><b>{{ remainingPlayers(team) }}</b> players • <b>{{ remainingAmount(team) |
+                        number:'1.0-0' }} Pts</b> remaining</span>
                   </span>
                 </span>
               </span>
             </button>
           </h3>
-          <div class="accordion-collapse collapse" [class.show]="expandedMobileTeamId === (team.id || index.toString())">
+          <div class="accordion-collapse collapse"
+            [class.show]="expandedMobileTeamId === (team.id || index.toString())">
             <div class="accordion-body">
               <div class="squad-heading">
                 <span>Squad</span>
                 <b>{{ soldForTeam(team).length }} purchased</b>
               </div>
               <ul>
-                <li *ngFor="let bid of soldForTeam(team); trackBy: trackById"><span><img [src]="getBidPhoto(bid)" [alt]="bid.playerName" class="player-thumbnail" loading="lazy" decoding="async" (click)="openPreview(getBidPhoto(bid), bid.playerName)" title="Click to preview"></span><span>{{ bid.playerName }}</span><b>{{ bid.bidAmount | number:'1.0-0' }} Pts</b></li>
+                <li *ngFor="let bid of soldForTeam(team); trackBy: trackById"><span><img [src]="getBidPhoto(bid)"
+                      [alt]="bid.playerName" class="player-thumbnail" loading="lazy" decoding="async"
+                      (click)="openPreview(getBidPhoto(bid), bid.playerName)" title="Click to preview"></span><span>{{
+                    bid.playerName }}</span><b>{{ bid.bidAmount | number:'1.0-0' }} Pts</b></li>
                 <li *ngIf="!soldForTeam(team).length" class="muted">No players purchased yet.</li>
               </ul>
             </div>
@@ -136,17 +146,23 @@
       </div>
       <div class="team-grid d-none d-lg-grid">
         <article class="team" *ngFor="let team of teams; trackBy: trackById">
-          <div class="team-header"><img [src]="team.logo || '/cricbids-logo.png'" [alt]="team.teamName" loading="lazy" decoding="async">
+          <div class="team-header"><img [src]="team.logo || '/cricbids-logo.png'" [alt]="team.teamName" loading="lazy"
+              decoding="async">
             <div>
               <h3>{{ team.teamName }}</h3>
               <div class="team-stats">
-                <p><b>{{ soldForTeam(team).length }}</b> players • <b>{{ spentByTeam(team) | number:'1.0-0' }} Pts</b> spent</p>
-                <p class="remaining"><b>{{ remainingPlayers(team) }}</b> players • <b>{{ remainingAmount(team) | number:'1.0-0' }} Pts</b> remaining</p>
+                <p><b>{{ soldForTeam(team).length }}</b> players • <b>{{ spentByTeam(team) | number:'1.0-0' }} Pts</b>
+                  spent</p>
+                <p class="remaining"><b>{{ remainingPlayers(team) }}</b> players • <b>{{ remainingAmount(team) |
+                    number:'1.0-0' }} Pts</b> remaining</p>
               </div>
             </div>
           </div>
           <ul>
-            <li *ngFor="let bid of soldForTeam(team); trackBy: trackById"><span><img [src]="getBidPhoto(bid)" [alt]="bid.playerName" class="player-thumbnail" loading="lazy" decoding="async" (click)="openPreview(getBidPhoto(bid), bid.playerName)" title="Click to preview"></span><span>{{ bid.playerName }}</span><b>{{ bid.bidAmount |
+            <li *ngFor="let bid of soldForTeam(team); trackBy: trackById"><span><img [src]="getBidPhoto(bid)"
+                  [alt]="bid.playerName" class="player-thumbnail" loading="lazy" decoding="async"
+                  (click)="openPreview(getBidPhoto(bid), bid.playerName)" title="Click to preview"></span><span>{{
+                bid.playerName }}</span><b>{{ bid.bidAmount |
                 number:'1.0-0' }} Pts</b></li>
             <li *ngIf="!soldForTeam(team).length" class="muted">No players purchased yet.</li>
           </ul>
@@ -154,21 +170,23 @@
       </div>
     </section>
 
-    <section class="reports latest latest-report">
+    <section class="reports latest latest-report" *ngIf="publicLiveViewEnabled">
       <div class="latest-columns">
         <div class="latest-panel unsold-results">
           <p class="eyebrow">UNSOLD PLAYERS</p>
           <h2>Available for return</h2>
           <div class="unsold-list">
-            <div class="sale" *ngFor="let player of unsoldPlayers; trackBy: trackById"><span>{{ player.firstName }} {{ player.lastName }}</span><b>UNSOLD</b></div>
+            <div class="sale" *ngFor="let player of unsoldPlayers; trackBy: trackById"><span>{{ player.firstName }} {{
+                player.lastName }}</span><b>UNSOLD</b></div>
             <p *ngIf="!unsoldPlayers.length" class="muted">No unsold players.</p>
           </div>
         </div>
         <div class="latest-panel">
           <p class="eyebrow">LATEST RESULTS</p>
           <h2>Recent purchases</h2>
-          <div class="sale" *ngFor="let sale of latestSales; trackBy: trackById"><span>{{ sale.playerName }}</span><span>{{ sale.teamName
-            }}</span><b>{{ sale.bidAmount | number:'1.0-0' }} Pts</b></div>
+          <div class="sale" *ngFor="let sale of latestSales; trackBy: trackById"><span>{{ sale.playerName
+              }}</span><span>{{ sale.teamName
+              }}</span><b>{{ sale.bidAmount | number:'1.0-0' }} Pts</b></div>
           <p *ngIf="!latestSales.length" class="muted">No completed purchases yet.</p>
         </div>
       </div>
@@ -179,4 +197,3 @@
 <ng-template #loadingState>
   <main class="loading">Loading public tournament…</main>
 </ng-template>
-
