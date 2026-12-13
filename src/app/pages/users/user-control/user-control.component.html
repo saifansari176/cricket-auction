@@ -81,6 +81,7 @@
             <td>{{user.active ? 'Active' : 'Inactive'}}</td>
             <td>
               <button class="btn btn-warning btn-sm me-2" type="button" (click)="edit(user)">Edit</button>
+              <button class="btn btn-outline-primary btn-sm me-2" type="button" (click)="openPasswordChange(user)">Change Password</button>
               <button class="btn btn-danger btn-sm" type="button" (click)="delete(user)">Delete</button>
             </td>
           </tr>
@@ -115,6 +116,34 @@
     </div>
 
   </section>
+</div>
+
+<div class="access-modal-backdrop" *ngIf="passwordUser" (click)="closePasswordChange()">
+  <form class="access-form" (ngSubmit)="changePassword()" (click)="$event.stopPropagation()">
+    <div class="access-modal-header">
+      <div>
+        <h4>Change User Password</h4>
+        <p>{{passwordUser.displayName || passwordUser.email}}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" [disabled]="changingPassword" (click)="closePasswordChange()"></button>
+    </div>
+    <p class="hint">Set a new password for this account. The user will need to sign in again with the new password.</p>
+    <div class="mb-3">
+      <label class="form-label" for="admin-new-user-password">New Password</label>
+      <input id="admin-new-user-password" type="password" class="form-control" name="newPassword" [(ngModel)]="newPassword" minlength="6" maxlength="128" required autocomplete="new-password">
+      <small class="hint">Minimum 6 characters.</small>
+    </div>
+    <div class="mb-4">
+      <label class="form-label" for="admin-confirm-user-password">Confirm Password</label>
+      <input id="admin-confirm-user-password" type="password" class="form-control" name="confirmPassword" [(ngModel)]="confirmPassword" minlength="6" maxlength="128" required autocomplete="new-password">
+    </div>
+    <div class="access-modal-actions">
+      <button class="btn btn-outline-secondary" type="button" [disabled]="changingPassword" (click)="closePasswordChange()">Cancel</button>
+      <button class="btn btn-primary" type="submit" [disabled]="changingPassword || newPassword.length < 6 || !confirmPassword">
+        {{changingPassword ? 'Changing...' : 'Update Password'}}
+      </button>
+    </div>
+  </form>
 </div>
 
 <div class="access-modal-backdrop" *ngIf="editingAuction" (click)="closeAuctionAccess()">

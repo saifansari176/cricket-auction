@@ -338,7 +338,10 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
     const auction = await firestore.doc(`auctions/${auctionId}`).get();
     const data = auction.data();
     const subcollection = body.collection.split('/').filter(Boolean)[2];
-    if (data?.['publicLiveViewEnabled'] === true && ['teams', 'players', 'bids'].includes(subcollection)) return null;
+    // The public watch page continues to show tournament reports when the live
+    // card is disabled. These collections are returned through strict public
+    // field allowlists in publicResponse().
+    if (['teams', 'players', 'bids'].includes(subcollection)) return null;
     if (data?.['publicPlayerListEnabled'] === true && subcollection === 'players') return null;
     if (data?.['registrationLinkEnabled'] === true && subcollection === 'categories') return null;
   }
@@ -348,8 +351,9 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
   }
   if (!user && body.action === 'getById' && body.collection === 'auctions' && body.id) {
     const auction = await firestore.doc(`auctions/${body.id}`).get();
-    const data = auction.data();
-    if (data?.['publicLiveViewEnabled'] === true || data?.['publicPlayerListEnabled'] === true || data?.['registrationLinkEnabled'] === true) return null;
+    // A public watch URL remains valid when its live-view toggle is off.
+    // The handler returns only the publicAuction() allowlist for this document.
+    if (auction.exists) return null;
   }
   if (!user && body.action === 'getOneByField' && body.collection === 'auctions' && body.field === 'publicPlayerListToken') return null;
 
@@ -357,8 +361,13 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
 
   const profile = await firestore.doc(`users/${user.uid}`).get();
 
-  // Allow a first-time Google sign-in to create only its own missing profile.
-  // The request handler below forces role=user and active=true for this bootstrap.
+  // Let an authenticated user check only their own profile during recovery.
+  // This distinguishes an incomplete signup from an existing account without
+  // exposing another user's profile or allowing inactive users into the app.
+  if (body.collection === 'users' && body.id === user.uid && body.action === 'getById') return user;
+
+  // Allow first-time sign-in methods to create only their own missing profile.
+  // The request handler forces role=user and active=true for this bootstrap.
   const isOwnProfileBootstrap = body.collection === 'users'
     && body.id === user.uid
     && body.action === 'set'
@@ -677,15 +686,17 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
           && body.id === user.uid) {
           const existing = await entry.get();
           if (!existing.exists) {
-            await firestore.runTransaction(async (transaction) => {
-              const profileSnapshot = await transaction.get(entry);
-              if (!profileSnapshot.exists) {
-                payload['role'] = 'user';
-                payload['active'] = true;
-                payload['uid'] = user.uid;
-                transaction.set(entry, payload);
-              }
-            });
+            // Atomically create the first profile without a transaction callback.
+            // This avoids transaction callback contract issues and prevents overwriting
+            // a profile if two first-login requests arrive at the same time.
+            try {
+              await entry.create(payload);
+            } catch (error) {
+              const code = (error as { code?: number | string })?.code;
+              if (code !== 6 && code !== '6' && code !== 'already-exists') throw error;
+              const racedProfile = await entry.get();
+              if (!racedProfile.exists) throw error;
+            }
           } else {
             await entry.set(payload);
           }
@@ -729,6 +740,50 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
     res.status(status).json({ error: message });
   }
 };
+
+/** Allows an active admin to set a password for an existing Firebase Auth user. */
+app.post('/api/admin/users/:uid/password', async (req, res) => {
+  const { uid } = req.params;
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+  try {
+    const header = req.header('authorization') || '';
+    if (!header.startsWith('Bearer ')) throw new Error('Authentication is required.');
+
+    const auth = getAdminAuth(adminApp);
+    const adminToken = await auth.verifyIdToken(header.slice(7), true);
+    const adminProfile = await firestore.doc(`users/${adminToken.uid}`).get();
+    if (!adminProfile.exists
+      || adminProfile.data()?.['active'] !== true
+      || adminProfile.data()?.['role'] !== 'admin') {
+      res.status(403).json({ error: 'Only active administrators can change user passwords.' });
+      return;
+    }
+
+    if (!uid || uid === adminToken.uid) {
+      res.status(400).json({ error: 'Select a valid user account.' });
+      return;
+    }
+    if (password.length < 6 || password.length > 128) {
+      res.status(400).json({ error: 'Password must be between 6 and 128 characters.' });
+      return;
+    }
+
+    const targetProfile = await firestore.doc(`users/${uid}`).get();
+    if (!targetProfile.exists) {
+      res.status(404).json({ error: 'User profile not found.' });
+      return;
+    }
+
+    await auth.updateUser(uid, { password });
+    await auth.revokeRefreshTokens(uid);
+    res.json({ success: true });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unable to change user password.';
+    const status = /Authentication|administrator|access/i.test(message) ? 403 : /not found/i.test(message) ? 404 : 400;
+    res.status(status).json({ error: message });
+  }
+});
 
 app.post('/api/data/{*path}', handleFirestoreRequest);
 // Kept temporarily for browsers that still have the prior frontend bundle cached.
