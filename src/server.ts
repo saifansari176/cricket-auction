@@ -338,7 +338,10 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
     const auction = await firestore.doc(`auctions/${auctionId}`).get();
     const data = auction.data();
     const subcollection = body.collection.split('/').filter(Boolean)[2];
-    if (data?.['publicLiveViewEnabled'] === true && ['teams', 'players', 'bids'].includes(subcollection)) return null;
+    // The public watch page continues to show tournament reports when the live
+    // card is disabled. These collections are returned through strict public
+    // field allowlists in publicResponse().
+    if (['teams', 'players', 'bids'].includes(subcollection)) return null;
     if (data?.['publicPlayerListEnabled'] === true && subcollection === 'players') return null;
     if (data?.['registrationLinkEnabled'] === true && subcollection === 'categories') return null;
   }
@@ -348,8 +351,9 @@ async function authorizeDataRequest(req: express.Request, body: FirestoreRequest
   }
   if (!user && body.action === 'getById' && body.collection === 'auctions' && body.id) {
     const auction = await firestore.doc(`auctions/${body.id}`).get();
-    const data = auction.data();
-    if (data?.['publicLiveViewEnabled'] === true || data?.['publicPlayerListEnabled'] === true || data?.['registrationLinkEnabled'] === true) return null;
+    // A public watch URL remains valid when its live-view toggle is off.
+    // The handler returns only the publicAuction() allowlist for this document.
+    if (auction.exists) return null;
   }
   if (!user && body.action === 'getOneByField' && body.collection === 'auctions' && body.field === 'publicPlayerListToken') return null;
 
