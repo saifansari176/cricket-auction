@@ -111,8 +111,13 @@ export class TournamentWatchComponent implements OnInit, OnDestroy {
     } catch {
       if (!this.auction) this.notFound = true;
     } finally {
-      if (requestSequence === this.dataLoadSequence) {
+      // A live-state snapshot can invalidate this data request while the
+      // initial page load is still pending. Always release the initial loader;
+      // stale responses are still prevented from overwriting newer data above.
+      if (showLoader) {
         this.loading = false;
+        this.changeDetector.markForCheck();
+      } else if (requestSequence === this.dataLoadSequence) {
         this.changeDetector.markForCheck();
       }
     }
