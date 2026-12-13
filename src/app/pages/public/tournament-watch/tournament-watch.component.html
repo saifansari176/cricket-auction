@@ -10,9 +10,9 @@
         <p class="eyebrow">CRICBIDS • LIVE TOURNAMENT</p>
         <h1>{{ auction?.auctionName }}</h1>
       </div>
-      <span class="live-pill tournament-status" [class.completed]="liveState?.status === 'completed'">
-        {{ liveState?.status === 'completed'
-        ? 'COMPLETED' : 'LIVE' }}</span>
+      <span class="live-pill tournament-status"
+        [class.completed]="!publicLiveViewEnabled || liveState?.status === 'completed'">
+        {{ !publicLiveViewEnabled || liveState?.status === 'completed' ? 'COMPLETED' : 'LIVE' }}</span>
       <div class="tournament-contact text-center">
         <img src="/cricbids-logo.png" class="brand-mark py-1" alt="CRICBIDS logo">
         <p class="mt-1">SAIF ANSARI: 9823300308</p>
