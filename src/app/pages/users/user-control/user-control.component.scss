@@ -694,7 +694,70 @@
 }
 
 .user-directory-panel .list-heading {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(260px, 320px) auto;
   align-items: center;
+  column-gap: 24px;
+  row-gap: 16px;
+  margin-bottom: 22px;
+}
+
+.user-directory-panel .list-heading > div:first-child {
+  min-width: 0;
+}
+
+.user-directory-panel .list-heading > div:first-child .section-eyebrow {
+  margin-bottom: 7px;
+}
+
+.user-directory-panel .list-heading > div:first-child h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  line-height: 1.25;
+}
+
+.user-directory-panel .list-heading > div:first-child .hint {
+  margin-top: 7px;
+}
+
+.user-directory-panel .search-box {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.user-directory-panel .search-box .form-control {
+  width: 100%;
+  min-height: 44px;
+}
+
+.user-directory-panel .add-user-button {
+  align-self: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+}
+
+@media (max-width: 1050px) {
+  .user-directory-panel .list-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+
+  .user-directory-panel .list-heading > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .user-directory-panel .search-box {
+    grid-column: 1;
+  }
+
+  .user-directory-panel .add-user-button {
+    grid-column: 2;
+  }
 }
 
 @media (max-width: 700px) {
