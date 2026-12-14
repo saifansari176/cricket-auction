@@ -30,11 +30,18 @@
       </div>
 
       <div class="table-responsive desktop-user-table">
-      <table class="table table-bordered table-hover align-middle">
-        <thead class="table-dark text-center">
+      <table class="table table-bordered table-hover align-middle user-directory-table">
+        <colgroup>
+          <col class="user-col-name">
+          <col class="user-col-email">
+          <col class="user-col-role">
+          <col class="user-col-status">
+          <col class="user-col-actions">
+        </colgroup>
+        <thead class="table-dark">
           <tr>
-            <th>Name</th>
-            <th>Email</th>
+            <th class="user-cell-text">Name</th>
+            <th class="user-cell-text">Email</th>
             <th>Role</th>
             <th>Status</th>
             <th>Action</th>
@@ -42,12 +49,13 @@
         </thead>
         <tbody>
           <tr *ngFor="let user of filteredUsers">
-            <td>{{user.displayName}}</td>
-            <td>{{user.email}}</td>
+            <td class="user-cell-text user-name-cell">{{user.displayName || 'Unnamed user'}}</td>
+            <td class="user-cell-text user-email-cell">{{user.email}}</td>
             <td><span class="role-label" [class.admin-role]="user.role === 'admin'">{{user.role === 'admin' ? 'Admin' : 'User'}}</span></td>
             <td><span class="status-label" [class.status-inactive]="!user.active"><span class="status-dot"></span>{{user.active ? 'Active' : 'Inactive'}}</span></td>
             <td class="user-actions">
               <button class="btn btn-sm btn-edit" type="button" (click)="edit(user)">Edit</button>
+              <button class="btn btn-sm btn-password" type="button" (click)="openPasswordChange(user)">Change Password</button>
               <button class="btn btn-sm btn-delete" type="button" (click)="delete(user)">Delete</button>
             </td>
           </tr>
@@ -70,6 +78,7 @@
             <div><span>Email</span><strong class="user-email-value">{{user.email}}</strong></div>
             <div class="user-accordion-actions">
               <button class="btn btn-sm btn-edit" type="button" (click)="edit(user)">Edit User</button>
+              <button class="btn btn-sm btn-password" type="button" (click)="openPasswordChange(user)">Change Password</button>
               <button class="btn btn-sm btn-delete" type="button" (click)="delete(user)">Delete User</button>
             </div>
           </div>

@@ -26,6 +26,10 @@ export class UserControlComponent implements OnInit {
   users: AppUser[] = [];
   loading = false;
   editingUser: AppUser | null = null;
+  passwordUser: AppUser | null = null;
+  newPassword = '';
+  confirmPassword = '';
+  changingPassword = false;
   showUserForm = false;
   passwordUser: AppUser | null = null;
   newPassword = '';
@@ -175,7 +179,7 @@ export class UserControlComponent implements OnInit {
       this.newPassword = '';
       this.confirmPassword = '';
     } catch (error: unknown) {
-      this.message.error(error instanceof Error ? error.message : 'Unable to change password.');
+      this.message.error(error instanceof Error ? error.message : 'Unable to change user password.');
     } finally {
       this.changingPassword = false;
     }

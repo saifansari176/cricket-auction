@@ -344,6 +344,18 @@
   color: #174f89;
 }
 
+.btn-password {
+  border: 1px solid #d9e4f2;
+  background: #f5f8fc;
+  color: #425d7b;
+}
+
+.btn-password:hover {
+  border-color: #8ba8ca;
+  background: #edf3fb;
+  color: #244b78;
+}
+
 .btn-delete {
   border: 1px solid #f2dada;
   background: #fff6f5;
@@ -682,7 +694,70 @@
 }
 
 .user-directory-panel .list-heading {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(260px, 320px) auto;
   align-items: center;
+  column-gap: 24px;
+  row-gap: 16px;
+  margin-bottom: 22px;
+}
+
+.user-directory-panel .list-heading > div:first-child {
+  min-width: 0;
+}
+
+.user-directory-panel .list-heading > div:first-child .section-eyebrow {
+  margin-bottom: 7px;
+}
+
+.user-directory-panel .list-heading > div:first-child h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  line-height: 1.25;
+}
+
+.user-directory-panel .list-heading > div:first-child .hint {
+  margin-top: 7px;
+}
+
+.user-directory-panel .search-box {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.user-directory-panel .search-box .form-control {
+  width: 100%;
+  min-height: 44px;
+}
+
+.user-directory-panel .add-user-button {
+  align-self: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+}
+
+@media (max-width: 1050px) {
+  .user-directory-panel .list-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+
+  .user-directory-panel .list-heading > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .user-directory-panel .search-box {
+    grid-column: 1;
+  }
+
+  .user-directory-panel .add-user-button {
+    grid-column: 2;
+  }
 }
 
 @media (max-width: 700px) {
@@ -877,5 +952,69 @@
   .user-accordion summary,
   .access-accordion summary {
     
+  }
+}
+
+
+/* User directory table: consistent column sizing and cell alignment. */
+.user-directory-table {
+  width: 100%;
+  min-width: 900px;
+  table-layout: fixed;
+}
+
+.user-directory-table .user-col-name { width: 19%; }
+.user-directory-table .user-col-email { width: 27%; }
+.user-directory-table .user-col-role { width: 11%; }
+.user-directory-table .user-col-status { width: 14%; }
+.user-directory-table .user-col-actions { width: 29%; }
+
+.user-directory-table thead th,
+.user-directory-table tbody td {
+  vertical-align: middle;
+}
+
+.user-directory-table thead th {
+  padding: 14px 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.user-directory-table thead th.user-cell-text {
+  text-align: left;
+}
+
+.user-directory-table tbody td {
+  padding: 13px 16px;
+  line-height: 1.45;
+}
+
+.user-directory-table tbody td:nth-child(3),
+.user-directory-table tbody td:nth-child(4),
+.user-directory-table tbody td:nth-child(5) {
+  text-align: center;
+}
+
+.user-directory-table .user-name-cell,
+.user-directory-table .user-email-cell {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.user-directory-table .user-actions {
+  white-space: normal;
+  text-align: center;
+}
+
+.user-directory-table .user-actions .btn {
+  min-height: 34px;
+  margin: 3px 4px;
+  padding: 6px 11px;
+  vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+  .user-directory-table {
+    min-width: 900px;
   }
 }
