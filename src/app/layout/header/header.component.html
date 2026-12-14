@@ -153,9 +153,6 @@
 
 <section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard') && !router.url.includes('/home')" aria-label="Current auction">
   <div class="auction-banner-inner">
-    <span class="auction-status"><span class="status-dot" aria-hidden="true"></span> CURRENT AUCTION</span>
-    <span class="auction-banner-divider" aria-hidden="true"></span>
-    <img class="auction-logo" [src]="currentAuction?.logo || '/cricbids-logo.png'" [alt]="currentAuction?.auctionName + ' logo'" />
     <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
   </div>
 </section>
