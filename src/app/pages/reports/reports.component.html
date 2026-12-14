@@ -71,7 +71,7 @@
             <!-- {{player | json}} -->
             <td>{{i + 1}}</td>
 <td><img *ngIf="getBidPlayerPhoto(player)" [src]="getBidPlayerPhoto(player)" class="player-photo" alt="Player photo" (click)="openPreview(getBidPlayerPhoto(player), player.playerName)" title="Click to preview" style="cursor:pointer"><span *ngIf="!getBidPlayerPhoto(player)">-</span></td>
-            <td>{{player.playerName}}</td>
+            <td class="cricbids-name-cell">{{player.playerName}}</td>
             <td>{{getBidPlayerType(player)}}</td>
             <td>{{getBidPlayerMobile(player)}}</td>
             <td>{{getBidPlayerJerseyNumber(player)}}</td>
