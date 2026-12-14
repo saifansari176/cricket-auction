@@ -481,3 +481,11 @@
   .mobile-player-identity strong { font-size: 14px; }
   .mobile-player-amount { font-size: 12px; }
 }
+
+@media (max-width: 767.98px) {
+  .reports-page { padding: 4px 0 16px; }
+  .team-cards,
+  .players-panel,
+  .page-title,
+  .team-section { min-width: 0; max-width: 100%; }
+}
