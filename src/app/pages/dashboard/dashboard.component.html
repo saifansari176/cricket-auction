@@ -55,7 +55,7 @@
     </div> -->
     <div class="table-responsive desktop-table cricbids-table-wrap">
 
-      <table *ngIf="activeList === 'players'" class="table table-bordered table-hover align-middle">
+      <table *ngIf="activeList === 'players'" class="table table-bordered table-hover align-middle cricbids-data-table">
         <thead class="table-dark">
           <tr>
             <th>#</th>
@@ -99,7 +99,7 @@
         </tbody>
       </table>
 
-      <table *ngIf="activeList === 'teams'" class="table table-bordered table-hover align-middle">
+      <table *ngIf="activeList === 'teams'" class="table table-bordered table-hover align-middle cricbids-data-table">
         <thead class="table-dark">
           <tr>
             <th>#</th>
@@ -120,7 +120,7 @@
         </tbody>
       </table>
 
-      <table *ngIf="activeList === 'sold'" class="table table-bordered table-hover align-middle">
+      <table *ngIf="activeList === 'sold'" class="table table-bordered table-hover align-middle cricbids-data-table">
         <thead class="table-dark">
           <tr>
             <th>#</th>
@@ -168,7 +168,7 @@
       </table>
 
       <table *ngIf="activeList === 'available' || activeList === 'categoryPlayers'"
-        class="table table-bordered table-hover align-middle">
+        class="table table-bordered table-hover align-middle cricbids-data-table">
         <thead class="table-dark">
           <tr>
             <th>#</th>
@@ -247,7 +247,7 @@
         </tbody>
       </table>
 
-      <table *ngIf="activeList === 'unsold'" class="table table-bordered table-hover align-middle text-center">
+      <table *ngIf="activeList === 'unsold'" class="table table-bordered table-hover align-middle text-center cricbids-data-table">
         <thead class="table-dark">
           <tr>
             <th>#</th>
