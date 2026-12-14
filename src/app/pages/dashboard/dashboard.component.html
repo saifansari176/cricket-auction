@@ -89,7 +89,7 @@
             <td>{{i + 1}}</td>
             <td><img [src]="player.photo" [alt]="player.firstName + ' ' + player.lastName" class="img-dashboard-fluid" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" style="cursor:pointer">
             </td>
-            <td>{{player.firstName}} {{player.lastName}}</td>
+            <td class="cricbids-name-cell">{{player.firstName}} {{player.lastName}}</td>
             <td>{{player.playerType}}</td>
             <td>{{player.mobile}}</td>
             <td>{{player.status}}</td>
@@ -112,7 +112,7 @@
         <tbody>
           <tr *ngFor="let team of filteredTeams; let i = index; trackBy: trackByTeam">
             <td>{{i + 1}}</td>
-            <td>{{team.teamName}}</td>
+            <td class="cricbids-name-cell">{{team.teamName}}</td>
             <td>{{team.ownerName}}</td>
             <td>{{team.remainingPoints}}</td>
             <td>{{team.playersBought}}</td>
@@ -146,7 +146,7 @@
             <td>{{i + 1}}</td>
             <td><img *ngIf="getBidPlayerPhoto(player)" [src]="getBidPlayerPhoto(player)" [alt]="player.playerName"
                 class="img-dashboard-fluid" (click)="openPreview(getBidPlayerPhoto(player), player.playerName)" title="Click to preview" style="cursor:pointer"><span *ngIf="!getBidPlayerPhoto(player)">-</span></td>
-            <td>{{player.playerName}}</td>
+            <td class="cricbids-name-cell">{{player.playerName}}</td>
             <td>{{getBidPlayerType(player)}}</td>
             <td>{{player.teamName}}</td>
             <td>{{player.bidAmount}}</td>
