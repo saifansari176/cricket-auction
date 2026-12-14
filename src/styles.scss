@@ -275,3 +275,20 @@ body .cricbids-table-wrap > table.cricbids-data-table .btn + .btn {
     transition: background-color .15s ease;
   }
 }
+
+
+/* Name fields are the primary scan target in admin tables. */
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.cricbids-name-cell,
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.user-name-cell {
+  font-size: 16px !important;
+  font-weight: 600;
+  color: #243b56 !important;
+  letter-spacing: .005em;
+}
+
+@media (max-width: 767.98px) {
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.cricbids-name-cell,
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.user-name-cell {
+    font-size: 15px !important;
+  }
+}
