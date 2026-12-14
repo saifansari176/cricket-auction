@@ -293,3 +293,30 @@ body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.user-nam
     font-size: 15px !important;
   }
 }
+
+
+/* Consistent mobile gutters and safe form sizing across routed pages. */
+@media (max-width: 767.98px) {
+  .content > router-outlet + * {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .content > router-outlet + * input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  .content > router-outlet + * select,
+  .content > router-outlet + * textarea,
+  .content > router-outlet + * .form-control,
+  .content > router-outlet + * .form-select {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .content > router-outlet + * .row > [class*="col-"] {
+    min-width: 0;
+  }
+}
