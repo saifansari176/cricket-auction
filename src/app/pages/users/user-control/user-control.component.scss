@@ -941,11 +941,13 @@
   }
 
   .user-directory-panel .search-box {
+    grid-column: auto;
     width: 100%;
     min-width: 0;
   }
 
   .user-directory-panel .add-user-button {
+    grid-column: auto;
     width: 100%;
   }
 
