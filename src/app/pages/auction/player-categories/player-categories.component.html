@@ -72,8 +72,8 @@
 
   <section class="category-panel">
     <h3>Saved Categories</h3>
-    <div *ngIf="categories.length" class="table-responsive desktop-category-table">
-      <table class="table table-bordered align-middle mb-0 text-center">
+    <div *ngIf="categories.length" class="table-responsive desktop-category-table cricbids-table-wrap">
+      <table class="table table-bordered align-middle mb-0 text-center cricbids-data-table">
         <thead class="table-dark text-center">
           <tr>
             <th>#</th>
@@ -104,7 +104,7 @@
                     class="btn btn-primary btn-sm" type="button"
                     [disabled]="getPlayersForCategory(category.id).length === 0"
                     (click)="downloadCategoryPlayers()">Download List</button></div>
-                <table class="table table-bordered align-middle mb-0">
+                <table class="table table-bordered align-middle mb-0 cricbids-data-table">
                   <thead class="table-light">
                     <tr>
                       <th>Photo</th>
@@ -183,8 +183,8 @@
     </div>
     <input class="form-control player-search" type="search" [(ngModel)]="playerSearch"
       placeholder="Find players by name, mobile or player type">
-    <div class="table-responsive desktop-player-table">
-      <table class="table table-bordered align-middle mb-0">
+    <div class="table-responsive desktop-player-table cricbids-table-wrap">
+      <table class="table table-bordered align-middle mb-0 cricbids-data-table">
         <thead class="table-dark text-center">
           <tr>
             <th>Photo</th>
