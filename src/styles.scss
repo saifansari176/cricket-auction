@@ -104,8 +104,8 @@ form input.is-invalid:focus, form select.is-invalid:focus, form textarea.is-inva
   margin: 0;
   border-color: #e5ebf2;
   color: #344b66;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .cricbids-data-table thead th {
@@ -113,7 +113,7 @@ form input.is-invalid:focus, form select.is-invalid:focus, form textarea.is-inva
   border-color: #29415f;
   background: #183452;
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .025em;
   line-height: 1.35;
@@ -146,7 +146,18 @@ form input.is-invalid:focus, form select.is-invalid:focus, form textarea.is-inva
 }
 
 .cricbids-data-table .btn {
+  min-height: 36px;
+  padding: 7px 13px !important;
+  border-radius: 7px;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1.35;
   vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cricbids-data-table .btn + .btn {
+  margin-left: 5px;
 }
 
 @media (max-width: 767.98px) {
@@ -156,14 +167,22 @@ form input.is-invalid:focus, form select.is-invalid:focus, form textarea.is-inva
 
   .cricbids-data-table {
     min-width: 760px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .cricbids-data-table thead th {
-    padding: 11px 12px;
+    padding: 12px 12px;
+    font-size: 12px;
   }
 
   .cricbids-data-table tbody td {
     padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .cricbids-data-table .btn {
+    min-height: 34px;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
   }
 }
