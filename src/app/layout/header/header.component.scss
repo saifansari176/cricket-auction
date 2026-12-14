@@ -877,3 +877,99 @@
   .brand-mark { max-height: 46px; }
   .brand-caption { font-size: 9px; }
 }
+
+
+/* Mobile current-auction identity: status on its own row, tournament logo and name together. */
+@media (max-width: 640px) {
+  .current-auction-bar {
+    display: block;
+    min-height: 0;
+    margin-top: 80px;
+    padding: 12px 14px 15px;
+    overflow: hidden;
+  }
+
+  .auction-banner-inner {
+    width: 100%;
+    max-width: 520px;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-areas:
+      "status status"
+      "logo title";
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+  }
+
+  .auction-status {
+    grid-area: status;
+    justify-self: center;
+    min-height: 30px;
+    padding: 6px 13px;
+    gap: 9px;
+    border-radius: 999px;
+    font-size: 9px;
+    letter-spacing: 1.15px;
+    line-height: 1;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    flex-basis: 8px;
+  }
+
+  .auction-banner-divider {
+    display: none;
+  }
+
+  .auction-logo {
+    grid-area: logo;
+    display: block;
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    justify-self: end;
+    padding: 2px;
+    border: 1px solid rgba(255,255,255,.42);
+    background: rgba(255,255,255,.14);
+    object-fit: contain;
+  }
+
+  .auction-title {
+    grid-area: title;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    justify-self: start;
+    margin: 0;
+    font-size: clamp(14px, 4vw, 17px);
+    font-weight: 850;
+    letter-spacing: .35px;
+    line-height: 1.25;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+
+  .auction-title::after {
+    width: min(100%, 220px);
+    height: 2px;
+    margin-top: 5px;
+    background: linear-gradient(90deg, #f6bd27, #fff2a6 55%, rgba(255,211,77,.12));
+  }
+}
+
+@media (max-width: 360px) {
+  .current-auction-bar { padding-inline: 10px; }
+  .auction-banner-inner {
+    grid-template-columns: 42px minmax(0, 1fr);
+    column-gap: 9px;
+  }
+  .auction-logo { width: 40px; height: 40px; flex-basis: 40px; }
+  .auction-title { font-size: 14px; }
+}
