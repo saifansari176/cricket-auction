@@ -2,22 +2,31 @@ import { Injectable } from '@angular/core';
 import { Player } from '../models/player';
 import { AuctionService } from './auction.service';
 import { FirebaseService } from './firestore.service';
+import { PlayerStoreService } from './player-store.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PlayerService {
   private collection = 'players';
-  constructor(private firebase: FirebaseService, private auctionService: AuctionService) { }
+  constructor(
+    private firebase: FirebaseService,
+    private auctionService: AuctionService,
+    private playerStore: PlayerStoreService
+  ) { }
 
   async getPlayers(): Promise<Player[]> {
+    const user = await this.auctionService.authService.waitForUser();
+    if (!user?.uid) return [];
 
     const activeAuctionId = await this.auctionService.getActiveAuctionId();
+    if (!activeAuctionId) return [];
 
-    return activeAuctionId
-      ? this.firebase.getAll<Player>(this.auctionCollection(activeAuctionId))
-      : [];
-
+    return this.playerStore.getOrLoad(
+      user.uid,
+      activeAuctionId,
+      () => this.firebase.getAll<Player>(this.auctionCollection(activeAuctionId))
+    );
   }
 
   async updateAuctionDefaultsForPlayers(
@@ -42,6 +51,7 @@ export class PlayerService {
           bidIncreaseBy: increment
         }))
     );
+    this.playerStore.invalidateAuction(auctionId);
   }
 
  async getPlayerById(id: string): Promise<Player | null> {
@@ -75,13 +85,15 @@ export class PlayerService {
     // Mobile number is unique within an auction. The transaction prevents two
     // concurrent submissions from both passing a separate read-before-write.
     // Keep mobile as the unique business key, not as the public document ID.
-    return this.firebase.createIfNoMatchingField(
+    const created = await this.firebase.createIfNoMatchingField(
       this.auctionCollection(player.auctionId),
       crypto.randomUUID(),
       'mobile',
       mobile,
       { ...playerData, mobile }
     );
+    if (created) this.playerStore.invalidateAuction(player.auctionId);
+    return created;
 
   }
 
@@ -133,6 +145,8 @@ async deletePlayer(id: string) {
 
     await this.auctionService.deletePlayerBids(id);
     await this.firebase.delete(this.auctionCollection(auctionId), id);
+    const user = await this.auctionService.authService.waitForUser();
+    if (user?.uid) this.playerStore.removePlayer(user.uid, auctionId, id);
 
   }
 
@@ -141,12 +155,15 @@ async deletePlayer(id: string) {
     if (!player.id) return;
 
     player.auctionId = player.auctionId || await this.auctionService.getActiveAuctionId();
+    if (!player.auctionId) return;
 
     await this.firebase.update(
       this.auctionCollection(player.auctionId),
       player.id,
       player
     );
+    const user = await this.auctionService.authService.waitForUser();
+    if (user?.uid) this.playerStore.upsertPlayer(user.uid, player.auctionId, player);
 
   }
 
@@ -179,6 +196,8 @@ async deletePlayer(id: string) {
       {}
     );
     this.firebase.clearReadCache(this.auctionCollection(auctionId));
+    const user = await this.auctionService.authService.waitForUser();
+    if (user?.uid) this.playerStore.upsertPlayer(user.uid, auctionId, player);
     return player;
   }
 
@@ -191,6 +210,8 @@ async deletePlayer(id: string) {
       {}
     );
     this.firebase.clearReadCache(this.auctionCollection(auctionId));
+    const user = await this.auctionService.authService.waitForUser();
+    if (user?.uid) this.playerStore.upsertPlayer(user.uid, auctionId, player);
     return player;
   }
 

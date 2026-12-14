@@ -11,6 +11,7 @@ import { SeoService } from './core/services/seo.service';
 import { AuthService } from './core/services/auth.service';
 import { AuctionService } from './core/services/auction.service';
 import { PlayerService } from './core/services/player.service';
+import { PlayerStoreService } from './core/services/player-store.service';
 
 @Component({
   selector: 'app-root',
@@ -43,6 +44,7 @@ export class AppComponent implements OnDestroy {
     private authService: AuthService,
     private auctionService: AuctionService,
     private playerService: PlayerService,
+    private playerStore: PlayerStoreService,
     @Inject(PLATFORM_ID) private platformId: object
   ) {
     this.navigationSubscription = this.router.events
@@ -87,6 +89,12 @@ export class AppComponent implements OnDestroy {
    * selects a different auction. Route components then reuse the same result.
    */
   private startPlayerPreload(): void {
+    this.dataPreloadSubscriptions.add(
+      this.authService.currentUser$
+        .pipe(map((user) => user?.uid || ''), distinctUntilChanged())
+        .subscribe(() => this.playerStore.clear())
+    );
+
     this.dataPreloadSubscriptions.add(
       this.authService.currentUser$
         .pipe(
