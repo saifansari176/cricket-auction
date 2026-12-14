@@ -22,11 +22,7 @@ export class PlayerService {
     const activeAuctionId = await this.auctionService.getActiveAuctionId();
     if (!activeAuctionId) return [];
 
-    return this.playerStore.getOrLoad(
-      user.uid,
-      activeAuctionId,
-      () => this.firebase.getAll<Player>(this.auctionCollection(activeAuctionId))
-    );
+    return this.auctionService.getPlayersForAuction(activeAuctionId);
   }
 
   async updateAuctionDefaultsForPlayers(
@@ -38,26 +34,29 @@ export class PlayerService {
       return;
     }
 
-    const players = await this.firebase.getAll<Player>(this.auctionCollection(auctionId));
+    const players = await this.auctionService.getPlayersForAuction(auctionId);
     const price = Number(baseBid || 0);
     const increment = Number(bidIncreaseBy || 0);
 
-    await Promise.all(
-      players
-        .filter((player) => !player.categoryId && player.id)
-        .map((player) => this.firebase.update(this.auctionCollection(auctionId), player.id!, {
-          ...player,
-          baseBid: price,
-          bidIncreaseBy: increment
-        }))
-    );
-    this.playerStore.invalidateAuction(auctionId);
+    const updatedPlayers = players.filter((player) => !player.categoryId && player.id)
+      .map((player) => ({ ...player, auctionId, baseBid: price, bidIncreaseBy: increment }));
+
+    await Promise.all(updatedPlayers.map((player) =>
+      this.firebase.update(this.auctionCollection(auctionId), player.id!, player)
+    ));
+
+    const user = await this.auctionService.authService.waitForUser();
+    if (user?.uid) {
+      updatedPlayers.forEach((player) => this.playerStore.upsertPlayer(user.uid, auctionId, player));
+    }
   }
 
  async getPlayerById(id: string): Promise<Player | null> {
 
     const auctionId = await this.auctionService.getActiveAuctionId();
-    return auctionId ? this.firebase.getById<Player>(this.auctionCollection(auctionId), id) : null;
+    if (!auctionId) return null;
+    const players = await this.auctionService.getPlayersForAuction(auctionId);
+    return players.find((player) => player.id === id) || null;
 
   }
 
@@ -85,14 +84,22 @@ export class PlayerService {
     // Mobile number is unique within an auction. The transaction prevents two
     // concurrent submissions from both passing a separate read-before-write.
     // Keep mobile as the unique business key, not as the public document ID.
+    const playerId = crypto.randomUUID();
     const created = await this.firebase.createIfNoMatchingField(
       this.auctionCollection(player.auctionId),
-      crypto.randomUUID(),
+      playerId,
       'mobile',
       mobile,
       { ...playerData, mobile }
     );
-    if (created) this.playerStore.invalidateAuction(player.auctionId);
+    if (created) {
+      this.playerStore.upsertPlayer(user.uid, player.auctionId, {
+        ...playerData,
+        id: playerId,
+        auctionId: player.auctionId,
+        mobile
+      });
+    }
     return created;
 
   }
@@ -110,7 +117,7 @@ export class PlayerService {
       return result.mobileRegistered;
     }
 
-    const players = await this.firebase.getAll<Player>(this.auctionCollection(auctionId));
+    const players = await this.auctionService.getPlayersForAuction(auctionId);
     return players.some((player) => player.mobile.trim() === normalizedMobile);
   }
 
@@ -131,7 +138,7 @@ export class PlayerService {
       ? await this.auctionService.getAuctionById(resolvedAuctionId)
       : selectedAuction;
     const players = resolvedAuctionId
-      ? await this.firebase.getAll<Player>(this.auctionCollection(resolvedAuctionId))
+      ? await this.auctionService.getPlayersForAuction(resolvedAuctionId)
       : [];
     const playerLimit = Number(auction?.playerLimit ?? 10);
 

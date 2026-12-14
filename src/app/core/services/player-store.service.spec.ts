@@ -86,6 +86,49 @@ describe('PlayerStoreService', () => {
     expect(removed).toEqual([]);
   });
 
+  it('replays a successful update that happens while the initial read is pending', async () => {
+    let resolveLoad!: (players: Player[]) => void;
+    const request = service.getOrLoad('user-1', 'auction-1', () =>
+      new Promise<Player[]>((resolve) => { resolveLoad = resolve; })
+    );
+
+    service.upsertPlayer('user-1', 'auction-1', { ...player, firstName: 'Saved update' });
+    resolveLoad([player]);
+
+    const result = await request;
+    expect(result[0].firstName).toBe('Saved update');
+    expect(await service.getOrLoad('user-1', 'auction-1', () => Promise.resolve([])))
+      .toEqual([{ ...player, firstName: 'Saved update' }]);
+  });
+
+  it('does not restore a deleted player when delete happens during the initial read', async () => {
+    let resolveLoad!: (players: Player[]) => void;
+    const request = service.getOrLoad('user-1', 'auction-1', () =>
+      new Promise<Player[]>((resolve) => { resolveLoad = resolve; })
+    );
+
+    service.removePlayer('user-1', 'auction-1', 'player-1');
+    resolveLoad([player]);
+
+    expect(await request).toEqual([]);
+    expect(await service.getOrLoad('user-1', 'auction-1', () => Promise.resolve([]))).toEqual([]);
+  });
+
+  it('does not cache a response after the auction is invalidated', async () => {
+    let resolveLoad!: (players: Player[]) => void;
+    const request = service.getOrLoad('user-1', 'auction-1', () =>
+      new Promise<Player[]>((resolve) => { resolveLoad = resolve; })
+    );
+
+    service.invalidateAuction('auction-1');
+    resolveLoad([player]);
+    await request;
+
+    const reload = jasmine.createSpy('reload').and.returnValue(Promise.resolve([]));
+    await service.getOrLoad('user-1', 'auction-1', reload);
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
   it('returns copies so page-level changes do not mutate the stored response', async () => {
     await service.getOrLoad('user-1', 'auction-1', () => Promise.resolve([player]));
     const pagePlayers = await service.getOrLoad('user-1', 'auction-1', () => Promise.resolve([]));

@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Team } from '../models/team';
 import { AuctionService } from './auction.service';
 import { FirebaseService } from './firestore.service';
+import { PlayerStoreService } from './player-store.service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,8 @@ export class TeamService {
   firebase = inject(FirebaseService);
 
   auctionService = inject(AuctionService);
+
+  private playerStore = inject(PlayerStoreService);
 
   private collection = 'teams';
 
@@ -131,18 +134,24 @@ export class TeamService {
     if (!auctionId) return;
 
     const playerCollection = this.auctionService.auctionCollection(auctionId, 'players');
-    const players = await this.firebase.getAll<{ id?: string; soldToTeamId?: string; status?: string; soldPrice?: number }>(playerCollection);
+    const players = await this.auctionService.getPlayersForAuction(auctionId);
+    const releasedPlayers = players
+      .filter((player) => player.id && player.soldToTeamId === id)
+      .map((player) => ({
+        ...player,
+        status: 'Available',
+        soldToTeamId: '',
+        soldPrice: 0
+      }));
 
-    await Promise.all(
-      players
-        .filter((player) => player.id && player.soldToTeamId === id)
-        .map((player) => this.firebase.update(playerCollection, player.id!, {
-          ...player,
-          status: 'Available',
-          soldToTeamId: '',
-          soldPrice: 0
-        }))
-    );
+    await Promise.all(releasedPlayers.map((player) =>
+      this.firebase.update(playerCollection, player.id!, player)
+    ));
+
+    const user = await this.auctionService.authService.waitForUser();
+    if (user?.uid) {
+      releasedPlayers.forEach((player) => this.playerStore.upsertPlayer(user.uid, auctionId, player));
+    }
 
     await this.auctionService.deleteTeamBids(id);
     await this.firebase.delete(this.auctionCollection(auctionId), id);
