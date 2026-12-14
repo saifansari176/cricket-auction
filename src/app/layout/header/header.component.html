@@ -105,7 +105,10 @@
 <div class="mobile-backdrop" *ngIf="menuOpen" (click)="closeMenu()"></div>
 <aside class="mobile-drawer" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
   <div class="drawer-heading">
-    <img src="/cricbids-logo.png" alt="CRICBIDS">
+    <span class="drawer-brand-lockup">
+      <img src="/cricbids-logo.png" alt="CRICBIDS">
+      <small>www.cricbids.com</small>
+    </span>
     <button type="button" (click)="closeMenu()" aria-label="Close navigation">×</button>
   </div>
   <a class="drawer-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span> <span>Dashboard</span></a>
