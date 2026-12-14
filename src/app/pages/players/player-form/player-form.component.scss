@@ -89,3 +89,22 @@
     overflow-wrap: anywhere;
   }
 }
+
+
+@media (max-width: 767.98px) {
+  .container { min-width: 0; }
+  .container .row { min-width: 0; }
+  .container .row > [class*="col-"] { min-width: 0; }
+  .container input:not([type="checkbox"]):not([type="radio"]),
+  .container select,
+  .container textarea,
+  .container .form-control,
+  .container .form-select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .container input[type="file"] { font-size: 12px; }
+}
