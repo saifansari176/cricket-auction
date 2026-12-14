@@ -805,3 +805,75 @@
     display: none;
   }
 }
+
+
+/* Refined mobile brand lockup: logo and domain share one centered axis. */
+@media (max-width: 1250px) {
+  .brand-home {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .brand-lockup {
+    width: clamp(132px, 36vw, 156px);
+    align-items: center;
+  }
+
+  .brand-mark {
+    width: 100%;
+    max-width: 156px;
+    max-height: 51px;
+    object-position: center;
+  }
+
+  .brand-caption {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding-top: 1px;
+    color: #dce8f8;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .25px;
+    text-align: center;
+  }
+
+  .drawer-heading {
+    justify-content: space-between;
+  }
+
+  .drawer-brand-lockup {
+    display: flex;
+    width: 150px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .drawer-brand-lockup img {
+    display: block;
+    width: 100%;
+    max-height: 51px;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .drawer-brand-lockup small {
+    display: block;
+    width: 100%;
+    color: #dce8f8;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .25px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-lockup { width: 132px; }
+  .brand-mark { max-height: 46px; }
+  .brand-caption { font-size: 9px; }
+}
