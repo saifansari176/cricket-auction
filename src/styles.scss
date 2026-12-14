@@ -186,3 +186,92 @@ form input.is-invalid:focus, form select.is-invalid:focus, form textarea.is-inva
     font-size: 12px !important;
   }
 }
+
+/* Final responsive admin-table polish: desktop tables stay readable; narrow
+   screens use each page's existing accordion where provided, otherwise scroll. */
+body .cricbids-table-wrap > table.cricbids-data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #344b66;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > thead > tr > th {
+  padding: 14px 15px !important;
+  background: #183452 !important;
+  color: #fff !important;
+  border-color: #29415f !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.35;
+  letter-spacing: .015em;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td {
+  padding: 13px 15px !important;
+  color: #344b66 !important;
+  border-color: #e8edf3 !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr:nth-child(even) > td {
+  background: #f5f7fa !important;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr:hover > td {
+  background: #edf4fc !important;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table .btn {
+  min-height: 35px;
+  padding: 6px 11px !important;
+  border-radius: 7px;
+  font-size: 12px !important;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table .btn + .btn {
+  margin-left: 5px;
+}
+
+@media (max-width: 767.98px) {
+  body .cricbids-table-wrap {
+    border-radius: 8px;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table {
+    min-width: 720px;
+    font-size: 12px;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table > thead > tr > th {
+    padding: 11px 12px !important;
+    font-size: 12px !important;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td {
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table .btn {
+    min-height: 33px;
+    padding: 5px 9px !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td {
+    transition: background-color .15s ease;
+  }
+}
