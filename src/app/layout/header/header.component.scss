@@ -793,3 +793,15 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* The vertical brand separator is desktop-only; keep the mobile logo lockup clean. */
+@media (max-width: 1250px) {
+  .brand-home {
+    gap: 0;
+  }
+
+  .brand-divider {
+    display: none;
+  }
+}
