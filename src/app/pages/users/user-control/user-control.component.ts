@@ -31,10 +31,6 @@ export class UserControlComponent implements OnInit {
   confirmPassword = '';
   changingPassword = false;
   showUserForm = false;
-  passwordUser: AppUser | null = null;
-  newPassword = '';
-  confirmPassword = '';
-  changingPassword = false;
   activeTab: 'users' | 'auction-access' = 'users';
   auctions: AuctionSettings[] = [];
   editingAuction: AuctionSettings | null = null;
