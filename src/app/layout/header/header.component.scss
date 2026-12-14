@@ -1157,7 +1157,7 @@
 
 
 
-/* Compact desktop auction-name strip: no photo backdrop, centered title. */
+/* Desktop current-auction strip: intentionally contrasts with the navy header. */
 @media (min-width: 1251px) {
   .current-auction-bar {
     min-height: 76px;
@@ -1167,15 +1167,18 @@
     justify-content: center;
     padding: 10px 28px;
     overflow: hidden;
-    background: linear-gradient(105deg, #071a35 0%, #0b2346 58%, #102d56 100%);
-    border-top: 1px solid rgba(255, 203, 82, .3);
-    border-bottom: 1px solid rgba(91, 147, 255, .28);
-    box-shadow: 0 5px 16px rgba(2, 9, 31, .18);
+    color: #172b49;
+    background: linear-gradient(105deg, #f4f6fa 0%, #ffffff 48%, #edf2f8 100%);
+    border-top: 1px solid #e1e7ef;
+    border-bottom: 1px solid #d7e0eb;
+    box-shadow: 0 5px 16px rgba(15, 35, 62, .09);
   }
 
   .current-auction-bar::before {
-    opacity: .08;
-    background: radial-gradient(ellipse at 50% 0%, rgba(92, 166, 255, .3), transparent 65%);
+    opacity: 1;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 204, 92, .15), transparent 62%),
+      linear-gradient(90deg, transparent, rgba(20, 48, 82, .025) 50%, transparent);
   }
 
   .current-auction-bar::after {
@@ -1185,8 +1188,8 @@
     height: 3px;
     opacity: 1;
     transform: translateX(50%);
-    background: linear-gradient(90deg, transparent, #f6c64a 25%, #fff0a6 50%, #f6c64a 75%, transparent);
-    box-shadow: 0 0 12px rgba(244, 177, 69, .24);
+    background: linear-gradient(90deg, transparent, #d99a22 25%, #f5ca65 50%, #d99a22 75%, transparent);
+    box-shadow: 0 0 10px rgba(217, 154, 34, .18);
   }
 
   .auction-banner-inner {
@@ -1201,30 +1204,37 @@
     text-align: center;
   }
 
+  /* Desktop strip shows only the auction name, as requested. */
+  .auction-status,
+  .auction-banner-divider,
+  .auction-logo {
+    display: none;
+  }
+
   .auction-title {
     position: relative;
     display: inline-block;
     max-width: min(84vw, 1200px);
     margin: 0;
-    color: #fff;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font-size: clamp(24px, 2.15vw, 34px);
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: .8px;
-    line-height: 1.08;
+    color: #172b49;
+    font-family: inherit;
+    font-size: clamp(22px, 1.75vw, 29px);
+    font-weight: 800;
+    font-style: normal;
+    letter-spacing: .25px;
+    line-height: 1.15;
     text-align: center;
     text-transform: uppercase;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, .28);
+    text-shadow: none;
     overflow-wrap: anywhere;
   }
 
   .auction-title::after {
-    width: min(100%, 420px);
+    width: min(100%, 340px);
     height: 2px;
-    margin: 6px auto 0;
+    margin: 7px auto 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, transparent, #ffd45d 24%, #fff0a6 50%, #ffd45d 76%, transparent);
-    box-shadow: 0 0 10px rgba(245, 184, 72, .18);
+    background: linear-gradient(90deg, transparent, #d99a22 24%, #f5ca65 50%, #d99a22 76%, transparent);
+    box-shadow: none;
   }
 }
