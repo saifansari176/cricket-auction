@@ -1199,78 +1199,74 @@
 }
 
 
-/* IPL-inspired broadcast styling for the desktop auction-name strip. */
+/* Compact desktop auction-name strip: no photo backdrop, centered title. */
 @media (min-width: 1251px) {
   .current-auction-bar {
-    min-height: 112px;
+    min-height: 76px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    padding: 20px clamp(28px, 4.2vw, 72px);
+    justify-content: center;
+    padding: 10px 28px;
     overflow: hidden;
-    background-color: #07132f;
-    background-image:
-      linear-gradient(100deg, rgba(5, 13, 39, .97) 0%, rgba(10, 24, 66, .88) 34%, rgba(24, 25, 83, .58) 66%, rgba(7, 16, 45, .42) 100%),
-      url('/current-auction-stadium-banner.webp');
-    background-position: center, right 48%;
-    background-size: cover, cover;
-    border-top: 1px solid rgba(255, 203, 82, .55);
-    border-bottom: 1px solid rgba(91, 147, 255, .42);
-    box-shadow: 0 10px 28px rgba(2, 9, 31, .3);
+    background: linear-gradient(105deg, #071a35 0%, #0b2346 58%, #102d56 100%);
+    border-top: 1px solid rgba(255, 203, 82, .3);
+    border-bottom: 1px solid rgba(91, 147, 255, .28);
+    box-shadow: 0 5px 16px rgba(2, 9, 31, .18);
   }
 
   .current-auction-bar::before {
-    opacity: 1;
-    background:
-      radial-gradient(ellipse at 78% 8%, rgba(92, 166, 255, .32), transparent 29%),
-      radial-gradient(ellipse at 91% 100%, rgba(226, 47, 113, .22), transparent 34%),
-      linear-gradient(90deg, transparent 0 62%, rgba(9, 19, 54, .12) 100%);
+    opacity: .08;
+    background: radial-gradient(ellipse at 50% 0%, rgba(92, 166, 255, .3), transparent 65%);
   }
 
   .current-auction-bar::after {
-    inset: auto auto 0 0;
+    inset: auto 50% 0 auto;
     z-index: 0;
-    width: min(46vw, 680px);
-    height: 4px;
+    width: min(28vw, 360px);
+    height: 3px;
     opacity: 1;
-    background: linear-gradient(90deg, #f8c84b 0%, #fff0a6 24%, #e94c8a 58%, #4c8cff 100%);
-    box-shadow: 0 0 18px rgba(244, 177, 69, .35);
+    transform: translateX(50%);
+    background: linear-gradient(90deg, transparent, #f6c64a 25%, #fff0a6 50%, #f6c64a 75%, transparent);
+    box-shadow: 0 0 12px rgba(244, 177, 69, .24);
   }
 
   .auction-banner-inner {
     position: relative;
     z-index: 1;
-    justify-content: flex-start;
+    justify-content: center;
     width: 100%;
     max-width: 1600px;
-    min-height: 70px;
+    min-height: 48px;
     margin: 0 auto;
     gap: 0;
+    text-align: center;
   }
 
   .auction-title {
     position: relative;
     display: inline-block;
-    max-width: min(78vw, 1200px);
+    max-width: min(84vw, 1200px);
     margin: 0;
     color: #fff;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font-size: clamp(34px, 3.1vw, 54px);
+    font-size: clamp(24px, 2.15vw, 34px);
     font-weight: 900;
     font-style: italic;
-    letter-spacing: 1.15px;
-    line-height: 1.04;
+    letter-spacing: .8px;
+    line-height: 1.08;
+    text-align: center;
     text-transform: uppercase;
-    text-shadow: 0 3px 0 rgba(3, 9, 30, .45), 0 8px 22px rgba(0, 0, 0, .45);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .28);
     overflow-wrap: anywhere;
   }
 
   .auction-title::after {
-    width: min(100%, 520px);
-    height: 3px;
-    margin-top: 11px;
-    border-radius: 0;
-    background: linear-gradient(90deg, #ffd45d 0%, #f2a93b 34%, #e94b86 68%, rgba(73, 139, 255, .12) 100%);
-    box-shadow: 0 0 14px rgba(245, 184, 72, .25);
+    width: min(100%, 420px);
+    height: 2px;
+    margin: 6px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #ffd45d 24%, #fff0a6 50%, #ffd45d 76%, transparent);
+    box-shadow: 0 0 10px rgba(245, 184, 72, .18);
   }
 }
