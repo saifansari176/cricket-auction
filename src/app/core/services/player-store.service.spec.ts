@@ -60,6 +60,7 @@ describe('PlayerStoreService', () => {
     await service.getOrLoad('user-1', 'auction-1', loader);
     await service.getOrLoad('user-2', 'auction-1', loader);
     await service.getOrLoad('user-2', 'auction-2', loader);
+    await service.getOrLoad('user-1', 'auction-1', loader);
 
     expect(loader).toHaveBeenCalledTimes(3);
   });
@@ -116,17 +117,17 @@ describe('PlayerStoreService', () => {
 
   it('does not cache a response after the auction is invalidated', async () => {
     let resolveLoad!: (players: Player[]) => void;
-    const request = service.getOrLoad('user-1', 'auction-1', () =>
-      new Promise<Player[]>((resolve) => { resolveLoad = resolve; })
+    const loader = jasmine.createSpy('loader').and.returnValues(
+      new Promise<Player[]>((resolve) => { resolveLoad = resolve; }),
+      Promise.resolve([])
     );
+    const request = service.getOrLoad('user-1', 'auction-1', loader);
 
     service.invalidateAuction('auction-1');
     resolveLoad([player]);
-    await request;
 
-    const reload = jasmine.createSpy('reload').and.returnValue(Promise.resolve([]));
-    await service.getOrLoad('user-1', 'auction-1', reload);
-    expect(reload).toHaveBeenCalledTimes(1);
+    expect(await request).toEqual([]);
+    expect(loader).toHaveBeenCalledTimes(2);
   });
 
   it('returns copies so page-level changes do not mutate the stored response', async () => {
