@@ -402,3 +402,21 @@
   color: #203a58;
   text-align: right;
 }
+
+
+@media (max-width: 480px) {
+  .player-accordion summary > span { min-width: 0; }
+  .player-accordion summary strong {
+    display: block;
+    color: #173452;
+    font-size: 15px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .player-accordion summary small { font-size: 11px; }
+  .accordion-details .status-select { width: 100%; }
+  .accordion-details .status-select select { min-height: 42px; }
+  .panel-actions { flex-wrap: wrap; }
+  .panel-actions .btn { min-height: 40px; }
+  .player-filters input { min-height: 42px; }
+}
