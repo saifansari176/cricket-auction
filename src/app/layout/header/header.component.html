@@ -153,6 +153,7 @@
 
 <section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')" aria-label="Current auction">
   <div class="auction-banner-inner">
+    <span class="auction-kicker">CURRENT AUCTION</span>
     <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
   </div>
 </section>
