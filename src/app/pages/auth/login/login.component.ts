@@ -191,8 +191,9 @@ export class LoginComponent {
     switch (code) {
       case 'auth/invalid-email':
         return 'Please enter a valid email address.';
+      case 'auth/missing-email':
+        return 'Please enter your email address.';
       case 'auth/invalid-credential':
-      case 'auth/user-not-found':
       case 'auth/wrong-password':
         return 'Invalid email or password.';
       case 'auth/too-many-requests':
