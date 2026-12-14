@@ -414,3 +414,32 @@ small {
     width: 100%;
   }
 }
+
+@media (max-width: 480px) {
+  .assigned-player { flex-wrap: wrap; gap: 8px; }
+  .assigned-player-info { flex: 1 1 calc(100% - 58px); min-width: 0; }
+  .assigned-player-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-left: 0;
+    gap: 7px;
+  }
+  .assigned-player-actions .btn {
+    min-width: 0;
+    min-height: 38px;
+    white-space: normal;
+    font-size: 11px;
+  }
+  .accordion-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+  .accordion-actions .btn { min-width: 0; min-height: 40px; white-space: normal; }
+  .category-panel { padding: 12px; }
+  .category-row { gap: 12px; }
+  .field { min-width: 0; width: 100%; }
+  .actions { display: grid; grid-template-columns: 1fr; }
+  .actions .btn { width: 100%; min-height: 42px; }
+}
