@@ -445,3 +445,12 @@
     margin-top: 4px;
   }
 }
+
+@media (max-width: 420px) {
+  .payment-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .payment-card:last-child { grid-column: 1 / -1; }
+  .payment-card strong { font-size: 20px; overflow-wrap: anywhere; }
+  .payment-card.total-collected { text-align: left; }
+  .player-accordion summary > span { min-width: 0; }
+  .player-accordion summary strong { display: block; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+}
