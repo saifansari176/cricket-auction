@@ -87,7 +87,7 @@
         <tbody><ng-container *ngFor="let category of categories; let i = index">
             <tr>
               <td>{{i + 1}}</td>
-              <td>{{category.name}}</td>
+              <td class="cricbids-name-cell">{{category.name}}</td>
               <td>{{category.basePrice}}</td>
               <td>{{category.maximumBid || '—'}}</td>
               <td>{{getPlayersForCategory(category.id).length}}</td>
@@ -121,7 +121,7 @@
                           [alt]="player.firstName + ' ' + player.lastName" title="Click to preview"
                           (click)="openPhotoPreview(player, $event)"><span
                           *ngIf="!player.photo" class="photo-placeholder">No Image</span></td>
-                      <td>{{player.firstName}} {{player.lastName}}<small>{{player.mobile}}</small></td>
+                      <td class="cricbids-name-cell">{{player.firstName}} {{player.lastName}}<small>{{player.mobile}}</small></td>
                       <td>{{player.playerType}}</td>
                       <td>{{player.status}}</td>
                       <td>{{player.baseBid}}</td>
