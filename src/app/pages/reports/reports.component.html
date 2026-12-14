@@ -1,115 +1,154 @@
 <div class="reports-page">
   <div class="page-title">
-    <h2>Auction Reports</h2>
-    <p>Click a team to view purchased players.</p>
+    <div>
+      <h2>Auction Reports</h2>
+      <p>Select a team to view its purchased players and spending details.</p>
+    </div>
   </div>
 
   <div *ngIf="loading" class="empty-state">Loading reports...</div>
 
   <ng-container *ngIf="!loading">
-    <div class="team-cards">
-      <button
-        *ngFor="let team of teams"
-        type="button"
-        class="team-card"
-        [class.active]="selectedTeam?.id === team.id"
-        (click)="selectTeam(team)">
-        <span class="team-name">{{team.teamName}}</span>
-        <span>Players: {{team.playersBought || 0}}</span>
-        <span>Remaining: {{team.remainingPoints || 0}}</span>
-        <span>Spent: {{getTeamSpent(team)}}</span>
-      </button>
-    </div>
+    <section class="team-section" *ngIf="teams.length > 0">
+      <div class="section-heading">
+        <div>
+          <h3>Team Summary</h3>
+          <p>{{teams.length}} teams · Select a team to view purchased players</p>
+        </div>
+      </div>
 
-    <div class="players-panel">
+      <div class="team-cards">
+        <button
+          *ngFor="let team of teams"
+          type="button"
+          class="team-card"
+          [class.active]="selectedTeam?.id === team.id"
+          [attr.aria-pressed]="selectedTeam?.id === team.id"
+          (click)="selectTeam(team)">
+          <span class="team-card-top">
+            <span class="team-name">{{team.teamName}}</span>
+            <span class="team-selected" *ngIf="selectedTeam?.id === team.id">Selected</span>
+            <span class="team-select-indicator" *ngIf="selectedTeam?.id !== team.id" aria-hidden="true">›</span>
+          </span>
+          <span class="team-metrics">
+            <span class="team-metric">
+              <small>Players</small>
+              <strong>{{team.playersBought || 0}}</strong>
+            </span>
+            <span class="team-metric">
+              <small>Remaining</small>
+              <strong>{{(team.remainingPoints || 0) | currency:'INR':'symbol':'1.0-0'}}</strong>
+            </span>
+            <span class="team-metric">
+              <small>Spent</small>
+              <strong>{{getTeamSpent(team) | currency:'INR':'symbol':'1.0-0'}}</strong>
+            </span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <div class="players-panel" *ngIf="selectedTeam as team">
       <div class="panel-header">
-        <h3>{{selectedTeam?.teamName || 'Select Team'}}</h3>
+        <div class="panel-title">
+          <span class="eyebrow">PURCHASED PLAYERS</span>
+          <h3>{{team.teamName}}</h3>
+          <p>{{selectedTeamPlayers.length}} players purchased by this team</p>
+        </div>
         <div class="header-actions">
-          <span>{{filteredSelectedTeamPlayers.length}} / {{selectedTeamPlayers.length}} Purchased Players</span>
-          <button 
+          <span class="player-count">{{filteredSelectedTeamPlayers.length}} <small>/ {{selectedTeamPlayers.length}} shown</small></span>
+          <button
             *ngIf="selectedTeamPlayers.length > 0"
             type="button"
-            class="btn btn-primary btn-sm"
+            class="btn btn-primary btn-sm download-button"
             (click)="downloadTableData()">
-            📥 Download
+            <span aria-hidden="true">↓</span> Download Excel
           </button>
         </div>
       </div>
 
-      <div *ngIf="selectedTeamPlayers.length > 0" class="table-filter">
-        <input
-          type="search"
-          [(ngModel)]="playerFilter"
-          placeholder="Search purchased players">
+      <div *ngIf="selectedTeamPlayers.length > 0" class="table-toolbar">
+        <label class="search-control">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            [(ngModel)]="playerFilter"
+            placeholder="Search by player name, mobile or details"
+            aria-label="Search purchased players">
+        </label>
+        <label class="type-filter">
+          <span>Player type</span>
+          <select [(ngModel)]="playerTypeFilter" aria-label="Filter player type">
+            <option value="">All types</option>
+            <option *ngFor="let type of playerTypes" [value]="type">{{type}}</option>
+          </select>
+        </label>
       </div>
 
       <div *ngIf="selectedTeamPlayers.length > 0" class="table-responsive desktop-table cricbids-table-wrap">
-      <table class="table table-bordered table-hover cricbids-data-table">
-        <thead class="table-dark text-center">
-          <tr>
-            <th>#</th>
-            <th>Photo</th>
-            <th>Player Name</th>
-            <th>
-              <div class="type-header">
-                <span>Type</span>
-                <select [(ngModel)]="playerTypeFilter" aria-label="Filter player type">
-                  <option value="">All</option>
-                  <option *ngFor="let type of playerTypes" [value]="type">{{type}}</option>
-                </select>
-              </div>
-            </th>
-            <th>Mobile Number</th>
-            <th>Jersey No.</th>
-            <th>T-Shirt Size</th>
-            <th>Sold Amount</th>
-            <!-- <th>Sold Date</th> -->
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let player of filteredSelectedTeamPlayers; let i = index">
-            <!-- {{player | json}} -->
-            <td>{{i + 1}}</td>
-<td><img *ngIf="getBidPlayerPhoto(player)" [src]="getBidPlayerPhoto(player)" class="player-photo" alt="Player photo" (click)="openPreview(getBidPlayerPhoto(player), player.playerName)" title="Click to preview" style="cursor:pointer"><span *ngIf="!getBidPlayerPhoto(player)">-</span></td>
-            <td class="cricbids-name-cell">{{player.playerName}}</td>
-            <td>{{getBidPlayerType(player)}}</td>
-            <td>{{getBidPlayerMobile(player)}}</td>
-            <td>{{getBidPlayerJerseyNumber(player)}}</td>
-            <td>{{getBidPlayerTshirtSize(player)}}</td>
-            <td>{{player.bidAmount}}</td>
-            <!-- <td>{{player.soldDate | date:'medium'}}</td> -->
-          </tr>
-        </tbody>
-      </table>
+        <table class="table table-bordered table-hover cricbids-data-table reports-data-table">
+          <thead class="table-dark text-center">
+            <tr>
+              <th>#</th>
+              <th>Photo</th>
+              <th>Player Name</th>
+              <th>Type</th>
+              <th>Mobile Number</th>
+              <th>Jersey No.</th>
+              <th>T-Shirt Size</th>
+              <th>Sold Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let player of filteredSelectedTeamPlayers; let i = index">
+              <td>{{i + 1}}</td>
+              <td>
+                <img *ngIf="getBidPlayerPhoto(player)" [src]="getBidPlayerPhoto(player)" class="player-photo" alt="Player photo" (click)="openPreview(getBidPlayerPhoto(player), player.playerName)" title="Click to preview" style="cursor:pointer">
+                <span *ngIf="!getBidPlayerPhoto(player)">-</span>
+              </td>
+              <td class="cricbids-name-cell">{{player.playerName}}</td>
+              <td>{{getBidPlayerType(player)}}</td>
+              <td>{{getBidPlayerMobile(player)}}</td>
+              <td>{{getBidPlayerJerseyNumber(player)}}</td>
+              <td>{{getBidPlayerTshirtSize(player)}}</td>
+              <td class="sold-amount">{{player.bidAmount | currency:'INR':'symbol':'1.0-0'}}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div *ngIf="selectedTeamPlayers.length > 0" class="mobile-player-list">
-        <details *ngFor="let player of filteredSelectedTeamPlayers" class="player-accordion">
+        <details *ngFor="let player of filteredSelectedTeamPlayers; let i = index" class="player-accordion">
           <summary>
-<img *ngIf="getBidPlayerPhoto(player)" [src]="getBidPlayerPhoto(player)" alt="Player photo" (click)="openPreview(getBidPlayerPhoto(player), player.playerName)" title="Click to preview" style="cursor:pointer">
-            <span *ngIf="!getBidPlayerPhoto(player)" class="photo-placeholder">No Image</span>
-            <span><strong>{{player.playerName}}</strong><small>{{getBidPlayerType(player)}}</small></span>
+            <span class="mobile-player-number">{{i + 1}}</span>
+            <img *ngIf="getBidPlayerPhoto(player)" [src]="getBidPlayerPhoto(player)" alt="Player photo" (click)="openPreview(getBidPlayerPhoto(player), player.playerName)" title="Click to preview" style="cursor:pointer">
+            <span *ngIf="!getBidPlayerPhoto(player)" class="photo-placeholder">-</span>
+            <span class="mobile-player-identity">
+              <strong>{{player.playerName}}</strong>
+              <small>{{getBidPlayerType(player)}}</small>
+            </span>
+            <strong class="mobile-player-amount">{{player.bidAmount | currency:'INR':'symbol':'1.0-0'}}</strong>
           </summary>
           <div class="accordion-details">
             <span>Mobile <strong>{{getBidPlayerMobile(player)}}</strong></span>
             <span>Jersey No. <strong>{{getBidPlayerJerseyNumber(player)}}</strong></span>
             <span>T-Shirt Size <strong>{{getBidPlayerTshirtSize(player)}}</strong></span>
-            <span>Sold Amount <strong>{{player.bidAmount}}</strong></span>
+            <span>Sold Amount <strong>{{player.bidAmount | currency:'INR':'symbol':'1.0-0'}}</strong></span>
           </div>
         </details>
       </div>
 
-      <div *ngIf="selectedTeam && selectedTeamPlayers.length === 0" class="empty-state">
+      <div *ngIf="selectedTeamPlayers.length === 0" class="empty-state">
         No purchased players found for this team.
       </div>
 
       <div *ngIf="selectedTeamPlayers.length > 0 && filteredSelectedTeamPlayers.length === 0" class="empty-state">
-        No purchased players matched your filter.
+        No purchased players matched your search or selected player type.
       </div>
+    </div>
 
-      <div *ngIf="!selectedTeam" class="empty-state">
-        No teams found.
-      </div>
+    <div *ngIf="teams.length === 0" class="empty-state">
+      No teams found for this auction.
     </div>
   </ng-container>
 </div>
