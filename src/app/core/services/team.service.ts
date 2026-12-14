@@ -144,9 +144,15 @@ export class TeamService {
         soldPrice: 0
       }));
 
-    await Promise.all(releasedPlayers.map((player) =>
-      this.firebase.update(playerCollection, player.id!, player)
-    ));
+    try {
+      await Promise.all(releasedPlayers.map((player) =>
+        this.firebase.update(playerCollection, player.id!, player)
+      ));
+    } catch (error) {
+      // Some player releases may have succeeded before another write failed.
+      this.playerStore.invalidateAuction(auctionId);
+      throw error;
+    }
 
     const user = await this.auctionService.authService.waitForUser();
     if (user?.uid) {

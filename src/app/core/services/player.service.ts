@@ -41,9 +41,15 @@ export class PlayerService {
     const updatedPlayers = players.filter((player) => !player.categoryId && player.id)
       .map((player) => ({ ...player, auctionId, baseBid: price, bidIncreaseBy: increment }));
 
-    await Promise.all(updatedPlayers.map((player) =>
-      this.firebase.update(this.auctionCollection(auctionId), player.id!, player)
-    ));
+    try {
+      await Promise.all(updatedPlayers.map((player) =>
+        this.firebase.update(this.auctionCollection(auctionId), player.id!, player)
+      ));
+    } catch (error) {
+      // A partial batch may already have committed. Never keep that old roster cached.
+      this.playerStore.invalidateAuction(auctionId);
+      throw error;
+    }
 
     const user = await this.auctionService.authService.waitForUser();
     if (user?.uid) {
