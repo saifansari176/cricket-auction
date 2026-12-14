@@ -151,7 +151,7 @@
   </div>
 </aside>
 
-<section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay') && !router.url.includes('/dashboard') && !router.url.includes('/home')" aria-label="Current auction">
+<section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')" aria-label="Current auction">
   <div class="auction-banner-inner">
     <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
   </div>
