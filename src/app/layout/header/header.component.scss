@@ -1171,6 +1171,8 @@
 
 /* Desktop current-auction banner styled to match the supplied blue-and-gold reference. */
 .auction-kicker { display: none; }
+.auction-banner-waves { display: none; }
+.auction-banner-copy { display: contents; }
 @media (min-width: 1251px) {
   .current-auction-bar {
     position: relative;
