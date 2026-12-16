@@ -94,7 +94,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 70px;
+  min-height: 82px;
   gap: 12px;
   padding: 12px 22px;
   color: #fff;
@@ -121,7 +121,6 @@
   font-size: 28px;
 }
 
-.workspace-feature .feature-panel-header { min-height: 82px; }
 .workspace-heading { display: flex; flex-direction: column; gap: 5px; }
 .workspace-heading h2 { margin: 0; }
 .workspace-heading p { margin: 0; color: #d5e4f5; font-size: 12px; font-weight: 500; }
@@ -227,7 +226,6 @@
   .dashboard-feature-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
   .feature-panel-header { min-height: 58px; padding: 10px 14px; }
   .feature-panel-header h2 { font-size: 17px; }
-  .workspace-feature .feature-panel-header { min-height: 66px; }
   .workspace-actions { gap: 9px; padding: 12px; }
   .workspace-action { min-height: 82px; gap: 9px; padding: 10px; }
   .workspace-action-icon { flex-basis: 33px; width: 33px; height: 33px; font-size: 17px; }
