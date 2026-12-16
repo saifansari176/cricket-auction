@@ -127,6 +127,8 @@
 .workspace-feature .feature-heading-icon { color: #8ed4ff; font-size: 27px; }
 .workspace-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px; background: linear-gradient(135deg, #f8fbff, #edf4fc); }
 .workspace-action { display: flex; min-width: 0; min-height: 91px; align-items: center; gap: 12px; padding: 14px; border: 1px solid #dce7f2; border-radius: 10px; color: #173b61; background: #fff; text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.workspace-action.start-auction-action { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.start-action-icon { background: #e7f5f1; color: #16836b; }
 .workspace-action:hover { transform: translateY(-2px); border-color: #a9c9e8; box-shadow: 0 7px 16px rgba(25, 69, 112, .08); }
 .workspace-action-icon { display: grid; flex: 0 0 39px; width: 39px; height: 39px; place-items: center; border-radius: 10px; background: #eaf3fc; color: #2e75ad; font-size: 20px; }
 .teams-action-icon { background: #eaf5ef; color: #378465; }
