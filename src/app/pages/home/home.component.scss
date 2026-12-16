@@ -219,37 +219,48 @@
 }
 
 @media (max-width: 760px) {
-  .dashboard-home { padding: 0 14px 20px; }
+  .dashboard-home { padding: 0 12px 18px; }
   .welcome-hero { min-height: 245px; padding: 28px 22px; background-position: center, 58% center; }
   .welcome-copy h1 { font-size: 58px; }
   .welcome-copy > span { font-size: 28px; }
   .welcome-copy p { max-width: 260px; font-size: 15px; }
 
-  .dashboard-feature-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
-  .feature-panel-header { min-height: 58px; padding: 10px 14px; }
-  .feature-panel-header h2 { font-size: 17px; }
-  .workspace-actions { gap: 9px; padding: 12px; }
-  .workspace-action { min-height: 82px; gap: 9px; padding: 10px; }
-  .workspace-action-icon { flex-basis: 33px; width: 33px; height: 33px; font-size: 17px; }
-  .workspace-action-copy strong { font-size: 11px; }
-  .workspace-action-copy small { font-size: 9px; }
-  .workspace-arrow { font-size: 17px; }
-  .recent-auction-list { padding: 0 12px; }
-  .recent-auction-row { min-height: 84px; gap: 10px; }
-  .recent-auction-logo { flex-basis: 48px; width: 48px; height: 48px; font-size: 30px; }
-  .recent-auction-info strong { font-size: 12px; }
+  .dashboard-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin: 0 0 18px;
+    padding: 0;
+  }
+  .feature-panel { width: 100%; }
+  .feature-panel-header { min-height: 62px; padding: 10px 14px; }
+  .feature-panel-header h2 { min-width: 0; font-size: 17px; }
+  .workspace-heading { min-width: 0; }
+  .workspace-heading p { font-size: 11px; }
+  .workspace-actions { gap: 10px; padding: 14px; }
+  .workspace-action { min-height: 78px; gap: 10px; padding: 11px; }
+  .workspace-action-icon { flex-basis: 36px; width: 36px; height: 36px; font-size: 18px; }
+  .workspace-action-copy strong { font-size: 12px; }
+  .workspace-action-copy small { font-size: 10px; }
+  .workspace-arrow { flex: 0 0 auto; font-size: 18px; }
+  .recent-feature .feature-panel-header { gap: 8px; }
+  .recent-feature .feature-panel-header > a { font-size: 12px; }
+  .recent-auction-list { padding: 0 14px; }
+  .recent-auction-row { min-height: 84px; gap: 12px; }
+  .recent-auction-logo { flex-basis: 52px; width: 52px; height: 52px; font-size: 30px; }
+  .recent-auction-info strong { font-size: 13px; }
   .recent-auction-info small { font-size: 11px; }
 }
 
 @media (max-width: 420px) {
-
   .welcome-hero { min-height: 220px; }
   .welcome-copy h1 { font-size: 50px; }
   .welcome-copy > span { font-size: 24px; }
-  .workspace-actions { grid-template-columns: 1fr; }
-  .workspace-action { min-height: 72px; }
+  .workspace-actions { grid-template-columns: minmax(0, 1fr); }
+  .workspace-action { min-height: 74px; }
   .workspace-action-copy strong { font-size: 12px; }
   .workspace-action-copy small { font-size: 10px; }
+  .recent-feature .feature-panel-header { padding-inline: 12px; }
+  .recent-feature .feature-panel-header h2 { gap: 7px; font-size: 15px; }
 }
 
 /* Keep the desktop home dashboard within one viewport, including the footer. */
