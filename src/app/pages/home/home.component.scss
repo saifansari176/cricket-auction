@@ -251,3 +251,49 @@
   .workspace-action-copy strong { font-size: 12px; }
   .workspace-action-copy small { font-size: 10px; }
 }
+
+/* Keep the desktop home dashboard within one viewport, including the footer. */
+@media (min-width: 761px) {
+  .dashboard-home {
+    display: flex;
+    min-height: calc(100vh - 156px);
+    box-sizing: border-box;
+    flex-direction: column;
+  }
+
+  .welcome-hero {
+    box-sizing: border-box;
+    flex: 0 0 190px;
+    min-height: 190px;
+    padding: 18px clamp(26px, 3.2vw, 52px);
+  }
+
+  .welcome-copy > span { font-size: clamp(25px, 2.2vw, 34px); }
+  .welcome-copy h1 { font-size: clamp(52px, 4vw, 66px); }
+  .welcome-copy p { margin: 2px 0 14px; font-size: clamp(14px, 1.15vw, 18px); }
+  .welcome-copy i { width: 82px; height: 4px; }
+
+  .dashboard-feature-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 16px;
+    padding-bottom: 14px;
+  }
+
+  .feature-panel-header { min-height: 62px; padding: 9px 18px; }
+  .feature-panel-header h2 { font-size: clamp(16px, 1.2vw, 19px); }
+  .workspace-actions { gap: 9px; padding: 12px; }
+  .workspace-action { min-height: 68px; gap: 9px; padding: 10px; }
+  .workspace-action-icon { flex-basis: 34px; width: 34px; height: 34px; font-size: 18px; }
+  .workspace-action-copy strong { font-size: 12px; }
+  .workspace-action-copy small { font-size: 9px; }
+  .workspace-arrow { font-size: 17px; }
+
+  .recent-auction-list { padding: 0 14px; }
+  .recent-auction-row { min-height: 76px; gap: 12px; padding: 8px 4px; }
+  .recent-auction-logo { flex-basis: 54px; width: 54px; height: 54px; font-size: 32px; }
+  .recent-auction-info { gap: 5px; }
+  .recent-auction-info strong { font-size: clamp(12px, .95vw, 15px); }
+  .recent-auction-info small { font-size: 11px; }
+  .recent-empty { min-height: 140px; padding: 16px; }
+}
