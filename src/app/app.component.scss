@@ -126,6 +126,27 @@ body{
     text-decoration: underline;
 }
 
+.footer-meta .footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.footer-social-icon {
+    display: block;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+}
+
+.instagram-link .footer-social-icon {
+    color: #d94683;
+}
+
+.youtube-link .footer-social-icon {
+    color: #ff0033;
+}
+
 @media (max-width: 640px) {
     .app-footer {
         align-items: flex-start;
