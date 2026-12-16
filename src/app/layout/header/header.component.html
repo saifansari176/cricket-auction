@@ -151,7 +151,7 @@
   </div>
 </aside>
 
-<section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')" aria-label="Current auction">
+<section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !isHomePage && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')" aria-label="Current auction">
   <div class="auction-banner-inner">
     <svg class="auction-banner-waves" viewBox="0 0 1600 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
