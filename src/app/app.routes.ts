@@ -121,6 +121,13 @@ export const routes: Routes = [
   },
 
   {
+    path: 'auction-hub',
+    canActivate: [authGuard, auctionSelectionGuard],
+    loadComponent: () =>
+      import('./pages/auction/auction-hub/auction-hub.component').then((m) => m.AuctionHubComponent),
+  },
+
+  {
     path: 'auction',
     canActivate: [authGuard, auctionSelectionGuard],
     loadComponent: () =>
