@@ -14,9 +14,10 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   readonly promoBanners = [
-    { theme: 'promo-player', eyebrow: 'PLAYER AUCTION PLATFORM', title: 'Every Player. Every Auction.', description: 'Build your player pool, organise categories and manage registrations in one place.', tagline: 'ONE PLATFORM. ENDLESS POSSIBILITIES.', symbol: 'P' },
-    { theme: 'promo-live', eyebrow: 'LIVE BIDDING EXPERIENCE', title: 'Make Every Bid Count.', description: 'Run organised live auctions with a smooth bidding experience for every team.', tagline: 'YOUR AUCTION. LIVE AND IN CONTROL.', symbol: 'LIVE' },
-    { theme: 'promo-team', eyebrow: 'SMART TEAM MANAGEMENT', title: 'Build Your Winning Team.', description: 'Manage teams, owners and player selections from one simple workspace.', tagline: 'PLAN SMART. BUILD STRONG.', symbol: 'XI' }
+    { image: '/cricbids-carousel/player-registration.svg', imageAlt: 'Cricbids player registration page', theme: 'promo-player' },
+    { image: '/cricbids-carousel/watch-page.svg', imageAlt: 'Cricbids public watch page for a live auction', theme: 'promo-watch' },
+    { image: '/cricbids-carousel/live-screen.svg', imageAlt: 'Cricbids live bidding screen with current bid and bid history', theme: 'promo-live' },
+    { image: '/cricbids-carousel/auction-overlay.svg', imageAlt: 'Cricbids live auction broadcast overlay page', theme: 'promo-overlay' }
   ];
   activeBannerIndex = 0;
   private bannerTimer?: ReturnType<typeof setInterval>;
