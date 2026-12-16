@@ -1273,19 +1273,40 @@
 }
 
 
-/* Desktop auction banner dimensions requested: flush, square-edged, fixed 80px. */
+/* Desktop auction banner dimensions: flush, square-edged, fixed 60px. */
 @media (min-width: 1251px) {
   .current-auction-bar {
     box-sizing: border-box;
-    height: 80px;
-    min-height: 80px;
+    height: 60px;
+    min-height: 60px;
     margin: 80px 0 0 0;
     padding: 0;
     border-radius: 0;
   }
 
   .auction-banner-inner {
-    height: 80px;
-    min-height: 80px;
+    height: 60px;
+    min-height: 60px;
+  }
+
+  .auction-banner-copy {
+    gap: 0;
+  }
+
+  .auction-kicker {
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    line-height: 1.1;
+  }
+
+  .auction-kicker::before,
+  .auction-kicker::after {
+    width: clamp(32px, 6vw, 90px);
+  }
+
+  .auction-title {
+    font-size: clamp(19px, 1.55vw, 25px);
+    line-height: 1.05;
+    letter-spacing: -.25px;
   }
 }
