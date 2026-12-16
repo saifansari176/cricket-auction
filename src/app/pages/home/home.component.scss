@@ -261,17 +261,10 @@
     flex-direction: column;
   }
 
+  /* Preserve the original hero banner dimensions, typography and image crop. */
   .welcome-hero {
-    box-sizing: border-box;
-    flex: 0 0 190px;
-    min-height: 190px;
-    padding: 18px clamp(26px, 3.2vw, 52px);
+    flex: 0 0 auto;
   }
-
-  .welcome-copy > span { font-size: clamp(25px, 2.2vw, 34px); }
-  .welcome-copy h1 { font-size: clamp(52px, 4vw, 66px); }
-  .welcome-copy p { margin: 2px 0 14px; font-size: clamp(14px, 1.15vw, 18px); }
-  .welcome-copy i { width: 82px; height: 4px; }
 
   .dashboard-feature-grid {
     flex: 1 1 auto;
