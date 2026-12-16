@@ -280,20 +280,23 @@
     padding-bottom: 14px;
   }
 
-  .feature-panel-header { min-height: 62px; padding: 9px 18px; }
-  .feature-panel-header h2 { font-size: clamp(16px, 1.2vw, 19px); }
-  .workspace-actions { gap: 9px; padding: 12px; }
-  .workspace-action { min-height: 68px; gap: 9px; padding: 10px; }
-  .workspace-action-icon { flex-basis: 34px; width: 34px; height: 34px; font-size: 18px; }
-  .workspace-action-copy strong { font-size: 12px; }
-  .workspace-action-copy small { font-size: 9px; }
-  .workspace-arrow { font-size: 17px; }
+  .feature-panel-header { min-height: 82px; padding: 12px 22px; }
+  .feature-panel-header h2 { font-size: clamp(18px, 1.4vw, 23px); }
+  .feature-heading-icon { font-size: 34px; }
+  .workspace-feature { display: flex; flex-direction: column; }
+  .workspace-actions { flex: 1 1 auto; align-content: stretch; gap: 12px; padding: 18px; }
+  .workspace-action { min-height: 82px; gap: 12px; padding: 12px; }
+  .workspace-action-icon { flex-basis: 39px; width: 39px; height: 39px; font-size: 20px; }
+  .workspace-action-copy strong { font-size: 13px; }
+  .workspace-action-copy small { font-size: 10px; }
+  .workspace-arrow { font-size: 20px; }
 
-  .recent-auction-list { padding: 0 14px; }
-  .recent-auction-row { min-height: 76px; gap: 12px; padding: 8px 4px; }
-  .recent-auction-logo { flex-basis: 54px; width: 54px; height: 54px; font-size: 32px; }
-  .recent-auction-info { gap: 5px; }
-  .recent-auction-info strong { font-size: clamp(12px, .95vw, 15px); }
-  .recent-auction-info small { font-size: 11px; }
-  .recent-empty { min-height: 140px; padding: 16px; }
+  .recent-feature { display: flex; flex-direction: column; }
+  .recent-auction-list { display: flex; flex: 1 1 auto; flex-direction: column; padding: 0 20px; }
+  .recent-auction-row { flex: 1 1 76px; min-height: 76px; gap: 16px; padding: 10px 4px; }
+  .recent-auction-logo { flex-basis: 64px; width: 64px; height: 64px; font-size: 38px; }
+  .recent-auction-info { gap: 7px; }
+  .recent-auction-info strong { font-size: clamp(14px, 1.05vw, 17px); }
+  .recent-auction-info small { font-size: 13px; }
+  .recent-empty { flex: 1 1 auto; min-height: 0; padding: 24px; }
 }
