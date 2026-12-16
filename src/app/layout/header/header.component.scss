@@ -1271,3 +1271,21 @@
 
   .auction-title::after { display: none; }
 }
+
+
+/* Desktop auction banner dimensions requested: flush, square-edged, fixed 80px. */
+@media (min-width: 1251px) {
+  .current-auction-bar {
+    box-sizing: border-box;
+    height: 80px;
+    min-height: 80px;
+    margin: 80px 0 0 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .auction-banner-inner {
+    height: 80px;
+    min-height: 80px;
+  }
+}
