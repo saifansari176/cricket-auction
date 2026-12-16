@@ -153,7 +153,25 @@
 
 <section class="current-auction-bar" *ngIf="currentAuction?.auctionName && !router.url.includes('/auction') && !router.url.includes('/watch') && !router.url.includes('/live-screen') && !router.url.includes('/youtube-live') && !router.url.includes('/auction-overlay')" aria-label="Current auction">
   <div class="auction-banner-inner">
-    <span class="auction-kicker">CURRENT AUCTION</span>
-    <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
+    <svg class="auction-banner-waves" viewBox="0 0 1600 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="auction-wave-blue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0b66cf"/>
+          <stop offset="1" stop-color="#082c78"/>
+        </linearGradient>
+        <linearGradient id="auction-wave-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff0a8"/>
+          <stop offset=".55" stop-color="#d9a62d"/>
+          <stop offset="1" stop-color="#fff0b2"/>
+        </linearGradient>
+      </defs>
+      <path class="wave-gold" d="M0 0 C105 15 115 72 260 110 L0 110 Z M1600 0 C1495 15 1485 72 1340 110 L1600 110 Z"/>
+      <path class="wave-blue" d="M0 12 C105 30 120 82 275 110 L0 110 Z M1600 12 C1495 30 1480 82 1325 110 L1600 110 Z"/>
+      <path class="wave-highlight" d="M0 34 C85 50 120 91 225 110 L0 110 Z M1600 34 C1515 50 1480 91 1375 110 L1600 110 Z"/>
+    </svg>
+    <div class="auction-banner-copy">
+      <span class="auction-kicker">CURRENT AUCTION</span>
+      <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
+    </div>
   </div>
 </section>
