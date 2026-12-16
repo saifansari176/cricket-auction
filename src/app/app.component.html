@@ -6,6 +6,18 @@
 
     <router-outlet></router-outlet>
 
+    <footer class="app-footer" *ngIf="showShell">
+        <div class="footer-brand">
+            <img src="/cricbids-logo.png" alt="Cricbids">
+            <span>Cricket auctions, made simple.</span>
+        </div>
+        <div class="footer-meta">
+            <span>© {{ currentYear }} Cricbids. All rights reserved.</span>
+            <a routerLink="/about-us">About Us</a>
+            <a href="https://www.cricbids.com" target="_blank" rel="noopener noreferrer">www.cricbids.com</a>
+        </div>
+    </footer>
+
 </div>
 
 <div *ngIf="showStartupCover" class="startup-cover" role="status" aria-live="polite" aria-label="Loading Cricbids">

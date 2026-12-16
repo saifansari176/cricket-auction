@@ -85,3 +85,238 @@ form input.is-invalid:focus, form select.is-invalid:focus, form textarea.is-inva
     text-align: center;
   }
 }
+
+
+/* Shared Cricbids admin table system. */
+.cricbids-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e9f1;
+  border-radius: 10px;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cricbids-data-table {
+  width: 100%;
+  min-width: 760px;
+  margin: 0;
+  border-color: #e5ebf2;
+  color: #344b66;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cricbids-data-table thead th {
+  padding: 13px 14px;
+  border-color: #29415f;
+  background: #183452;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  line-height: 1.35;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cricbids-data-table tbody td {
+  padding: 12px 14px;
+  border-color: #e8edf3;
+  color: #344b66;
+  vertical-align: middle;
+}
+
+.cricbids-data-table tbody tr:hover > td {
+  background-color: #f7faff;
+}
+
+.cricbids-data-table tbody td img {
+  vertical-align: middle;
+}
+
+.cricbids-data-table .team-actions,
+.cricbids-data-table .category-actions,
+.cricbids-data-table .action-cell,
+.cricbids-data-table .player-list-actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cricbids-data-table .btn {
+  min-height: 36px;
+  padding: 7px 13px !important;
+  border-radius: 7px;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1.35;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cricbids-data-table .btn + .btn {
+  margin-left: 5px;
+}
+
+@media (max-width: 767.98px) {
+  .cricbids-table-wrap {
+    border-radius: 8px;
+  }
+
+  .cricbids-data-table {
+    min-width: 760px;
+    font-size: 12px;
+  }
+
+  .cricbids-data-table thead th {
+    padding: 12px 12px;
+    font-size: 12px;
+  }
+
+  .cricbids-data-table tbody td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .cricbids-data-table .btn {
+    min-height: 34px;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Final responsive admin-table polish: desktop tables stay readable; narrow
+   screens use each page's existing accordion where provided, otherwise scroll. */
+body .cricbids-table-wrap > table.cricbids-data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #344b66;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > thead > tr > th {
+  padding: 14px 15px !important;
+  background: #183452 !important;
+  color: #fff !important;
+  border-color: #29415f !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35;
+  letter-spacing: .015em;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td {
+  padding: 13px 15px !important;
+  color: #344b66 !important;
+  border-color: #e8edf3 !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr:nth-child(even) > td {
+  background: #f5f7fa !important;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr:hover > td {
+  background: #edf4fc !important;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table .btn {
+  min-height: 35px;
+  padding: 6px 11px !important;
+  border-radius: 7px;
+  font-size: 12px !important;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+body .cricbids-table-wrap > table.cricbids-data-table .btn + .btn {
+  margin-left: 5px;
+}
+
+@media (max-width: 767.98px) {
+  body .cricbids-table-wrap {
+    border-radius: 8px;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table {
+    min-width: 720px;
+    font-size: 12px;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table > thead > tr > th {
+    padding: 11px 12px !important;
+    font-size: 12px !important;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td {
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+  }
+
+  body .cricbids-table-wrap > table.cricbids-data-table .btn {
+    min-height: 33px;
+    padding: 5px 9px !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td {
+    transition: background-color .15s ease;
+  }
+}
+
+
+/* Name fields are the primary scan target in admin tables. */
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.cricbids-name-cell,
+body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.user-name-cell {
+  font-size: 16px !important;
+  font-weight: 600;
+  color: #243b56 !important;
+  letter-spacing: .005em;
+}
+
+@media (max-width: 767.98px) {
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.cricbids-name-cell,
+  body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.user-name-cell {
+    font-size: 15px !important;
+  }
+}
+
+
+/* Consistent mobile gutters and safe form sizing across routed pages. */
+@media (max-width: 767.98px) {
+  .content > router-outlet + * {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .content > router-outlet + * input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  .content > router-outlet + * select,
+  .content > router-outlet + * textarea,
+  .content > router-outlet + * .form-control,
+  .content > router-outlet + * .form-select {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .content > router-outlet + * .row > [class*="col-"] {
+    min-width: 0;
+  }
+}

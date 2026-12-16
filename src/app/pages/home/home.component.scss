@@ -1,0 +1,298 @@
+/* Dashboard overview - visual treatment aligned with the supplied Cricbids reference. */
+.dashboard-home {
+  background: #f4f6fb;
+}
+
+.welcome-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(250px, 20.1vw, 336px);
+  padding: 38px clamp(26px, 3.2vw, 52px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0;
+  color: #fff;
+  background-color: #0b2749;
+  background-image: linear-gradient(90deg, rgba(4, 20, 43, .68) 0%, rgba(5, 28, 58, .28) 48%, rgba(5, 28, 58, .02) 100%), url('/dashboard-hero.webp');
+  background-position: center, center 58%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 -25px 45px rgba(2, 20, 36, .2);
+}
+
+.welcome-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(3, 18, 37, .24), transparent 72%);
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, .3);
+}
+
+.welcome-copy > span {
+  display: block;
+  margin-bottom: -8px;
+  font-size: clamp(28px, 2.8vw, 46px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -.8px;
+}
+
+.welcome-copy h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(58px, 5.1vw, 88px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.08;
+}
+
+.welcome-copy p {
+  margin: 2px 0 24px;
+  color: #fff;
+  font-size: clamp(16px, 1.35vw, 23px);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.welcome-copy i {
+  display: block;
+  width: 108px;
+  height: 6px;
+  border-radius: 6px;
+  background: #f6bd32;
+  box-shadow: 24px 0 0 -1px rgba(246, 189, 50, .2);
+}
+
+
+.dashboard-feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(360px, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 0 clamp(18px, 2.4vw, 40px) 28px;
+}
+
+.feature-panel {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d5deeb;
+  border-radius: 11px;
+  box-shadow: 0 2px 6px rgba(13, 36, 69, .05);
+}
+
+.feature-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 12px;
+  padding: 12px 22px;
+  color: #fff;
+  background: linear-gradient(105deg, #0c2a52, #123665);
+}
+
+.feature-panel-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(17px, 1.4vw, 23px);
+  font-weight: 800;
+}
+
+.feature-heading-icon {
+  color: #ffb72d;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.recent-trophy {
+  font-size: 28px;
+}
+
+.live-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  color: #13294a;
+  background: linear-gradient(110deg, #ffdb69, #f5b72c);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.live-cta:hover { background: #ffcf48; }
+.live-cta span { font-size: 22px; line-height: 1; }
+
+.live-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 218px;
+  padding: 18px 24px;
+  background:
+    radial-gradient(ellipse at 20% 100%, rgba(170, 202, 255, .42), transparent 48%),
+    linear-gradient(130deg, #f4f8ff, #e7efff);
+}
+
+.gavel-art {
+  flex: 0 1 38%;
+  max-width: 280px;
+}
+
+.gavel-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 6px rgba(65, 47, 30, .2));
+}
+
+.live-empty-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 12px;
+}
+
+.live-empty-copy strong {
+  color: #0b2042;
+  font-size: clamp(16px, 1.35vw, 22px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.live-empty-copy span {
+  color: #415878;
+  font-size: clamp(14px, 1.15vw, 19px);
+}
+
+.recent-feature .feature-panel-header > a {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.recent-feature .feature-panel-header > a span { margin-left: 7px; font-size: 20px; }
+.recent-auction-list { padding: 0 20px; }
+
+.recent-auction-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 108px;
+  gap: 16px;
+  padding: 13px 4px;
+  border: 0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0b2042;
+  background: #fff;
+  text-align: left;
+}
+
+.recent-auction-row:last-child { border-bottom: 0; }
+
+.recent-auction-logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  color: #d99b24;
+  font-size: 42px;
+}
+
+.recent-auction-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.recent-auction-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 7px;
+}
+
+.recent-auction-info strong {
+  overflow: hidden;
+  color: #0b2042;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-auction-info small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.recent-auction-info small span { margin-right: 5px; }
+
+.recent-empty {
+  display: grid;
+  min-height: 216px;
+  padding: 24px;
+  place-items: center;
+  color: #64748b;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 1200px) {
+
+  .dashboard-feature-grid { grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr); gap: 16px; }
+
+}
+
+@media (max-width: 760px) {
+  .dashboard-home { padding: 0 14px 20px; }
+  .welcome-hero { min-height: 245px; padding: 28px 22px; background-position: center, 58% center; }
+  .welcome-copy h1 { font-size: 58px; }
+  .welcome-copy > span { font-size: 28px; }
+  .welcome-copy p { max-width: 260px; font-size: 15px; }
+
+  .dashboard-feature-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+  .feature-panel-header { min-height: 58px; padding: 10px 14px; }
+  .feature-panel-header h2 { font-size: 17px; }
+  .live-cta { min-height: 38px; padding: 0 10px; gap: 6px; font-size: 11px; }
+  .live-empty-state { min-height: 170px; padding: 14px 10px; }
+  .gavel-art { flex-basis: 36%; }
+  .live-empty-copy { padding-left: 8px; }
+  .live-empty-copy strong { font-size: 14px; }
+  .live-empty-copy span { font-size: 12px; }
+  .recent-auction-list { padding: 0 12px; }
+  .recent-auction-row { min-height: 84px; gap: 10px; }
+  .recent-auction-logo { flex-basis: 48px; width: 48px; height: 48px; font-size: 30px; }
+  .recent-auction-info strong { font-size: 12px; }
+  .recent-auction-info small { font-size: 11px; }
+}
+
+@media (max-width: 420px) {
+
+  .welcome-hero { min-height: 220px; }
+  .welcome-copy h1 { font-size: 50px; }
+  .welcome-copy > span { font-size: 24px; }
+  .live-empty-state { flex-direction: column; gap: 2px; text-align: center; }
+  .gavel-art { width: 145px; flex-basis: auto; }
+  .live-empty-copy { padding: 0 6px 12px; }
+}

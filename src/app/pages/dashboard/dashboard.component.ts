@@ -72,7 +72,7 @@ export class DashboardComponent implements OnInit {
       ]);
 
       this.activeAuction = auction;
-      this.players = await this.syncPaymentAmounts(players, auction?.activeAuctionId || auction?.id || '');
+       this.players = await this.syncPaymentAmounts(players, auction?.activeAuctionId || auction?.id || '');
       this.teams = teams;
       this.soldPlayers = soldPlayers;
       this.availablePlayers = players.filter((player) => this.isPlayerStatus(player, 'Available'));
@@ -82,6 +82,11 @@ export class DashboardComponent implements OnInit {
     } finally {
       this.loading = false;
     }
+  }
+
+  goToLiveAuction(): void {
+    this.auctionService.startCombinedAuction();
+    this.router.navigate(['/auction']);
   }
 
   showList(list: DashboardList): void {

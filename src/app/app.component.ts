@@ -11,6 +11,7 @@ import { SeoService } from './core/services/seo.service';
 import { AuthService } from './core/services/auth.service';
 import { AuctionService } from './core/services/auction.service';
 import { PlayerService } from './core/services/player.service';
+import { PlayerStoreService } from './core/services/player-store.service';
 
 @Component({
   selector: 'app-root',
@@ -27,6 +28,7 @@ import { PlayerService } from './core/services/player.service';
 })
 export class AppComponent implements OnDestroy {
   title = 'cricket-auction';
+  readonly currentYear = new Date().getFullYear();
   private readonly navigationSubscription: Subscription;
   private readonly dataPreloadSubscriptions = new Subscription();
   private hiddenAt = 0;
@@ -42,6 +44,7 @@ export class AppComponent implements OnDestroy {
     private authService: AuthService,
     private auctionService: AuctionService,
     private playerService: PlayerService,
+    private playerStore: PlayerStoreService,
     @Inject(PLATFORM_ID) private platformId: object
   ) {
     this.navigationSubscription = this.router.events
@@ -86,6 +89,12 @@ export class AppComponent implements OnDestroy {
    * selects a different auction. Route components then reuse the same result.
    */
   private startPlayerPreload(): void {
+    this.dataPreloadSubscriptions.add(
+      this.authService.currentUser$
+        .pipe(map((user) => user?.uid || ''), distinctUntilChanged())
+        .subscribe(() => this.playerStore.clear())
+    );
+
     this.dataPreloadSubscriptions.add(
       this.authService.currentUser$
         .pipe(
@@ -171,9 +180,8 @@ export class AppComponent implements OnDestroy {
       const user = await this.authService.waitForUser();
       if (!user?.active || sequence !== this.landingNavigationSequence || this.router.url.split('?')[0] !== '/') return;
 
-      const activeAuctionId = await this.auctionService.getActiveAuctionId();
       if (sequence === this.landingNavigationSequence && this.router.url.split('?')[0] === '/') {
-        await this.router.navigateByUrl(activeAuctionId ? '/dashboard' : '/auction-settings');
+        await this.router.navigateByUrl('/home');
       }
     } catch (error) {
       console.error('Unable to redirect the signed-in user from the home page.', error);
