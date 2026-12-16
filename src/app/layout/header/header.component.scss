@@ -767,8 +767,7 @@
   box-shadow: 0 3px 9px rgba(16,54,105,.08);
 }
 
-.current-auction-bar::before,
-.current-auction-bar::after {
+.current-auction-bar::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -784,15 +783,6 @@
     repeating-linear-gradient(165deg, transparent 0 25px, rgba(65,139,205,.026) 26px 27px, transparent 28px 52px);
 }
 
-.current-auction-bar::after {
-  z-index: 0;
-  inset: -20% auto -20% -35%;
-  width: 28%;
-  opacity: .34;
-  transform: skewX(-22deg);
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
-  animation: cricbids-header-shimmer 14s ease-in-out infinite;
-}
 
 .auction-banner-inner {
   position: relative;
@@ -1008,6 +998,4 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-header::after,
-  .current-auction-bar::after { animation: none !important; }
 }
