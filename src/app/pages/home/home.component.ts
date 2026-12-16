@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { AuctionSettings } from '../../core/models/auction-settings';
 import { AuctionService } from '../../core/services/auction.service';
@@ -12,7 +13,15 @@ import { AuthService } from '../../core/services/auth.service';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
+  readonly promoBanners = [
+    { theme: 'promo-player', eyebrow: 'PLAYER AUCTION PLATFORM', title: 'Every Player. Every Auction.', description: 'Build your player pool, organise categories and manage registrations in one place.', tagline: 'ONE PLATFORM. ENDLESS POSSIBILITIES.', symbol: 'P' },
+    { theme: 'promo-live', eyebrow: 'LIVE BIDDING EXPERIENCE', title: 'Make Every Bid Count.', description: 'Run organised live auctions with a smooth bidding experience for every team.', tagline: 'YOUR AUCTION. LIVE AND IN CONTROL.', symbol: 'LIVE' },
+    { theme: 'promo-team', eyebrow: 'SMART TEAM MANAGEMENT', title: 'Build Your Winning Team.', description: 'Manage teams, owners and player selections from one simple workspace.', tagline: 'PLAN SMART. BUILD STRONG.', symbol: 'XI' }
+  ];
+  activeBannerIndex = 0;
+  private bannerTimer?: ReturnType<typeof setInterval>;
+  private bannerTouchStartX = 0;
   auctions: AuctionSettings[] = [];
   isAdmin = false;
 
@@ -38,10 +47,14 @@ export class HomeComponent implements OnInit {
   constructor(
     private auctionService: AuctionService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: object
   ) { }
 
   async ngOnInit(): Promise<void> {
+    if (isPlatformBrowser(this.platformId)) {
+      this.bannerTimer = setInterval(() => this.showNextPromoBanner(), 5000);
+    }
     try {
       const user = await this.authService.waitForUser();
       this.isAdmin = this.authService.isAdmin(user);
@@ -49,6 +62,44 @@ export class HomeComponent implements OnInit {
     } catch (error) {
       console.error('Unable to load upcoming auctions on the home page.', error);
     }
+  }
+
+  ngOnDestroy(): void {
+    if (this.bannerTimer) {
+      clearInterval(this.bannerTimer);
+    }
+  }
+
+  selectPromoBanner(index: number): void {
+    this.activeBannerIndex = index;
+    this.restartPromoTimer();
+  }
+
+  onBannerTouchStart(event: TouchEvent): void {
+    this.bannerTouchStartX = event.changedTouches[0]?.clientX ?? 0;
+  }
+
+  onBannerTouchEnd(event: TouchEvent): void {
+    const endX = event.changedTouches[0]?.clientX ?? this.bannerTouchStartX;
+    const deltaX = endX - this.bannerTouchStartX;
+    if (Math.abs(deltaX) < 40) return;
+    if (deltaX < 0) this.showNextPromoBanner();
+    else this.showPreviousPromoBanner();
+    this.restartPromoTimer();
+  }
+
+  private showNextPromoBanner(): void {
+    this.activeBannerIndex = (this.activeBannerIndex + 1) % this.promoBanners.length;
+  }
+
+  private showPreviousPromoBanner(): void {
+    this.activeBannerIndex = (this.activeBannerIndex - 1 + this.promoBanners.length) % this.promoBanners.length;
+  }
+
+  private restartPromoTimer(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (this.bannerTimer) clearInterval(this.bannerTimer);
+    this.bannerTimer = setInterval(() => this.showNextPromoBanner(), 5000);
   }
 
   goToLiveAuction(): void {
