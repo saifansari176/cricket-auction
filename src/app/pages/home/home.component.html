@@ -9,6 +9,33 @@
     <div class="hero-batter" aria-hidden="true"></div>
   </section>
 
+  <section class="mobile-promo-carousel" aria-label="Cricbids features"
+    (touchstart)="onBannerTouchStart($event)" (touchend)="onBannerTouchEnd($event)">
+    <div class="promo-track">
+      <article class="promo-slide" *ngFor="let banner of promoBanners; let i = index"
+        [class.active]="activeBannerIndex === i" [ngClass]="banner.theme"
+        [attr.aria-hidden]="activeBannerIndex !== i">
+        <div class="promo-slide-copy">
+          <span class="promo-eyebrow">{{banner.eyebrow}}</span>
+          <h2>{{banner.title}}</h2>
+          <p>{{banner.description}}</p>
+          <span class="promo-tagline">{{banner.tagline}}</span>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <span class="promo-art-ring"></span>
+          <span class="promo-art-disc">{{banner.symbol}}</span>
+          <span class="promo-art-orbit"></span>
+        </div>
+      </article>
+    </div>
+    <div class="promo-controls" aria-label="Choose banner">
+      <button type="button" *ngFor="let banner of promoBanners; let i = index"
+        [class.active]="activeBannerIndex === i" [attr.aria-label]="'Show banner ' + (i + 1)"
+        [attr.aria-current]="activeBannerIndex === i ? 'true' : null"
+        (click)="selectPromoBanner(i)"></button>
+    </div>
+  </section>
+
   <section class="dashboard-feature-grid">
     <article class="feature-panel live-feature workspace-feature">
       <header class="feature-panel-header">
