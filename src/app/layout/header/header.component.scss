@@ -1532,3 +1532,58 @@
 @media (prefers-reduced-motion: reduce) {
   .app-header::after { animation: none !important; }
 }
+
+
+/* Unified desktop palette: make the navigation header and auction strip feel like one surface. */
+@media (min-width: 1251px) {
+  .app-header,
+  .current-auction-bar {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98) 0%, rgba(247,251,255,.96) 46%, rgba(226,240,255,.95) 100%);
+  }
+
+  .app-header::before {
+    opacity: .5;
+    background:
+      radial-gradient(ellipse 48% 95% at 8% 125%, transparent 57%, rgba(76,151,220,.14) 58%, transparent 60%),
+      radial-gradient(ellipse 54% 105% at 92% -25%, transparent 60%, rgba(50,128,205,.12) 61%, transparent 63%),
+      repeating-linear-gradient(165deg, transparent 0 25px, rgba(65,139,205,.028) 26px 27px, transparent 28px 52px);
+  }
+
+  .current-auction-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    opacity: .42;
+    background:
+      radial-gradient(ellipse 48% 95% at 8% 125%, transparent 57%, rgba(76,151,220,.13) 58%, transparent 60%),
+      radial-gradient(ellipse 54% 105% at 92% -25%, transparent 60%, rgba(50,128,205,.11) 61%, transparent 63%),
+      repeating-linear-gradient(165deg, transparent 0 25px, rgba(65,139,205,.026) 26px 27px, transparent 28px 52px);
+  }
+
+  .current-auction-bar::after {
+    content: '';
+    position: absolute;
+    inset: -20% auto -20% -35%;
+    z-index: 0;
+    display: block;
+    width: 28%;
+    pointer-events: none;
+    opacity: .34;
+    transform: skewX(-22deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+    animation: cricbids-header-shimmer 14s ease-in-out infinite;
+  }
+
+  .auction-banner-inner {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current-auction-bar::after { animation: none !important; }
+}
