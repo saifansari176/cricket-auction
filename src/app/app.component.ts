@@ -1,6 +1,6 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnDestroy, PLATFORM_ID } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Subscription, distinctUntilChanged, filter, map } from 'rxjs';
 import { HeaderComponent } from './layout/header/header.component';
 import { MessageModalComponent } from './shared/message-modal/message-modal.component';
@@ -18,6 +18,7 @@ import { PlayerStoreService } from './core/services/player-store.service';
   standalone: true,
   imports: [CommonModule,
  RouterOutlet,
+ RouterLink,
  HeaderComponent,
  MessageModalComponent,
  AppLoaderComponent,
