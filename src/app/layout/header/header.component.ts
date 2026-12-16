@@ -21,6 +21,11 @@ export class HeaderComponent implements OnInit {
   desktopMenuOpen = '';
   currentAuction: AuctionSettings | null = null;
 
+  get isHomePage(): boolean {
+    const path = this.router.url.split(/[?#]/, 1)[0];
+    return path === '/' || path === '/home';
+  }
+
   constructor(
     private authService: AuthService,
     public router: Router,
