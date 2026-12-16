@@ -898,30 +898,17 @@
     box-shadow: 0 8px 26px rgba(33,79,125,.13);
   }
 
-  .app-header::before,
-  .app-header::after {
+  .app-header::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-  }
-
-  .app-header::before {
     opacity: .5;
     background:
       radial-gradient(ellipse 48% 95% at 8% 125%, transparent 57%, rgba(76,151,220,.14) 58%, transparent 60%),
       radial-gradient(ellipse 54% 105% at 92% -25%, transparent 60%, rgba(50,128,205,.12) 61%, transparent 63%),
       repeating-linear-gradient(165deg, transparent 0 25px, rgba(65,139,205,.028) 26px 27px, transparent 28px 52px);
-  }
-
-  .app-header::after {
-    inset: -20% auto -20% -35%;
-    width: 28%;
-    opacity: .58;
-    transform: skewX(-22deg);
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.78), transparent);
-    animation: cricbids-header-shimmer 12s ease-in-out infinite;
   }
 
   .app-header > * { position: relative; z-index: 1; }
