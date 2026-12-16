@@ -15,17 +15,7 @@
       <article class="promo-slide" *ngFor="let banner of promoBanners; let i = index"
         [class.active]="activeBannerIndex === i" [ngClass]="banner.theme"
         [attr.aria-hidden]="activeBannerIndex !== i">
-        <div class="promo-slide-copy">
-          <span class="promo-eyebrow">{{banner.eyebrow}}</span>
-          <h2>{{banner.title}}</h2>
-          <p>{{banner.description}}</p>
-          <span class="promo-tagline">{{banner.tagline}}</span>
-        </div>
-        <div class="promo-art" aria-hidden="true">
-          <span class="promo-art-ring"></span>
-          <span class="promo-art-disc">{{banner.symbol}}</span>
-          <span class="promo-art-orbit"></span>
-        </div>
+        <img class="promo-slide-image" [src]="banner.image" [alt]="banner.imageAlt" loading="lazy">
       </article>
     </div>
     <div class="promo-controls" aria-label="Choose banner">
