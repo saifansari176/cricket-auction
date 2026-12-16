@@ -121,69 +121,22 @@
   font-size: 28px;
 }
 
-.live-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 12px;
-  color: #13294a;
-  background: linear-gradient(110deg, #ffdb69, #f5b72c);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
-  font-size: 14px;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.live-cta:hover { background: #ffcf48; }
-.live-cta span { font-size: 22px; line-height: 1; }
-
-.live-empty-state {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  min-height: 218px;
-  padding: 18px 24px;
-  background:
-    radial-gradient(ellipse at 20% 100%, rgba(170, 202, 255, .42), transparent 48%),
-    linear-gradient(130deg, #f4f8ff, #e7efff);
-}
-
-.gavel-art {
-  flex: 0 1 38%;
-  max-width: 280px;
-}
-
-.gavel-art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 8px 6px rgba(65, 47, 30, .2));
-}
-
-.live-empty-copy {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 8px;
-  padding-left: 12px;
-}
-
-.live-empty-copy strong {
-  color: #0b2042;
-  font-size: clamp(16px, 1.35vw, 22px);
-  font-weight: 800;
-  line-height: 1.35;
-}
-
-.live-empty-copy span {
-  color: #415878;
-  font-size: clamp(14px, 1.15vw, 19px);
-}
+.workspace-feature .feature-panel-header { min-height: 82px; }
+.workspace-heading { display: flex; flex-direction: column; gap: 5px; }
+.workspace-heading h2 { margin: 0; }
+.workspace-heading p { margin: 0; color: #d5e4f5; font-size: 12px; font-weight: 500; }
+.workspace-feature .feature-heading-icon { color: #8ed4ff; font-size: 27px; }
+.workspace-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px; background: linear-gradient(135deg, #f8fbff, #edf4fc); }
+.workspace-action { display: flex; min-width: 0; min-height: 91px; align-items: center; gap: 12px; padding: 14px; border: 1px solid #dce7f2; border-radius: 10px; color: #173b61; background: #fff; text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.workspace-action:hover { transform: translateY(-2px); border-color: #a9c9e8; box-shadow: 0 7px 16px rgba(25, 69, 112, .08); }
+.workspace-action-icon { display: grid; flex: 0 0 39px; width: 39px; height: 39px; place-items: center; border-radius: 10px; background: #eaf3fc; color: #2e75ad; font-size: 20px; }
+.teams-action-icon { background: #eaf5ef; color: #378465; }
+.categories-action-icon { background: #f0edfb; color: #7664ae; }
+.settings-action-icon { background: #fff4e4; color: #b47a28; }
+.workspace-action-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 5px; }
+.workspace-action-copy strong { color: #193b5e; font-size: 13px; font-weight: 800; }
+.workspace-action-copy small { color: #71869b; font-size: 10px; line-height: 1.4; }
+.workspace-arrow { color: #4783b5; font-size: 20px; }
 
 .recent-feature .feature-panel-header > a {
   color: #fff;
@@ -274,12 +227,13 @@
   .dashboard-feature-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
   .feature-panel-header { min-height: 58px; padding: 10px 14px; }
   .feature-panel-header h2 { font-size: 17px; }
-  .live-cta { min-height: 38px; padding: 0 10px; gap: 6px; font-size: 11px; }
-  .live-empty-state { min-height: 170px; padding: 14px 10px; }
-  .gavel-art { flex-basis: 36%; }
-  .live-empty-copy { padding-left: 8px; }
-  .live-empty-copy strong { font-size: 14px; }
-  .live-empty-copy span { font-size: 12px; }
+  .workspace-feature .feature-panel-header { min-height: 66px; }
+  .workspace-actions { gap: 9px; padding: 12px; }
+  .workspace-action { min-height: 82px; gap: 9px; padding: 10px; }
+  .workspace-action-icon { flex-basis: 33px; width: 33px; height: 33px; font-size: 17px; }
+  .workspace-action-copy strong { font-size: 11px; }
+  .workspace-action-copy small { font-size: 9px; }
+  .workspace-arrow { font-size: 17px; }
   .recent-auction-list { padding: 0 12px; }
   .recent-auction-row { min-height: 84px; gap: 10px; }
   .recent-auction-logo { flex-basis: 48px; width: 48px; height: 48px; font-size: 30px; }
@@ -292,7 +246,8 @@
   .welcome-hero { min-height: 220px; }
   .welcome-copy h1 { font-size: 50px; }
   .welcome-copy > span { font-size: 24px; }
-  .live-empty-state { flex-direction: column; gap: 2px; text-align: center; }
-  .gavel-art { width: 145px; flex-basis: auto; }
-  .live-empty-copy { padding: 0 6px 12px; }
+  .workspace-actions { grid-template-columns: 1fr; }
+  .workspace-action { min-height: 72px; }
+  .workspace-action-copy strong { font-size: 12px; }
+  .workspace-action-copy small { font-size: 10px; }
 }
