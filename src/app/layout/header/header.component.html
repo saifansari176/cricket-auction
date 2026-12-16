@@ -23,13 +23,10 @@
       <div class="mega-menu auction-menu" *ngIf="desktopMenuOpen === 'auction'">
         <div class="mega-intro">
           <span class="mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5 5 5M4 20l8-8m-5-5 5-5 7 7-5 5zM2 22h14"/></svg></span>
-          <strong>Auction Hub</strong>
-          <p>Your control centre for auction preparation and launch.</p>
+          <strong>Auctions</strong>
+          <p>Manage and run your cricket auctions.</p>
         </div>
         <div class="mega-links">
-          <a routerLink="/auction-hub" routerLinkActive="active" (click)="closeDesktopMenu()">
-            <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span><span><strong>Auction Hub</strong><small>Prepare, manage and launch your auction</small></span>
-          </a>
           <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
             <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6V2H9zM8 10h8M8 14h8M8 18h5"/></svg></span><span><strong>Auction List</strong><small>View all auctions</small></span>
           </a>
@@ -38,6 +35,9 @@
           </a>
           <a routerLink="/auction-settings" [queryParams]="{ share: true }" (click)="closeDesktopMenu()">
             <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></span><span><strong>Share Auction Links</strong><small>Copy links for the selected auction</small></span>
+          </a>
+          <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeDesktopMenu()">
+            <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 12 7-12 7z"/></svg></span><span><strong>Run Live Auction</strong><small>Start live bidding</small></span>
           </a>
           
         </div>
@@ -120,7 +120,7 @@
       <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeMenu()">Auction List</a>
       <a routerLink="/auction-settings" [queryParams]="{ create: true }" (click)="closeMenu()">Create Auction</a>
       <a routerLink="/auction-settings" [queryParams]="{ share: true }" (click)="closeMenu()">Share Auction Links</a>
-      <a routerLink="/auction-hub" routerLinkActive="active" (click)="closeMenu()">Auction Hub · Prepare &amp; Launch</a>
+      <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeMenu()">Run Live Auction</a>
     </div>
   </section>
   <section class="drawer-section">
