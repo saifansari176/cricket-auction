@@ -148,21 +148,40 @@ body{
 
 @media (max-width: 640px) {
     .app-footer {
-        align-items: flex-start;
+        width: 100%;
+        align-items: stretch;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
         padding: 18px 16px;
+        text-align: left;
     }
 
     .footer-brand {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 6px;
+        width: 100%;
+        align-items: center;
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .footer-brand img {
+        width: 96px;
+        max-height: 30px;
+        flex: 0 0 auto;
+    }
+
+    .footer-brand span {
+        font-size: 11px;
     }
 
     .footer-meta {
+        width: 100%;
+        align-items: center;
         justify-content: flex-start;
-        gap: 10px 16px;
+        gap: 12px 18px;
         font-size: 12px;
+    }
+
+    .footer-meta > span:first-child {
+        flex: 0 0 100%;
     }
 }
