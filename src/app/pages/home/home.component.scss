@@ -754,3 +754,118 @@
   .promo-auction-preview { right: 9px; width: 42%; padding: 7px; }
   .promo-preview-history { gap: 5px; }
 }
+
+
+/* Reference-aligned mobile home layout: edge-to-edge photo carousel,
+   inset workspace cards, and a taller hero composition. */
+@media (max-width: 760px) {
+  .dashboard-home {
+    padding: 0 clamp(20px, 6vw, 36px) 18px;
+  }
+
+  .mobile-promo-carousel {
+    margin-top: 12px;
+    margin-right: calc(-1 * clamp(20px, 6vw, 36px));
+    margin-left: calc(-1 * clamp(20px, 6vw, 36px));
+    width: 100vw;
+    border-radius: 0;
+  }
+
+  .promo-track {
+    height: clamp(350px, 66vw, 400px);
+  }
+
+  .promo-hero-photo {
+    background-size: cover;
+    background-position: center 56%;
+    transform: none;
+    opacity: 1;
+  }
+
+  .promo-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(3, 20, 47, .78) 0%, rgba(4, 33, 68, .62) 46%, rgba(4, 38, 72, .2) 100%),
+      linear-gradient(0deg, rgba(0, 15, 37, .44), transparent 48%);
+  }
+
+  .dashboard-feature-grid {
+    margin-top: 22px;
+  }
+
+  .workspace-actions {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .workspace-action,
+  .workspace-action.start-auction-action {
+    min-height: 150px;
+    padding: 16px;
+    gap: 10px;
+    border-radius: 15px;
+  }
+
+  .workspace-action-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 13px;
+    font-size: 19px;
+  }
+
+  .workspace-action-copy strong {
+    font-size: 14px;
+  }
+
+  .workspace-action-copy small {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .recent-feature .feature-panel-header {
+    min-height: 78px;
+    padding-inline: 20px;
+  }
+
+  .recent-feature .feature-panel-header h2 {
+    font-size: 18px;
+  }
+
+  .recent-feature .feature-panel-header > a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .promo-track {
+    height: 350px;
+  }
+
+  .promo-hero-copy {
+    left: 16px;
+    width: 48%;
+  }
+
+  .promo-auction-preview {
+    width: 43%;
+  }
+
+  .workspace-actions {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .workspace-action,
+  .workspace-action.start-auction-action {
+    min-height: 132px;
+    padding: 12px;
+  }
+
+  .workspace-action-copy strong {
+    font-size: 12px;
+  }
+
+  .workspace-action-copy small {
+    font-size: 10px;
+  }
+}
