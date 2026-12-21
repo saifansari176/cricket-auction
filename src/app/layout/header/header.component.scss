@@ -1047,3 +1047,40 @@
     box-shadow: 0 3px 12px rgba(0,0,0,.12);
   }
 }
+
+
+/* Match the taller centered mobile header proportions in the reference image. */
+@media (max-width: 1250px) {
+  :host { min-height: clamp(76px, 15.2vw, 128px); }
+  .app-header {
+    height: clamp(76px, 15.2vw, 128px);
+    min-height: clamp(76px, 15.2vw, 128px);
+    padding-inline: 4%;
+    background:
+      radial-gradient(ellipse at 50% -45%, rgba(0,175,240,.24), transparent 65%),
+      linear-gradient(115deg, #061b3d 0%, #092b59 52%, #061c42 100%);
+    border-bottom: 1px solid rgba(51,188,237,.25);
+  }
+  .brand-lockup {
+    width: clamp(120px, 23vw, 194px);
+  }
+  .brand-mark {
+    max-height: clamp(44px, 10vw, 82px);
+  }
+  .brand-caption {
+    padding-top: 1px;
+    font-size: clamp(10px, 2.1vw, 18px);
+    letter-spacing: .2px;
+  }
+  .mobile-menu-toggle {
+    left: clamp(16px, 4.2vw, 35px);
+    width: clamp(46px, 9.8vw, 82px);
+    height: clamp(46px, 9.8vw, 82px);
+    padding: clamp(11px, 2.2vw, 19px);
+    gap: clamp(4px, .9vw, 8px);
+    border-radius: clamp(12px, 2vw, 18px);
+  }
+  .mobile-menu-toggle span {
+    height: clamp(2px, .42vw, 4px);
+  }
+}

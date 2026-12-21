@@ -328,3 +328,97 @@ body{
     height: 46px;
   }
 }
+
+
+/* Mobile footer follows the supplied navy stadium footer composition. */
+@media (max-width: 1250px) {
+  .app-footer {
+    position: relative;
+    display: flex;
+    min-height: 205px;
+    margin-top: 0;
+    padding: 34px 5% 18px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 18px;
+    overflow: hidden;
+    border: 0;
+    color: #e9f3ff;
+    background:
+      linear-gradient(180deg, rgba(4,27,61,.88), rgba(3,22,51,.97)),
+      url('/current-auction-stadium-banner.webp') center 58% / cover no-repeat,
+      #061d43;
+  }
+
+  .app-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -4%;
+    width: 108%;
+    height: 22px;
+    background: linear-gradient(100deg, #08d1d0, #078bd0 48%, #0dd4ca);
+    clip-path: ellipse(58% 48% at 50% 0%);
+    opacity: .95;
+  }
+
+  .footer-brand {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .footer-brand img {
+    width: clamp(108px, 19vw, 160px);
+    max-height: 62px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
+  }
+
+  .footer-brand span {
+    color: #f3f7ff;
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 2.7vw, 22px);
+    font-style: italic;
+  }
+
+  .footer-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px clamp(14px, 3vw, 26px);
+    padding: 0 0 10px;
+    border-bottom: 1px solid rgba(188,220,255,.24);
+    font-size: clamp(11px, 2.1vw, 17px);
+  }
+
+  .footer-meta > span:first-child {
+    order: 3;
+    flex: 0 0 100%;
+    padding-top: 4px;
+    color: #c5d8ef;
+    text-align: center;
+  }
+
+  .footer-meta a,
+  .footer-meta .footer-social-link {
+    color: #f0f6ff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .footer-social-icon { width: 19px; height: 19px; flex-basis: 19px; }
+
+  .whatsapp-contact {
+    right: 16px;
+    bottom: 18px;
+    width: 54px;
+    height: 54px;
+  }
+}
