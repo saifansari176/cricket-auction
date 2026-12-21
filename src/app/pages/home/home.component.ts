@@ -14,10 +14,38 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   readonly promoBanners = [
-    { eyebrow: 'LIVE PLAYER BIDDING', title: 'Live Bidding Starts Here', description: 'Watch every bid rise in real time. Keep the auction moving.', cta: 'Explore Auctions', link: '/auction-settings', theme: 'promo-live' },
-    { eyebrow: 'PLAYER MANAGEMENT', title: 'Every Player. One Platform.', description: 'Register players, organise profiles and build your auction pool.', cta: 'Manage Players', link: '/players', theme: 'promo-players' },
-    { eyebrow: 'PUBLIC AUCTION EXPERIENCE', title: 'Bring Everyone Into The Action', description: 'Share your public link and let fans follow the auction live.', cta: 'Explore Auctions', link: '/auction-settings', theme: 'promo-watch' },
-    { eyebrow: 'BROADCAST READY', title: 'Make Every Auction Look Big', description: 'Give your live stream a polished, broadcast-style presentation.', cta: 'Auction Settings', link: '/auction-settings', theme: 'promo-overlay' }
+    {
+      eyebrow: 'LIVE PLAYER BIDDING',
+      title: 'Every Bid. Live.',
+      description: 'Run your player auction with live bids, team competition and instant results.',
+      cta: 'Open Auctions',
+      link: '/auction-settings',
+      theme: 'promo-live'
+    },
+    {
+      eyebrow: 'PLAYER REGISTRATION',
+      title: 'Build Your Player Pool',
+      description: 'Collect player registrations, organise profiles and get every player auction-ready.',
+      cta: 'Manage Players',
+      link: '/players',
+      theme: 'promo-players'
+    },
+    {
+      eyebrow: 'WATCH FROM ANYWHERE',
+      title: 'Bring Fans To The Auction',
+      description: 'Share a public viewing link so players, families and fans can follow every moment.',
+      cta: 'View Auctions',
+      link: '/auction-settings',
+      theme: 'promo-watch'
+    },
+    {
+      eyebrow: 'LIVE STREAM EXPERIENCE',
+      title: 'Your Auction. On Air.',
+      description: 'Add a clean auction overlay to your stream with the details viewers need to follow.',
+      cta: 'Explore Settings',
+      link: '/auction-settings',
+      theme: 'promo-overlay'
+    }
   ];
   activeBannerIndex = 0;
   private bannerTimer?: ReturnType<typeof setInterval>;
