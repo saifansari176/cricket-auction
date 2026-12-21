@@ -14,7 +14,7 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   readonly promoBanners = [
-    { eyebrow: 'PLAYER AUCTION PLATFORM', title: 'Live Bidding Starts Here', description: 'Track every bid. Build your winning team.', theme: 'promo-live' },
+    { eyebrow: 'PLAYER AUCTION PLATFORM', title: 'Live Bidding Starts Here', description: 'Track bids as they happen.', theme: 'promo-live' },
     { eyebrow: 'PLAYER MANAGEMENT', title: 'Every Player. One Platform.', description: 'Organise registrations, categories and player pools.', theme: 'promo-players' },
     { eyebrow: 'PUBLIC AUCTION EXPERIENCE', title: 'Bring Everyone Into The Action', description: 'Share your auction and let everyone follow live.', theme: 'promo-watch' },
     { eyebrow: 'BROADCAST READY', title: 'Make Every Auction Look Big', description: 'Show live auction action on your stream.', theme: 'promo-overlay' }
