@@ -1027,10 +1027,10 @@
   }
   .app-header > * { position: relative; z-index: 1; }
   .brand-lockup {
-    width: clamp(132px, 36vw, 156px);
+    width: clamp(108px, 29vw, 120px);
     align-items: center;
   }
-  .brand-mark { max-height: 47px; }
+  .brand-mark { max-height: 44px; }
   .brand-caption {
     padding-top: 0;
     color: #fff;
