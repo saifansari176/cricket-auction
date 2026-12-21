@@ -515,7 +515,7 @@
   .promo-hero-photo {
     position: absolute;
     inset: 0;
-    z-index: -2;
+    z-index: 0;
     background-image: url('/dashboard-hero.webp');
     background-size: auto 100%;
     background-position: right center;
@@ -526,9 +526,9 @@
   .promo-hero-shade {
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     background:
-      linear-gradient(90deg, rgba(3, 20, 47, .96) 0%, rgba(4, 33, 68, .88) 43%, rgba(4, 38, 72, .38) 100%),
+      linear-gradient(90deg, rgba(3, 20, 47, .82) 0%, rgba(4, 33, 68, .88) 43%, rgba(4, 38, 72, .38) 100%),
       linear-gradient(0deg, rgba(0, 15, 37, .4), transparent 50%);
   }
   .promo-hero-copy {
