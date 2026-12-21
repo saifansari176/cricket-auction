@@ -14,10 +14,10 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   readonly promoBanners = [
-    { eyebrow: 'PLAYER AUCTION PLATFORM', title: 'Live Bidding Starts Here', description: 'Track bids as they happen.', theme: 'promo-live' },
-    { eyebrow: 'PLAYER MANAGEMENT', title: 'Every Player. One Platform.', description: 'Organise registrations, categories and player pools.', theme: 'promo-players' },
-    { eyebrow: 'PUBLIC AUCTION EXPERIENCE', title: 'Bring Everyone Into The Action', description: 'Share your auction and let everyone follow live.', theme: 'promo-watch' },
-    { eyebrow: 'BROADCAST READY', title: 'Make Every Auction Look Big', description: 'Show live auction action on your stream.', theme: 'promo-overlay' }
+    { eyebrow: 'LIVE PLAYER BIDDING', title: 'Live Bidding Starts Here', description: 'Watch every bid rise in real time. Keep the auction moving.', cta: 'Explore Auctions', link: '/auction-settings', theme: 'promo-live' },
+    { eyebrow: 'PLAYER MANAGEMENT', title: 'Every Player. One Platform.', description: 'Register players, organise profiles and build your auction pool.', cta: 'Manage Players', link: '/players', theme: 'promo-players' },
+    { eyebrow: 'PUBLIC AUCTION EXPERIENCE', title: 'Bring Everyone Into The Action', description: 'Share your public link and let fans follow the auction live.', cta: 'Explore Auctions', link: '/auction-settings', theme: 'promo-watch' },
+    { eyebrow: 'BROADCAST READY', title: 'Make Every Auction Look Big', description: 'Give your live stream a polished, broadcast-style presentation.', cta: 'Auction Settings', link: '/auction-settings', theme: 'promo-overlay' }
   ];
   activeBannerIndex = 0;
   private bannerTimer?: ReturnType<typeof setInterval>;
