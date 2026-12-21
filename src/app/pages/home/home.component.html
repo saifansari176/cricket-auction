@@ -21,7 +21,7 @@
           <span class="promo-eyebrow">{{banner.eyebrow}}</span>
           <h1>{{banner.title}}</h1>
           <p>{{banner.description}}</p>
-          <a class="promo-hero-cta" routerLink="/auction-settings">Explore Auctions <span>→</span></a>
+          <a class="promo-hero-cta" routerLink="/auction-settings" [attr.tabindex]="activeBannerIndex === i ? 0 : -1">Explore Auctions <span>→</span></a>
         </div>
         <div class="promo-auction-preview" aria-hidden="true">
           <div class="promo-preview-top"><span>AUCTION</span><i></i></div>
