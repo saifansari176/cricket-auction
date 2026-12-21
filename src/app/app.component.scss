@@ -235,3 +235,96 @@ body{
     height: 56px;
   }
 }
+
+
+/* Mobile footer treatment matched to the supplied Cricbids reference image. */
+@media (max-width: 640px) {
+  .app-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 178px;
+    box-sizing: border-box;
+    gap: 17px;
+    padding: 28px 20px 16px;
+    border: 0;
+    color: #eaf3ff;
+    background:
+      linear-gradient(180deg, rgba(4,31,68,.94), rgba(3,24,55,.99)),
+      url('/dashboard-hero.webp') center 58% / cover no-repeat;
+  }
+  .app-footer::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -27px;
+    left: -8%;
+    width: 116%;
+    height: 43px;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    border-top: 5px solid #12c7df;
+    background: #082d5d;
+    box-shadow: 0 -4px 0 rgba(25, 207, 222, .22);
+  }
+  .app-footer::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -16%;
+    bottom: -56px;
+    width: 72%;
+    height: 110px;
+    border: 5px solid rgba(12,191,224,.9);
+    border-left: 0;
+    border-radius: 100% 0 0 0;
+    transform: rotate(-8deg);
+    opacity: .85;
+  }
+  .footer-brand {
+    align-items: center;
+    gap: 14px;
+  }
+  .footer-brand img {
+    width: 118px;
+    max-height: 54px;
+  }
+  .footer-brand span {
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 15px;
+    padding: 0 0 0 4px;
+    color: #dbe9fb;
+    font-size: 12px;
+  }
+  .footer-meta > span:first-child {
+    order: 2;
+    flex: 0 0 100%;
+    margin-top: 1px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(220,237,255,.22);
+    text-align: center;
+    font-size: 11px;
+  }
+  .footer-meta > a {
+    order: 1;
+    color: #f1f6ff;
+    font-weight: 500;
+  }
+  .footer-meta .footer-social-link { gap: 6px; }
+  .footer-social-icon { width: 19px; height: 19px; flex-basis: 19px; }
+  .whatsapp-contact {
+    right: 17px;
+    bottom: 70px;
+    width: 54px;
+    height: 54px;
+  }
+}
