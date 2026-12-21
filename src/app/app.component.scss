@@ -185,3 +185,53 @@ body{
         flex: 0 0 100%;
     }
 }
+
+
+/* Keep the mobile footer links readable and prevent the WhatsApp button
+   from obscuring the website link at narrow viewport widths. */
+@media (max-width: 640px) {
+  .app-footer {
+    gap: 16px;
+    padding: 18px 20px 22px;
+  }
+
+  .footer-brand {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .footer-brand img {
+    width: 104px;
+    max-height: 36px;
+  }
+
+  .footer-brand span {
+    font-size: 13px;
+  }
+
+  .footer-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: start;
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 14px;
+    padding-right: 54px;
+  }
+
+  .footer-meta > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-meta > a:last-child {
+    grid-column: 1 / -1;
+    overflow-wrap: anywhere;
+  }
+
+  .whatsapp-contact {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+}
