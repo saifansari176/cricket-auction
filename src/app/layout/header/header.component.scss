@@ -999,3 +999,51 @@
 
 @media (prefers-reduced-motion: reduce) {
 }
+
+
+/* Mobile header proportions and stadium-blue finish from the supplied reference. */
+@media (max-width: 1250px) {
+  :host { min-height: 70px; }
+  .app-header {
+    min-height: 70px;
+    height: 70px;
+    padding: 0 16px;
+    background:
+      radial-gradient(ellipse at 50% -55%, rgba(13,137,220,.25), transparent 62%),
+      linear-gradient(110deg, #061b3b 0%, #092b59 54%, #061d43 100%);
+    border-bottom: 1px solid rgba(58,180,235,.22);
+    box-shadow: 0 5px 16px rgba(3,18,42,.22);
+  }
+  .app-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 42%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, transparent 0 34%, rgba(0,156,230,.22) 35% 37%, transparent 38% 53%, rgba(0,183,242,.12) 54% 57%, transparent 58%);
+  }
+  .app-header > * { position: relative; z-index: 1; }
+  .brand-lockup {
+    width: clamp(132px, 36vw, 156px);
+    align-items: center;
+  }
+  .brand-mark { max-height: 47px; }
+  .brand-caption {
+    padding-top: 0;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: .2px;
+  }
+  .mobile-menu-toggle {
+    left: 16px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(190,224,255,.38);
+    border-radius: 12px;
+    background: rgba(255,255,255,.09);
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+  }
+}
