@@ -755,3 +755,190 @@
   .promo-preview-history { gap: 5px; }
 }
 
+
+
+/* Exact-reference mobile home styling: keep the supplied Cricbids screenshot as the visual target. */
+@media (max-width: 760px) {
+  .dashboard-home {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 14px 24px;
+    background:
+      radial-gradient(ellipse at 50% 28%, rgba(255,255,255,.98) 0%, rgba(239,247,255,.92) 56%, rgba(222,237,253,.95) 100%);
+  }
+
+  .mobile-promo-carousel {
+    width: 100vw;
+    margin: 0 0 24px calc(50% - 50vw);
+    border-radius: 0 0 46% 7% / 0 0 7% 3%;
+    background: #061c40;
+    box-shadow: none;
+  }
+
+  .promo-track {
+    height: clamp(238px, 59vw, 310px);
+    background: #061c40;
+  }
+
+  .promo-slide {
+    background: linear-gradient(135deg, #061b3d 0%, #063d70 60%, #0879a9 100%);
+  }
+
+  .promo-hero-photo {
+    background-size: auto 108%;
+    background-position: left center;
+    transform: none;
+    opacity: 1;
+  }
+
+  .promo-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(2,20,48,.34) 0%, rgba(3,28,58,.62) 42%, rgba(3,25,54,.2) 100%),
+      linear-gradient(0deg, rgba(0,17,40,.18), transparent 46%);
+  }
+
+  .promo-hero-copy {
+    left: 31%;
+    top: 51%;
+    width: 34%;
+    max-width: none;
+  }
+
+  .promo-eyebrow { display: none; }
+  .promo-hero-copy h1 {
+    margin-bottom: 9px;
+    font-size: clamp(21px, 5.9vw, 31px);
+    letter-spacing: -.65px;
+    line-height: 1.08;
+  }
+  .promo-hero-copy p {
+    margin-bottom: 13px;
+    font-size: clamp(10px, 2.7vw, 14px);
+    line-height: 1.35;
+  }
+  .promo-hero-cta {
+    min-height: 34px;
+    padding: 0 15px;
+    font-size: 10px;
+    letter-spacing: .1px;
+  }
+
+  .promo-auction-preview {
+    right: 4%;
+    width: 31%;
+    max-width: 240px;
+    padding: 10px;
+    border-radius: 22px;
+    transform: translateY(-50%);
+  }
+  .promo-preview-top { font-size: 10px; padding-bottom: 9px; }
+  .promo-preview-player { gap: 7px; padding: 8px 7px; }
+  .promo-player-avatar { flex-basis: 29px; width: 29px; height: 29px; }
+  .promo-preview-player small { font-size: 7px; }
+  .promo-preview-player strong { font-size: 9px; }
+  .promo-preview-history { gap: 7px; padding: 8px; }
+  .promo-preview-history > strong { font-size: 8px; }
+  .promo-preview-history > span { font-size: 8px; }
+  .promo-preview-history b { font-size: 7px; }
+  .promo-preview-status { padding: 7px; font-size: 8px; }
+
+  .promo-controls {
+    right: 17px;
+    bottom: 12px;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .promo-controls button { width: 8px; height: 8px; }
+  .promo-controls button.active { width: 21px; }
+
+  .dashboard-feature-grid { margin-top: 0; gap: 16px; }
+  .feature-panel {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(23, 62, 108, .09);
+  }
+  .feature-panel-header {
+    min-height: 56px;
+    padding: 12px 17px;
+    background: linear-gradient(105deg, #082b59 0%, #0750a0 100%);
+  }
+  .workspace-heading { gap: 4px; }
+  .workspace-heading h2 { font-size: clamp(17px, 4.6vw, 22px); }
+  .workspace-heading p { font-size: 11px; }
+  .workspace-feature .feature-heading-icon { font-size: 28px; }
+
+  .workspace-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 14px 15px;
+    background: linear-gradient(145deg, #f5f9ff, #eaf3ff);
+  }
+  .workspace-action,
+  .workspace-action.start-auction-action {
+    min-height: 112px;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #edf2f8;
+    border-radius: 15px;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 4px 12px rgba(25, 57, 94, .06);
+  }
+  .workspace-action-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 18px;
+  }
+  .workspace-action-copy { gap: 4px; }
+  .workspace-action-copy strong { font-size: 12px; color: #102f55; }
+  .workspace-action-copy small { font-size: 10px; color: #3e5875; line-height: 1.35; }
+  .workspace-arrow {
+    top: 15px;
+    right: 13px;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 50%;
+    color: #0756a8;
+    background: #edf5ff;
+    font-size: 18px;
+  }
+
+  .recent-feature .feature-panel-header {
+    min-height: 58px;
+    padding: 11px 16px;
+    background: linear-gradient(105deg, #08264f 0%, #063d7d 100%);
+  }
+  .recent-feature .feature-panel-header h2 { font-size: 17px; }
+  .recent-feature .feature-panel-header > a { font-size: 13px; }
+  .recent-trophy { font-size: 28px; }
+  .recent-auction-list { padding: 0 16px; }
+  .recent-auction-row { min-height: 78px; gap: 13px; padding: 10px 3px; }
+  .recent-auction-logo { flex-basis: 52px; width: 52px; height: 52px; }
+  .recent-auction-info { gap: 5px; }
+  .recent-auction-info strong { font-size: 13px; }
+  .recent-auction-info small { font-size: 11px; }
+  .recent-auction-arrow {
+    display: grid;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 50%;
+    color: #0756a8;
+    background: #eaf3ff;
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 390px) {
+  .promo-hero-copy { left: 30%; width: 35%; }
+  .promo-hero-copy h1 { font-size: 21px; }
+  .promo-auction-preview { right: 3%; width: 32%; padding: 8px; }
+  .workspace-action,
+  .workspace-action.start-auction-action { min-height: 108px; padding: 10px; }
+  .workspace-action-copy strong { font-size: 11px; }
+  .workspace-action-copy small { font-size: 9px; }
+}
