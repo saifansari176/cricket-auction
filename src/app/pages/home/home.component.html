@@ -21,9 +21,9 @@
           <span class="promo-eyebrow">{{banner.eyebrow}}</span>
           <h1>{{banner.title}}</h1>
           <p>{{banner.description}}</p>
-          <a class="promo-hero-cta" routerLink="/auction-settings" [attr.tabindex]="activeBannerIndex === i ? 0 : -1">Place Your Bid <span>→</span></a>
+          <a class="promo-hero-cta" [routerLink]="banner.link" [attr.tabindex]="activeBannerIndex === i ? 0 : -1">{{banner.cta}} <span>→</span></a>
         </div>
-        <div class="promo-auction-preview" aria-hidden="true">
+        <div class="promo-auction-preview" *ngIf="i === 0" aria-hidden="true">
           <div class="promo-preview-top"><span>AUCTION</span><i></i></div>
           <div class="promo-preview-player">
             <span class="promo-player-avatar">●</span>
