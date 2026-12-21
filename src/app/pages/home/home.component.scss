@@ -1189,3 +1189,111 @@
   .workspace-action,
   .workspace-action.start-auction-action { min-height: 112px; }
 }
+
+
+/* Each carousel slide now has its own story-specific photograph.
+   Keep the image full-bleed and let the photo communicate the feature. */
+@media (max-width: 760px) {
+  .promo-hero-photo {
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transform: none;
+    opacity: 1;
+  }
+
+  .promo-live .promo-hero-photo {
+    background-image: url('/current-auction-stadium-banner.webp');
+    background-position: 34% center;
+  }
+
+  .promo-players .promo-hero-photo {
+    background-image: url('/banner-poster.webp');
+    background-position: center center;
+  }
+
+  .promo-watch .promo-hero-photo {
+    background-image: url('/dashboard-hero.webp');
+    background-position: center center;
+  }
+
+  .promo-overlay .promo-hero-photo {
+    background-image: url('/banner-poster1.png');
+    background-position: center center;
+  }
+
+  .promo-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(2,17,40,.68) 0%, rgba(2,22,49,.42) 46%, rgba(2,20,44,.08) 100%),
+      linear-gradient(0deg, rgba(0,17,40,.35), transparent 48%);
+  }
+
+  .promo-hero-copy {
+    left: 7%;
+    top: 50%;
+    width: min(48%, 300px);
+    transform: translateY(-50%);
+  }
+
+  .promo-live .promo-hero-copy { left: 7%; width: 39%; }
+  .promo-players .promo-hero-copy,
+  .promo-watch .promo-hero-copy,
+  .promo-overlay .promo-hero-copy {
+    left: 7%;
+    width: min(52%, 330px);
+  }
+
+  .promo-hero-copy h1 {
+    font-size: clamp(19px, 5vw, 31px);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .promo-hero-copy p {
+    max-width: 290px;
+    font-size: clamp(10px, 2.6vw, 14px);
+    line-height: 1.38;
+  }
+
+  .promo-hero-cta {
+    min-height: 34px;
+    padding-inline: 14px;
+    font-size: clamp(9px, 2.2vw, 12px);
+    white-space: nowrap;
+  }
+
+  .promo-auction-preview {
+    display: block;
+    right: 3.8%;
+    width: 31.5%;
+  }
+
+  .promo-players .promo-auction-preview,
+  .promo-watch .promo-auction-preview,
+  .promo-overlay .promo-auction-preview {
+    display: none;
+  }
+
+  .promo-players .promo-hero-shade {
+    background: linear-gradient(90deg, rgba(3,19,42,.76), rgba(3,19,42,.38) 54%, rgba(3,19,42,.08));
+  }
+  .promo-watch .promo-hero-shade {
+    background: linear-gradient(90deg, rgba(3,19,42,.78), rgba(3,19,42,.35) 55%, rgba(3,19,42,.04));
+  }
+  .promo-overlay .promo-hero-shade {
+    background: linear-gradient(90deg, rgba(3,19,42,.78), rgba(3,19,42,.32) 58%, rgba(3,19,42,.05));
+  }
+}
+
+@media (max-width: 390px) {
+  .promo-hero-copy,
+  .promo-live .promo-hero-copy,
+  .promo-players .promo-hero-copy,
+  .promo-watch .promo-hero-copy,
+  .promo-overlay .promo-hero-copy {
+    left: 6%;
+    width: 48%;
+  }
+  .promo-hero-copy h1 { font-size: 19px; }
+  .promo-hero-copy p { font-size: 10px; }
+}
