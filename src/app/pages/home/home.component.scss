@@ -785,10 +785,10 @@
   }
 
   .promo-hero-photo {
-    background-size: auto 108%;
-    background-position: left center;
-    transform: none;
-    opacity: 1;
+    background-size: auto 100%;
+    background-position: right center;
+    transform: scaleX(-1);
+    opacity: .92;
   }
 
   .promo-hero-shade {
