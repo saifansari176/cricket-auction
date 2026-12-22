@@ -1,5 +1,5 @@
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuctionSettings } from '../../core/models/auction-settings';
 import { AuctionService } from '../../core/services/auction.service';
@@ -38,8 +38,7 @@ export class HomeComponent implements OnInit {
   constructor(
     private auctionService: AuctionService,
     private authService: AuthService,
-    private router: Router,
-    @Inject(PLATFORM_ID) private platformId: object
+    private router: Router
   ) { }
 
   async ngOnInit(): Promise<void> {
