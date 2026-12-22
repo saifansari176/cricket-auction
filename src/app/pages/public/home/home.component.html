@@ -1,109 +1,82 @@
 <div class="home-page">
+
   <app-public-header />
 
   <main class="home-main">
-    <section class="hero" aria-labelledby="home-hero-title">
+
+    <section class="hero">
+
+      <div class="hero-overlay"></div>
+
       <div class="hero-content">
-        <div class="hero-copy">
-          <p class="eyebrow">CRICBIDS · PLAYER AUCTION PLATFORM</p>
-          <h1 id="home-hero-title">Build Your Team.<br />Own Your <span>Game.</span></h1>
-          <p class="hero-description">
-            A smarter way to organise player auctions. Register players, manage teams and budgets,
-            and bring every bid together in one easy-to-use platform.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="hero-action" (click)="getStarted()">
-              Start an Auction <span aria-hidden="true">›</span>
-            </button>
-            <a class="hero-secondary-action" routerLink="/how-it-works">See how it works</a>
-          </div>
-          <p class="hero-note">For leagues, tournaments, clubs and sports organisers.</p>
-        </div>
 
-        <div class="auction-preview" aria-label="Illustration of the Cricbids player auction workflow">
-          <div class="preview-topline">
-            <span class="preview-mark" aria-hidden="true"></span>
-            <span>THE AUCTION EXPERIENCE</span>
-            <span class="preview-live"><i></i> LIVE-READY</span>
-          </div>
-          <div class="preview-player">
-            <div class="player-avatar" aria-hidden="true"><span>PLAYER</span></div>
-            <div class="player-summary">
-              <span class="preview-label">PLAYER PROFILE</span>
-              <strong>Discover your next match-winner</strong>
-              <span>Player details · Role · Category</span>
-            </div>
-          </div>
-          <div class="preview-stats">
-            <div><span class="preview-label">TEAM MANAGEMENT</span><strong>Squad planning</strong><small>Build balanced teams</small></div>
-            <div><span class="preview-label">AUCTION CONTROL</span><strong>Confident bidding</strong><small>Keep every bid organised</small></div>
-          </div>
-          <div class="preview-progress"><span></span></div>
-          <p class="preview-caption">From player registration to the final team selection.</p>
-        </div>
-      </div>
-      <div class="hero-bottom-line"><span>PLAN</span><i></i><span>BID</span><i></i><span>BUILD YOUR SQUAD</span></div>
-    </section>
+        <p class="eyebrow">CRICKET AUCTIONS, MADE SIMPLE</p>
 
-    <section class="seo-content" aria-labelledby="auction-software-title">
-      <div class="seo-intro">
-        <p class="seo-eyebrow">ONE PLATFORM. THE COMPLETE AUCTION JOURNEY.</p>
-        <h2 id="auction-software-title">Everything you need to run a player auction</h2>
-        <p>
-          Cricbids helps sports organisers bring the player auction process together in one place.
-          Set up your auction, collect player registrations, organise teams and budgets, and conduct
-          bidding with a clear view of the action.
+        <h1>
+          Run your next cricket, football,<br />
+          tennis auction with <span>confidence.</span>
+        </h1>
+
+        <p class="hero-description">
+          Register players, manage teams, and conduct a smooth live auction
+          <br />
+          from one place.
         </p>
+
+        <button type="button" class="hero-action" (click)="getStarted()">
+          Get Started
+          <span aria-hidden="true">›</span>
+        </button>
+
       </div>
 
-      <div class="feature-grid">
-        <article>
-          <span class="feature-number">01</span>
-          <h3>Create and manage auctions</h3>
-          <p>Set up your tournament, configure auction rules and keep the complete auction workflow organised.</p>
-        </article>
-        <article>
-          <span class="feature-number">02</span>
-          <h3>Player registration</h3>
-          <p>Share a registration link and collect player details before the auction, all in one organised place.</p>
-        </article>
-        <article>
-          <span class="feature-number">03</span>
-          <h3>Teams and budgets</h3>
-          <p>Manage team budgets, player categories and squad selections while keeping auction decisions clear.</p>
-        </article>
-        <article>
-          <span class="feature-number">04</span>
-          <h3>Live auction experience</h3>
-          <p>Run player bidding and share a public live view so participants and supporters can follow the action.</p>
-        </article>
-      </div>
-
-      <section class="how-section" aria-labelledby="how-title">
-        <div class="how-intro">
-          <p class="seo-eyebrow">A SIMPLE, CLEAR WORKFLOW</p>
-          <h2 id="how-title">From player registration to your final squad</h2>
-          <p>Get your auction ready in a few straightforward steps.</p>
-        </div>
-        <ol>
-          <li><strong>Create your auction.</strong> Set up your event, teams, budgets and bidding preferences.</li>
-          <li><strong>Register your players.</strong> Share the registration link or add player details directly.</li>
-          <li><strong>Organise your teams.</strong> Prepare team budgets, player categories and auction settings.</li>
-          <li><strong>Start bidding.</strong> Conduct the auction and share the live view with your audience.</li>
-        </ol>
-        <a routerLink="/how-it-works">Explore how Cricbids works <span aria-hidden="true">→</span></a>
-      </section>
-
-      <section class="faq-section" aria-labelledby="faq-title">
-        <p class="seo-eyebrow">GOOD TO KNOW</p>
-        <h2 id="faq-title">Frequently asked questions</h2>
-        <div class="faq-grid">
-          <article><h3>Who can use Cricbids?</h3><p>Leagues, tournament organisers, clubs and sports communities looking to organise player auctions can use Cricbids.</p></article>
-          <article><h3>Can players register online?</h3><p>Yes. Organisers can share a player-registration link so participants can submit their details for the auction.</p></article>
-          <article><h3>Can others follow the auction?</h3><p>Yes. Share the public watch link so players, supporters and organisers can follow the live auction and results.</p></article>
-        </div>
-      </section>
     </section>
+
+  <section class="seo-content" aria-labelledby="auction-software-title">
+    <div class="seo-intro">
+      <p class="seo-eyebrow">CRICBIDS PLATFORM</p>
+      <h2 id="auction-software-title">Cricket auction software for modern tournaments</h2>
+      <p>Cricbids helps cricket tournament organizers run a clear, professional player auction online. Create teams, register players, manage bids, and share live updates from one place.</p>
+      <a class="seo-more-link" routerLink="/cricket-auction-software">Explore Cricbids cricket auction software</a>
+    </div>
+
+    <div class="feature-grid">
+      <article>
+        <h3>Run a live cricket auction</h3>
+        <p>Manage player bidding in real time while tracking the active player, highest bid, team purse, sold players, and auction results.</p>
+      </article>
+      <article>
+        <h3>Player registration made simple</h3>
+        <p>Share a secure registration link so players can submit their details before your tournament auction begins.</p>
+      </article>
+      <article>
+        <h3>Public live watch screen</h3>
+        <p>Give players, supporters, and organizers a public link to follow live bids, teams, and completed player sales.</p>
+      </article>
+    </div>
+
+    <section class="how-section" aria-labelledby="how-title">
+      <div>
+        <p class="seo-eyebrow">HOW IT WORKS</p>
+        <h2 id="how-title">Set up your auction in three steps</h2>
+      </div>
+      <ol>
+        <li><strong>Create teams and auction rules.</strong> Set team budgets, player limits, categories, and bidding details.</li>
+        <li><strong>Register or add players.</strong> Collect player information using a shareable registration form or add players directly.</li>
+        <li><strong>Start bidding and share the live view.</strong> Run the auction and let others follow the action through Cricbids.</li>
+      </ol>
+      <a routerLink="/how-it-works">Explore how Cricbids works</a>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Cricket auction software FAQs</h2>
+      <div class="faq-grid">
+        <article><h3>Can I run an IPL-style player auction online?</h3><p>Yes. Cricbids gives organizers live bidding controls, team management, player records, and a public auction view.</p></article>
+        <article><h3>Can players register online?</h3><p>Yes. Share your player-registration link so participants can submit their details for the correct tournament.</p></article>
+        <article><h3>Can others watch the auction live?</h3><p>Yes. Each public auction can be shared with a unique watch link for live bids and results.</p></article>
+      </div>
+    </section>
+  </section>
   </main>
 
   <footer class="site-footer home-footer">
