@@ -1297,3 +1297,87 @@
   .promo-hero-copy h1 { font-size: 19px; }
   .promo-hero-copy p { font-size: 10px; }
 }
+
+/* Focused authenticated-home polish. Carousel markup, slide assets and behaviour remain unchanged. */
+.dashboard-home {
+  color: #142b46;
+}
+
+.welcome-copy p {
+  max-width: 560px;
+  line-height: 1.35;
+}
+
+.feature-panel {
+  border-color: #dce5ef;
+  box-shadow: 0 8px 24px rgba(16, 43, 76, .055);
+}
+
+.workspace-actions {
+  background: #f7faff;
+}
+
+.workspace-action {
+  border-color: #e1e9f2;
+}
+
+.workspace-action:focus-visible,
+.recent-feature .feature-panel-header > a:focus-visible,
+.promo-hero-cta:focus-visible,
+.promo-controls button:focus-visible {
+  outline: 3px solid #f2b83f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .dashboard-home {
+    padding-bottom: 22px;
+    background: linear-gradient(180deg, #edf5ff 0%, #f7faff 42%, #eef5fc 100%);
+  }
+
+  /* Keep the existing full-bleed carousel artwork and its crop intact. */
+  .mobile-promo-carousel {
+    margin-top: 0;
+    box-shadow: 0 8px 22px rgba(7, 35, 69, .12);
+  }
+
+  .dashboard-feature-grid {
+    margin-top: 22px;
+    margin-bottom: 20px;
+    gap: 16px;
+  }
+
+  .feature-panel {
+    border: 1px solid #e1e9f2;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(20, 55, 92, .07);
+  }
+
+  .feature-panel-header {
+    background: linear-gradient(110deg, #0b2b52 0%, #124a7c 100%);
+  }
+
+  .workspace-actions {
+    background: #f6f9fd;
+  }
+
+  .workspace-action,
+  .workspace-action.start-auction-action {
+    border-color: #e4ebf3;
+    background: #fff;
+  }
+
+  .workspace-action:active {
+    transform: scale(.985);
+  }
+
+  .recent-auction-row {
+    border-bottom-color: #e8edf4;
+  }
+}
+
+@media (max-width: 390px) {
+  .dashboard-feature-grid {
+    margin-top: 18px;
+  }
+}
