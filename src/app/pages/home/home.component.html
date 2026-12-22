@@ -9,44 +9,6 @@
     <div class="hero-batter" aria-hidden="true"></div>
   </section>
 
-  <section class="mobile-promo-carousel" aria-label="Cricbids features"
-    (touchstart)="onBannerTouchStart($event)" (touchend)="onBannerTouchEnd($event)">
-    <div class="promo-track">
-      <article class="promo-slide" *ngFor="let banner of promoBanners; let i = index"
-        [class.active]="activeBannerIndex === i" [ngClass]="banner.theme"
-        [attr.aria-hidden]="activeBannerIndex !== i">
-        <div class="promo-hero-photo" aria-hidden="true"></div>
-        <div class="promo-hero-shade" aria-hidden="true"></div>
-        <div class="promo-hero-copy">
-          <span class="promo-eyebrow">{{banner.eyebrow}}</span>
-          <h1>{{banner.title}}</h1>
-          <p>{{banner.description}}</p>
-          <a class="promo-hero-cta" [routerLink]="banner.link" [attr.tabindex]="activeBannerIndex === i ? 0 : -1">{{banner.cta}} <span>→</span></a>
-        </div>
-        <div class="promo-auction-preview" *ngIf="i === 0" aria-hidden="true">
-          <div class="promo-preview-top"><span>AUCTION</span><i></i></div>
-          <div class="promo-preview-player">
-            <span class="promo-player-avatar">●</span>
-            <span><small>CURRENT BID</small><strong>₹ 1,25,000</strong></span>
-          </div>
-          <div class="promo-preview-history">
-            <strong>BID HISTORY</strong>
-            <span>Team Royals <b>₹ 1,25,000</b></span>
-            <span>Kings XI <b>₹ 1,20,000</b></span>
-            <span>Warriors <b>₹ 1,15,000</b></span>
-          </div>
-          <div class="promo-preview-status"><strong>00:00:45</strong><span class="promo-live-dot"></span><b>PLACE BID</b></div>
-        </div>
-      </article>
-    </div>
-    <div class="promo-controls" aria-label="Choose banner">
-      <button type="button" *ngFor="let banner of promoBanners; let i = index"
-        [class.active]="activeBannerIndex === i" [attr.aria-label]="'Show banner ' + (i + 1)"
-        [attr.aria-current]="activeBannerIndex === i ? 'true' : null"
-        (click)="selectPromoBanner(i)"></button>
-    </div>
-  </section>
-
   <section class="dashboard-feature-grid">
     <article class="feature-panel live-feature workspace-feature">
       <header class="feature-panel-header">
