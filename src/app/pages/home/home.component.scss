@@ -304,9 +304,3 @@
   .recent-auction-info small { font-size: 13px; }
   .recent-empty { flex: 1 1 auto; min-height: 0; padding: 24px; }
 }
-
-/* Mobile: return to the original dashboard layout and hide the newer promo carousel. */
-@media (max-width: 760px) {
-  .mobile-promo-carousel { display: none !important; }
-  .welcome-hero { display: flex; }
-}
