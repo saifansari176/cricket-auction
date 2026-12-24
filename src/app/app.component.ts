@@ -231,7 +231,7 @@ export class AppComponent implements OnDestroy {
 
   get showPublicContact(): boolean {
     const path = this.router.url.split('?')[0];
-    return ['/', '/home', '/login', '/auction-settings', '/how-it-works'].includes(path);
+    return ['/', '/login', '/auction-settings', '/how-it-works'].includes(path);
   }
 
   trackWhatsAppContact(): void {
