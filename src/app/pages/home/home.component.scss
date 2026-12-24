@@ -6,7 +6,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: 0 27px 0;
+  padding: 0 27px 34px;
   color: var(--ink);
   background: #fff;
 }
@@ -52,7 +52,7 @@
 .icon-option small { max-width:100%; color:#263956; font-size:11px; line-height:1.25; }
 .players-icon { color:#273b68; }.available-icon { color:#32876b; }.sold-icon { color:#347ca8; }.unsold-icon { color:#477da7; }.category-icon { color:#356f9f; }
 .form-icon { color:#477da7; }.team-icon { color:#477da7; }.report-icon { color:#426f83; }.auction-icon { color:#477da7; }
-.business-options { margin:24px -27px 0; padding:18px 27px 22px; border-top:1px solid #dce9f4; background:#f3f8fc; }
+.business-options { margin:24px -27px -34px; padding:18px 27px 22px; border-top:1px solid #dce9f4; background:#f3f8fc; }
 @media (min-width: 900px) {
  .home-page { max-width:1120px; margin:0 auto; padding-top:8px; }
  .home-welcome { padding-top:20px; }
@@ -60,8 +60,8 @@
  .icon-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
 }
 @media (max-width: 640px) {
- .home-page { padding:0 16px 0; }
- .business-options { margin:22px -16px 0; padding:17px 16px 24px; }
+ .home-page { padding:0 16px 34px; }
+ .business-options { margin:22px -16px -34px; padding:17px 16px 24px; }
  .home-welcome { padding:17px 3px 15px; }
  .welcome-line h1 { font-size:19px; }
  .welcome-account { font-size:11px; }
@@ -89,39 +89,16 @@
 }
 @media (prefers-reduced-motion:reduce) { .carousel-slide { transition:none; } }
 
-/* Cricbids social footer */
-.home-bottom-nav {
-  display:flex;
-  align-items:center;
-  flex-direction:column;
-  gap:12px;
-  margin:28px -27px 0;
-  padding:22px 27px 24px;
-  border-top:1px solid #dce9f4;
-  background:#f3f8fc;
-}
-.footer-domain { color:#244b70; font-size:15px; font-weight:800; letter-spacing:.04em; text-decoration:none; }
-.footer-social-links { display:flex; width:min(100%,520px); align-items:center; justify-content:space-between; gap:16px; }
-.footer-social-links > a { display:flex; min-width:36px; min-height:38px; align-items:center; justify-content:center; color:#315f86; text-decoration:none; }
-.footer-social-links svg { display:block; width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-.footer-social-links a:nth-of-type(3) svg,
-.footer-social-links a:nth-of-type(4) svg { fill:currentColor; stroke:none; }
-.footer-social-links .social-dot { fill:currentColor; stroke:none; }
-.footer-social-links .footer-about { font-size:13px; font-weight:650; white-space:nowrap; }
-.footer-social-links .footer-brand { width:52px; height:52px; }
-.footer-brand img { display:block; width:100%; height:100%; object-fit:contain; }
-.footer-tagline { margin:0; color:#244b70; font-size:13px; font-weight:650; letter-spacing:.015em; }
-@media (max-width:640px) {
-  .home-bottom-nav { margin:24px -16px 0; padding:20px 16px 22px; }
-  .footer-social-links { gap:10px; }
-  .footer-social-links .footer-about { font-size:12px; }
-  .footer-social-links .footer-brand { width:46px; height:46px; }
-  .footer-social-links svg { width:23px; height:23px; }
-  .footer-domain { font-size:14px; }
-  .footer-tagline { font-size:12px; }
-}
-@media (max-width:380px) {
-  .home-bottom-nav { margin-right:-12px; margin-left:-12px; padding-right:12px; padding-left:12px; }
-  .footer-social-links { gap:7px; }
-  .footer-social-links .footer-about { font-size:11px; }
+
+.home-bottom-nav { display:none; }
+@media (max-width: 640px) {
+ .home-page { padding:0 16px 94px; }
+ .business-options { margin:22px -16px -94px; padding:17px 16px 24px; }
+ .home-bottom-nav { position:fixed; z-index:1050; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(5,1fr); min-height:66px; padding:7px 8px max(7px,env(safe-area-inset-bottom)); border-top:1px solid #dce9f4; background:rgba(255,255,255,.97); box-shadow:0 -5px 18px rgba(31,72,108,.08); }
+ .home-bottom-nav a { display:flex; align-items:center; flex-direction:column; justify-content:center; gap:3px; color:#456783; text-decoration:none; }
+ .home-bottom-nav a > span { font-size:21px; line-height:1; }
+ .home-bottom-nav small { font-size:8px; letter-spacing:.03em; }
+ .home-bottom-nav .bottom-nav-main > span { display:grid; width:48px; height:48px; margin-top:-24px; place-items:center; border:4px solid #fff; border-radius:50%; color:#fff; background:#24a85a; box-shadow:0 3px 10px rgba(36,168,90,.2); }
+ .home-bottom-nav .whatsapp-nav-icon svg { display:block; width:27px; height:27px; fill:currentColor; }
+ .home-bottom-nav .bottom-nav-main small { color:#219653; }
 }
