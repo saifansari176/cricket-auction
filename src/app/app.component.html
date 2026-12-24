@@ -6,6 +6,32 @@
 
     <router-outlet></router-outlet>
 
+    <footer class="app-footer" *ngIf="showShell">
+        <div class="footer-brand">
+            <img src="/cricbids-logo.png" alt="Cricbids">
+            <span>Cricket auctions, made simple.</span>
+        </div>
+        <div class="footer-meta">
+            <span>© {{ currentYear }} Cricbids. All rights reserved.</span>
+            <a routerLink="/about-us">About Us</a>
+            <a class="footer-social-link instagram-link" href="https://www.instagram.com/cricbids-auction/" target="_blank" rel="noopener noreferrer" aria-label="Cricbids on Instagram">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/>
+                </svg>
+                <span>Instagram</span>
+            </a>
+            <a class="footer-social-link youtube-link" href="https://youtube.com/playlist?list=PLGJMEgLlrZTM&amp;si=tOFKdYS8PqgGKwg-" target="_blank" rel="noopener noreferrer" aria-label="Cricbids on YouTube">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" fill="currentColor"/>
+                </svg>
+                <span>YouTube</span>
+            </a>
+            <a href="https://www.cricbids.com" target="_blank" rel="noopener noreferrer">www.cricbids.com</a>
+        </div>
+    </footer>
+
 </div>
 
 <div *ngIf="showStartupCover" class="startup-cover" role="status" aria-live="polite" aria-label="Loading Cricbids">
