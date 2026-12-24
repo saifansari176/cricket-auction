@@ -1,306 +1,143 @@
-/* Dashboard overview - visual treatment aligned with the supplied Cricbids reference. */
-.dashboard-home {
-  background: #f4f6fb;
-}
+:host { display: block; min-width: 0; }
 
-.welcome-hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: clamp(250px, 20.1vw, 336px);
-  padding: 38px clamp(26px, 3.2vw, 52px);
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 0;
-  color: #fff;
-  background-color: #0b2749;
-  background-image: linear-gradient(90deg, rgba(4, 20, 43, .68) 0%, rgba(5, 28, 58, .28) 48%, rgba(5, 28, 58, .02) 100%), url('/dashboard-hero.webp');
-  background-position: center, center 58%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  box-shadow: inset 0 -25px 45px rgba(2, 20, 36, .2);
-}
-
-.welcome-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(3, 18, 37, .24), transparent 72%);
-}
-
-.welcome-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 620px;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, .3);
-}
-
-.welcome-copy > span {
-  display: block;
-  margin-bottom: -8px;
-  font-size: clamp(28px, 2.8vw, 46px);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -.8px;
-}
-
-.welcome-copy h1 {
-  margin: 0;
-  color: #fff;
-  font-size: clamp(58px, 5.1vw, 88px);
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: -3px;
-  line-height: 1.08;
-}
-
-.welcome-copy p {
-  margin: 2px 0 24px;
-  color: #fff;
-  font-size: clamp(16px, 1.35vw, 23px);
-  font-style: italic;
-  font-weight: 700;
-}
-
-.welcome-copy i {
-  display: block;
-  width: 108px;
-  height: 6px;
-  border-radius: 6px;
-  background: #f6bd32;
-  box-shadow: 24px 0 0 -1px rgba(246, 189, 50, .2);
-}
-
-
-.dashboard-feature-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(360px, 1fr);
-  gap: 24px;
-  align-items: stretch;
-  padding: 0 clamp(18px, 2.4vw, 40px) 28px;
-}
-
-.feature-panel {
+.home-page {
+  --navy: #102d50;
+  --ink: #183653;
+  --muted: #71839a;
+  --line: #e4ebf2;
+  width: 100%;
   min-width: 0;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid #d5deeb;
-  border-radius: 11px;
-  box-shadow: 0 2px 6px rgba(13, 36, 69, .05);
+  padding: 24px clamp(16px, 3.2vw, 48px) 34px;
+  color: var(--ink);
+  background: #f5f7fa;
 }
 
-.feature-panel-header {
+.home-welcome {
+  position: relative;
   display: flex;
+  min-height: 276px;
   align-items: center;
   justify-content: space-between;
-  min-height: 82px;
-  gap: 12px;
-  padding: 12px 22px;
-  color: #fff;
-  background: linear-gradient(105deg, #0c2a52, #123665);
-}
-
-.feature-panel-header h2 {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin: 0;
-  color: #fff;
-  font-size: clamp(17px, 1.4vw, 23px);
-  font-weight: 800;
-}
-
-.feature-heading-icon {
-  color: #ffb72d;
-  font-size: 34px;
-  line-height: 1;
-}
-
-.recent-trophy {
-  font-size: 28px;
-}
-
-.workspace-heading { display: flex; flex-direction: column; gap: 5px; }
-.workspace-heading h2 { margin: 0; }
-.workspace-heading p { margin: 0; color: #d5e4f5; font-size: 12px; font-weight: 500; }
-.workspace-feature .feature-heading-icon { color: #8ed4ff; font-size: 27px; }
-.workspace-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px; background: linear-gradient(135deg, #f8fbff, #edf4fc); }
-.workspace-action { display: flex; min-width: 0; min-height: 91px; align-items: center; gap: 12px; padding: 14px; border: 1px solid #dce7f2; border-radius: 10px; color: #173b61; background: #fff; text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-.workspace-action.start-auction-action { width: 100%; font: inherit; text-align: left; cursor: pointer; }
-.start-action-icon { background: #e7f5f1; color: #16836b; }
-.workspace-action:hover { transform: translateY(-2px); border-color: #a9c9e8; box-shadow: 0 7px 16px rgba(25, 69, 112, .08); }
-.workspace-action-icon { display: grid; flex: 0 0 39px; width: 39px; height: 39px; place-items: center; border-radius: 10px; background: #eaf3fc; color: #2e75ad; font-size: 20px; }
-.teams-action-icon { background: #eaf5ef; color: #378465; }
-.categories-action-icon { background: #f0edfb; color: #7664ae; }
-.settings-action-icon { background: #fff4e4; color: #b47a28; }
-.workspace-action-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 5px; }
-.workspace-action-copy strong { color: #193b5e; font-size: 13px; font-weight: 800; }
-.workspace-action-copy small { color: #71869b; font-size: 10px; line-height: 1.4; }
-.workspace-arrow { color: #4783b5; font-size: 20px; }
-
-.recent-feature .feature-panel-header > a {
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.recent-feature .feature-panel-header > a span { margin-left: 7px; font-size: 20px; }
-.recent-auction-list { padding: 0 20px; }
-
-.recent-auction-row {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 108px;
-  gap: 16px;
-  padding: 13px 4px;
-  border: 0;
-  border-bottom: 1px solid #e2e8f0;
-  color: #0b2042;
-  background: #fff;
-  text-align: left;
-}
-
-.recent-auction-row:last-child { border-bottom: 0; }
-
-.recent-auction-logo {
-  display: grid;
-  place-items: center;
-  flex: 0 0 72px;
-  width: 72px;
-  height: 72px;
-  color: #d99b24;
-  font-size: 42px;
-}
-
-.recent-auction-logo img { width: 100%; height: 100%; object-fit: contain; }
-
-.recent-auction-info {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-width: 0;
-  gap: 7px;
-}
-
-.recent-auction-info strong {
+  gap: 24px;
   overflow: hidden;
-  color: #0b2042;
-  font-size: clamp(13px, 1.05vw, 17px);
-  font-weight: 800;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 34px clamp(24px, 4vw, 58px);
+  border-radius: 18px;
+  isolation: isolate;
+  color: #fff;
+  background:
+    linear-gradient(100deg, rgba(7, 28, 54, .97) 0%, rgba(10, 46, 78, .92) 49%, rgba(12, 68, 91, .72) 100%),
+    url('/dashboard-hero.webp') center 55% / cover no-repeat;
+  box-shadow: 0 14px 34px rgba(16, 45, 80, .13);
 }
-
-.recent-auction-info small {
-  color: #64748b;
-  font-size: 13px;
+.home-welcome::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -5%;
+  bottom: -75%;
+  width: 65%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(75, 218, 207, .35);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(75, 218, 207, .045), 0 0 0 58px rgba(75, 218, 207, .035);
 }
+.welcome-content { position: relative; z-index: 1; max-width: 650px; }
+.eyebrow, .section-kicker { display: block; color: #12b9b1; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.welcome-content h1 { margin: 12px 0 8px; color: #fff; font-size: clamp(28px, 3.1vw, 43px); font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
+.welcome-content h1 strong { color: #62ddd1; font-weight: 850; }
+.welcome-content p { max-width: 490px; margin: 0; color: #d4e2ee; font-size: 15px; line-height: 1.65; }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
+.welcome-actions a { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 12px; padding: 0 17px; border-radius: 8px; font-size: 12px; font-weight: 750; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+.welcome-actions a:hover { transform: translateY(-2px); }
+.primary-action { color: #082d4c; background: #65ddd1; }
+.primary-action:hover { background: #82eee2; }
+.secondary-action { border: 1px solid rgba(226, 241, 250, .45); color: #fff; background: rgba(255,255,255,.06); }
+.secondary-action:hover { background: rgba(255,255,255,.14); }
+.welcome-art { position: relative; display: grid; flex: 0 0 230px; width: 230px; height: 190px; place-items: center; }
+.art-ring { position: absolute; width: 156px; height: 156px; border: 1px solid rgba(102, 224, 211, .55); border-radius: 50%; }
+.ring-two { width: 190px; height: 190px; border-color: rgba(102, 224, 211, .2); }
+.art-ball { display: grid; width: 100px; height: 100px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: linear-gradient(145deg, rgba(101,221,209,.28), rgba(255,255,255,.06)); font-size: 48px; box-shadow: 0 12px 35px rgba(0,0,0,.18); }
+.art-caption { position: absolute; bottom: -3px; color: #c7e9e7; font-size: 8px; font-weight: 800; letter-spacing: .2em; white-space: nowrap; }
 
-.recent-auction-info small span { margin-right: 5px; }
+.home-section { margin-top: 28px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.section-heading h2 { margin: 4px 0 0; color: #173653; font-size: 21px; font-weight: 800; letter-spacing: -.025em; }
+.section-kicker { color: #8193a7; font-size: 9px; }
+.section-note { padding-bottom: 3px; color: #8796a8; font-size: 11px; }
+.quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.quick-card { display: flex; min-width: 0; min-height: 116px; align-items: center; gap: 12px; padding: 17px 14px; border: 1px solid var(--line); border-radius: 12px; color: inherit; background: #fff; text-align: left; text-decoration: none; cursor: pointer; box-shadow: 0 3px 10px rgba(18, 48, 78, .025); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.quick-card:hover { transform: translateY(-3px); border-color: #bdd8e2; box-shadow: 0 10px 22px rgba(18, 48, 78, .08); }
+.quick-icon { display: grid; flex: 0 0 43px; width: 43px; height: 43px; place-items: center; border-radius: 12px; color: #247a91; background: #e8f5f5; font-size: 22px; }
+.teams-card .quick-icon { color: #328267; background: #eaf5ef; }
+.categories-card .quick-icon { color: #7764a8; background: #f0edfa; }
+.live-card .quick-icon { color: #bd8131; background: #fff3e3; }
+.quick-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 6px; }
+.quick-copy strong { color: #1b3a58; font-size: 13px; font-weight: 800; }
+.quick-copy small { color: #8090a2; font-size: 10px; line-height: 1.45; }
+.quick-arrow { align-self: flex-start; color: #91a2b4; font-size: 17px; }
 
-.recent-empty {
-  display: grid;
-  min-height: 216px;
-  padding: 24px;
-  place-items: center;
-  color: #64748b;
-  text-align: center;
-  font-size: 14px;
+.auction-section { padding: 20px 22px 10px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: 0 3px 12px rgba(18, 48, 78, .025); }
+.auction-section .section-heading { margin-bottom: 8px; }
+.view-all { color: #167f87; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.view-all:hover { color: #0d5965; }
+.view-all span { margin-left: 5px; font-size: 17px; }
+.auction-item { display: flex; min-height: 78px; align-items: center; gap: 15px; border-top: 1px solid #edf1f5; }
+.auction-emblem { display: grid; flex: 0 0 48px; width: 48px; height: 48px; place-items: center; overflow: hidden; border-radius: 11px; color: #a9772c; background: #fff7e9; font-size: 25px; }
+.auction-emblem img { width: 100%; height: 100%; object-fit: contain; }
+.auction-details { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 5px; }
+.auction-details strong { overflow: hidden; color: #1b3a58; font-size: 13px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.auction-details small { color: #8291a2; font-size: 11px; }
+.auction-tag { padding: 5px 8px; border-radius: 20px; color: #287b69; background: #eaf7f1; font-size: 8px; font-weight: 850; letter-spacing: .08em; white-space: nowrap; }
+.empty-auctions { display: flex; min-height: 104px; align-items: center; gap: 14px; border-top: 1px solid #edf1f5; }
+.empty-icon { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; border-radius: 12px; background: #fff7e9; font-size: 22px; }
+.empty-auctions > div { min-width: 0; flex: 1; }
+.empty-auctions strong { color: #25435f; font-size: 12px; }
+.empty-auctions p { margin: 4px 0 0; color: #8291a2; font-size: 11px; line-height: 1.45; }
+.empty-auctions > a { color: #167f87; font-size: 11px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.home-footer-note { display: flex; align-items: center; gap: 11px; margin-top: 20px; padding: 12px 15px; border: 1px solid #e4ebf2; border-radius: 10px; background: rgba(255,255,255,.65); }
+.note-mark { display: grid; flex: 0 0 27px; width: 27px; height: 27px; place-items: center; border-radius: 8px; color: #0c5967; background: #dff5f2; font-size: 13px; font-weight: 900; }
+.home-footer-note p { margin: 0; color: #8291a2; font-size: 10px; line-height: 1.5; }
+.home-footer-note strong { color: #34516b; }
+
+@media (max-width: 1050px) {
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-@media (max-width: 1200px) {
-
-  .dashboard-feature-grid { grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr); gap: 16px; }
-
+@media (max-width: 700px) {
+  .home-page { padding: 14px 12px 24px; }
+  .home-welcome { min-height: 240px; padding: 25px 22px; border-radius: 13px; }
+  .welcome-content { max-width: 100%; }
+  .welcome-content h1 { max-width: 390px; font-size: clamp(27px, 7vw, 36px); }
+  .welcome-content p { max-width: 390px; font-size: 13px; }
+  .welcome-art { position: absolute; right: -62px; bottom: -40px; width: 180px; height: 160px; opacity: .36; }
+  .art-ring { width: 125px; height: 125px; }
+  .ring-two { width: 155px; height: 155px; }
+  .art-ball { width: 78px; height: 78px; font-size: 38px; }
+  .art-caption { display: none; }
+  .home-section { margin-top: 22px; }
+  .section-heading h2 { font-size: 19px; }
+  .section-note { font-size: 10px; }
+  .quick-grid { gap: 9px; }
+  .quick-card { min-height: 96px; gap: 9px; padding: 12px 10px; border-radius: 10px; }
+  .quick-icon { flex-basis: 36px; width: 36px; height: 36px; border-radius: 10px; font-size: 19px; }
+  .quick-copy strong { font-size: 12px; }
+  .quick-copy small { font-size: 9px; }
+  .quick-arrow { font-size: 14px; }
+  .auction-section { padding: 16px 13px 8px; border-radius: 11px; }
+  .auction-item { min-height: 70px; gap: 10px; }
+  .auction-emblem { flex-basis: 42px; width: 42px; height: 42px; }
+  .auction-tag { padding: 4px 6px; font-size: 7px; }
+  .empty-auctions { flex-wrap: wrap; padding: 12px 0; }
+  .empty-auctions > a { margin-left: 58px; }
 }
-
-@media (max-width: 760px) {
-  .dashboard-home { padding: 0 12px 18px; }
-  .welcome-hero { min-height: 245px; padding: 28px 22px; background-position: center, 58% center; }
-  .welcome-copy h1 { font-size: 58px; }
-  .welcome-copy > span { font-size: 28px; }
-  .welcome-copy p { max-width: 260px; font-size: 15px; }
-
-  .dashboard-feature-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    margin: 0 0 18px;
-    padding: 0;
-  }
-  .feature-panel { width: 100%; }
-  .feature-panel-header { min-height: 62px; padding: 10px 14px; }
-  .feature-panel-header h2 { min-width: 0; font-size: 17px; }
-  .workspace-heading { min-width: 0; }
-  .workspace-heading p { font-size: 11px; }
-  .workspace-actions { gap: 10px; padding: 14px; }
-  .workspace-action { min-height: 78px; gap: 10px; padding: 11px; }
-  .workspace-action-icon { flex-basis: 36px; width: 36px; height: 36px; font-size: 18px; }
-  .workspace-action-copy strong { font-size: 12px; }
-  .workspace-action-copy small { font-size: 10px; }
-  .workspace-arrow { flex: 0 0 auto; font-size: 18px; }
-  .recent-feature .feature-panel-header { gap: 8px; }
-  .recent-feature .feature-panel-header > a { font-size: 12px; }
-  .recent-auction-list { padding: 0 14px; }
-  .recent-auction-row { min-height: 84px; gap: 12px; }
-  .recent-auction-logo { flex-basis: 52px; width: 52px; height: 52px; font-size: 30px; }
-  .recent-auction-info strong { font-size: 13px; }
-  .recent-auction-info small { font-size: 11px; }
+@media (max-width: 380px) {
+  .home-welcome { min-height: 252px; padding-inline: 18px; }
+  .welcome-actions { gap: 8px; }
+  .welcome-actions a { min-height: 40px; padding-inline: 12px; font-size: 11px; }
+  .quick-grid { grid-template-columns: minmax(0, 1fr); }
+  .quick-card { min-height: 76px; }
+  .section-note { display: none; }
+  .auction-tag { display: none; }
 }
-
-@media (max-width: 420px) {
-  .welcome-hero { min-height: 220px; }
-  .welcome-copy h1 { font-size: 50px; }
-  .welcome-copy > span { font-size: 24px; }
-  .workspace-actions { grid-template-columns: minmax(0, 1fr); }
-  .workspace-action { min-height: 74px; }
-  .workspace-action-copy strong { font-size: 12px; }
-  .workspace-action-copy small { font-size: 10px; }
-  .recent-feature .feature-panel-header { padding-inline: 12px; }
-  .recent-feature .feature-panel-header h2 { gap: 7px; font-size: 15px; }
-}
-
-/* Keep the desktop home dashboard within one viewport, including the footer. */
-@media (min-width: 761px) {
-  .dashboard-home {
-    display: flex;
-    min-height: calc(100vh - 156px);
-    box-sizing: border-box;
-    flex-direction: column;
-  }
-
-  /* Preserve the original hero banner dimensions, typography and image crop. */
-  .welcome-hero {
-    flex: 0 0 auto;
-  }
-
-  .dashboard-feature-grid {
-    flex: 1 1 auto;
-    min-height: 0;
-    gap: 16px;
-    padding-bottom: 14px;
-  }
-
-  .feature-panel-header { min-height: 82px; padding: 12px 22px; }
-  .feature-panel-header h2 { font-size: clamp(18px, 1.4vw, 23px); }
-  .feature-heading-icon { font-size: 34px; }
-  .workspace-feature { display: flex; flex-direction: column; }
-  .workspace-actions { flex: 1 1 auto; align-content: stretch; gap: 12px; padding: 18px; }
-  .workspace-action { min-height: 82px; gap: 12px; padding: 12px; }
-  .workspace-action-icon { flex-basis: 39px; width: 39px; height: 39px; font-size: 20px; }
-  .workspace-action-copy strong { font-size: 13px; }
-  .workspace-action-copy small { font-size: 10px; }
-  .workspace-arrow { font-size: 20px; }
-
-  .recent-feature { display: flex; flex-direction: column; }
-  .recent-auction-list { display: flex; flex: 1 1 auto; flex-direction: column; padding: 0 20px; }
-  .recent-auction-row { flex: 1 1 76px; min-height: 76px; gap: 16px; padding: 10px 4px; }
-  .recent-auction-logo { flex-basis: 64px; width: 64px; height: 64px; font-size: 38px; }
-  .recent-auction-info { gap: 7px; }
-  .recent-auction-info strong { font-size: clamp(14px, 1.05vw, 17px); }
-  .recent-auction-info small { font-size: 13px; }
-  .recent-empty { flex: 1 1 auto; min-height: 0; padding: 24px; }
+@media (prefers-reduced-motion: reduce) {
+  .quick-card, .welcome-actions a { transition: none; }
 }
