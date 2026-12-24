@@ -2,7 +2,6 @@
   <section class="home-welcome" aria-label="Welcome">
     <div class="welcome-line">
       <h1>Welcome, <strong>{{ userName }}</strong></h1>
-      <span class="welcome-account">{{ userContact }}</span>
     </div>
   </section>
 
@@ -31,9 +30,8 @@
   </section>
 
   <button type="button" class="next-target-card" (click)="goToLiveAuction()">
-    <div class="target-auction-logo">
-      <img *ngIf="selectedAuction?.logo; else defaultAuctionLogo" [src]="selectedAuction?.logo" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
-      <ng-template #defaultAuctionLogo><img src="/cricbids-logo.png" alt="Cricbids"></ng-template>
+    <div class="target-auction-logo" *ngIf="selectedAuction?.logo">
+      <img [src]="selectedAuction.logo" [alt]="selectedAuction.auctionName || 'Selected auction logo'">
     </div>
     <div class="target-copy"><span>Next Target</span><strong>Start Auction</strong><small>Create and launch your next players auction</small></div>
     <span class="target-arrow" aria-hidden="true">→</span>
