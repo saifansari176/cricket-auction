@@ -1,67 +1,58 @@
-<div class="dashboard-home">
-  <section class="welcome-hero" aria-label="Welcome to Cricbids">
-    <div class="welcome-copy">
-      <span>Welcome to</span>
-      <h1>Cricbids</h1>
-      <p>Your Complete Cricket Auction Solution</p>
-      <i aria-hidden="true"></i>
+<main class="home-page">
+  <section class="home-welcome" aria-label="Welcome to Cricbids">
+    <div class="welcome-content">
+      <span class="eyebrow">YOUR AUCTION. YOUR GAME.</span>
+      <h1>Welcome back to <strong>Cricbids</strong></h1>
+      <p>Everything you need to organise and run a successful players auction.</p>
+      <div class="welcome-actions">
+        <a routerLink="/auction-settings" class="primary-action">Explore Auctions <span aria-hidden="true">→</span></a>
+        <a routerLink="/players" class="secondary-action">Manage Players</a>
+      </div>
     </div>
-    <div class="hero-batter" aria-hidden="true"></div>
+    <div class="welcome-art" aria-hidden="true">
+      <span class="art-ring ring-one"></span><span class="art-ring ring-two"></span>
+      <span class="art-ball">🏏</span>
+      <span class="art-caption">THE PLAYERS AUCTION PLATFORM</span>
+    </div>
   </section>
 
-  <section class="dashboard-feature-grid">
-    <article class="feature-panel live-feature workspace-feature">
-      <header class="feature-panel-header">
-        <div class="workspace-heading">
-          <h2><span class="feature-heading-icon">▦</span> Auction Workspace</h2>
-          <p>Your key auction tasks, all in one place.</p>
-        </div>
-      </header>
-      <div class="workspace-actions">
-        <a class="workspace-action" routerLink="/players">
-          <span class="workspace-action-icon players-action-icon">♟</span>
-          <span class="workspace-action-copy"><strong>Manage Players</strong><small>Add players and review registrations</small></span>
-          <span class="workspace-arrow">→</span>
-        </a>
-        <a class="workspace-action" routerLink="/teams">
-          <span class="workspace-action-icon teams-action-icon">♜</span>
-          <span class="workspace-action-copy"><strong>Manage Teams</strong><small>Create teams and manage owners</small></span>
-          <span class="workspace-arrow">→</span>
-        </a>
-        <a class="workspace-action" routerLink="/auction/categories">
-          <span class="workspace-action-icon categories-action-icon">▦</span>
-          <span class="workspace-action-copy"><strong>Player Categories</strong><small>Organise players and base prices</small></span>
-          <span class="workspace-arrow">→</span>
-        </a>
-        <button type="button" class="workspace-action start-auction-action" (click)="goToLiveAuction()">
-          <span class="workspace-action-icon start-action-icon">▶</span>
-          <span class="workspace-action-copy"><strong>Start Live Auction</strong><small>Open the live bidding screen</small></span>
-          <span class="workspace-arrow">→</span>
-        </button>
-      </div>
-    </article>
-
-    <article class="feature-panel recent-feature">
-      <header class="feature-panel-header">
-        <h2><span class="recent-trophy">🏆</span> {{isAdmin ? 'Upcoming Auctions' : 'Your Auctions'}}</h2>
-        <a routerLink="/auction-settings">View All <span>→</span></a>
-      </header>
-      <div class="recent-auction-list" *ngIf="displayedAuctions.length; else noUpcomingAuctions">
-        <div class="recent-auction-row" *ngFor="let auction of displayedAuctions">
-          <span class="recent-auction-logo">
-            <img *ngIf="auction.logo" [src]="auction.logo" [alt]="auction.auctionName + ' logo'">
-            <span *ngIf="!auction.logo">🏆</span>
-          </span>
-          <span class="recent-auction-info">
-            <strong>{{auction.auctionName}}</strong>
-            <small><span>▦</span> {{auction.auctionDate | date:'MMM dd, yyyy'}}</small>
-          </span>
-          <span class="recent-auction-arrow" aria-hidden="true">›</span>
-        </div>
-      </div>
-      <ng-template #noUpcomingAuctions>
-        <div class="recent-empty">{{isAdmin ? 'No upcoming auctions scheduled.' : 'You do not have any auctions yet.'}}</div>
-      </ng-template>
-    </article>
+  <section class="home-section quick-section" aria-labelledby="quick-title">
+    <div class="section-heading">
+      <div><span class="section-kicker">GET THINGS DONE</span><h2 id="quick-title">Quick access</h2></div>
+      <span class="section-note">Your auction workspace</span>
+    </div>
+    <div class="quick-grid">
+      <a class="quick-card players-card" routerLink="/players">
+        <span class="quick-icon" aria-hidden="true">♟</span><span class="quick-copy"><strong>Players</strong><small>Manage player profiles and registrations</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="quick-card teams-card" routerLink="/teams">
+        <span class="quick-icon" aria-hidden="true">♜</span><span class="quick-copy"><strong>Teams</strong><small>Create teams and manage squad owners</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="quick-card categories-card" routerLink="/auction/categories">
+        <span class="quick-icon" aria-hidden="true">▦</span><span class="quick-copy"><strong>Categories</strong><small>Organise players and base prices</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
+      </a>
+      <button type="button" class="quick-card live-card" (click)="goToLiveAuction()">
+        <span class="quick-icon" aria-hidden="true">▶</span><span class="quick-copy"><strong>Live auction</strong><small>Open your live bidding workspace</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
   </section>
-</div>
+
+  <section class="home-section auction-section" aria-labelledby="auction-title">
+    <div class="section-heading">
+      <div><span class="section-kicker">STAY IN THE LOOP</span><h2 id="auction-title">{{isAdmin ? 'Upcoming auctions' : 'Your auctions'}}</h2></div>
+      <a class="view-all" routerLink="/auction-settings">View all <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="auction-list" *ngIf="displayedAuctions.length; else emptyAuctions">
+      <article class="auction-item" *ngFor="let auction of displayedAuctions">
+        <span class="auction-emblem"><img *ngIf="auction.logo" [src]="auction.logo" [alt]="auction.auctionName + ' logo'"><span *ngIf="!auction.logo" aria-hidden="true">🏆</span></span>
+        <span class="auction-details"><strong>{{auction.auctionName}}</strong><small><span aria-hidden="true">▦</span> {{auction.auctionDate | date:'MMM dd, yyyy'}}</small></span>
+        <span class="auction-tag">SCHEDULED</span>
+      </article>
+    </div>
+    <ng-template #emptyAuctions>
+      <div class="empty-auctions"><span class="empty-icon" aria-hidden="true">🏆</span><div><strong>{{isAdmin ? 'No upcoming auctions yet' : 'Your auctions will appear here'}}</strong><p>{{isAdmin ? 'Create an auction to get your next event on the calendar.' : 'Once you are added to an auction, you will find it here.'}}</p></div><a routerLink="/auction-settings">Go to auctions <span aria-hidden="true">→</span></a></div>
+    </ng-template>
+  </section>
+
+  <section class="home-footer-note"><span class="note-mark">C</span><p><strong>Made for the game.</strong> A simpler way to manage players auctions, from registration to the final bid.</p></section>
+</main>
