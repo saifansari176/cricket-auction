@@ -506,3 +506,108 @@
 @media (max-width: 899px) {
   .home-carousel img { object-fit: cover; }
 }
+
+
+/* Desktop: align the three lower panels on one row with matching top and bottom edges. */
+@media (min-width: 900px) {
+  .home-page {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "welcome welcome welcome"
+      "carousel carousel carousel"
+      "overview overview overview"
+      "workspace upcoming actions";
+    align-items: stretch;
+    column-gap: clamp(16px, 1.5vw, 24px);
+    row-gap: 0;
+    padding-right: clamp(22px, 2.6vw, 44px);
+    padding-left: clamp(22px, 2.6vw, 44px);
+  }
+
+  .home-workspace,
+  .upcoming-section,
+  .business-options {
+    box-sizing: border-box;
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    margin-top: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-workspace .next-target-card {
+    flex: 1 1 auto;
+    min-height: 118px;
+    align-self: stretch;
+  }
+
+  .upcoming-section .upcoming-strip,
+  .upcoming-section > .upcoming-empty {
+    flex: 1 1 auto;
+  }
+
+  .upcoming-section .upcoming-strip {
+    align-items: stretch;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .upcoming-section .upcoming-card,
+  .upcoming-section .upcoming-empty {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    min-width: 0;
+    min-height: 76px;
+  }
+
+  .business-options {
+    margin-top: 22px;
+    padding: 16px;
+  }
+
+  .business-options .icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 8px;
+  }
+
+  .business-options .icon-option {
+    box-sizing: border-box;
+    min-height: 88px;
+    padding: 8px 5px;
+    gap: 5px;
+  }
+
+  .business-options .option-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .business-options .option-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-page {
+    column-gap: clamp(20px, 1.7vw, 30px);
+    padding-right: clamp(28px, 3vw, 52px);
+    padding-left: clamp(28px, 3vw, 52px);
+  }
+
+  .home-workspace,
+  .upcoming-section,
+  .business-options {
+    padding: 18px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .home-page {
+    padding-right: 64px;
+    padding-left: 64px;
+  }
+}
