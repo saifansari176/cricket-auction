@@ -57,21 +57,21 @@
   <section class="home-section dashboard-options">
     <div class="home-section-heading"><h2>DASHBOARD OPTIONS</h2><a routerLink="/dashboard">VIEW ALL</a></div>
     <div class="icon-grid stats-grid">
-      <a class="icon-option" routerLink="/dashboard"><span class="option-icon players-icon">♟</span><strong>{{ players.length }}</strong><small>Total Players</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'available' }"><span class="option-icon available-icon">✓</span><strong>{{ availableCount }}</strong><small>Available</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon">₹</span><strong>{{ soldCount }}</strong><small>Sold</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'unsold' }"><span class="option-icon unsold-icon">↺</span><strong>{{ unsoldCount }}</strong><small>Unsold</small></a>
-      <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon">▦</span><strong>{{ categories.length }}</strong><small>Categories</small></a>
+      <a class="icon-option" routerLink="/dashboard"><span class="option-icon players-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><strong>{{ players.length }}</strong><small>Total Players</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'available' }"><span class="option-icon available-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16.5 9" /></svg></span><strong>{{ availableCount }}</strong><small>Available</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></span><strong>{{ soldCount }}</strong><small>Sold</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'unsold' }"><span class="option-icon unsold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4.8 9A8 8 0 0 1 18.5 6L20 8M4 17v-5h5m10.2 3A8 8 0 0 1 5.5 18L4 16" /></svg></span><strong>{{ unsoldCount }}</strong><small>Unsold</small></a>
+      <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></span><strong>{{ categories.length }}</strong><small>Categories</small></a>
     </div>
   </section>
 
   <footer class="home-section business-options" aria-label="More Cricbids options">
     <div class="home-section-heading"><h2>FORM CONTROL &amp; TEAM MANAGEMENT</h2></div>
     <div class="icon-grid">
-      <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon">▤</span><small>Form Control</small></a>
-      <a class="icon-option" routerLink="/teams"><span class="option-icon team-icon">♧</span><small>Team Management</small></a>
-      <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon">▥</span><small>Reports</small></a>
-      <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon">♜</span><small>Auction Settings</small></a>
+      <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v5h5M9 12h7M9 16h7" /></svg></span><small>Form Control</small></a>
+      <a class="icon-option" routerLink="/teams"><span class="option-icon team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><small>Team Management</small></a>
+      <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7M3 20h18" /></svg></span><small>Reports</small></a>
+      <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21h14M7 21V8h10v13M9 8V4h6v4M5 8h14M9 12h6M9 16h6" /></svg></span><small>Auction Settings</small></a>
     </div>
   </footer>
 
