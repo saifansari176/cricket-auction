@@ -269,3 +269,134 @@
     height: 23px;
   }
 }
+
+
+/* Desktop-only premium command-center layout.
+   The mobile layout above remains unchanged. */
+@media (min-width: 900px) {
+  .home-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
+    grid-template-areas:
+      "welcome welcome"
+      "carousel carousel"
+      "overview overview"
+      "workspace actions"
+      "upcoming actions";
+    align-items: start;
+    column-gap: 24px;
+    row-gap: 0;
+    width: min(100%, 1320px);
+    max-width: 1320px;
+    padding: 10px 34px 42px;
+  }
+
+  .home-welcome { grid-area: welcome; padding: 18px 2px 17px; }
+  .home-carousel {
+    grid-area: carousel;
+    aspect-ratio: 3.65 / 1;
+    min-height: 190px;
+    max-height: 340px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(31, 75, 112, .09);
+  }
+
+  .dashboard-options {
+    grid-area: overview;
+    margin-top: 22px;
+    padding: 17px 20px 12px;
+    border: 1px solid #e3edf6;
+    border-radius: 13px;
+    background: linear-gradient(115deg, #fbfdff 0%, #f5f9fd 100%);
+  }
+
+  .dashboard-options .home-section-heading { margin-bottom: 14px; }
+  .dashboard-options .stats-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dashboard-options .icon-option {
+    min-height: 104px;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 5px;
+    border: 1px solid #eaf0f6;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .dashboard-options .option-icon { width: 46px; height: 46px; }
+  .dashboard-options .option-icon svg { width: 25px; height: 25px; }
+  .dashboard-options .icon-option strong { font-size: 18px; }
+  .dashboard-options .icon-option small { font-size: 11px; }
+
+  .home-workspace {
+    grid-area: workspace;
+    min-width: 0;
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid #e3edf6;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(31, 75, 112, .045);
+  }
+  .home-workspace .home-section-heading { margin-bottom: 13px; }
+  .home-workspace .next-target-card {
+    min-height: 118px;
+    border-radius: 10px;
+  }
+  .home-workspace .target-auction-logo { flex-basis: 25%; }
+
+  .upcoming-section {
+    grid-area: upcoming;
+    min-width: 0;
+    margin-top: 18px;
+    padding: 17px 18px 14px;
+    border: 1px solid #e3edf6;
+    border-radius: 13px;
+    background: #fff;
+  }
+  .upcoming-strip { gap: 10px; }
+  .upcoming-card, .upcoming-empty {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 78px;
+    padding: 12px;
+  }
+
+  .business-options {
+    grid-area: actions;
+    align-self: stretch;
+    min-width: 0;
+    margin: 24px 0 0;
+    padding: 19px;
+    border: 1px solid #e3edf6;
+    border-radius: 13px;
+    background: linear-gradient(160deg, #f7fbff 0%, #f1f7fc 100%);
+  }
+  .business-options .home-section-heading { margin-bottom: 15px; }
+  .business-options .icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .business-options .icon-option {
+    min-height: 104px;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 7px;
+    border: 1px solid #e3edf6;
+    border-radius: 11px;
+    background: #fff;
+  }
+  .business-options .option-icon { width: 49px; height: 49px; }
+  .business-options .option-icon svg { width: 26px; height: 26px; }
+  .business-options .icon-option small { font-size: 11px; }
+
+  .home-section-heading h2 { font-size: 12px; }
+  .home-section-heading a { font-size: 10px; letter-spacing: .035em; }
+}
+
+@media (min-width: 1200px) {
+  .home-page { column-gap: 28px; padding-right: 40px; padding-left: 40px; }
+  .business-options .icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .business-options .icon-option { min-height: 112px; }
+}
