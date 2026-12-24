@@ -400,3 +400,109 @@
   .business-options .icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .business-options .icon-option { min-height: 112px; }
 }
+
+
+/* Desktop refinement: use the available viewport width and tighten the visual finish. */
+@media (min-width: 900px) {
+  .home-page {
+    width: 100%;
+    max-width: none;
+    padding: 10px clamp(18px, 2.1vw, 38px) 42px;
+    column-gap: clamp(20px, 1.8vw, 30px);
+  }
+
+  .home-carousel img {
+    object-fit: fill;
+  }
+
+  .home-welcome {
+    padding: 16px 2px 18px;
+  }
+  .welcome-line h1 {
+    font-size: clamp(23px, 1.8vw, 29px);
+    letter-spacing: -.035em;
+  }
+  .home-welcome-caption {
+    font-size: 12px;
+  }
+
+  .home-section-heading {
+    margin-bottom: 15px;
+  }
+  .home-section-heading h2 {
+    padding-left: 11px;
+    font-size: 12px;
+    letter-spacing: .075em;
+  }
+
+  .dashboard-options,
+  .home-workspace,
+  .upcoming-section,
+  .business-options {
+    border-color: #e1eaf3;
+    box-shadow: 0 5px 20px rgba(32, 73, 108, .055);
+  }
+  .dashboard-options {
+    margin-top: 20px;
+    padding: 18px 22px 14px;
+  }
+  .dashboard-options .icon-option {
+    min-height: 108px;
+    border-color: #edf2f7;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .dashboard-options .icon-option:hover,
+  .business-options .icon-option:hover {
+    transform: translateY(-2px);
+    border-color: #cfe1f0;
+    box-shadow: 0 5px 14px rgba(36, 92, 137, .08);
+  }
+
+  .home-workspace,
+  .upcoming-section,
+  .business-options {
+    padding: 20px;
+  }
+  .home-workspace { margin-top: 22px; }
+  .home-workspace .next-target-card {
+    min-height: 124px;
+    padding: 18px 22px;
+    background: linear-gradient(112deg, #edf6fd 0%, #deeffb 54%, #d3e9f8 100%);
+  }
+  .target-copy strong { font-size: 22px; }
+  .target-copy small { font-size: 12px; }
+
+  .upcoming-section { margin-top: 18px; }
+  .upcoming-card,
+  .upcoming-empty {
+    border-radius: 9px;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .upcoming-card:hover,
+  .upcoming-empty:hover {
+    transform: translateY(-2px);
+    border-color: #bcd8ec;
+  }
+
+  .business-options {
+    margin-top: 22px;
+    background: linear-gradient(155deg, #f8fbff 0%, #f1f7fc 100%);
+  }
+  .business-options .icon-grid { gap: 12px; }
+  .business-options .icon-option {
+    min-height: 108px;
+    border-color: #e8eff6;
+    box-shadow: 0 2px 7px rgba(35, 75, 110, .025);
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-page {
+    padding-right: clamp(24px, 2.5vw, 48px);
+    padding-left: clamp(24px, 2.5vw, 48px);
+  }
+}
+
+@media (max-width: 899px) {
+  .home-carousel img { object-fit: cover; }
+}
