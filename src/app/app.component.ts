@@ -231,7 +231,16 @@ export class AppComponent implements OnDestroy {
 
 
   get showGlobalFooter(): boolean {
-    return this.showShell && !!this.authService.currentUser$.value;
+    const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+    const excludedFooterRoutes = ['/watch', '/live-screen', '/auction-overlay', '/youtube-live'];
+    const isExcludedRoute = excludedFooterRoutes.some((route) =>
+      path === route || path.startsWith(route + '/')
+    );
+    return !isExcludedRoute;
+  }
+
+  get showAboutUsFooterLink(): boolean {
+    return !!this.authService.currentUser$.value;
   }
 
   get showPublicContact(): boolean {
