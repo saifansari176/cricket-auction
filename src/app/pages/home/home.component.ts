@@ -2,8 +2,13 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuctionSettings } from '../../core/models/auction-settings';
+import { Player } from '../../core/models/player';
 import { AuctionService } from '../../core/services/auction.service';
 import { AuthService } from '../../core/services/auth.service';
+import { PlayerService } from '../../core/services/player.service';
+import { TeamService } from '../../core/services/team.service';
+import { PlayerCategoryService } from '../../core/services/player-category.service';
+import { PlayerCategory } from '../../core/models/player-category';
 
 @Component({
   selector: 'app-home',
@@ -14,12 +19,22 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class HomeComponent implements OnInit {
   auctions: AuctionSettings[] = [];
+  players: Player[] = [];
+  categories: PlayerCategory[] = [];
   isAdmin = false;
+  userName = 'Cricbids User';
+  userContact = '';
+  activeSlide = 0;
+
+  readonly carouselSlides = [
+    { image: '/cricbids-carousel/player-registration.svg', alt: 'Player registration', route: '/player-registration' },
+    { image: '/cricbids-carousel/watch-page.svg', alt: 'Watch the live auction', route: '/coming-auctions' },
+    { image: '/cricbids-carousel/live-screen.svg', alt: 'Live auction screen', route: '/auction' },
+    { image: '/cricbids-carousel/auction-overlay.svg', alt: 'YouTube live auction overlay', route: '/auction-settings' }
+  ];
 
   get displayedAuctions(): AuctionSettings[] {
-    if (!this.isAdmin) {
-      return this.auctions.slice(0, 2);
-    }
+    if (!this.isAdmin) return this.auctions.slice(0, 3);
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -32,12 +47,27 @@ export class HomeComponent implements OnInit {
     return this.auctions
       .filter(auction => (auction.auctionDate || '').slice(0, 10) >= todayKey)
       .sort((a, b) => a.auctionDate.localeCompare(b.auctionDate))
-      .slice(0, 2);
+      .slice(0, 3);
+  }
+
+  get availableCount(): number {
+    return this.players.filter(player => this.isStatus(player, 'Available')).length;
+  }
+
+  get soldCount(): number {
+    return this.players.filter(player => this.isStatus(player, 'Sold')).length;
+  }
+
+  get unsoldCount(): number {
+    return this.players.filter(player => this.isStatus(player, 'Unsold')).length;
   }
 
   constructor(
     private auctionService: AuctionService,
     private authService: AuthService,
+    private playerService: PlayerService,
+    private teamService: TeamService,
+    private categoryService: PlayerCategoryService,
     private router: Router
   ) { }
 
@@ -45,14 +75,27 @@ export class HomeComponent implements OnInit {
     try {
       const user = await this.authService.waitForUser();
       this.isAdmin = this.authService.isAdmin(user);
-      this.auctions = await this.auctionService.getAuctions();
+      this.userName = user?.displayName || user?.email?.split('@')[0] || 'Cricbids User';
+      this.userContact = user?.email || '';
+      const [auctions, players, categories] = await Promise.all([
+        this.auctionService.getAuctions(),
+        this.playerService.getPlayers(),
+        this.categoryService.getCategories()
+      ]);
+      this.auctions = auctions;
+      this.players = players;
+      this.categories = categories;
     } catch (error) {
-      console.error('Unable to load upcoming auctions on the home page.', error);
+      console.error('Unable to load Cricbids home page data.', error);
     }
   }
 
   goToLiveAuction(): void {
     this.auctionService.startCombinedAuction();
     void this.router.navigate(['/auction']);
+  }
+
+  private isStatus(player: Player, status: string): boolean {
+    return String(player.status || '').trim().toLowerCase() === status.toLowerCase();
   }
 }
