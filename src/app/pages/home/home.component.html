@@ -30,8 +30,11 @@
     </a>
   </section>
 
-  <a class="next-target-card" routerLink="/auction-settings" [queryParams]="{ create: true }">
-    <div class="target-star"><span aria-hidden="true">♛</span><strong>READY TO PLAY?</strong></div>
+  <a class="next-target-card" (click)="goToLiveAuction()">
+    <div class="target-auction-logo">
+      <img *ngIf="selectedAuction?.logo; else defaultAuctionLogo" [src]="selectedAuction?.logo" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
+      <ng-template #defaultAuctionLogo><img src="/cricbids-logo.png" alt="Cricbids"></ng-template>
+    </div>
     <div class="target-copy"><span>Next Target</span><strong>Start Auction</strong><small>Create and launch your next players auction</small></div>
     <span class="target-arrow" aria-hidden="true">→</span>
   </a>
@@ -62,7 +65,7 @@
     </div>
   </section>
 
-  <section class="home-section business-options">
+  <footer class="home-section business-options" aria-label="More Cricbids options">
     <div class="home-section-heading"><h2>FORM CONTROL &amp; TEAM MANAGEMENT</h2></div>
     <div class="icon-grid">
       <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon">▤</span><small>Form Control</small></a>
@@ -70,12 +73,12 @@
       <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon">▥</span><small>Reports</small></a>
       <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon">♜</span><small>Auction Settings</small></a>
     </div>
-  </section>
+  </footer>
 
   <nav class="home-bottom-nav" aria-label="Home navigation">
     <a routerLink="/auction-settings"><span aria-hidden="true">▣</span><small>AUCTIONS</small></a>
     <a routerLink="/players"><span aria-hidden="true">♟</span><small>PLAYERS</small></a>
-    <a class="bottom-nav-main" routerLink="/home" aria-current="page"><span aria-hidden="true">⌂</span><small>HOME</small></a>
+    <a class="bottom-nav-main" href="https://wa.me/919823300308?text=Hello%20Cricbids%2C%20I%20would%20like%20to%20know%20more%20about%20your%20auction%20software." target="_blank" rel="noopener noreferrer" aria-label="Contact Cricbids on WhatsApp"><span class="whatsapp-nav-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 3a13 13 0 0 0-11.1 19.8L3 29l6.4-1.7A13 13 0 1 0 16 3Zm0 23.7a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4A10.6 10.6 0 1 1 16 26.7Zm5.8-7.9c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.3-.6.1a8.6 8.6 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.4.1-.6l.5-.5c.2-.2.2-.3.3-.5s0-.4 0-.5l-1-2.4c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.6.1-.9.4s-1.2 1.2-1.2 3 1.2 3.5 1.4 3.8a12.1 12.1 0 0 0 4.6 4.2c.6.3 1 .5 1.4.6.6.2 1.1.2 1.5.1.5-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.2-.2-.5-.4Z"/></svg></span><small>WHATSAPP</small></a>
     <a routerLink="/teams"><span aria-hidden="true">♧</span><small>TEAMS</small></a>
     <a routerLink="/reports"><span aria-hidden="true">▤</span><small>REPORTS</small></a>
   </nav>
