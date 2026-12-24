@@ -148,3 +148,115 @@ body{
     }
 }
 
+
+
+/* Premium desktop footer; the existing compact navigation remains mobile-only. */
+.desktop-site-footer {
+    display: none;
+}
+
+@media (min-width: 641px) {
+    .home-bottom-nav {
+        display: none;
+    }
+
+    .desktop-site-footer {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        margin-top: auto;
+        padding: 30px clamp(28px, 5vw, 76px) 0;
+        border-top: 1px solid #e3edf5;
+        background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+        color: #42617b;
+    }
+
+    .desktop-footer-main {
+        display: grid;
+        grid-template-columns: minmax(210px, 1fr) minmax(220px, 1.2fr) auto;
+        align-items: center;
+        gap: 28px;
+        max-width: 1500px;
+        margin: 0 auto;
+        padding-bottom: 25px;
+    }
+
+    .desktop-footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        width: fit-content;
+        color: #173b5b;
+        text-decoration: none;
+    }
+
+    .desktop-footer-brand img {
+        display: block;
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+    }
+
+    .desktop-footer-brand span {
+        display: grid;
+        gap: 3px;
+    }
+
+    .desktop-footer-brand strong {
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: .09em;
+    }
+
+    .desktop-footer-brand small {
+        color: #7890a5;
+        font-size: 10px;
+        letter-spacing: .035em;
+    }
+
+    .desktop-footer-tagline {
+        margin: 0;
+        color: #71879a;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .desktop-footer-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+
+    .desktop-footer-links a {
+        color: #3f607b;
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: color .18s ease;
+    }
+
+    .desktop-footer-links a:hover {
+        color: #1685c5;
+    }
+
+    .desktop-footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 13px 0 16px;
+        border-top: 1px solid #e7eff6;
+        color: #8a9dad;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 640px) {
+    .desktop-site-footer {
+        display: none;
+    }
+}
