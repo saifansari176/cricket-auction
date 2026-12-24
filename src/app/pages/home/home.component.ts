@@ -27,10 +27,10 @@ export class HomeComponent implements OnInit {
   activeSlide = 0;
 
   readonly carouselSlides = [
-    { image: '/public-watch-desktop.png', alt: 'Watch the live auction', route: '/coming-auctions' },
-    { image: '/player-registration-desktop.png', alt: 'Player registration', route: '/player-registration' },
-    { image: '/live-screeen-desktop.png', alt: 'Live auction screen', route: '/auction' },
-    { image: '/live-overlay-desktop.png', alt: 'YouTube live auction overlay', route: '/auction-settings' }
+    { image: '/cricbids-carousel/public-watch-desktop.png', alt: 'Watch the live auction', route: '/coming-auctions' },
+    { image: '/cricbids-carousel/player-registration-desktop.png', alt: 'Player registration', route: '/player-registration' },
+    { image: '/cricbids-carousel/live-screen-desktop.png', alt: 'Live auction screen', route: '/auction' },
+    { image: '/cricbids-carousel/live-overlay-desktop.png', alt: 'YouTube live auction overlay', route: '/auction-settings' }
   ];
 
   get displayedAuctions(): AuctionSettings[] {
