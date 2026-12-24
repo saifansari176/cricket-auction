@@ -1,6 +1,6 @@
 :host { display: block; min-width: 0; }
 .home-page {
-  --pink: #d91f59;
+  --accent: #2f80bd;
   --plum: #4a205e;
   --ink: #182b4b;
   --muted: #7d8797;
@@ -14,9 +14,9 @@
 .home-welcome { padding: 17px 3px 15px; }
 .welcome-line { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .welcome-line h1 { margin:0; color:#252b36; font-size:clamp(19px,2.2vw,26px); font-weight:500; }
-.welcome-line h1 strong { color:var(--pink); font-weight:750; }
+.welcome-line h1 strong { color:var(--accent); font-weight:750; }
 .welcome-account { color:#7d8797; font-size:12px; }
-.home-carousel { position:relative; overflow:hidden; width:100%; aspect-ratio: 3.35 / 1; min-height:130px; border-radius:7px; background:#f7f4f7; }
+.home-carousel { position:relative; overflow:hidden; width:100%; aspect-ratio: 3.35 / 1; min-height:130px; border-radius:7px; background:#edf5fc; }
 .carousel-track,.carousel-slide { position:absolute; inset:0; }
 .carousel-slide { display:block; opacity:0; pointer-events:none; transition:opacity .25s ease; }
 .carousel-slide.active { opacity:1; pointer-events:auto; }
@@ -26,22 +26,22 @@
 .carousel-dots button.active { width:18px; border-radius:8px; background:#fff; }
 .home-earning-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:19px 24px 21px; }
 .earning-tile { position:relative; display:flex; flex-direction:column; gap:7px; min-width:0; padding:0 6px; color:var(--ink); text-decoration:none; }
-.earning-tile strong { color:var(--pink); font-size:21px; line-height:1.1; }
+.earning-tile strong { color:var(--accent); font-size:21px; line-height:1.1; }
 .earning-tile span { font-size:13px; }
-.earning-tile i { position:absolute; top:7px; right:4px; display:grid; width:29px; height:29px; place-items:center; color:var(--pink); background:#fbf5f8; font-style:normal; }
-.next-target-card { display:flex; align-items:center; gap:18px; min-height:104px; padding:16px 20px; border-radius:8px; color:#fff; text-decoration:none; background:linear-gradient(105deg,#32204f 0%,#70265f 58%,#c32159 100%); box-shadow:0 5px 15px rgba(72,30,78,.13); }
-.target-star { display:flex; flex:0 0 30%; min-height:70px; flex-direction:column; justify-content:center; gap:8px; padding-right:16px; border-right:1px dashed rgba(255,255,255,.7); }
-.target-star span { color:#f4c66b; font-size:25px; }
-.target-star strong { font-size:12px; }
+.earning-tile i { position:absolute; top:7px; right:4px; display:grid; width:29px; height:29px; place-items:center; color:var(--accent); background:#fbf5f8; font-style:normal; }
+.next-target-card { display:flex; align-items:center; gap:18px; min-height:104px; padding:16px 20px; border-radius:8px; color:#17385f; text-decoration:none; background:linear-gradient(110deg,#e8f3fc 0%,#d6eafb 58%,#c4e0f5 100%); box-shadow:0 5px 15px rgba(72,30,78,.13); }
+.target-auction-logo { display:flex; flex:0 0 30%; min-height:70px; align-items:center; justify-content:center; padding-right:16px; border-right:1px solid rgba(38,104,158,.22); }
+.target-auction-logo img { display:block; width:min(100%,130px); max-height:70px; object-fit:contain; border-radius:6px; }
+.target-auction-logo img[src='/cricbids-logo.png'] { padding:5px; background:rgba(255,255,255,.55); }
 .target-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:6px; }
-.target-copy span { color:#ffe3ee; font-size:13px; font-weight:700; }
+.target-copy span { color:#376b96; font-size:13px; font-weight:700; }
 .target-copy strong { font-size:20px; }
-.target-copy small { color:#f5dce7; font-size:11px; }
-.target-arrow { font-size:25px; }
+.target-copy small { color:#4c6f8c; font-size:11px; }
+.target-arrow { color:#236da8; font-size:25px; }
 .home-section { margin-top:20px; }
 .home-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
 .home-section-heading h2 { margin:0; color:#193354; font-size:12px; font-weight:800; }
-.home-section-heading a { color:var(--pink); font-size:11px; text-decoration:underline; white-space:nowrap; }
+.home-section-heading a { color:var(--accent); font-size:11px; text-decoration:underline; white-space:nowrap; }
 .upcoming-strip { display:flex; gap:8px; overflow-x:auto; padding:1px 0 5px; scrollbar-width:thin; }
 .upcoming-card,.upcoming-empty { display:flex; flex:0 0 31%; min-width:125px; min-height:72px; flex-direction:column; justify-content:space-between; gap:10px; padding:11px; border:1px solid #d9d9df; border-radius:6px; color:var(--ink); text-decoration:none; }
 .upcoming-card strong,.upcoming-empty strong { overflow:hidden; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
@@ -49,11 +49,11 @@
 .icon-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 10px; }
 .icon-option { display:flex; min-width:0; min-height:94px; align-items:center; flex-direction:column; justify-content:flex-start; gap:5px; padding:3px 2px; color:var(--ink); text-align:center; text-decoration:none; }
 .option-icon { display:grid; width:59px; height:59px; place-items:center; border-radius:50%; color:#71345e; background:#faf6fa; font-size:25px; }
-.icon-option strong { color:var(--pink); font-size:14px; line-height:1; }
+.icon-option strong { color:var(--accent); font-size:14px; line-height:1; }
 .icon-option small { max-width:100%; color:#263956; font-size:11px; line-height:1.25; }
 .players-icon { color:#273b68; }.available-icon { color:#32876b; }.sold-icon { color:#b77b2b; }.unsold-icon { color:#9c4c64; }.category-icon { color:#72466e; }
 .form-icon { color:#6e4169; }.team-icon { color:#79516d; }.report-icon { color:#426f83; }.auction-icon { color:#76516f; }
-.business-options { margin-bottom:12px; }
+.business-options { margin:24px -27px -34px; padding:18px 27px 22px; border-top:1px solid #dce9f4; background:#f3f8fc; }
 .home-bottom-nav { display:none; }
 @media (min-width: 900px) {
  .home-page { max-width:1120px; margin:0 auto; padding-top:8px; }
@@ -63,6 +63,7 @@
 }
 @media (max-width: 640px) {
  .home-page { padding:0 16px 94px; }
+ .business-options { margin:22px -16px -94px; padding:17px 16px 24px; }
  .home-welcome { padding:17px 3px 15px; }
  .welcome-line h1 { font-size:19px; }
  .welcome-account { font-size:11px; }
@@ -71,8 +72,8 @@
  .earning-tile strong { font-size:20px; }
  .earning-tile span { font-size:12px; }
  .next-target-card { min-height:104px; gap:12px; padding:13px 15px; }
- .target-star { flex-basis:30%; min-height:68px; padding-right:10px; }
- .target-star strong { font-size:10px; }
+ .target-auction-logo { flex-basis:30%; min-height:68px; padding-right:10px; }
+ .target-auction-logo img { max-height:58px; }
  .target-copy strong { font-size:17px; }
  .target-copy small { font-size:10px; }
  .home-section { margin-top:19px; }
@@ -83,11 +84,13 @@
  .home-bottom-nav a { display:flex; align-items:center; flex-direction:column; justify-content:center; gap:3px; color:#795b70; text-decoration:none; }
  .home-bottom-nav a > span { font-size:21px; line-height:1; }
  .home-bottom-nav small { font-size:8px; letter-spacing:.03em; }
- .home-bottom-nav .bottom-nav-main > span { display:grid; width:48px; height:48px; margin-top:-24px; place-items:center; border:4px solid #fff; border-radius:50%; color:#fff; background:var(--pink); font-size:25px; box-shadow:0 3px 10px rgba(217,31,89,.22); }
- .home-bottom-nav .bottom-nav-main small { color:var(--pink); }
+ .home-bottom-nav .bottom-nav-main > span { display:grid; width:48px; height:48px; margin-top:-24px; place-items:center; border:4px solid #fff; border-radius:50%; color:#fff; background:#24a85a; box-shadow:0 3px 10px rgba(36,168,90,.2); }
+ .home-bottom-nav .whatsapp-nav-icon svg { display:block; width:27px; height:27px; fill:currentColor; }
+ .home-bottom-nav .bottom-nav-main small { color:#219653; }
 }
 @media (max-width:380px) {
  .home-page { padding-right:12px; padding-left:12px; }
+ .business-options { margin-right:-12px; margin-left:-12px; padding-right:12px; padding-left:12px; }
  .home-earning-row { padding-right:13px; padding-left:13px; }
  .option-icon { width:52px; height:52px; }
  .icon-option { min-height:87px; }
