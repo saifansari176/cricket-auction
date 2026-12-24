@@ -6,7 +6,6 @@ import { Player } from '../../core/models/player';
 import { AuctionService } from '../../core/services/auction.service';
 import { AuthService } from '../../core/services/auth.service';
 import { PlayerService } from '../../core/services/player.service';
-import { TeamService } from '../../core/services/team.service';
 import { PlayerCategoryService } from '../../core/services/player-category.service';
 import { PlayerCategory } from '../../core/models/player-category';
 
@@ -66,7 +65,6 @@ export class HomeComponent implements OnInit {
     private auctionService: AuctionService,
     private authService: AuthService,
     private playerService: PlayerService,
-    private teamService: TeamService,
     private categoryService: PlayerCategoryService,
     private router: Router
   ) { }
