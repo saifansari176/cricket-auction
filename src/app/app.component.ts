@@ -232,7 +232,7 @@ export class AppComponent implements OnDestroy {
 
   get showGlobalFooter(): boolean {
     const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-    const excludedFooterRoutes = ['/watch', '/live-screen', '/auction-overlay', '/youtube-live'];
+    const excludedFooterRoutes = ['/live-screen', '/auction-overlay', '/youtube-live'];
     const isExcludedRoute = excludedFooterRoutes.some((route) =>
       path === route || path.startsWith(route + '/')
     );
@@ -240,7 +240,9 @@ export class AppComponent implements OnDestroy {
   }
 
   get showAboutUsFooterLink(): boolean {
-    return !!this.authService.currentUser$.value;
+    const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+    const isWatchRoute = path === '/watch' || path.startsWith('/watch/');
+    return !isWatchRoute && !!this.authService.currentUser$.value;
   }
 
   get showPublicContact(): boolean {
