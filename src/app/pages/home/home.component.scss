@@ -1,8 +1,7 @@
 :host { display: block; min-width: 0; }
 .home-page {
   --accent: #2f80bd;
-  --plum: #4a205e;
-  --ink: #182b4b;
+    --ink: #182b4b;
   --muted: #7d8797;
   box-sizing: border-box;
   width: 100%;
@@ -28,8 +27,8 @@
 .earning-tile { position:relative; display:flex; flex-direction:column; gap:7px; min-width:0; padding:0 6px; color:var(--ink); text-decoration:none; }
 .earning-tile strong { color:var(--accent); font-size:21px; line-height:1.1; }
 .earning-tile span { font-size:13px; }
-.earning-tile i { position:absolute; top:7px; right:4px; display:grid; width:29px; height:29px; place-items:center; color:var(--accent); background:#fbf5f8; font-style:normal; }
-.next-target-card { display:flex; align-items:center; gap:18px; min-height:104px; padding:16px 20px; border-radius:8px; color:#17385f; text-decoration:none; background:linear-gradient(110deg,#e8f3fc 0%,#d6eafb 58%,#c4e0f5 100%); box-shadow:0 5px 15px rgba(72,30,78,.13); }
+.earning-tile i { position:absolute; top:7px; right:4px; display:grid; width:29px; height:29px; place-items:center; color:var(--accent); background:#edf5fc; font-style:normal; }
+.next-target-card { width:100%; border:0; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:18px; min-height:104px; padding:16px 20px; border-radius:8px; color:#17385f; text-decoration:none; background:linear-gradient(110deg,#e8f3fc 0%,#d6eafb 58%,#c4e0f5 100%); box-shadow:0 5px 15px rgba(45,104,151,.12); }
 .target-auction-logo { display:flex; flex:0 0 30%; min-height:70px; align-items:center; justify-content:center; padding-right:16px; border-right:1px solid rgba(38,104,158,.22); }
 .target-auction-logo img { display:block; width:min(100%,130px); max-height:70px; object-fit:contain; border-radius:6px; }
 .target-auction-logo img[src='/cricbids-logo.png'] { padding:5px; background:rgba(255,255,255,.55); }
@@ -48,11 +47,11 @@
 .upcoming-card small,.upcoming-empty small { color:#89909b; font-size:10px; }
 .icon-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 10px; }
 .icon-option { display:flex; min-width:0; min-height:94px; align-items:center; flex-direction:column; justify-content:flex-start; gap:5px; padding:3px 2px; color:var(--ink); text-align:center; text-decoration:none; }
-.option-icon { display:grid; width:59px; height:59px; place-items:center; border-radius:50%; color:#71345e; background:#faf6fa; font-size:25px; }
+.option-icon { display:grid; width:59px; height:59px; place-items:center; border-radius:50%; color:#356f9f; background:#faf6fa; font-size:25px; }
 .icon-option strong { color:var(--accent); font-size:14px; line-height:1; }
 .icon-option small { max-width:100%; color:#263956; font-size:11px; line-height:1.25; }
-.players-icon { color:#273b68; }.available-icon { color:#32876b; }.sold-icon { color:#b77b2b; }.unsold-icon { color:#9c4c64; }.category-icon { color:#72466e; }
-.form-icon { color:#6e4169; }.team-icon { color:#79516d; }.report-icon { color:#426f83; }.auction-icon { color:#76516f; }
+.players-icon { color:#273b68; }.available-icon { color:#32876b; }.sold-icon { color:#347ca8; }.unsold-icon { color:#477da7; }.category-icon { color:#356f9f; }
+.form-icon { color:#477da7; }.team-icon { color:#477da7; }.report-icon { color:#426f83; }.auction-icon { color:#477da7; }
 .business-options { margin:24px -27px -34px; padding:18px 27px 22px; border-top:1px solid #dce9f4; background:#f3f8fc; }
 .home-bottom-nav { display:none; }
 @media (min-width: 900px) {
