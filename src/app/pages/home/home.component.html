@@ -7,16 +7,15 @@
 
   <section class="home-carousel" aria-label="Cricbids features">
     <div class="carousel-track">
-      <a class="carousel-slide" *ngFor="let slide of carouselSlides; let i = index"
-         [class.active]="activeSlide === i" [routerLink]="slide.route"
-         [attr.aria-hidden]="activeSlide !== i">
+      <a class="carousel-slide" *ngFor="let slide of carouselSlides; let i = index" [class.active]="activeSlide === i"
+        [routerLink]="slide.route" [attr.aria-hidden]="activeSlide !== i">
         <img [src]="slide.image" [alt]="slide.alt">
       </a>
     </div>
     <div class="carousel-dots" aria-label="Choose banner">
-      <button type="button" *ngFor="let slide of carouselSlides; let i = index"
-        [class.active]="activeSlide === i" [attr.aria-label]="'Show banner ' + (i + 1)"
-        [attr.aria-pressed]="activeSlide === i" (click)="activeSlide = i"></button>
+      <button type="button" *ngFor="let slide of carouselSlides; let i = index" [class.active]="activeSlide === i"
+        [attr.aria-label]="'Show banner ' + (i + 1)" [attr.aria-pressed]="activeSlide === i"
+        (click)="activeSlide = i"></button>
     </div>
   </section>
 
@@ -33,12 +32,15 @@
     <div class="target-auction-logo" *ngIf="selectedAuction?.logo">
       <img [src]="selectedAuction?.logo || ''" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
     </div>
-    <div class="target-copy"><span>Next Target</span><strong>Start Auction</strong><small>Create and launch your next players auction</small></div>
+    <div class="target-copy"><span>Next Target</span><strong>Start Auction</strong><small>Create and launch your next
+        players auction</small></div>
     <span class="target-arrow" aria-hidden="true">→</span>
   </button>
 
   <section class="home-section upcoming-section">
-    <div class="home-section-heading"><h2>UPCOMING AUCTION</h2><a routerLink="/auction-settings">VIEW ALL</a></div>
+    <div class="home-section-heading">
+      <h2>UPCOMING AUCTION</h2><a routerLink="/auction-settings">VIEW ALL</a>
+    </div>
     <div class="upcoming-strip" *ngIf="displayedAuctions.length; else noUpcoming">
       <a class="upcoming-card" *ngFor="let auction of displayedAuctions" routerLink="/auction-settings">
         <strong>{{ auction.auctionName }}</strong>
@@ -53,25 +55,60 @@
   </section>
 
   <section class="home-section dashboard-options">
-    <div class="home-section-heading"><h2>DASHBOARD OPTIONS</h2><a routerLink="/dashboard">VIEW ALL</a></div>
+    <div class="home-section-heading">
+      <h2>DASHBOARD OPTIONS</h2><a routerLink="/dashboard">VIEW ALL</a>
+    </div>
     <div class="icon-grid stats-grid">
-      <a class="icon-option" routerLink="/dashboard"><span class="option-icon players-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><strong>{{ players.length }}</strong><small>Total Players</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'available' }"><span class="option-icon available-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16.5 9" /></svg></span><strong>{{ availableCount }}</strong><small>Available</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></span><strong>{{ soldCount }}</strong><small>Sold</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'unsold' }"><span class="option-icon unsold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4.8 9A8 8 0 0 1 18.5 6L20 8M4 17v-5h5m10.2 3A8 8 0 0 1 5.5 18L4 16" /></svg></span><strong>{{ unsoldCount }}</strong><small>Unsold</small></a>
-      <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg></span><strong>{{ categories.length }}</strong><small>Categories</small></a>
+      <a class="icon-option" routerLink="/dashboard"><span class="option-icon players-icon" aria-hidden="true"><svg
+            viewBox="0 0 24 24">
+            <path
+              d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" />
+          </svg></span><strong>{{ players.length }}</strong><small>Total Players</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'available' }"><span
+          class="option-icon available-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 2.5 2.5L16.5 9" />
+          </svg></span><strong>{{ availableCount }}</strong><small>Available</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span
+          class="option-icon sold-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+            <path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" />
+          </svg></span><strong>{{ soldCount }}</strong><small>Sold</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'unsold' }"><span
+          class="option-icon unsold-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+            <path d="M20 7v5h-5M4.8 9A8 8 0 0 1 18.5 6L20 8M4 17v-5h5m10.2 3A8 8 0 0 1 5.5 18L4 16" />
+          </svg></span><strong>{{ unsoldCount }}</strong><small>Unsold</small></a>
+      <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon"
+          aria-hidden="true"><svg viewBox="0 0 24 24">
+            <rect x="4" y="4" width="6" height="6" rx="1" />
+            <rect x="14" y="4" width="6" height="6" rx="1" />
+            <rect x="4" y="14" width="6" height="6" rx="1" />
+            <rect x="14" y="14" width="6" height="6" rx="1" />
+          </svg></span><strong>{{ categories.length }}</strong><small>Categories</small></a>
     </div>
   </section>
 
   <footer class="home-section business-options" aria-label="More Cricbids options">
-    <div class="home-section-heading"><h2>FORM CONTROL &amp; TEAM MANAGEMENT</h2></div>
+    <div class="home-section-heading">
+      <h2>FORM CONTROL &amp; TEAM MANAGEMENT</h2>
+    </div>
     <div class="icon-grid">
-      <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v5h5M9 12h7M9 16h7" /></svg></span><small>Form Control</small></a>
-      <a class="icon-option" routerLink="/teams"><span class="option-icon team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><small>Team Management</small></a>
-      <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7M3 20h18" /></svg></span><small>Reports</small></a>
-      <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21h14M7 21V8h10v13M9 8V4h6v4M5 8h14M9 12h6M9 16h6" /></svg></span><small>Auction Settings</small></a>
+      <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon" aria-hidden="true"><svg
+            viewBox="0 0 24 24">
+            <path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v5h5M9 12h7M9 16h7" />
+          </svg></span><small>Form Control</small></a>
+      <a class="icon-option" routerLink="/teams"><span class="option-icon team-icon" aria-hidden="true"><svg
+            viewBox="0 0 24 24">
+            <path
+              d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" />
+          </svg></span><small>Team Management</small></a>
+      <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon" aria-hidden="true"><svg
+            viewBox="0 0 24 24">
+            <path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7M3 20h18" />
+          </svg></span><small>Reports</small></a>
+      <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon"
+          aria-hidden="true"><svg viewBox="0 0 24 24">
+            <path d="M5 21h14M7 21V8h10v13M9 8V4h6v4M5 8h14M9 12h6M9 16h6" />
+          </svg></span><small>Auction Settings</small></a>
     </div>
   </footer>
-
-
 </main>
