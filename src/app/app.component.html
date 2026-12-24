@@ -6,7 +6,7 @@
 
     <router-outlet></router-outlet>
 
-  <nav class="home-bottom-nav" aria-label="Cricbids footer navigation">
+  <nav *ngIf="showGlobalFooter" class="home-bottom-nav" aria-label="Cricbids footer navigation">
     <a href="https://www.instagram.com/cricbids.auction/" target="_blank" rel="noopener noreferrer" aria-label="Cricbids on Instagram">
       <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="homeInstagramGradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ffb800"/><stop offset="45%" stop-color="#ff315f"/><stop offset="100%" stop-color="#8a3ffc"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#homeInstagramGradient)" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#homeInstagramGradient)" stroke-width="2.4"/><circle cx="17.5" cy="6.5" r="1.3" fill="#ff315f"/></svg></span>
       <small>INSTAGRAM</small>
