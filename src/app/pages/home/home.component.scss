@@ -95,6 +95,7 @@
  .home-page { padding:0 16px 94px; }
  .business-options { margin:22px -16px -94px; padding:17px 16px 24px; }
  .home-bottom-nav { position:fixed; z-index:1050; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(5,1fr); min-height:66px; padding:7px 8px max(7px,env(safe-area-inset-bottom)); border-top:1px solid #dce9f4; background:rgba(255,255,255,.97); box-shadow:0 -5px 18px rgba(31,72,108,.08); }
+ .home-bottom-nav .home-bottom-copyright { grid-column:1 / -1; display:block; padding-top:5px; color:#7890a3; font-size:9px; line-height:1.2; text-align:center; }
  .home-bottom-nav a { display:flex; align-items:center; flex-direction:column; justify-content:center; gap:3px; color:#456783; text-decoration:none; }
  .home-bottom-nav a > span { font-size:21px; line-height:1; }
  .home-bottom-nav small { font-size:8px; letter-spacing:.03em; }
