@@ -47,13 +47,13 @@
 .upcoming-card small,.upcoming-empty small { color:#89909b; font-size:10px; }
 .icon-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 10px; }
 .icon-option { display:flex; min-width:0; min-height:94px; align-items:center; flex-direction:column; justify-content:flex-start; gap:7px; padding:3px 2px; color:var(--ink); text-align:center; text-decoration:none; }
-.option-icon { display:grid; width:59px; height:59px; place-items:center; border-radius:18px; background:#eef5fb; font-size:25px; transition:transform .18s ease, box-shadow .18s ease; }
-.option-icon svg { display:block; width:29px; height:29px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-.icon-option:hover .option-icon { transform:translateY(-2px); box-shadow:0 5px 12px rgba(31,72,108,.12); }
+.option-icon { display:grid; width:52px; height:52px; place-items:center; border-radius:50%; background:#f7f5f8; font-size:23px; transition:transform .18s ease; }
+.option-icon svg { display:block; width:29px; height:29px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+.icon-option:hover .option-icon { transform:translateY(-1px); }
 .icon-option strong { color:var(--accent); font-size:14px; line-height:1; }
 .icon-option small { max-width:100%; color:#263956; font-size:11px; line-height:1.25; }
-.players-icon { color:#2878d0; background:#e5f0ff; }.available-icon { color:#16a365; background:#e3f7ec; }.sold-icon { color:#d99a24; background:#fff2d9; }.unsold-icon { color:#df6262; background:#fce9e9; }.category-icon { color:#8056c9; background:#f0eafe; }
-.form-icon { color:#2878d0; background:#e5f0ff; }.team-icon { color:#159b88; background:#e1f6f2; }.report-icon { color:#8056c9; background:#f0eafe; }.auction-icon { color:#e58b35; background:#fff0e2; }
+.players-icon { color:#527da5; background:#eef3f8; }.available-icon { color:#57917a; background:#edf5f0; }.sold-icon { color:#a8874f; background:#f7f2e9; }.unsold-icon { color:#a96d70; background:#f7eeee; }.category-icon { color:#81719d; background:#f2eff6; }
+.form-icon { color:#6684a0; background:#eff3f7; }.team-icon { color:#628f86; background:#edf4f1; }.report-icon { color:#81749b; background:#f2eff6; }.auction-icon { color:#a78661; background:#f6f2ec; }
 .business-options { margin:24px -27px -34px; padding:18px 27px 22px; border-top:1px solid #dce9f4; background:#f3f8fc; }
 @media (min-width: 900px) {
  .home-page { max-width:1120px; margin:0 auto; padding-top:8px; }
@@ -63,30 +63,30 @@
 }
 @media (max-width: 640px) {
  .home-page { padding:0 16px 34px; }
- .business-options { margin:22px -16px -34px; padding:17px 16px 24px; }
- .home-welcome { padding:17px 3px 15px; }
+ .business-options { margin:14px -16px -34px; padding:12px 16px 16px; }
+ .home-welcome { padding:12px 3px 11px; }
  .welcome-line h1 { font-size:19px; }
  .welcome-account { font-size:11px; }
  .home-carousel { width:100%; aspect-ratio: 1.72 / 1; min-height:0; border-radius:6px; }
- .home-earning-row { gap:13px; padding:19px 24px 21px; }
+ .home-earning-row { gap:13px; padding:13px 24px 14px; }
  .earning-tile strong { font-size:20px; }
  .earning-tile span { font-size:12px; }
- .next-target-card { min-height:104px; gap:12px; padding:13px 15px; }
- .target-auction-logo { flex-basis:30%; min-height:68px; padding-right:10px; }
- .target-auction-logo img { max-height:58px; }
+ .next-target-card { min-height:82px; gap:12px; padding:10px 15px; }
+ .target-auction-logo { flex-basis:30%; min-height:58px; padding-right:10px; }
+ .target-auction-logo img { max-height:52px; }
  .target-copy strong { font-size:17px; }
  .target-copy small { font-size:10px; }
- .home-section { margin-top:19px; }
- .icon-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 5px; }
- .icon-option { min-height:94px; }
- .option-icon { width:59px; height:59px; }
+ .home-section { margin-top:14px; } .home-section-heading { margin-bottom:9px; } .upcoming-card,.upcoming-empty { min-height:62px; padding:9px; }
+ .icon-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px 5px; } .stats-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px 3px; }
+ .icon-option { min-height:76px; gap:4px; }
+ .option-icon { width:43px; height:43px; } .option-icon svg { width:23px; height:23px; } .icon-option strong { font-size:13px; } .icon-option small { font-size:10px; }
 }
 @media (max-width:380px) {
  .home-page { padding-right:12px; padding-left:12px; }
  .business-options { margin-right:-12px; margin-left:-12px; padding-right:12px; padding-left:12px; }
  .home-earning-row { padding-right:13px; padding-left:13px; }
- .option-icon { width:52px; height:52px; }
- .icon-option { min-height:87px; }
+ .stats-grid { grid-template-columns:repeat(5,minmax(0,1fr)); } .option-icon { width:40px; height:40px; }
+ .icon-option { min-height:70px; }
  .home-section-heading h2 { font-size:11px; }
 }
 @media (prefers-reduced-motion:reduce) { .carousel-slide { transition:none; } }
@@ -95,7 +95,7 @@
 .home-bottom-nav { display:none; }
 @media (max-width: 640px) {
  .home-page { padding:0 16px 94px; }
- .business-options { margin:22px -16px -94px; padding:17px 16px 24px; }
+ .business-options { margin:14px -16px -94px; padding:12px 16px 16px; }
  .home-bottom-nav { position:fixed; z-index:1050; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(5,1fr); min-height:66px; padding:7px 8px max(7px,env(safe-area-inset-bottom)); border-top:1px solid #dce9f4; background:rgba(255,255,255,.97); box-shadow:0 -5px 18px rgba(31,72,108,.08); }
  .home-bottom-nav .home-bottom-copyright { grid-column:1 / -1; display:block; padding-top:5px; color:#7890a3; font-size:9px; line-height:1.2; text-align:center; }
  .home-bottom-nav a { display:flex; align-items:center; flex-direction:column; justify-content:center; gap:3px; color:#456783; text-decoration:none; }
