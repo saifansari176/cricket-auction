@@ -1,58 +1,82 @@
 <main class="home-page">
-  <section class="home-welcome" aria-label="Welcome to Cricbids">
-    <div class="welcome-content">
-      <span class="eyebrow">YOUR AUCTION. YOUR GAME.</span>
-      <h1>Welcome back to <strong>Cricbids</strong></h1>
-      <p>Everything you need to organise and run a successful players auction.</p>
-      <div class="welcome-actions">
-        <a routerLink="/auction-settings" class="primary-action">Explore Auctions <span aria-hidden="true">→</span></a>
-        <a routerLink="/players" class="secondary-action">Manage Players</a>
-      </div>
-    </div>
-    <div class="welcome-art" aria-hidden="true">
-      <span class="art-ring ring-one"></span><span class="art-ring ring-two"></span>
-      <span class="art-ball">🏏</span>
-      <span class="art-caption">THE PLAYERS AUCTION PLATFORM</span>
+  <section class="home-welcome" aria-label="Welcome">
+    <div class="welcome-line">
+      <h1>Welcome, <strong>{{ userName }}</strong></h1>
+      <span class="welcome-account">{{ userContact }}</span>
     </div>
   </section>
 
-  <section class="home-section quick-section" aria-labelledby="quick-title">
-    <div class="section-heading">
-      <div><span class="section-kicker">GET THINGS DONE</span><h2 id="quick-title">Quick access</h2></div>
-      <span class="section-note">Your auction workspace</span>
+  <section class="home-carousel" aria-label="Cricbids features">
+    <div class="carousel-track">
+      <a class="carousel-slide" *ngFor="let slide of carouselSlides; let i = index"
+         [class.active]="activeSlide === i" [routerLink]="slide.route"
+         [attr.aria-hidden]="activeSlide !== i">
+        <img [src]="slide.image" [alt]="slide.alt">
+      </a>
     </div>
-    <div class="quick-grid">
-      <a class="quick-card players-card" routerLink="/players">
-        <span class="quick-icon" aria-hidden="true">♟</span><span class="quick-copy"><strong>Players</strong><small>Manage player profiles and registrations</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="quick-card teams-card" routerLink="/teams">
-        <span class="quick-icon" aria-hidden="true">♜</span><span class="quick-copy"><strong>Teams</strong><small>Create teams and manage squad owners</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="quick-card categories-card" routerLink="/auction/categories">
-        <span class="quick-icon" aria-hidden="true">▦</span><span class="quick-copy"><strong>Categories</strong><small>Organise players and base prices</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
-      </a>
-      <button type="button" class="quick-card live-card" (click)="goToLiveAuction()">
-        <span class="quick-icon" aria-hidden="true">▶</span><span class="quick-copy"><strong>Live auction</strong><small>Open your live bidding workspace</small></span><span class="quick-arrow" aria-hidden="true">↗</span>
-      </button>
+    <div class="carousel-dots" aria-label="Choose banner">
+      <button type="button" *ngFor="let slide of carouselSlides; let i = index"
+        [class.active]="activeSlide === i" [attr.aria-label]="'Show banner ' + (i + 1)"
+        [attr.aria-pressed]="activeSlide === i" (click)="activeSlide = i"></button>
     </div>
   </section>
 
-  <section class="home-section auction-section" aria-labelledby="auction-title">
-    <div class="section-heading">
-      <div><span class="section-kicker">STAY IN THE LOOP</span><h2 id="auction-title">{{isAdmin ? 'Upcoming auctions' : 'Your auctions'}}</h2></div>
-      <a class="view-all" routerLink="/auction-settings">View all <span aria-hidden="true">→</span></a>
+  <section class="home-earning-row" aria-label="Auction shortcuts">
+    <a class="earning-tile" routerLink="/auction-settings">
+      <strong>{{ auctions.length }}</strong><span>Auctions List</span><i aria-hidden="true">→</i>
+    </a>
+    <a class="earning-tile" routerLink="/players">
+      <strong>{{ players.length }}</strong><span>Manage Player</span><i aria-hidden="true">→</i>
+    </a>
+  </section>
+
+  <a class="next-target-card" routerLink="/auction-settings" [queryParams]="{ create: true }">
+    <div class="target-star"><span aria-hidden="true">♛</span><strong>READY TO PLAY?</strong></div>
+    <div class="target-copy"><span>Next Target</span><strong>Start Auction</strong><small>Create and launch your next players auction</small></div>
+    <span class="target-arrow" aria-hidden="true">→</span>
+  </a>
+
+  <section class="home-section upcoming-section">
+    <div class="home-section-heading"><h2>UPCOMING AUCTION</h2><a routerLink="/auction-settings">VIEW ALL</a></div>
+    <div class="upcoming-strip" *ngIf="displayedAuctions.length; else noUpcoming">
+      <a class="upcoming-card" *ngFor="let auction of displayedAuctions" routerLink="/auction-settings">
+        <strong>{{ auction.auctionName }}</strong>
+        <small>{{ auction.auctionDate | date:'dd MMM - dd MMM' }}</small>
+      </a>
     </div>
-    <div class="auction-list" *ngIf="displayedAuctions.length; else emptyAuctions">
-      <article class="auction-item" *ngFor="let auction of displayedAuctions">
-        <span class="auction-emblem"><img *ngIf="auction.logo" [src]="auction.logo" [alt]="auction.auctionName + ' logo'"><span *ngIf="!auction.logo" aria-hidden="true">🏆</span></span>
-        <span class="auction-details"><strong>{{auction.auctionName}}</strong><small><span aria-hidden="true">▦</span> {{auction.auctionDate | date:'MMM dd, yyyy'}}</small></span>
-        <span class="auction-tag">SCHEDULED</span>
-      </article>
-    </div>
-    <ng-template #emptyAuctions>
-      <div class="empty-auctions"><span class="empty-icon" aria-hidden="true">🏆</span><div><strong>{{isAdmin ? 'No upcoming auctions yet' : 'Your auctions will appear here'}}</strong><p>{{isAdmin ? 'Create an auction to get your next event on the calendar.' : 'Once you are added to an auction, you will find it here.'}}</p></div><a routerLink="/auction-settings">Go to auctions <span aria-hidden="true">→</span></a></div>
+    <ng-template #noUpcoming>
+      <a class="upcoming-empty" routerLink="/auction-settings">
+        <strong>No upcoming auctions</strong><small>Create an auction to see it here.</small>
+      </a>
     </ng-template>
   </section>
 
-  <section class="home-footer-note"><span class="note-mark">C</span><p><strong>Made for the game.</strong> A simpler way to manage players auctions, from registration to the final bid.</p></section>
+  <section class="home-section dashboard-options">
+    <div class="home-section-heading"><h2>DASHBOARD OPTIONS</h2><a routerLink="/dashboard">VIEW ALL</a></div>
+    <div class="icon-grid stats-grid">
+      <a class="icon-option" routerLink="/dashboard"><span class="option-icon players-icon">♟</span><strong>{{ players.length }}</strong><small>Total Players</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'available' }"><span class="option-icon available-icon">✓</span><strong>{{ availableCount }}</strong><small>Available</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon">₹</span><strong>{{ soldCount }}</strong><small>Sold</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'unsold' }"><span class="option-icon unsold-icon">↺</span><strong>{{ unsoldCount }}</strong><small>Unsold</small></a>
+      <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon">▦</span><strong>{{ categories.length }}</strong><small>Categories</small></a>
+    </div>
+  </section>
+
+  <section class="home-section business-options">
+    <div class="home-section-heading"><h2>FORM CONTROL &amp; TEAM MANAGEMENT</h2></div>
+    <div class="icon-grid">
+      <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon">▤</span><small>Form Control</small></a>
+      <a class="icon-option" routerLink="/teams"><span class="option-icon team-icon">♧</span><small>Team Management</small></a>
+      <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon">▥</span><small>Reports</small></a>
+      <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon">♜</span><small>Auction Settings</small></a>
+    </div>
+  </section>
+
+  <nav class="home-bottom-nav" aria-label="Home navigation">
+    <a routerLink="/auction-settings"><span aria-hidden="true">▣</span><small>AUCTIONS</small></a>
+    <a routerLink="/players"><span aria-hidden="true">♟</span><small>PLAYERS</small></a>
+    <a class="bottom-nav-main" routerLink="/home" aria-current="page"><span aria-hidden="true">⌂</span><small>HOME</small></a>
+    <a routerLink="/teams"><span aria-hidden="true">♧</span><small>TEAMS</small></a>
+    <a routerLink="/reports"><span aria-hidden="true">▤</span><small>REPORTS</small></a>
+  </nav>
 </main>
