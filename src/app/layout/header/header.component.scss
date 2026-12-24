@@ -1084,3 +1084,20 @@
     height: clamp(2px, .42vw, 4px);
   }
 }
+
+
+/* Home/mobile header refinements: left-aligned menu and brighter Cricbids blue-teal. */
+@media (max-width: 1250px) {
+  .app-header {
+    background:
+      radial-gradient(ellipse at 76% -45%, rgba(91, 205, 224, .30), transparent 64%),
+      linear-gradient(112deg, #123f68 0%, #176487 54%, #167d88 100%);
+    border-bottom: 1px solid rgba(113, 218, 225, .32);
+    box-shadow: 0 5px 16px rgba(12, 55, 82, .18);
+  }
+  .mobile-menu-toggle {
+    left: clamp(16px, 4.2vw, 35px) !important;
+    right: auto !important;
+    margin: 0;
+  }
+}
