@@ -157,3 +157,115 @@
 .home-share-modal > button { display:flex; width:100%; flex-direction:column; align-items:flex-start; gap:3px; margin-top:8px; padding:11px 13px; border:1px solid #e1ebf3; border-radius:9px; color:#244b70; background:#f8fbfe; text-align:left; }
 .home-share-modal > button span { font-size:13px; font-weight:700; }
 .home-share-modal > button small { color:#7a8fa2; font-size:11px; }
+
+
+/* Home command-center hierarchy: clear section rhythm and responsive action tiles. */
+.home-welcome .welcome-line {
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.home-welcome-caption {
+  color: #8291a2;
+  font-size: 11px;
+  font-weight: 500;
+}
+.home-workspace {
+  margin-top: 18px;
+}
+.home-workspace .home-section-heading {
+  margin-bottom: 10px;
+}
+.next-target-card {
+  min-height: 96px;
+  border: 1px solid #d8e9f7;
+  box-shadow: 0 3px 12px rgba(45, 104, 151, .08);
+}
+.target-copy > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dashboard-options .icon-option,
+.business-options .icon-option {
+  min-height: 88px;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.dashboard-options .icon-option:hover,
+.business-options .icon-option:hover {
+  border-color: #dce9f4;
+  background: rgba(255, 255, 255, .8);
+}
+.dashboard-options .option-icon,
+.business-options .option-icon {
+  width: 48px;
+  height: 48px;
+}
+.dashboard-options .option-icon svg,
+.business-options .option-icon svg {
+  width: 27px;
+  height: 27px;
+}
+.players-icon { color: #2879c8; background: #eaf3ff; }
+.available-icon { color: #22965c; background: #e8f7ef; }
+.sold-icon { color: #d18a20; background: #fff4e3; }
+.unsold-icon { color: #c65d68; background: #fff0f1; }
+.category-icon { color: #8054c7; background: #f1ebff; }
+.form-icon { color: #168e9a; background: #e8f6f7; }
+.team-icon { color: #26936b; background: #e9f7f0; }
+.report-icon { color: #8054c7; background: #f1ebff; }
+.auction-icon { color: #d16c46; background: #fff0ea; }
+.share-links-option {
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.share-links-option:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+@media (min-width: 900px) {
+  .home-workspace {
+    margin-top: 22px;
+  }
+  .next-target-card {
+    min-height: 108px;
+  }
+  .business-options {
+    border: 1px solid #e4edf5;
+    border-radius: 12px;
+    margin-right: 0;
+    margin-left: 0;
+    padding: 18px;
+  }
+}
+@media (max-width: 640px) {
+  .home-welcome-caption {
+    font-size: 10px;
+  }
+  .home-workspace {
+    margin-top: 13px;
+  }
+  .next-target-card {
+    min-height: 78px;
+  }
+  .dashboard-options .icon-option,
+  .business-options .icon-option {
+    min-height: 72px;
+    padding: 4px 2px;
+    gap: 4px;
+  }
+  .dashboard-options .option-icon,
+  .business-options .option-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .dashboard-options .option-icon svg,
+  .business-options .option-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+}
