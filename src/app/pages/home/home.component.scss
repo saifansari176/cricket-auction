@@ -88,3 +88,17 @@
  .home-section-heading h2 { font-size:11px; }
 }
 @media (prefers-reduced-motion:reduce) { .carousel-slide { transition:none; } }
+
+
+.home-bottom-nav { display:none; }
+@media (max-width: 640px) {
+ .home-page { padding:0 16px 94px; }
+ .business-options { margin:22px -16px -94px; padding:17px 16px 24px; }
+ .home-bottom-nav { position:fixed; z-index:1050; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(5,1fr); min-height:66px; padding:7px 8px max(7px,env(safe-area-inset-bottom)); border-top:1px solid #dce9f4; background:rgba(255,255,255,.97); box-shadow:0 -5px 18px rgba(31,72,108,.08); }
+ .home-bottom-nav a { display:flex; align-items:center; flex-direction:column; justify-content:center; gap:3px; color:#456783; text-decoration:none; }
+ .home-bottom-nav a > span { font-size:21px; line-height:1; }
+ .home-bottom-nav small { font-size:8px; letter-spacing:.03em; }
+ .home-bottom-nav .bottom-nav-main > span { display:grid; width:48px; height:48px; margin-top:-24px; place-items:center; border:4px solid #fff; border-radius:50%; color:#fff; background:#24a85a; box-shadow:0 3px 10px rgba(36,168,90,.2); }
+ .home-bottom-nav .whatsapp-nav-icon svg { display:block; width:27px; height:27px; fill:currentColor; }
+ .home-bottom-nav .bottom-nav-main small { color:#219653; }
+}
