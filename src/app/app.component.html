@@ -6,31 +6,18 @@
 
     <router-outlet></router-outlet>
 
-    <footer class="app-footer" *ngIf="showShell">
-        <div class="footer-brand">
-            <img src="/cricbids-logo.png" alt="Cricbids">
-            <span>Cricket auctions, made simple.</span>
-        </div>
-        <div class="footer-meta">
-            <a routerLink="/about-us">About Us</a>
-            <a class="footer-social-link instagram-link" href="https://www.instagram.com/cricbids.auction/" target="_blank" rel="noopener noreferrer" aria-label="Cricbids on Instagram">
-                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/>
-                </svg>
-                <span>Instagram</span>
-            </a>
-            <a class="footer-social-link youtube-link" href="https://youtube.com/playlist?list=PLGJMEgLlrZTM&amp;si=tOFKdYS8PqgGKwg-" target="_blank" rel="noopener noreferrer" aria-label="Cricbids on YouTube">
-                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" fill="currentColor"/>
-                </svg>
-                <span>YouTube</span>
-            </a>
-            <a href="https://www.cricbids.com" target="_blank" rel="noopener noreferrer">www.cricbids.com</a>
-            <span>© {{ currentYear }} Cricbids. All rights reserved.</span>
-        </div>
-    </footer>
+  <nav class="home-bottom-nav" aria-label="Cricbids footer navigation">
+    <a href="https://www.instagram.com/cricbids.auction/" target="_blank" rel="noopener noreferrer" aria-label="Cricbids on Instagram">
+      <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="homeInstagramGradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ffb800"/><stop offset="45%" stop-color="#ff315f"/><stop offset="100%" stop-color="#8a3ffc"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#homeInstagramGradient)" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#homeInstagramGradient)" stroke-width="2.4"/><circle cx="17.5" cy="6.5" r="1.3" fill="#ff315f"/></svg></span>
+      <small>INSTAGRAM</small>
+    </a>
+    <a href="https://youtube.com/playlist?list=PLGJMEgLlrZTM&amp;si=tOFKdYS8PqgGKwg-" target="_blank" rel="noopener noreferrer" aria-label="Cricbids on YouTube"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" fill="#ff0033"/></svg></span><small>YOUTUBE</small></a>
+    <a class="bottom-nav-main cricbids-nav-main" href="https://www.cricbids.com" target="_blank" rel="noopener noreferrer" aria-label="Cricbids home"><span class="cricbids-nav-logo" aria-hidden="true"><img src="/cricbids-logo.png" alt=""></span><small>CRICBIDS.COM</small></a>
+    <a href="https://wa.me/919823300308?text=Hello%20Cricbids%2C%20I%20would%20like%20to%20know%20more%20about%20your%20auction%20software." target="_blank" rel="noopener noreferrer" aria-label="Contact Cricbids on WhatsApp"><span class="whatsapp-nav-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 3a13 13 0 0 0-11.1 19.8L3 29l6.4-1.7A13 13 0 1 0 16 3Zm0 23.7a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4A10.6 10.6 0 1 1 16 26.7Zm5.8-7.9c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.3-.6.1a8.6 8.6 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.4.1-.6l.5-.5c.2-.2.2-.3.3-.5s0-.4 0-.5l-1-2.4c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.6.1-.9.4s-1.2 1.2-1.2 3 1.2 3.5 1.4 3.8a12.1 12.1 0 0 0 4.6 4.2c.6.3 1 .5 1.4.6.6.2 1.1.2 1.5.1.5-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.2-.2-.5-.4Z" fill="#25d366"/></svg></span><small>WHATSAPP</small></a>
+    <a routerLink="/about-us"><span aria-hidden="true">▤</span><small>ABOUT US</small></a>
+    <span class="home-bottom-copyright">© {{ currentYear }} Cricbids. All rights reserved.</span>
+  </nav>
+
 
 </div>
 
