@@ -229,6 +229,11 @@ export class AppComponent implements OnDestroy {
     return !publicPaths.some((path) => path === '/' ? this.router.url === '/' : this.router.url.startsWith(path));
   }
 
+
+  get showGlobalFooter(): boolean {
+    return this.showShell && !!this.authService.currentUser$.value;
+  }
+
   get showPublicContact(): boolean {
     const path = this.router.url.split('?')[0];
     return ['/', '/login', '/auction-settings', '/how-it-works'].includes(path);
