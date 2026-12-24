@@ -102,3 +102,7 @@
  .home-bottom-nav .whatsapp-nav-icon svg { display:block; width:27px; height:27px; fill:currentColor; }
  .home-bottom-nav .bottom-nav-main small { color:#219653; }
 }
+
+@media (max-width: 640px) {
+  .home-bottom-nav a:not(.bottom-nav-main) > span svg { display:block; width:22px; height:22px; }
+}
