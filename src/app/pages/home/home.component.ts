@@ -17,6 +17,7 @@ import { PlayerCategory } from '../../core/models/player-category';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
+  readonly currentYear = new Date().getFullYear();
   auctions: AuctionSettings[] = [];
   players: Player[] = [];
   categories: PlayerCategory[] = [];
