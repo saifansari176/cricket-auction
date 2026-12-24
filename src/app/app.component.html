@@ -18,6 +18,25 @@
     <span class="home-bottom-copyright">© {{ currentYear }} Cricbids. All rights reserved.</span>
   </nav>
 
+  <footer *ngIf="showGlobalFooter" class="desktop-site-footer" aria-label="Cricbids site footer">
+    <div class="desktop-footer-main">
+      <a class="desktop-footer-brand" routerLink="/" aria-label="Cricbids home">
+        <img src="/cricbids-logo.png" alt="Cricbids">
+        <span><strong>CRICBIDS</strong><small>Players Auction Platform</small></span>
+      </a>
+      <p class="desktop-footer-tagline">Making player auctions simpler, smarter and more exciting.</p>
+      <nav class="desktop-footer-links" aria-label="Footer links">
+        <a *ngIf="showAboutUsFooterLink" routerLink="/about-us">About Us</a>
+        <a href="https://www.instagram.com/cricbids.auction/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://youtube.com/playlist?list=PLGJMEgLlrZTM&amp;si=tOFKdYS8PqgGKwg-" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://wa.me/919823300308?text=Hello%20Cricbids%2C%20I%20would%20like%20to%20know%20more%20about%20your%20auction%20software." target="_blank" rel="noopener noreferrer">Contact</a>
+      </nav>
+    </div>
+    <div class="desktop-footer-bottom">
+      <span>© {{ currentYear }} Cricbids. All rights reserved.</span>
+      <span>Built for better player auctions.</span>
+    </div>
+  </footer>
 
 </div>
 
