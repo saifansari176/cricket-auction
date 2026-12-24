@@ -260,3 +260,78 @@ body{
         display: none;
     }
 }
+
+
+/* Compact desktop footer with the full social icon row. */
+@media (min-width: 641px) {
+    .desktop-site-footer {
+        padding-top: 12px;
+    }
+
+    .desktop-footer-main {
+        grid-template-columns: minmax(190px, .9fr) minmax(180px, 1fr) auto;
+        gap: 20px;
+        padding-bottom: 11px;
+    }
+
+    .desktop-footer-brand {
+        gap: 9px;
+    }
+
+    .desktop-footer-brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .desktop-footer-brand strong {
+        font-size: 15px;
+    }
+
+    .desktop-footer-brand small {
+        font-size: 9px;
+    }
+
+    .desktop-footer-tagline {
+        font-size: 11px;
+    }
+
+    .desktop-footer-links {
+        gap: 13px;
+    }
+
+    .desktop-footer-links .desktop-footer-about {
+        margin-right: 5px;
+        font-size: 11px;
+    }
+
+    .desktop-footer-links .desktop-social-link {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 50%;
+        background: #edf4fa;
+        transition: transform .18s ease, background .18s ease;
+    }
+
+    .desktop-footer-links .desktop-social-link svg {
+        display: block;
+        width: 17px;
+        height: 17px;
+    }
+
+    .desktop-footer-links .desktop-social-link:hover {
+        transform: translateY(-2px);
+        background: #e2eef8;
+    }
+
+    .desktop-footer-links .instagram { color: #d62976; }
+    .desktop-footer-links .youtube { color: #ff0033; }
+    .desktop-footer-links .facebook { color: #1877f2; }
+    .desktop-footer-links .whatsapp { color: #20b85a; }
+
+    .desktop-footer-bottom {
+        padding: 8px 0 10px;
+        font-size: 9px;
+    }
+}
