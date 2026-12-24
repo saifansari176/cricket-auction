@@ -141,3 +141,6 @@
     height: 22px;
   }
 }
+
+/* Keep the welcome row compact without the account email. */
+@media (max-width: 640px) { .home-welcome { padding-top: 12px; } }
