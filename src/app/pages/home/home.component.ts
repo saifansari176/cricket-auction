@@ -21,15 +21,16 @@ export class HomeComponent implements OnInit {
   players: Player[] = [];
   categories: PlayerCategory[] = [];
   isAdmin = false;
+  selectedAuction: AuctionSettings | null = null;
   userName = 'Cricbids User';
   userContact = '';
   activeSlide = 0;
 
   readonly carouselSlides = [
-    { image: '/cricbids-carousel/player-registration.svg', alt: 'Player registration', route: '/player-registration' },
-    { image: '/cricbids-carousel/watch-page.svg', alt: 'Watch the live auction', route: '/coming-auctions' },
-    { image: '/cricbids-carousel/live-screen.svg', alt: 'Live auction screen', route: '/auction' },
-    { image: '/cricbids-carousel/auction-overlay.svg', alt: 'YouTube live auction overlay', route: '/auction-settings' }
+    { image: '/public-watch-desktop.png', alt: 'Watch the live auction', route: '/coming-auctions' },
+    { image: '/player-registration-desktop.png', alt: 'Player registration', route: '/player-registration' },
+    { image: '/live-screeen-desktop.png', alt: 'Live auction screen', route: '/auction' },
+    { image: '/live-overlay-desktop.png', alt: 'YouTube live auction overlay', route: '/auction-settings' }
   ];
 
   get displayedAuctions(): AuctionSettings[] {
@@ -75,11 +76,13 @@ export class HomeComponent implements OnInit {
       this.isAdmin = this.authService.isAdmin(user);
       this.userName = user?.displayName || user?.email?.split('@')[0] || 'Cricbids User';
       this.userContact = user?.email || '';
-      const [auctions, players, categories] = await Promise.all([
+      const [selectedAuction, auctions, players, categories] = await Promise.all([
+        this.auctionService.get(),
         this.auctionService.getAuctions(),
         this.playerService.getPlayers(),
         this.categoryService.getCategories()
       ]);
+      this.selectedAuction = selectedAuction;
       this.auctions = auctions;
       this.players = players;
       this.categories = categories;
