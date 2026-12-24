@@ -30,14 +30,14 @@
     </a>
   </section>
 
-  <a class="next-target-card" (click)="goToLiveAuction()">
+  <button type="button" class="next-target-card" (click)="goToLiveAuction()">
     <div class="target-auction-logo">
       <img *ngIf="selectedAuction?.logo; else defaultAuctionLogo" [src]="selectedAuction?.logo" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
       <ng-template #defaultAuctionLogo><img src="/cricbids-logo.png" alt="Cricbids"></ng-template>
     </div>
     <div class="target-copy"><span>Next Target</span><strong>Start Auction</strong><small>Create and launch your next players auction</small></div>
     <span class="target-arrow" aria-hidden="true">→</span>
-  </a>
+  </button>
 
   <section class="home-section upcoming-section">
     <div class="home-section-heading"><h2>UPCOMING AUCTION</h2><a routerLink="/auction-settings">VIEW ALL</a></div>
