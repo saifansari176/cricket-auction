@@ -5,7 +5,6 @@ import { AuctionSettings } from '../../core/models/auction-settings';
 import { Player } from '../../core/models/player';
 import { AuctionService } from '../../core/services/auction.service';
 import { AuthService } from '../../core/services/auth.service';
-import { PlayerService } from '../../core/services/player.service';
 import { PlayerCategoryService } from '../../core/services/player-category.service';
 import { PlayerCategory } from '../../core/models/player-category';
 import { Team } from '../../core/models/team';
@@ -115,7 +114,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   constructor(
     private auctionService: AuctionService,
     private authService: AuthService,
-    private playerService: PlayerService,
     private categoryService: PlayerCategoryService,
     private teamService: TeamService,
     private router: Router
