@@ -1026,3 +1026,25 @@
     font-size: 9px;
   }
 }
+
+
+/* Let the four desktop Auction Tools tiles use the full panel height. */
+@media (min-width: 900px) {
+  .business-options {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .business-options .icon-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-content: stretch;
+  }
+
+  .business-options .icon-option {
+    height: 100%;
+    min-height: 0;
+    justify-content: center;
+  }
+}
