@@ -410,3 +410,11 @@ body{
     flex: 1 0 auto;
   }
 }
+
+
+/* Reduce desktop footer height while preserving its links and mobile footer. */
+@media (min-width: 641px) {
+  .desktop-site-footer { padding-top: 3px; }
+  .desktop-footer-main { padding-bottom: 3px; }
+  .desktop-footer-bottom { padding-top: 2px; padding-bottom: 3px; }
+}
