@@ -30,11 +30,11 @@
         <img [src]="selectedAuction?.logo || ''" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
       </div>
       <div class="target-copy">
-        <span>{{ selectedAuction?.auctionName || 'Get started with Cricbids' }}</span>
-        <strong>Start Auction</strong>
-        <small>{{ selectedAuction?.id ? 'Open your selected auction workspace' : 'Create an auction and start managing players' }}</small>
+        <small class="target-eyebrow">{{ selectedAuction?.id ? 'SELECTED AUCTION' : 'GET STARTED' }}</small>
+        <strong>{{ selectedAuction?.auctionName || 'Create your first auction' }}</strong>
+        <span class="target-description">{{ selectedAuction?.id ? 'Your auction workspace is ready to manage' : 'Set up teams, players and categories to begin' }}</span>
+        <span class="target-cta">Start Auction <span aria-hidden="true">→</span></span>
       </div>
-      <span class="target-arrow" aria-hidden="true">→</span>
     </button>
   </section>
 
@@ -61,10 +61,17 @@
         <h2>AUCTION READINESS</h2>
         <span class="readiness-progress">{{ readySetupCount }}/{{ requiredSetupCount }} CORE ITEMS READY</span>
       </div>
+      <div class="readiness-progress-track" role="progressbar"
+        [attr.aria-valuenow]="readinessProgressPercent" aria-valuemin="0" aria-valuemax="100"
+        [attr.aria-label]="'Auction setup ' + readinessProgressPercent + '% complete">
+        <span [style.width.%]="readinessProgressPercent"></span>
+      </div>
       <div class="readiness-list">
         <a class="readiness-item" *ngFor="let item of readinessItems" [routerLink]="item.route">
           <span class="readiness-marker" [class.complete]="item.ready" [class.optional]="!item.required" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+            <svg *ngIf="item.ready" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+            <svg *ngIf="!item.ready && item.required" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            <svg *ngIf="!item.ready && !item.required" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
           </span>
           <span class="readiness-copy">
             <strong>{{ item.title }}</strong>
