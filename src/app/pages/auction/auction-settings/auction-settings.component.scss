@@ -641,3 +641,38 @@
   }
 }
 
+/* Desktop action buttons: 3 fit on one line; 4 use a balanced 2x2 grid. */
+@media (min-width: 992px) {
+  .desktop-auction-table > table.cricbids-data-table td.action-cell {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+    width: 300px;
+    min-width: 300px;
+    padding: 8px !important;
+    white-space: normal;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table td.action-cell:has(> button:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table td.action-cell > button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    margin: 0 !important;
+    padding: 6px 5px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px !important;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
