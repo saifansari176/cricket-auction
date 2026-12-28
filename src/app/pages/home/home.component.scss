@@ -2634,3 +2634,20 @@
   :host { height: auto; overflow: visible; }
   .home-page { height: auto; min-height: 0; overflow: visible; }
 }
+
+/* Mobile Auction Tools: avoid repeating the action name in its subtitle. */
+@media (max-width: 899px) {
+  .business-options .tool-copy small {
+    display: none !important;
+  }
+
+  .business-options .tool-copy {
+    gap: 0;
+  }
+
+  .business-options .tool-copy strong {
+    display: block;
+    line-height: 1.25;
+  }
+}
+
