@@ -87,7 +87,7 @@
         <tbody>
           <tr *ngFor="let player of filteredPlayers; let i = index; trackBy: trackByPlayer">
             <td>{{i + 1}}</td>
-            <td><img [src]="normalizePhotoUrl(player.photo)" loading="lazy" decoding="async" referrerpolicy="no-referrer" (error)="onPhotoError($event)" [alt]="player.firstName + ' ' + player.lastName" class="img-dashboard-fluid" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" style="cursor:pointer">
+            <td><img [src]="player.photo" [alt]="player.firstName + ' ' + player.lastName" class="img-dashboard-fluid" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" style="cursor:pointer">
             </td>
             <td class="cricbids-name-cell">{{player.firstName}} {{player.lastName}}</td>
             <td>{{player.playerType}}</td>
@@ -144,7 +144,7 @@
         <tbody>
           <tr *ngFor="let player of filteredSoldPlayers; let i = index; trackBy: trackByBid">
             <td>{{i + 1}}</td>
-            <td><img *ngIf="getBidPlayerPhoto(player)" [src]="normalizePhotoUrl(getBidPlayerPhoto(player))" loading="lazy" decoding="async" referrerpolicy="no-referrer" (error)="onPhotoError($event)" [alt]="player.playerName"
+            <td><img *ngIf="getBidPlayerPhoto(player)" [src]="getBidPlayerPhoto(player)" [alt]="player.playerName"
                 class="img-dashboard-fluid" (click)="openPreview(getBidPlayerPhoto(player), player.playerName)" title="Click to preview" style="cursor:pointer"><span *ngIf="!getBidPlayerPhoto(player)">-</span></td>
             <td class="cricbids-name-cell">{{player.playerName}}</td>
             <td>{{getBidPlayerType(player)}}</td>
@@ -211,7 +211,7 @@
         <tbody>
           <tr *ngFor="let player of displayedAvailablePlayers; let i = index; trackBy: trackByPlayer">
             <td>{{i + 1}}</td>
-            <td><img *ngIf="player.photo" [src]="normalizePhotoUrl(player.photo)" loading="lazy" decoding="async" referrerpolicy="no-referrer" (error)="onPhotoError($event)" [alt]="player.firstName + ' ' + player.lastName"
+            <td><img *ngIf="player.photo" [src]="player.photo" [alt]="player.firstName + ' ' + player.lastName"
                 class="img-dashboard-fluid" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" style="cursor:pointer"><span *ngIf="!player.photo">-</span></td>
             <td>{{player.firstName}} {{player.lastName}}</td>
             <td>{{player.playerType}}</td>
@@ -269,7 +269,7 @@
         <tbody>
           <tr *ngFor="let player of filteredUnsoldPlayers; let i = index; trackBy: trackByPlayer">
             <td>{{i + 1}}</td>
-            <td><img *ngIf="player.photo" [src]="normalizePhotoUrl(player.photo)" loading="lazy" decoding="async" referrerpolicy="no-referrer" (error)="onPhotoError($event)" [alt]="player.firstName + ' ' + player.lastName"
+            <td><img *ngIf="player.photo" [src]="player.photo" [alt]="player.firstName + ' ' + player.lastName"
                 class="img-dashboard-fluid" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" style="cursor:pointer"><span *ngIf="!player.photo">-</span></td>
             <td>{{player.firstName}} {{player.lastName}}</td>
             <td>{{player.playerType}}</td>
@@ -290,11 +290,11 @@
       <details *ngFor="let player of mobilePlayerRows; trackBy: trackByPlayer" class="player-accordion">
         <summary>
 <ng-container *ngIf="activeList === 'sold'; else playerImage">
-            <img *ngIf="getBidPlayerPhoto($any(player))" [src]="normalizePhotoUrl(getBidPlayerPhoto($any(player)))" loading="lazy" decoding="async" referrerpolicy="no-referrer" (error)="onPhotoError($event)" alt="Player photo" (click)="openPreview(getBidPlayerPhoto($any(player)), $any(player).playerName)" title="Click to preview" style="cursor:pointer">
+            <img *ngIf="getBidPlayerPhoto($any(player))" [src]="getBidPlayerPhoto($any(player))" alt="Player photo" (click)="openPreview(getBidPlayerPhoto($any(player)), $any(player).playerName)" title="Click to preview" style="cursor:pointer">
             <span *ngIf="!getBidPlayerPhoto($any(player))" class="photo-placeholder">No Image</span>
           </ng-container>
           <ng-template #playerImage>
-            <img *ngIf="$any(player).photo" [src]="normalizePhotoUrl($any(player).photo)" loading="lazy" decoding="async" referrerpolicy="no-referrer" (error)="onPhotoError($event)" alt="Player photo" (click)="openPreview($any(player).photo, $any(player).firstName + ' ' + $any(player).lastName)" title="Click to preview" style="cursor:pointer">
+            <img *ngIf="$any(player).photo" [src]="$any(player).photo" alt="Player photo" (click)="openPreview($any(player).photo, $any(player).firstName + ' ' + $any(player).lastName)" title="Click to preview" style="cursor:pointer">
             <span *ngIf="!$any(player).photo" class="photo-placeholder">No Image</span>
           </ng-template>
           <span><strong>{{activeList === 'sold' ? $any(player).playerName : $any(player).firstName + ' ' +
