@@ -77,9 +77,22 @@
             <strong>{{ item.title }}</strong>
             <small>{{ item.detail }}</small>
           </span>
-          <span class="readiness-status" [class.complete]="item.ready" [class.optional]="!item.required">
-            {{ item.required ? (item.ready ? 'Ready' : 'Add now') : (item.ready ? 'Enabled' : 'Optional') }}
-          </span>
+          <ng-container *ngIf="item.title !== 'Player Registration'; else registrationToggle">
+            <span class="readiness-status" [class.complete]="item.ready">
+              {{ item.ready ? 'Ready' : 'Add now' }}
+            </span>
+          </ng-container>
+          <ng-template #registrationToggle>
+            <button type="button" class="readiness-toggle"
+              [class.enabled]="selectedAuction?.registrationLinkEnabled === true"
+              [disabled]="registrationToggleSaving || !selectedAuction?.id"
+              [attr.aria-pressed]="selectedAuction?.registrationLinkEnabled === true"
+              [attr.aria-label]="selectedAuction?.registrationLinkEnabled ? 'Disable player registration' : 'Enable player registration'"
+              (click)="toggleRegistrationLink()">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span>{{ selectedAuction?.registrationLinkEnabled === true ? 'Enabled' : 'Disabled' }}</span>
+            </button>
+          </ng-template>
         </a>
       </div>
     </div>
