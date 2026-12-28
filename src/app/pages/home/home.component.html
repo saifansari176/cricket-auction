@@ -58,7 +58,7 @@
 
     <div class="readiness-desktop-content">
       <div class="home-section-heading">
-        <h2>AUCTION READINESS</h2>
+        <h2>SETUP CHECKLIST</h2>
         <span class="readiness-progress">{{ readySetupCount }}/{{ requiredSetupCount }} CORE ITEMS READY</span>
       </div>
       <div class="readiness-progress-track" role="progressbar"
@@ -88,7 +88,7 @@
               [disabled]="registrationToggleSaving || !selectedAuction?.id"
               [attr.aria-pressed]="selectedAuction?.registrationLinkEnabled === true"
               [attr.aria-label]="selectedAuction?.registrationLinkEnabled ? 'Disable player registration' : 'Enable player registration'"
-              (click)="toggleRegistrationLink()">
+              (click)="toggleRegistrationLink(); $event.stopPropagation()">
               <span class="toggle-track"><span class="toggle-thumb"></span></span>
               <span>{{ selectedAuction?.registrationLinkEnabled === true ? 'Enabled' : 'Disabled' }}</span>
             </button>
@@ -113,13 +113,11 @@
 
   <section class="home-section business-options" aria-label="Quick actions">
     <div class="home-section-heading">
-      <h2>QUICK ACTIONS</h2>
+      <h2>AUCTION TOOLS</h2>
     </div>
     <div class="icon-grid">
       <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4 20 10M5 19l9-9M8 5l11 11M4 20h16" /></svg></span><strong>{{ auctions.length }}</strong><small>Auctions List</small></a>
-      <a class="icon-option" routerLink="/players"><span class="option-icon players-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><strong>{{ players.length }}</strong><small>Manage Players</small></a>
       <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v5h5M9 12h7M9 16h7" /></svg></span><small>Form Control</small></a>
-      <a class="icon-option" routerLink="/teams"><span class="option-icon team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><small>Team Management</small></a>
       <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7M3 20h18" /></svg></span><small>Reports</small></a>
       <button class="icon-option share-links-option" type="button" (click)="openShareLinks()" [disabled]="!selectedAuction?.id" aria-label="Open auction share links"><span class="option-icon auction-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5 14 9.5M8.5 15.5l-1 1a3.2 3.2 0 0 1-4.5-4.5l4-4a3.2 3.2 0 0 1 4.5 0M15.5 8.5l1-1A3.2 3.2 0 0 1 21 12l-4 4a3.2 3.2 0 0 1-4.5 0" /></svg></span><small>Share Links</small></button>
     </div>
