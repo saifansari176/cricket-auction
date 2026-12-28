@@ -99,6 +99,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     return this.readinessItems.filter(item => item.required).length;
   }
 
+  get readinessProgressPercent(): number {
+    return this.requiredSetupCount
+      ? Math.round((this.readySetupCount / this.requiredSetupCount) * 100)
+      : 0;
+  }
+
   get availableCount(): number {
     return this.players.filter(player => this.isStatus(player, 'Available')).length;
   }
