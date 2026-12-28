@@ -425,46 +425,9 @@ export class DashboardComponent implements OnInit {
     return this.players.find((player) => player.id === bid.playerId)?.photo || '';
   }
 
-  private readonly normalizedPhotoUrls = new Map<string, string>();
-
-  normalizePhotoUrl(value: string | null | undefined): string {
-    const source = String(value || '').trim();
-    if (!source) return '';
-
-    const cached = this.normalizedPhotoUrls.get(source);
-    if (cached !== undefined) return cached;
-
-    let normalized = source;
-    try {
-      const url = new URL(source);
-      if (url.hostname === 'lh3.googleusercontent.com') {
-        url.pathname = url.pathname.replace(/\/{2,}d\//, '/d/');
-      } else if (url.hostname === 'drive.google.com') {
-        const fileId = url.pathname.match(/\/file\/d\/([^/]+)/)?.[1]
-          || url.searchParams.get('id');
-        if (fileId) normalized = `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}`;
-      }
-      if (normalized === source) normalized = url.toString();
-    } catch {
-      // Keep the original value when it is not a valid absolute URL.
-    }
-
-    this.normalizedPhotoUrls.set(source, normalized);
-    return normalized;
-  }
-
-  onPhotoError(event: Event): void {
-    const image = event.target as HTMLImageElement | null;
-    if (!image || image.dataset['fallbackApplied'] === 'true') return;
-    image.dataset['fallbackApplied'] = 'true';
-    image.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 rx=%228%22 fill=%22%23eef1f5%22/%3E%3Ccircle cx=%2240%22 cy=%2229%22 r=%2212%22 fill=%22%23aab4c2%22/%3E%3Cpath d=%22M16 69c2-14 11-21 24-21s22 7 24 21%22 fill=%22%23aab4c2%22/%3E%3C/svg%3E';
-    image.removeAttribute('loading');
-  }
-
   openPreview(url: string, name = ''): void {
-    const normalizedUrl = this.normalizePhotoUrl(url);
-    if (normalizedUrl) {
-      this.imagePreview.open(normalizedUrl, name);
+    if (url) {
+      this.imagePreview.open(url, name);
     }
   }
 
