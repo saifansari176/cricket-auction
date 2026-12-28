@@ -375,3 +375,38 @@ body{
     color: #c0d7eb;
   }
 }
+
+
+/* Compact desktop footer: reclaim vertical space without changing mobile navigation. */
+@media (min-width: 641px) {
+  .desktop-site-footer {
+    padding: 5px clamp(16px, 2vw, 30px) 0;
+  }
+  .desktop-footer-main {
+    grid-template-columns: minmax(160px, .8fr) minmax(150px, 1fr) auto;
+    gap: 12px;
+    padding-bottom: 5px;
+  }
+  .desktop-footer-brand { gap: 7px; }
+  .desktop-footer-brand img { width: 28px; height: 28px; }
+  .desktop-footer-brand strong { font-size: 13px; }
+  .desktop-footer-brand small { font-size: 8px; }
+  .desktop-footer-tagline { font-size: 10px; line-height: 1.25; }
+  .desktop-footer-links { gap: 9px; }
+  .desktop-footer-links .desktop-social-link { width: 26px; height: 26px; }
+  .desktop-footer-links .desktop-social-link svg { width: 15px; height: 15px; }
+  .desktop-footer-bottom { padding: 4px 0 5px; font-size: 8px; }
+}
+
+/* Do not crop Home content on shorter laptop displays. */
+@media (min-width: 900px) {
+  .content:has(.home-page) {
+    height: auto;
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
+    overflow: visible;
+  }
+  .content:has(.home-page) .home-page {
+    flex: 1 0 auto;
+  }
+}
