@@ -648,16 +648,16 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
     gap: 6px;
-    width: 300px;
-    min-width: 300px;
+    width: 250px;
+    min-width: 250px;
     padding: 8px !important;
     white-space: normal;
   }
 
   .desktop-auction-table > table.cricbids-data-table td.action-cell:has(> button:nth-child(4)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 220px;
-    min-width: 220px;
+    width: 250px;
+    min-width: 250px;
   }
 
   .desktop-auction-table > table.cricbids-data-table td.action-cell > button {
