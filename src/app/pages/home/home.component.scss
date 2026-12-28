@@ -1937,3 +1937,188 @@
   .mobile-stats-grid { display: grid; }
   .target-auction-logo:has(.target-trophy) { display: none; }
 }
+
+
+/* Distinct premium colour system: each desktop Home section has its own identity. */
+@media (min-width: 900px) {
+  .home-page {
+    background:
+      radial-gradient(ellipse at 8% 5%, rgba(255, 190, 92, .16), transparent 30%),
+      radial-gradient(ellipse at 94% 18%, rgba(105, 205, 184, .15), transparent 32%),
+      linear-gradient(180deg, #fbfcff 0%, #f4f7fb 100%);
+  }
+
+  /* Your Auction — warm amber / coral */
+  .home-workspace {
+    border-color: #f0d8b9;
+    background: linear-gradient(155deg, #fffaf1 0%, #fff2df 100%);
+    box-shadow: 0 7px 18px rgba(170, 104, 34, .10);
+  }
+  .home-workspace::before {
+    background: linear-gradient(90deg, #d97728, #f2a33b, #ffd071);
+  }
+  .home-workspace .home-section-heading {
+    background: linear-gradient(100deg, #a94d24 0%, #d8752d 58%, #f0a33b 100%);
+  }
+  .home-workspace .home-section-heading h2::before {
+    background: rgba(255,255,255,.2);
+  }
+  .home-workspace .next-target-card {
+    border-color: #efc58f;
+    color: #713d1d;
+    background:
+      radial-gradient(circle at 95% 0%, rgba(255,255,255,.65), transparent 38%),
+      linear-gradient(130deg, #fff0d7 0%, #ffd9ad 54%, #ffc98d 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 5px 13px rgba(179, 101, 36, .13);
+  }
+  .home-workspace .target-copy .target-eyebrow { color: #b65d27; }
+  .home-workspace .target-copy strong { color: #713b20; }
+  .home-workspace .target-copy .target-description { color: #93613e; }
+  .home-workspace .target-copy .target-cta {
+    color: #fff;
+    background: linear-gradient(100deg, #c65b2b, #e98b36);
+    box-shadow: 0 4px 10px rgba(160, 77, 30, .22);
+  }
+  .home-workspace .target-auction-logo { border-color: rgba(173, 94, 40, .24); }
+
+  /* Setup Checklist — violet / lilac */
+  .upcoming-section {
+    border-color: #d9cef5;
+    background: linear-gradient(155deg, #fbf9ff 0%, #f1ebff 100%);
+    box-shadow: 0 7px 18px rgba(104, 74, 165, .09);
+  }
+  .upcoming-section::before {
+    background: linear-gradient(90deg, #6541a5, #8b61d1, #c2a5f4);
+  }
+  .upcoming-section .home-section-heading {
+    background: linear-gradient(100deg, #56358f 0%, #7950bd 58%, #a17bd9 100%);
+  }
+  .upcoming-section .readiness-progress { color: #f2eaff; }
+  .upcoming-section .readiness-progress-track { background: #e2d9f4; }
+  .upcoming-section .readiness-progress-track > span {
+    background: linear-gradient(90deg, #20a875, #62d6a2);
+  }
+  .upcoming-section .readiness-item {
+    border-color: #e7def8;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 3px 8px rgba(87, 59, 142, .055);
+  }
+  .upcoming-section .readiness-copy strong { color: #49336f; }
+  .upcoming-section .readiness-copy small { color: #81749a; }
+  .upcoming-section .readiness-marker {
+    color: #9a671e;
+    background: #fff0d1;
+  }
+  .upcoming-section .readiness-marker.complete {
+    color: #138354;
+    background: #dff7e9;
+  }
+  .upcoming-section .readiness-status {
+    color: #94621c;
+    background: #fff2d9;
+  }
+  .upcoming-section .readiness-status.complete {
+    color: #16764e;
+    background: #def6e8;
+  }
+
+  /* Auction Tools — teal / emerald, with individually coloured actions */
+  .business-options {
+    border-color: #bfe8df;
+    background: linear-gradient(155deg, #f2fffb 0%, #e2f7f1 100%);
+    box-shadow: 0 7px 18px rgba(28, 133, 109, .10);
+  }
+  .business-options::before {
+    background: linear-gradient(90deg, #087c69, #16a58a, #6ed4b6);
+  }
+  .business-options .home-section-heading {
+    background: linear-gradient(100deg, #086b5d 0%, #0b947c 58%, #26b49a 100%);
+  }
+  .business-options .icon-option {
+    border-color: #d3ebe4;
+    background: linear-gradient(145deg, #fff 0%, #f6fffc 100%);
+    box-shadow: 0 4px 11px rgba(21, 112, 91, .09);
+  }
+  .business-options .icon-option:hover {
+    border-color: #8dd6c2;
+    box-shadow: 0 9px 17px rgba(21, 112, 91, .15);
+  }
+  .business-options .auction-icon {
+    color: #bf5a29;
+    background: linear-gradient(145deg, #fff0e5, #ffd5bd);
+  }
+  .business-options .form-icon {
+    color: #07876c;
+    background: linear-gradient(145deg, #d9faed, #a8ebd2);
+  }
+  .business-options .report-icon {
+    color: #7045c0;
+    background: linear-gradient(145deg, #eee5ff, #d1baff);
+  }
+  .business-options .share-links-option .option-icon {
+    color: #1974c8;
+    background: linear-gradient(145deg, #e0f1ff, #b7dcff);
+  }
+  .business-options .tool-copy strong { color: #214f49; }
+  .business-options .tool-copy small { color: #66877e; }
+
+  /* Auction Overview — five distinct pastel metric cards, not one blue strip. */
+  .dashboard-options {
+    border-color: #d9e2ec;
+    background: linear-gradient(155deg, #fff 0%, #f7f9fc 100%);
+    box-shadow: 0 7px 18px rgba(40, 64, 91, .08);
+  }
+  .dashboard-options::before {
+    background: linear-gradient(90deg, #344b68, #536b88, #8aa0b7);
+  }
+  .dashboard-options .home-section-heading {
+    background: linear-gradient(100deg, #344b68 0%, #506984 58%, #708ba6 100%);
+  }
+  .dashboard-options .stats-grid { gap: 10px; }
+  .dashboard-options .icon-option {
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(39, 63, 88, .075);
+  }
+  .dashboard-options .icon-option:nth-child(1) {
+    border-color: #b9dcf8;
+    background: linear-gradient(145deg, #e8f5ff, #cfe8ff);
+  }
+  .dashboard-options .icon-option:nth-child(2) {
+    border-color: #bcebd4;
+    background: linear-gradient(145deg, #e8fff2, #c9f3dc);
+  }
+  .dashboard-options .icon-option:nth-child(3) {
+    border-color: #d7c7f6;
+    background: linear-gradient(145deg, #f4efff, #e2d6ff);
+  }
+  .dashboard-options .icon-option:nth-child(4) {
+    border-color: #f3d99e;
+    background: linear-gradient(145deg, #fff8e5, #ffebbd);
+  }
+  .dashboard-options .icon-option:nth-child(5) {
+    border-color: #f3c8ad;
+    background: linear-gradient(145deg, #fff1e8, #ffddc9);
+  }
+  .dashboard-options .icon-option:nth-child(1) .option-icon {
+    color: #0877c8; background: linear-gradient(145deg, #c8e8ff, #9bd2ff);
+  }
+  .dashboard-options .icon-option:nth-child(2) .option-icon {
+    color: #15965d; background: linear-gradient(145deg, #c7f4da, #9ce8bc);
+  }
+  .dashboard-options .icon-option:nth-child(3) .option-icon {
+    color: #7649c5; background: linear-gradient(145deg, #e2d5ff, #c5afff);
+  }
+  .dashboard-options .icon-option:nth-child(4) .option-icon {
+    color: #b67b12; background: linear-gradient(145deg, #ffe9a9, #ffd36e);
+  }
+  .dashboard-options .icon-option:nth-child(5) .option-icon {
+    color: #d66a31; background: linear-gradient(145deg, #ffd9c4, #ffbd98);
+  }
+  .dashboard-options .icon-option strong { color: #263e59; }
+
+  .home-promo-card {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(45, 201, 202, .38), transparent 38%),
+      linear-gradient(140deg, #173b60 0%, #246b78 60%, #26977f 100%);
+  }
+}
