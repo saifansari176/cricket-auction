@@ -156,25 +156,22 @@ export class AuctionSettingsComponent {
 
     this.loading = false;
 
-    // This page is reused when only query parameters change (e.g. the user
-    // opens Create Auction or Share Links while already on Auction List).
-    this.route.queryParamMap.subscribe((params) => {
-      if (params.get('create') === 'true') {
-        this.shareAuction = null;
-        this.createNewAuction();
-        return;
+    // Dedicated route paths force a fresh page instance for these actions.
+    // This avoids stale UI when navigating from Auction List.
+    const actionRoute = this.route.snapshot.routeConfig?.path;
+    if (actionRoute === 'auction-settings/create') {
+      this.createNewAuction();
+    } else if (actionRoute === 'auction-settings/share') {
+      const auctionToShare = this.activeAuction
+        || this.auctions.find((auction) => auction.id === this.selectedAuctionId)
+        || null;
+      if (auctionToShare) {
+        this.showForm = false;
+        this.shareAuction = auctionToShare;
+      } else {
+        this.message.warning('Please select an auction before opening Share Auction Links.');
       }
-
-      if (params.get('share') === 'true') {
-        const auctionToShare = this.activeAuction
-          || this.auctions.find((auction) => auction.id === this.selectedAuctionId)
-          || null;
-        if (auctionToShare) {
-          this.showForm = false;
-          this.shareAuction = auctionToShare;
-        }
-      }
-    });
+    }
 
   }
 
