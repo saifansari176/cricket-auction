@@ -859,3 +859,64 @@
     stroke-width: 2.2;
   }
 }
+
+
+/* Desktop readiness: live registration switch and player capacity status. */
+@media (min-width: 900px) {
+  .readiness-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    border: 1px solid #dfe7ee;
+    border-radius: 20px;
+    color: #718294;
+    background: #f5f7f9;
+    font: inherit;
+    font-size: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .readiness-toggle:disabled {
+    opacity: .55;
+    cursor: wait;
+  }
+
+  .readiness-toggle .toggle-track {
+    display: inline-flex;
+    width: 25px;
+    height: 14px;
+    align-items: center;
+    padding: 2px;
+    border-radius: 99px;
+    background: #aeb9c4;
+    transition: background-color .18s ease;
+  }
+
+  .readiness-toggle .toggle-thumb {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.16);
+    transition: transform .18s ease;
+  }
+
+  .readiness-toggle.enabled {
+    border-color: #ccebd9;
+    color: #237b53;
+    background: #eff9f3;
+  }
+
+  .readiness-toggle.enabled .toggle-track {
+    background: #2b9a66;
+  }
+
+  .readiness-toggle.enabled .toggle-thumb {
+    transform: translateX(11px);
+  }
+}
