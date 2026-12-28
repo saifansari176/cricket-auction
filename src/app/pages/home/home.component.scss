@@ -1048,3 +1048,253 @@
     justify-content: center;
   }
 }
+
+
+/* Premium desktop home layout. Mobile layout intentionally remains unchanged. */
+.home-promo-card { display: none; }
+
+@media (min-width: 900px) {
+  .home-page {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "welcome welcome welcome welcome welcome welcome welcome welcome welcome welcome welcome welcome"
+      "hero hero hero hero hero hero hero hero hero hero hero hero"
+      "overview overview overview overview overview auction auction auction readiness readiness readiness readiness"
+      "tools tools tools tools tools tools tools tools tools promo promo promo";
+    grid-template-rows: auto auto minmax(270px, auto) minmax(174px, auto);
+    column-gap: 16px;
+    row-gap: 17px;
+    align-items: stretch;
+    padding: 10px clamp(24px, 3vw, 52px) 26px;
+    background:
+      radial-gradient(ellipse at 8% 22%, rgba(221, 239, 253, .48), transparent 34%),
+      linear-gradient(180deg, #f8fbff 0%, #f1f6fc 100%);
+  }
+
+  .home-welcome { grid-area: welcome; padding: 5px 2px 0; }
+  .welcome-line h1 { color: #183b61; font-size: 22px; font-weight: 650; }
+  .welcome-line h1 strong { color: #1678bd; }
+  .home-welcome-caption { color: #7890a5; font-size: 12px; }
+
+  .home-carousel {
+    grid-area: hero;
+    aspect-ratio: 5.7 / 1;
+    min-height: 150px;
+    max-height: 220px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 14px;
+    box-shadow: 0 9px 24px rgba(22, 68, 110, .15);
+  }
+
+  .home-workspace,
+  .upcoming-section,
+  .dashboard-options,
+  .business-options {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #dce8f3;
+    border-radius: 15px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 7px 22px rgba(31, 73, 112, .075);
+  }
+
+  .dashboard-options { grid-area: overview; }
+  .home-workspace { grid-area: auction; }
+  .upcoming-section { grid-area: readiness; }
+  .business-options { grid-area: tools; }
+
+  .home-section-heading {
+    min-height: 26px;
+    margin-bottom: 13px;
+  }
+
+  .home-section-heading h2 {
+    padding-left: 10px;
+    border-left-width: 4px;
+    border-left-color: #16a6c4;
+    color: #173b60;
+    font-size: 13px;
+    letter-spacing: .055em;
+  }
+
+  .home-section-heading a {
+    color: #287fb8;
+    font-size: 10px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .dashboard-options .stats-grid {
+    height: calc(100% - 39px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dashboard-options .icon-option {
+    min-height: 145px;
+    justify-content: center;
+    gap: 11px;
+    padding: 13px 5px;
+    border: 1px solid #e3edf6;
+    border-radius: 12px;
+    background: linear-gradient(155deg, #fff 0%, #f7fbff 100%);
+    box-shadow: 0 3px 10px rgba(26, 74, 117, .045);
+  }
+
+  .dashboard-options .option-icon {
+    width: 58px;
+    height: 58px;
+    border: 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.85), 0 5px 12px rgba(31, 75, 115, .08);
+  }
+
+  .dashboard-options .option-icon svg { width: 31px; height: 31px; stroke-width: 2; }
+  .dashboard-options .icon-option strong { color: #164a78; font-size: 23px; }
+  .dashboard-options .icon-option small { color: #38546e; font-size: 11px; font-weight: 650; }
+
+  .home-workspace .next-target-card {
+    min-height: 190px;
+    height: calc(100% - 39px);
+    box-sizing: border-box;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #b9d9ef;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 96% 12%, rgba(255,255,255,.68) 0 3px, transparent 4px),
+      radial-gradient(circle at 100% 100%, rgba(55, 149, 205, .18) 0 76px, transparent 77px),
+      linear-gradient(135deg, #e9f5ff 0%, #d6ebfa 58%, #c3e3f7 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 7px 17px rgba(34, 108, 164, .10);
+  }
+
+  .home-workspace .target-auction-logo { flex-basis: 34%; min-height: 100px; padding-right: 13px; }
+  .home-workspace .target-auction-logo img { width: min(100%, 145px); max-height: 115px; }
+  .home-workspace .target-copy { gap: 9px; }
+  .home-workspace .target-copy .target-eyebrow { color: #39799f; font-size: 9px; letter-spacing: .12em; }
+  .home-workspace .target-copy strong { color: #153d61; font-size: clamp(17px, 1.25vw, 21px); line-height: 1.2; }
+  .home-workspace .target-copy .target-description { color: #52738d; font-size: 11px; line-height: 1.4; }
+  .home-workspace .target-copy .target-cta {
+    margin-top: 3px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    color: #fff;
+    background: linear-gradient(100deg, #147fbd, #1c9ac2);
+    box-shadow: 0 4px 10px rgba(22, 117, 174, .18);
+    font-size: 11px;
+  }
+
+  .readiness-desktop-content { height: 100%; }
+  .readiness-desktop-content .home-section-heading { margin-bottom: 8px; }
+  .readiness-progress { color: #52728c; font-size: 9px; }
+  .readiness-progress-track { height: 7px; flex-basis: 7px; margin-bottom: 11px; background: #eaf0f5; }
+  .readiness-progress-track > span { background: linear-gradient(90deg, #159b68, #4bc58a); }
+  .readiness-list { gap: 7px; }
+  .readiness-item { min-height: 42px; padding: 7px 9px; border-radius: 9px; background: #fbfdff; }
+  .readiness-marker { width: 29px; height: 29px; flex-basis: 29px; }
+  .readiness-copy strong { color: #234764; font-size: 11px; }
+  .readiness-copy small { color: #71899d; font-size: 9px; }
+  .readiness-status { padding: 5px 8px; font-size: 8px; }
+
+  .business-options {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: linear-gradient(145deg, #f9fcff 0%, #edf5fc 100%);
+  }
+
+  .business-options .home-section-heading { margin-bottom: 11px; }
+  .business-options .icon-grid {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 10px;
+    align-content: stretch;
+  }
+
+  .business-options .icon-option {
+    position: relative;
+    min-height: 112px;
+    height: 100%;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 6px;
+    border: 1px solid #dce8f3;
+    border-radius: 12px;
+    background: linear-gradient(155deg, #fff 0%, #f8fbff 100%);
+    box-shadow: 0 4px 12px rgba(29, 75, 115, .06);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .business-options .icon-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(29, 75, 115, .11);
+  }
+
+  .business-options .option-icon {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    box-shadow: 0 4px 12px rgba(35, 78, 116, .10);
+  }
+
+  .business-options .option-icon svg { width: 29px; height: 29px; stroke-width: 2; }
+  .business-options .icon-option strong { color: #1d6d9e; font-size: 17px; }
+  .business-options .icon-option small { color: #294b68; font-size: 11px; font-weight: 700; }
+
+  .home-promo-card {
+    grid-area: promo;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid #0b4c85;
+    border-radius: 15px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 90% 15%, rgba(76, 188, 244, .32), transparent 34%),
+      linear-gradient(135deg, #073b70 0%, #075b9b 58%, #087ba9 100%);
+    box-shadow: 0 8px 20px rgba(13, 65, 111, .17);
+  }
+
+  .promo-trophy {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 11px;
+    color: #ffd36a;
+    background: rgba(255,255,255,.12);
+  }
+
+  .promo-trophy svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promo-copy { display: flex; flex-direction: column; gap: 6px; }
+  .promo-copy strong { color: #fff; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.25; }
+  .promo-copy span { color: #d8ebfa; font-size: 10px; line-height: 1.45; }
+  .promo-brand { margin-top: 2px; color: #9ed8f2; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .home-page {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "welcome welcome welcome welcome welcome welcome"
+      "hero hero hero hero hero hero"
+      "overview overview overview auction auction auction"
+      "readiness readiness readiness readiness readiness readiness"
+      "tools tools tools tools promo promo";
+    grid-template-rows: auto auto minmax(245px, auto) minmax(230px, auto) minmax(160px, auto);
+  }
+  .home-workspace .next-target-card { min-height: 165px; }
+  .business-options .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
