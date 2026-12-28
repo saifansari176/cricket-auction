@@ -6,7 +6,7 @@
     </div>
   </section>
 
-  <section class="home-carousel" aria-label="Cricbids features">
+  <section class="home-carousel mobile-home-carousel" aria-label="Cricbids features">
     <div class="carousel-track">
       <a class="carousel-slide" *ngFor="let slide of carouselSlides; let i = index" [class.active]="activeSlide === i"
         [routerLink]="slide.route" [attr.aria-hidden]="activeSlide !== i">
@@ -17,6 +17,19 @@
       <button type="button" *ngFor="let slide of carouselSlides; let i = index" [class.active]="activeSlide === i"
         [attr.aria-label]="'Show banner ' + (i + 1)" [attr.aria-pressed]="activeSlide === i"
         (click)="activeSlide = i"></button>
+    </div>
+  </section>
+  <section class="home-carousel desktop-home-carousel" aria-label="Cricbids desktop features">
+    <div class="carousel-track">
+      <a class="carousel-slide" *ngFor="let slide of desktopCarouselSlides; let i = index" [class.active]="desktopActiveSlide === i"
+        [routerLink]="slide.route" [attr.aria-hidden]="desktopActiveSlide !== i">
+        <img [src]="slide.image" [alt]="slide.alt">
+      </a>
+    </div>
+    <div class="carousel-dots" aria-label="Choose desktop banner">
+      <button type="button" *ngFor="let slide of desktopCarouselSlides; let i = index" [class.active]="desktopActiveSlide === i"
+        [attr.aria-label]="'Show desktop banner ' + (i + 1)" [attr.aria-pressed]="desktopActiveSlide === i"
+        (click)="desktopActiveSlide = i"></button>
     </div>
   </section>
 
