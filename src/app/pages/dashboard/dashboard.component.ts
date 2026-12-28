@@ -428,10 +428,16 @@ export class DashboardComponent implements OnInit {
     return this.players.find((player) => player.id === bid.playerId)?.photo || '';
   }
 
+  private readonly normalizedPhotoUrls = new Map<string, string>();
+
   normalizePhotoUrl(value: string | null | undefined): string {
     const source = String(value || '').trim();
     if (!source) return '';
 
+    const cached = this.normalizedPhotoUrls.get(source);
+    if (cached !== undefined) return cached;
+
+    let normalized = source;
     try {
       const url = new URL(source);
       if (url.hostname === 'lh3.googleusercontent.com') {
@@ -439,12 +445,15 @@ export class DashboardComponent implements OnInit {
       } else if (url.hostname === 'drive.google.com') {
         const fileId = url.pathname.match(/\/file\/d\/([^/]+)/)?.[1]
           || url.searchParams.get('id');
-        if (fileId) return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}`;
+        if (fileId) normalized = `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}`;
       }
-      return url.toString();
+      if (normalized === source) normalized = url.toString();
     } catch {
-      return source;
+      // Keep the original value when it is not a valid absolute URL.
     }
+
+    this.normalizedPhotoUrls.set(source, normalized);
+    return normalized;
   }
 
   onPhotoError(event: Event): void {
