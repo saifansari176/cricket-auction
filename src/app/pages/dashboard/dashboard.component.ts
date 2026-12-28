@@ -13,7 +13,6 @@ import { PlayerCategory } from '../../core/models/player-category';
 import { ImagePreviewService } from '../../shared/image-preview/image-preview.service';
 import { MessageService } from '../../core/services/message.service';
 import { AuctionSettings } from '../../core/models/auction-settings';
-import { PaymentService } from '../../core/services/payment.service';
 
 type DashboardList = 'players' | 'teams' | 'available' | 'sold' | 'unsold' | 'categoryPlayers';
 
@@ -41,7 +40,6 @@ export class DashboardComponent implements OnInit {
   playerFilter = '';
   teamFilter = '';
   activeAuction: AuctionSettings | null = null;
-  paymentSummaryLoading = false;
 
   constructor(
     private playerService: PlayerService,
@@ -51,8 +49,7 @@ export class DashboardComponent implements OnInit {
     private route: ActivatedRoute,
     private categoryService: PlayerCategoryService,
     private imagePreview: ImagePreviewService,
-    private message: MessageService,
-    private paymentService: PaymentService
+    private message: MessageService
   ) { }
 
   async ngOnInit(): Promise<void> {
@@ -72,7 +69,7 @@ export class DashboardComponent implements OnInit {
       ]);
 
       this.activeAuction = auction;
-       this.players = await this.syncPaymentAmounts(players, auction?.activeAuctionId || auction?.id || '');
+       this.players = players;
       this.teams = teams;
       this.soldPlayers = soldPlayers;
       this.availablePlayers = players.filter((player) => this.isPlayerStatus(player, 'Available'));
@@ -575,40 +572,6 @@ export class DashboardComponent implements OnInit {
       this.categoryPlayers = players.filter((player) => this.isCategoryPlayer(player));
     } finally {
       this.loading = false;
-    }
-  }
-
-  private async syncPaymentAmounts(players: Player[], auctionId: string): Promise<Player[]> {
-    if (!auctionId) return players;
-    this.paymentSummaryLoading = true;
-    try {
-      const pending = players.filter((player) =>
-        player.paymentStatus === 'Verified'
-        && !!player.paymentId
-        && Number(player.paymentAmount || 0) <= 0
-      );
-      const updatedAmounts = new Map<string, number>();
-      for (let index = 0; index < pending.length; index += 4) {
-        const batch = pending.slice(index, index + 4);
-        await Promise.all(batch.map(async (player) => {
-          try {
-            const paymentAmount = await this.paymentService.getVerifiedPaymentAmount(auctionId, player.paymentId!);
-            updatedAmounts.set(player.id || player.mobile, paymentAmount);
-          } catch (error) {
-            console.error(`Unable to sync payment ${player.paymentId}:`, error);
-          }
-        }));
-      }
-      const updated = await Promise.all(players.map(async (player) => {
-        const key = player.id || player.mobile;
-        if (!updatedAmounts.has(key)) return player;
-        const updatedPlayer = { ...player, auctionId, paymentAmount: updatedAmounts.get(key)! };
-        await this.playerService.updatePlayer(updatedPlayer);
-        return updatedPlayer;
-      }));
-      return updated;
-    } finally {
-      this.paymentSummaryLoading = false;
     }
   }
 
