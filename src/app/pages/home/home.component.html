@@ -88,7 +88,7 @@
               [disabled]="registrationToggleSaving || !selectedAuction?.id"
               [attr.aria-pressed]="selectedAuction?.registrationLinkEnabled === true"
               [attr.aria-label]="selectedAuction?.registrationLinkEnabled ? 'Disable player registration' : 'Enable player registration'"
-              (click)="toggleRegistrationLink(); $event.stopPropagation()">
+              (click)="$event.preventDefault(); $event.stopPropagation(); toggleRegistrationLink()">
               <span class="toggle-track"><span class="toggle-thumb"></span></span>
               <span>{{ selectedAuction?.registrationLinkEnabled === true ? 'Enabled' : 'Disabled' }}</span>
             </button>
