@@ -2493,7 +2493,7 @@
 @media (min-width: 900px) {
   .mobile-home-carousel { display: none !important; }
   .desktop-home-carousel { display: block; }
-  .desktop-home-carousel .carousel-slide img { object-fit: cover; object-position: center; }
+  .desktop-home-carousel .carousel-slide img { object-fit: fill; object-position: center; }
 }
 @media (max-width: 899px) {
   .desktop-home-carousel { display: none !important; }
