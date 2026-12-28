@@ -28,6 +28,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   userName = 'Cricbids User';
   userContact = '';
   activeSlide = 0;
+  desktopActiveSlide = 0;
   showShareLinks = false;
   registrationToggleSaving = false;
   private carouselTimer: ReturnType<typeof setInterval> | null = null;
@@ -37,6 +38,17 @@ export class HomeComponent implements OnInit, OnDestroy {
     { image: '/cricbids-carousel/player-registration-desktop.png', alt: 'Player registration', route: '/player-registration' },
     { image: '/cricbids-carousel/live-screen-desktop.png', alt: 'Live auction screen', route: '/auction' },
     { image: '/cricbids-carousel/live-overlay-desktop.png', alt: 'YouTube live auction overlay', route: '/auction-settings' }
+  ];
+
+  readonly desktopCarouselSlides = [
+    { image: '/cricbids-carousel/anywhere.PNG', alt: 'Run your player auction anywhere', route: '/auction-settings' },
+    { image: '/cricbids-carousel/auction-live.PNG', alt: 'Professional live player auction', route: '/auction' },
+    { image: '/cricbids-carousel/bid-confidence.PNG', alt: 'Confident and transparent player bidding', route: '/auction' },
+    { image: '/cricbids-carousel/build-team.PNG', alt: 'Build your winning team', route: '/teams' },
+    { image: '/cricbids-carousel/every-bid.PNG', alt: 'Every bid matters in the auction', route: '/auction' },
+    { image: '/cricbids-carousel/meets-value.PNG', alt: 'Find the value in every player', route: '/players' },
+    { image: '/cricbids-carousel/ready-register.PNG', alt: 'Get players ready to register', route: '/player-registration' },
+    { image: '/cricbids-carousel/your-players.PNG', alt: 'Your players, your auction', route: '/players' }
   ];
 
   get displayedAuctions(): AuctionSettings[] {
@@ -136,6 +148,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   async ngOnInit(): Promise<void> {
     this.carouselTimer = setInterval(() => {
       this.activeSlide = (this.activeSlide + 1) % this.carouselSlides.length;
+      this.desktopActiveSlide = (this.desktopActiveSlide + 1) % this.desktopCarouselSlides.length;
     }, 5000);
     try {
       const user = await this.authService.waitForUser();
