@@ -122,6 +122,12 @@
       <button class="icon-option share-links-option" type="button" (click)="openShareLinks()" [disabled]="!selectedAuction?.id" aria-label="Open auction share links"><span class="option-icon auction-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5 14 9.5M8.5 15.5l-1 1a3.2 3.2 0 0 1-4.5-4.5l4-4a3.2 3.2 0 0 1 4.5 0M15.5 8.5l1-1A3.2 3.2 0 0 1 21 12l-4 4a3.2 3.2 0 0 1-4.5 0" /></svg></span><small>Share Links</small></button>
     </div>
   </section>
+
+  <aside class="home-promo-card" aria-label="Cricbids player auction platform">
+    <div class="promo-trophy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></div>
+    <div class="promo-copy"><strong>Make your next auction a success.</strong><span>Everything you need to run a smooth player auction with Cricbids.</span></div>
+    <span class="promo-brand">BUILT FOR PLAYER AUCTIONS</span>
+  </aside>
 </main>
 <div class="home-share-backdrop" *ngIf="showShareLinks" (click)="closeShareLinks()">
   <section class="home-share-modal" role="dialog" aria-modal="true" aria-labelledby="home-share-title" (click)="$event.stopPropagation()">
