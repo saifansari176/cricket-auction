@@ -750,3 +750,112 @@
     display: none;
   }
 }
+
+
+/* Desktop polish: clearer readiness states, progress and selected-auction focus.
+   Intentionally scoped to desktop so the approved mobile layout stays unchanged. */
+@media (min-width: 900px) {
+  .home-workspace .next-target-card {
+    position: relative;
+    min-height: 154px;
+    overflow: hidden;
+    align-items: center;
+    padding: 20px 22px;
+    background:
+      radial-gradient(circle at 92% 18%, rgba(255,255,255,.72) 0 2px, transparent 3px),
+      radial-gradient(circle at 96% 72%, rgba(47,128,189,.12) 0 42px, transparent 43px),
+      linear-gradient(115deg, #edf6fd 0%, #dceefb 58%, #cfe7f8 100%);
+  }
+
+  .home-workspace .next-target-card::after {
+    position: absolute;
+    right: -34px;
+    bottom: -66px;
+    width: 170px;
+    height: 170px;
+    border: 1px solid rgba(47,128,189,.13);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  .home-workspace .target-copy {
+    position: relative;
+    z-index: 1;
+    gap: 7px;
+  }
+
+  .home-workspace .target-copy .target-eyebrow {
+    color: #5d85a5;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+
+  .home-workspace .target-copy strong {
+    overflow-wrap: anywhere;
+    color: #173b5d;
+    font-size: clamp(17px, 1.35vw, 21px);
+    line-height: 1.2;
+  }
+
+  .home-workspace .target-copy .target-description {
+    color: #597991;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .home-workspace .target-copy .target-cta {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    margin-top: 3px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    color: #fff;
+    background: #287db8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .035em;
+  }
+
+  .home-workspace .target-copy .target-cta span {
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .readiness-desktop-content .home-section-heading {
+    margin-bottom: 9px;
+  }
+
+  .readiness-progress-track {
+    width: 100%;
+    height: 5px;
+    flex: 0 0 5px;
+    margin: 0 0 10px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #edf2f6;
+  }
+
+  .readiness-progress-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3b9b72, #55b98a);
+    transition: width .25s ease;
+  }
+
+  .readiness-marker:not(.complete):not(.optional) {
+    color: #b17a38;
+    background: #fff4e5;
+  }
+
+  .readiness-marker:not(.complete):not(.optional) svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 2.2;
+  }
+}
