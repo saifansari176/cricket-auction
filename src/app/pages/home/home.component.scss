@@ -2499,3 +2499,114 @@
   .desktop-home-carousel { display: none !important; }
   .mobile-home-carousel { display: block; }
 }
+
+
+/* Laptop-friendly desktop sizing (13–16 inch screens and shorter viewports).
+   Keep the mobile carousel/layout rules untouched. */
+@media (min-width: 900px) and (max-width: 1399px) {
+  .home-page {
+    grid-template-rows: auto clamp(112px, 17vh, 190px) auto minmax(170px, auto);
+    column-gap: clamp(10px, 1.1vw, 18px);
+    row-gap: clamp(6px, .8vh, 10px);
+    padding-top: 8px;
+    padding-bottom: 18px;
+  }
+  .home-welcome { min-width: 0; padding: 3px 2px 1px; }
+  .welcome-line { min-width: 0; flex-wrap: wrap; row-gap: 4px; }
+  .welcome-line h1 {
+    min-width: 0;
+    font-size: clamp(17px, 1.45vw, 21px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .home-welcome-caption {
+    max-width: 100%;
+    padding: 5px 9px;
+    font-size: 9px;
+    white-space: normal;
+  }
+  .home-carousel {
+    min-height: 112px;
+    max-height: 190px;
+    aspect-ratio: auto;
+  }
+  .dashboard-options {
+    min-width: 0;
+    margin-top: 8px;
+    padding: 10px 12px 9px;
+  }
+  .dashboard-options .home-section-heading,
+  .home-workspace .home-section-heading,
+  .upcoming-section .home-section-heading,
+  .business-options .home-section-heading {
+    min-height: 30px;
+    margin-bottom: 7px;
+    padding-inline: 8px;
+  }
+  .dashboard-options .stats-grid { gap: 7px; }
+  .dashboard-options .icon-option {
+    min-width: 0;
+    min-height: 76px;
+    gap: 5px;
+    padding: 6px 3px;
+  }
+  .dashboard-options .option-icon { width: 32px; height: 32px; }
+  .dashboard-options .option-icon svg { width: 20px; height: 20px; }
+  .dashboard-options .icon-option strong { font-size: clamp(15px, 1.25vw, 18px); }
+  .dashboard-options .icon-option small {
+    font-size: 8px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .home-workspace,
+  .upcoming-section,
+  .business-options {
+    min-width: 0;
+    margin-top: 8px;
+    padding: 10px;
+  }
+  .home-workspace .next-target-card {
+    min-width: 0;
+    min-height: 92px;
+    gap: 8px;
+    padding: 8px;
+  }
+  .home-workspace .target-auction-logo { flex-basis: 29%; padding-right: 7px; }
+  .home-workspace .target-copy strong {
+    font-size: clamp(12px, 1vw, 15px);
+    overflow-wrap: anywhere;
+  }
+  .home-workspace .target-copy .target-description { font-size: 8px; }
+  .home-workspace .target-copy .target-cta { padding: 6px 8px; font-size: 9px; }
+  .upcoming-section .readiness-item { min-width: 0; padding: 3px 5px; }
+  .upcoming-section .readiness-copy { min-width: 0; }
+  .upcoming-section .readiness-copy strong,
+  .upcoming-section .readiness-copy small {
+    overflow-wrap: anywhere;
+  }
+  .business-options .icon-grid { gap: 6px; }
+  .business-options .icon-option {
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 7px;
+    gap: 7px;
+  }
+  .business-options .option-icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .business-options .tool-copy { min-width: 0; }
+  .business-options .tool-copy strong,
+  .business-options .tool-copy small { overflow-wrap: anywhere; }
+}
+
+@media (min-width: 900px) and (max-height: 760px) {
+  .home-page {
+    grid-template-rows: auto clamp(100px, 15vh, 140px) auto minmax(155px, auto);
+    row-gap: 5px;
+  }
+  .home-carousel { min-height: 100px; }
+  .dashboard-options { padding-block: 8px 7px; }
+  .dashboard-options .icon-option { min-height: 66px; }
+  .home-workspace,
+  .upcoming-section,
+  .business-options { padding: 8px; }
+  .home-workspace .next-target-card { min-height: 82px; }
+}
