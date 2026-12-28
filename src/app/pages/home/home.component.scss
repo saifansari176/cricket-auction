@@ -1922,3 +1922,18 @@
 @media (min-width: 900px) and (max-width: 1199px) {
   .home-page { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1.05fr); }
 }
+
+@media (min-width: 900px) {
+  :host { height: 100%; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .desktop-stats-grid { display: grid; }
+  .mobile-stats-grid { display: none !important; }
+  .business-options .icon-option { grid-template-rows: auto auto; }
+  .business-options .tool-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+  .business-options .tool-copy strong { color: #123d67; font-size: 11px; font-weight: 850; line-height: 1.15; }
+  .business-options .tool-copy small { color: #59748c; font-size: 8px; line-height: 1.2; }
+}
+@media (max-width: 899px) {
+  .desktop-stats-grid { display: none !important; }
+  .mobile-stats-grid { display: grid; }
+  .target-auction-logo:has(.target-trophy) { display: none; }
+}
