@@ -920,3 +920,109 @@
     transform: translateX(11px);
   }
 }
+
+
+/* Desktop visual polish: richer icon colour, clearer card separation and depth.
+   Keep all changes above 900px so the approved mobile layout is untouched. */
+@media (min-width: 900px) {
+  .dashboard-options .icon-option,
+  .business-options .icon-option {
+    position: relative;
+    overflow: hidden;
+    border-color: #e7edf4;
+    box-shadow: 0 3px 10px rgba(27, 61, 91, .035);
+  }
+
+  .dashboard-options .icon-option::before,
+  .business-options .icon-option::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, #3b8dcc, #65b5d2);
+    content: "";
+    opacity: .0;
+    transition: opacity .18s ease;
+  }
+
+  .dashboard-options .icon-option:hover::before,
+  .business-options .icon-option:hover::before {
+    opacity: 1;
+  }
+
+  .dashboard-options .option-icon,
+  .business-options .option-icon {
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 4px 12px rgba(32, 66, 96, .08);
+  }
+
+  .dashboard-options .option-icon svg,
+  .business-options .option-icon svg {
+    width: 29px;
+    height: 29px;
+    stroke-width: 1.9;
+  }
+
+  .players-icon { color: #176fc1; background: linear-gradient(145deg, #e5f2ff, #cfe5ff); }
+  .available-icon { color: #16834e; background: linear-gradient(145deg, #e2f8ec, #c8efd9); }
+  .sold-icon { color: #bd7911; background: linear-gradient(145deg, #fff4dc, #ffe5b5); }
+  .unsold-icon { color: #bd4659; background: linear-gradient(145deg, #ffedf0, #fbd3da); }
+  .category-icon { color: #7443bc; background: linear-gradient(145deg, #f1eaff, #dfd0ff); }
+  .form-icon { color: #087f8d; background: linear-gradient(145deg, #e2f8f8, #c8eeee); }
+  .report-icon { color: #7046b5; background: linear-gradient(145deg, #f0eaff, #ddd0fb); }
+  .auction-icon { color: #c85b32; background: linear-gradient(145deg, #fff0e7, #ffdac8); }
+
+  .dashboard-options .icon-option strong {
+    color: #246f9f;
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .dashboard-options .icon-option small,
+  .business-options .icon-option small {
+    color: #334b63;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .readiness-item {
+    border-color: #e4ebf2;
+    background: linear-gradient(105deg, #fff 0%, #fbfdff 100%);
+    box-shadow: 0 2px 7px rgba(28, 62, 91, .025);
+  }
+
+  .readiness-marker {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    box-shadow: inset 0 0 0 1px rgba(190, 132, 52, .08);
+  }
+
+  .readiness-marker.complete {
+    box-shadow: inset 0 0 0 1px rgba(33, 139, 90, .10);
+  }
+
+  .readiness-copy strong { font-size: 12px; }
+  .readiness-copy small { font-size: 10px; }
+
+  .home-workspace,
+  .upcoming-section,
+  .business-options,
+  .dashboard-options {
+    box-shadow: 0 7px 22px rgba(32, 73, 108, .065);
+  }
+
+  .business-options {
+    background: linear-gradient(155deg, #f7fbff 0%, #edf5fc 100%);
+  }
+
+  .home-workspace .next-target-card {
+    border-color: #c9e1f3;
+    box-shadow: 0 7px 18px rgba(42, 112, 165, .12);
+  }
+
+  .readiness-toggle {
+    font-size: 9px;
+  }
+}
