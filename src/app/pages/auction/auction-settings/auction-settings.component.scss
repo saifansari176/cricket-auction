@@ -597,74 +597,47 @@
   .payment-summary-grid strong { font-size: 19px; overflow-wrap: anywhere; }
 }
 
-/* Keep the desktop auction list inside the available laptop viewport. */
+/* Desktop auction list: preserve native table layout and keep action labels readable. */
 @media (min-width: 992px) {
-  .settings-page {
-    width: 100%;
+  .settings-page,
+  .auction-list-panel,
+  .desktop-auction-table {
+    min-width: 0;
     max-width: 100%;
-    min-width: 0;
-    overflow-x: clip;
-  }
-
-  .auction-list-panel {
-    min-width: 0;
   }
 
   .desktop-auction-table {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
     overflow-x: hidden;
   }
 
-  .desktop-auction-table > .cricbids-data-table,
-  .desktop-auction-table > table {
+  .desktop-auction-table > table.cricbids-data-table {
     width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    table-layout: fixed;
-    font-size: clamp(11px, 0.82vw, 13px);
+    min-width: 980px;
+    table-layout: auto;
+    font-size: 12px;
   }
 
-  .desktop-auction-table th,
-  .desktop-auction-table td {
-    padding: 7px 5px;
+  .desktop-auction-table > table.cricbids-data-table th,
+  .desktop-auction-table > table.cricbids-data-table td {
+    padding: 8px 7px;
     vertical-align: middle;
-    overflow-wrap: anywhere;
   }
 
-  .desktop-auction-table .logo-column {
-    width: 58px;
-  }
-
-  .desktop-auction-table th:nth-child(2),
-  .desktop-auction-table td:nth-child(2) {
-    width: 17%;
-  }
-
-  .desktop-auction-table th:last-child,
-  .desktop-auction-table td:last-child {
-    width: 20%;
-  }
-
-  .desktop-auction-table .action-cell {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
+  .desktop-auction-table > table.cricbids-data-table .action-cell {
+    display: table-cell;
+    width: 250px;
     white-space: normal;
+    text-align: center;
   }
 
-  .desktop-auction-table .action-cell .btn {
-    margin: 0 !important;
-    padding: 4px 7px;
-    font-size: 11px;
-    line-height: 1.25;
-    white-space: normal;
-  }
-
-  .desktop-auction-table .cricbids-name-cell strong {
-    overflow-wrap: anywhere;
+  .desktop-auction-table > table.cricbids-data-table .action-cell .btn {
+    display: inline-block;
+    min-height: 30px;
+    margin: 3px 2px !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.2;
+    white-space: nowrap;
   }
 }
 
