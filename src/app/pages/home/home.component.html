@@ -39,20 +39,43 @@
   </section>
 
   <section class="home-section upcoming-section">
-    <div class="home-section-heading">
-      <h2>UPCOMING AUCTIONS</h2><a routerLink="/auction-settings">VIEW ALL</a>
+    <div class="upcoming-mobile-content">
+      <div class="home-section-heading">
+        <h2>UPCOMING AUCTIONS</h2><a routerLink="/auction-settings">VIEW ALL</a>
+      </div>
+      <div class="upcoming-strip" *ngIf="displayedAuctions.length; else noUpcoming">
+        <a class="upcoming-card" *ngFor="let auction of displayedAuctions" routerLink="/auction-settings">
+          <strong>{{ auction.auctionName }}</strong>
+          <small>{{ auction.auctionDate | date:'dd MMM - dd MMM' }}</small>
+        </a>
+      </div>
+      <ng-template #noUpcoming>
+        <a class="upcoming-empty" routerLink="/auction-settings">
+          <strong>No upcoming auctions</strong><small>Create an auction to see it here.</small>
+        </a>
+      </ng-template>
     </div>
-    <div class="upcoming-strip" *ngIf="displayedAuctions.length; else noUpcoming">
-      <a class="upcoming-card" *ngFor="let auction of displayedAuctions" routerLink="/auction-settings">
-        <strong>{{ auction.auctionName }}</strong>
-        <small>{{ auction.auctionDate | date:'dd MMM - dd MMM' }}</small>
-      </a>
+
+    <div class="readiness-desktop-content">
+      <div class="home-section-heading">
+        <h2>AUCTION READINESS</h2>
+        <span class="readiness-progress">{{ readySetupCount }}/{{ requiredSetupCount }} CORE ITEMS READY</span>
+      </div>
+      <div class="readiness-list">
+        <a class="readiness-item" *ngFor="let item of readinessItems" [routerLink]="item.route">
+          <span class="readiness-marker" [class.complete]="item.ready" [class.optional]="!item.required" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+          </span>
+          <span class="readiness-copy">
+            <strong>{{ item.title }}</strong>
+            <small>{{ item.detail }}</small>
+          </span>
+          <span class="readiness-status" [class.complete]="item.ready" [class.optional]="!item.required">
+            {{ item.required ? (item.ready ? 'Ready' : 'Add now') : (item.ready ? 'Enabled' : 'Optional') }}
+          </span>
+        </a>
+      </div>
     </div>
-    <ng-template #noUpcoming>
-      <a class="upcoming-empty" routerLink="/auction-settings">
-        <strong>No upcoming auctions</strong><small>Create an auction to see it here.</small>
-      </a>
-    </ng-template>
   </section>
 
   <section class="home-section dashboard-options">
