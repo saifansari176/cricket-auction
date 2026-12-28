@@ -141,15 +141,7 @@ export class AuctionSettingsComponent {
         await this.loadPaymentSummary(this.activeAuction);
       }
 
-      if (this.route.snapshot.queryParamMap.get('share') === 'true' && this.activeAuction) {
-        this.shareAuction = this.activeAuction;
-      }
-
       if (!this.selectedAuctionId && this.auctions.length === 0 && !this.isAdmin) {
-        this.createNewAuction();
-      }
-
-      if (this.route.snapshot.queryParamMap.get('create') === 'true') {
         this.createNewAuction();
       }
 
@@ -163,6 +155,26 @@ export class AuctionSettingsComponent {
     }
 
     this.loading = false;
+
+    // This page is reused when only query parameters change (e.g. the user
+    // opens Create Auction or Share Links while already on Auction List).
+    this.route.queryParamMap.subscribe((params) => {
+      if (params.get('create') === 'true') {
+        this.shareAuction = null;
+        this.createNewAuction();
+        return;
+      }
+
+      if (params.get('share') === 'true') {
+        const auctionToShare = this.activeAuction
+          || this.auctions.find((auction) => auction.id === this.selectedAuctionId)
+          || null;
+        if (auctionToShare) {
+          this.showForm = false;
+          this.shareAuction = auctionToShare;
+        }
+      }
+    });
 
   }
 
