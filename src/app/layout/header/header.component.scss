@@ -477,7 +477,7 @@
   .brand-caption { font-size: 11px; }
   .nav-link { font-size: 14px; }
 }
-@media (min-width: 1251px) and (max-width: 1450px) {
+@media (min-width: 1351px) and (max-width: 1450px) {
   .app-header {
     grid-template-columns: 135px minmax(0, 1fr) 220px;
     gap: 8px;
@@ -498,7 +498,7 @@
   .profile-copy small { font-size: 9px; }
 }
 
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   :host { min-height: 80px; }
   .app-header { min-height: 80px; padding-inline: 18px; }
   .desktop-nav, .app-header > .profile-menu { display: none; }
@@ -664,7 +664,7 @@
 
 
 /* The vertical brand separator is desktop-only; keep the mobile logo lockup clean. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   .brand-home {
     gap: 0;
   }
@@ -676,7 +676,7 @@
 
 
 /* Refined mobile brand lockup: logo and domain share one centered axis. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   .brand-home {
     justify-content: center;
     gap: 0;
@@ -874,7 +874,7 @@
 .auction-logo { display: none; }
 
 /* Desktop banner dimensions and matching light header treatment. */
-@media (min-width: 1251px) {
+@media (min-width: 1351px) {
   .app-header,
   .current-auction-bar {
     background:
@@ -983,7 +983,7 @@
 }
 
 /* Mobile/tablet keeps the compact 40px auction banner and existing navy header. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   .current-auction-bar {
     height: 40px;
     min-height: 40px;
@@ -1002,7 +1002,7 @@
 
 
 /* Mobile header proportions and stadium-blue finish from the supplied reference. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   :host { min-height: 70px; }
   .app-header {
     min-height: 70px;
@@ -1050,7 +1050,7 @@
 
 
 /* Match the taller centered mobile header proportions in the reference image. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   :host { min-height: clamp(76px, 15.2vw, 128px); }
   .app-header {
     height: clamp(76px, 15.2vw, 128px);
@@ -1087,7 +1087,7 @@
 
 
 /* Home/mobile header refinements: left-aligned menu and brighter Cricbids blue-teal. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   .app-header {
     background:
       radial-gradient(ellipse at 76% -45%, rgba(91, 205, 224, .30), transparent 64%),
@@ -1104,7 +1104,7 @@
 
 
 /* Explicit mobile header alignment: menu at the left edge, Cricbids lockup dead-centre. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   .app-header {
     position: fixed;
     display: flex;
@@ -1137,7 +1137,7 @@
 
 
 /* Use the exact desktop header surface and colour treatment on mobile/tablet too. */
-@media (max-width: 1250px) {
+@media (max-width: 1350px) {
   .app-header {
     background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98) 0%, rgba(247,251,255,.96) 46%, rgba(226,240,255,.95) 100%);
     color: #17345d;
