@@ -28,7 +28,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   userName = 'Cricbids User';
   userContact = '';
   activeSlide = 0;
-  showShareLinks = false;\n  registrationToggleSaving = false;
+  showShareLinks = false;
+  registrationToggleSaving = false;
   private carouselTimer: ReturnType<typeof setInterval> | null = null;
 
   readonly carouselSlides = [
