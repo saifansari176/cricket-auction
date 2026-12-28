@@ -28,7 +28,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   userName = 'Cricbids User';
   userContact = '';
   activeSlide = 0;
-  showShareLinks = false;
+  showShareLinks = false;\n  registrationToggleSaving = false;
   private carouselTimer: ReturnType<typeof setInterval> | null = null;
 
   readonly carouselSlides = [
@@ -55,6 +55,11 @@ export class HomeComponent implements OnInit, OnDestroy {
       .slice(0, 3);
   }
 
+  get requiredPlayerCount(): number {
+    const playersPerTeam = Math.max(0, Number(this.selectedAuction?.playersPerTeam) || 0);
+    return this.teams.length * playersPerTeam;
+  }
+
   get readinessItems(): Array<{ title: string; detail: string; route: string; ready: boolean; required: boolean }> {
     const hasAuction = !!(this.selectedAuction?.activeAuctionId || this.selectedAuction?.id);
     return [
@@ -67,9 +72,11 @@ export class HomeComponent implements OnInit, OnDestroy {
       },
       {
         title: 'Players',
-        detail: hasAuction ? `${this.players.length} players added` : 'Select an auction to view setup',
+        detail: hasAuction
+          ? `${this.players.length} / ${this.requiredPlayerCount} players added · ${Math.max(0, this.requiredPlayerCount - this.players.length)} needed`
+          : 'Select an auction to view setup',
         route: '/players',
-        ready: hasAuction && this.players.length > 0,
+        ready: hasAuction && this.teams.length > 0 && this.requiredPlayerCount > 0 && this.players.length >= this.requiredPlayerCount,
         required: true
       },
       {
@@ -168,6 +175,22 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.carouselTimer) clearInterval(this.carouselTimer);
+  }
+
+  async toggleRegistrationLink(): Promise<void> {
+    const auctionId = this.selectedAuction?.id;
+    if (!auctionId || this.registrationToggleSaving) return;
+
+    const enabled = this.selectedAuction?.registrationLinkEnabled !== true;
+    this.registrationToggleSaving = true;
+    try {
+      await this.auctionService.setRegistrationLinkEnabled(auctionId, enabled);
+      this.selectedAuction = { ...this.selectedAuction!, registrationLinkEnabled: enabled };
+    } catch (error) {
+      console.error('Unable to update player registration setting.', error);
+    } finally {
+      this.registrationToggleSaving = false;
+    }
   }
 
   openShareLinks(): void {
