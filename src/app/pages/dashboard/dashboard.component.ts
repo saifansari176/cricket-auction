@@ -435,9 +435,9 @@ export class DashboardComponent implements OnInit {
     try {
       const url = new URL(source);
       if (url.hostname === 'lh3.googleusercontent.com') {
-        url.pathname = url.pathname.replace(/\\/{2,}d\\//, '/d/');
+        url.pathname = url.pathname.replace(/\/{2,}d\//, '/d/');
       } else if (url.hostname === 'drive.google.com') {
-        const fileId = url.pathname.match(/\\/file\\/d\\/([^/]+)/)?.[1]
+        const fileId = url.pathname.match(/\/file\/d\/([^/]+)/)?.[1]
           || url.searchParams.get('id');
         if (fileId) return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}`;
       }
