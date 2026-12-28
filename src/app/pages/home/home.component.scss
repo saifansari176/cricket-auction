@@ -611,3 +611,142 @@
     padding-left: 64px;
   }
 }
+
+
+/* Desktop-only auction readiness checklist; mobile keeps its existing Upcoming Auctions section. */
+@media (min-width: 900px) {
+  .upcoming-mobile-content {
+    display: none;
+  }
+
+  .readiness-desktop-content {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .readiness-desktop-content .home-section-heading {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .readiness-progress {
+    color: #64819b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .055em;
+    white-space: nowrap;
+  }
+
+  .readiness-list {
+    display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .readiness-item {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid #e7eef5;
+    border-radius: 9px;
+    color: #203b57;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+  }
+
+  .readiness-item:hover {
+    transform: translateY(-1px);
+    border-color: #c9deee;
+    background: #fbfdff;
+  }
+
+  .readiness-marker {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    place-items: center;
+    border-radius: 50%;
+    color: #b17a38;
+    background: #fff4e5;
+  }
+
+  .readiness-marker.complete {
+    color: #218b5a;
+    background: #e9f7ef;
+  }
+
+  .readiness-marker.optional {
+    color: #71869a;
+    background: #eff3f7;
+  }
+
+  .readiness-marker svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .readiness-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .readiness-copy strong {
+    overflow: hidden;
+    color: #24415e;
+    font-size: 11px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .readiness-copy small {
+    overflow: hidden;
+    color: #8192a3;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .readiness-status {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    border-radius: 20px;
+    color: #9a6a2d;
+    background: #fff5e8;
+    font-size: 8px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .readiness-status.complete {
+    color: #237b53;
+    background: #eaf7ef;
+  }
+
+  .readiness-status.optional {
+    color: #6d8093;
+    background: #eff3f7;
+  }
+}
+
+@media (max-width: 899px) {
+  .readiness-desktop-content {
+    display: none;
+  }
+}
