@@ -8,6 +8,8 @@ import { AuthService } from '../../core/services/auth.service';
 import { PlayerService } from '../../core/services/player.service';
 import { PlayerCategoryService } from '../../core/services/player-category.service';
 import { PlayerCategory } from '../../core/models/player-category';
+import { Team } from '../../core/models/team';
+import { TeamService } from '../../core/services/team.service';
 
 @Component({
   selector: 'app-home',
@@ -21,6 +23,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   auctions: AuctionSettings[] = [];
   players: Player[] = [];
   categories: PlayerCategory[] = [];
+  teams: Team[] = [];
   isAdmin = false;
   selectedAuction: AuctionSettings | null = null;
   userName = 'Cricbids User';
@@ -53,6 +56,50 @@ export class HomeComponent implements OnInit, OnDestroy {
       .slice(0, 3);
   }
 
+  get readinessItems(): Array<{ title: string; detail: string; route: string; ready: boolean; required: boolean }> {
+    const hasAuction = !!(this.selectedAuction?.activeAuctionId || this.selectedAuction?.id);
+    return [
+      {
+        title: 'Teams',
+        detail: hasAuction ? `${this.teams.length} teams added` : 'Select an auction to view setup',
+        route: '/teams',
+        ready: hasAuction && this.teams.length > 0,
+        required: true
+      },
+      {
+        title: 'Players',
+        detail: hasAuction ? `${this.players.length} players added` : 'Select an auction to view setup',
+        route: '/players',
+        ready: hasAuction && this.players.length > 0,
+        required: true
+      },
+      {
+        title: 'Categories',
+        detail: hasAuction ? `${this.categories.length} categories configured` : 'Select an auction to view setup',
+        route: '/auction/categories',
+        ready: hasAuction && this.categories.length > 0,
+        required: true
+      },
+      {
+        title: 'Player Registration',
+        detail: hasAuction
+          ? (this.selectedAuction?.registrationLinkEnabled ? 'Registration link is active' : 'Enable online player registration if needed')
+          : 'Select an auction to configure registration',
+        route: '/auction-settings',
+        ready: this.selectedAuction?.registrationLinkEnabled === true,
+        required: false
+      }
+    ];
+  }
+
+  get readySetupCount(): number {
+    return this.readinessItems.filter(item => item.required && item.ready).length;
+  }
+
+  get requiredSetupCount(): number {
+    return this.readinessItems.filter(item => item.required).length;
+  }
+
   get availableCount(): number {
     return this.players.filter(player => this.isStatus(player, 'Available')).length;
   }
@@ -70,6 +117,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private playerService: PlayerService,
     private categoryService: PlayerCategoryService,
+    private teamService: TeamService,
     private router: Router
   ) { }
 
@@ -82,16 +130,33 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.isAdmin = this.authService.isAdmin(user);
       this.userName = user?.displayName || user?.email?.split('@')[0] || 'Cricbids User';
       this.userContact = user?.email || '';
-      const [selectedAuction, auctions, players, categories] = await Promise.all([
+      const [selectedAuction, auctions] = await Promise.all([
         this.auctionService.get(),
-        this.auctionService.getAuctions(),
-        this.playerService.getPlayers(),
-        this.categoryService.getCategories()
+        this.auctionService.getAuctions()
       ]);
-      this.selectedAuction = selectedAuction;
       this.auctions = auctions;
-      this.players = players;
-      this.categories = categories;
+
+      const activeAuctionId = selectedAuction?.activeAuctionId
+        || selectedAuction?.id
+        || await this.auctionService.getActiveAuctionId();
+      this.selectedAuction = selectedAuction || (activeAuctionId
+        ? await this.auctionService.getAuctionById(activeAuctionId)
+        : null);
+
+      if (activeAuctionId) {
+        const [players, categories, teams] = await Promise.all([
+          this.auctionService.getPlayersForAuction(activeAuctionId),
+          this.categoryService.getCategories(activeAuctionId),
+          this.teamService.getTeams(activeAuctionId)
+        ]);
+        this.players = players;
+        this.categories = categories;
+        this.teams = teams;
+      } else {
+        this.players = [];
+        this.categories = [];
+        this.teams = [];
+      }
     } catch (error) {
       console.error('Unable to load Cricbids home page data.', error);
     }
