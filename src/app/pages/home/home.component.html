@@ -26,8 +26,11 @@
       <a routerLink="/auction-settings">MANAGE AUCTIONS</a>
     </div>
     <button type="button" class="next-target-card" (click)="goToLiveAuction()">
-      <div class="target-auction-logo" *ngIf="selectedAuction?.logo">
-        <img [src]="selectedAuction?.logo || ''" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
+      <div class="target-auction-logo">
+        <img *ngIf="selectedAuction?.logo" [src]="selectedAuction?.logo || ''" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
+        <svg *ngIf="!selectedAuction?.logo" class="target-trophy" viewBox="0 0 64 64" role="img" aria-label="Auction trophy">
+          <path d="M19 8h26v11c0 11-5 18-13 18s-13-7-13-18V8ZM19 13H8v5c0 9 5 14 14 14M45 13h11v5c0 9-5 14-14 14M32 37v12m-12 7h24M24 49h16" />
+        </svg>
       </div>
       <div class="target-copy">
         <small class="target-eyebrow">{{ selectedAuction?.id ? 'SELECTED AUCTION' : 'GET STARTED' }}</small>
@@ -103,11 +106,11 @@
       <h2>AUCTION OVERVIEW</h2><a routerLink="/dashboard">OPEN DASHBOARD</a>
     </div>
     <div class="icon-grid stats-grid">
-      <a class="icon-option" routerLink="/dashboard"><span class="option-icon players-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><strong>{{ players.length }}</strong><small>Total Players</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'available' }"><span class="option-icon available-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16.5 9" /></svg></span><strong>{{ availableCount }}</strong><small>Available</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></span><strong>{{ soldCount }}</strong><small>Sold</small></a>
-      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'unsold' }"><span class="option-icon unsold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4.8 9A8 8 0 0 1 18.5 6L20 8M4 17v-5h5m10.2 3A8 8 0 0 1 5.5 18L4 16" /></svg></span><strong>{{ unsoldCount }}</strong><small>Unsold</small></a>
+      <a class="icon-option" routerLink="/teams"><span class="option-icon players-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><strong>{{ teams.length }}</strong><small>Teams</small></a>
+      <a class="icon-option" routerLink="/players"><span class="option-icon available-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg></span><strong>{{ players.length }}</strong><small>Players</small></a>
       <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg></span><strong>{{ categories.length }}</strong><small>Categories</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></span><strong>{{ soldCount }}</strong><small>Sold Players</small></a>
+      <a class="icon-option" routerLink="/dashboard"><span class="option-icon unsold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><strong>{{ players.length - soldCount }}</strong><small>Remaining Players</small></a>
     </div>
   </section>
 
