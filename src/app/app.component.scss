@@ -335,3 +335,43 @@ body{
         font-size: 9px;
     }
 }
+
+
+/* Keep the redesigned desktop Home and its footer inside the desktop viewport. */
+@media (min-width: 900px) {
+  .content:has(.home-page) {
+    height: calc(100vh - 76px);
+    height: calc(100svh - 76px);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .content:has(.home-page) .home-page {
+    flex: 1 1 auto;
+  }
+  body:has(.home-page) .desktop-site-footer {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 8px clamp(18px, 2vw, 34px) 0;
+    border-top: 0;
+    color: #eaf4ff;
+    background:
+      linear-gradient(90deg, rgba(4, 39, 81, .97), rgba(5, 73, 130, .96)),
+      #062e60;
+  }
+  body:has(.home-page) .desktop-footer-main {
+    max-width: 1600px;
+    grid-template-columns: minmax(180px, .8fr) minmax(190px, 1fr) auto;
+    gap: 16px;
+    padding-bottom: 6px;
+  }
+  body:has(.home-page) .desktop-footer-brand,
+  body:has(.home-page) .desktop-footer-links a { color: #fff; }
+  body:has(.home-page) .desktop-footer-brand small,
+  body:has(.home-page) .desktop-footer-tagline { color: #c6ddf1; }
+  body:has(.home-page) .desktop-footer-bottom {
+    max-width: 1600px;
+    padding: 5px 0 6px;
+    border-top: 1px solid rgba(255,255,255,.18);
+    color: #c0d7eb;
+  }
+}
