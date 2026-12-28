@@ -30,10 +30,10 @@
           <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeDesktopMenu()">
             <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6V2H9zM8 10h8M8 14h8M8 18h5"/></svg></span><span><strong>Auction List</strong><small>View all auctions</small></span>
           </a>
-          <a routerLink="/auction-settings" [queryParams]="{ create: true }" (click)="closeDesktopMenu()">
+          <a routerLink="/auction-settings/create" (click)="closeDesktopMenu()">
             <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/></svg></span><span><strong>Create Auction</strong><small>Start a new auction</small></span>
           </a>
-          <a routerLink="/auction-settings" [queryParams]="{ share: true }" (click)="closeDesktopMenu()">
+          <a routerLink="/auction-settings/share" (click)="closeDesktopMenu()">
             <span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></span><span><strong>Share Auction Links</strong><small>Copy links for the selected auction</small></span>
           </a>
           <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeDesktopMenu()">
@@ -118,8 +118,8 @@
     <button type="button" class="drawer-section-trigger" (click)="toggleSection('auction')" [attr.aria-expanded]="openSection === 'auction'"><span><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5 5 5M4 20l8-8m-5-5 5-5 7 7-5 5zM2 22h14"/></svg></span> Auctions</span><b>{{openSection === 'auction' ? '−' : '+'}}</b></button>
     <div class="drawer-submenu" *ngIf="openSection === 'auction'">
       <a routerLink="/auction-settings" routerLinkActive="active" (click)="closeMenu()">Auction List</a>
-      <a routerLink="/auction-settings" [queryParams]="{ create: true }" (click)="closeMenu()">Create Auction</a>
-      <a routerLink="/auction-settings" [queryParams]="{ share: true }" (click)="closeMenu()">Share Auction Links</a>
+      <a routerLink="/auction-settings/create" (click)="closeMenu()">Create Auction</a>
+      <a routerLink="/auction-settings/share" (click)="closeMenu()">Share Auction Links</a>
       <a routerLink="/auction" routerLinkActive="active" (click)="startNormalAuction(); closeMenu()">Run Live Auction</a>
     </div>
   </section>
