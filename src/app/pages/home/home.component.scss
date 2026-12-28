@@ -2122,3 +2122,31 @@
       linear-gradient(140deg, #173b60 0%, #246b78 60%, #26977f 100%);
   }
 }
+
+
+/* Restore the original desktop section hierarchy from before the section rearrangement:
+   Welcome → Carousel → Auction Overview → three aligned workspace panels.
+   Keep the approved Setup Checklist content in the former Upcoming Auctions position. */
+@media (min-width: 900px) {
+  .home-page {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "welcome welcome welcome"
+      "carousel carousel carousel"
+      "overview overview overview"
+      "workspace upcoming actions";
+    grid-template-rows: 25px minmax(105px, 1fr) minmax(98px, .82fr) minmax(170px, 1.35fr);
+    align-items: stretch;
+  }
+  .home-welcome { grid-area: welcome; }
+  .home-carousel { grid-area: carousel; }
+  .dashboard-options { grid-area: overview; }
+  .home-workspace { grid-area: workspace; }
+  .upcoming-section { grid-area: upcoming; }
+  .business-options { grid-area: actions; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .home-page {
+    grid-template-rows: 23px minmax(100px, 1fr) minmax(88px, .78fr) minmax(160px, 1.3fr);
+  }
+}
