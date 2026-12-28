@@ -2610,3 +2610,27 @@
   .business-options { padding: 8px; }
   .home-workspace .next-target-card { min-height: 82px; }
 }
+
+
+/* Laptop viewport safety: allow the desktop Home to grow instead of clipping
+   section headings or cards on shorter 13–16 inch laptop displays. */
+@media (min-width: 900px) and (max-width: 1399px) {
+  :host {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    flex: 0 0 auto;
+  }
+
+  .home-page {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto auto minmax(170px, auto);
+    overflow: visible;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 820px) {
+  :host { height: auto; overflow: visible; }
+  .home-page { height: auto; min-height: 0; overflow: visible; }
+}
