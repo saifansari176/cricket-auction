@@ -172,6 +172,19 @@ export const routes: Routes = [
   },
 
   {
+  path: 'auction-settings/create',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./pages/auction/auction-settings/auction-settings.component').then(m => m.AuctionSettingsComponent),
+},
+{
+  path: 'auction-settings/share',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./pages/auction/auction-settings/auction-settings.component').then(m => m.AuctionSettingsComponent),
+},
+
+{
   path: 'auction-settings',
   canActivate: [authGuard],
   loadComponent: () =>
