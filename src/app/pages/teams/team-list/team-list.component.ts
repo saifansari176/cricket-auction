@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import * as XLSX from 'xlsx';
 
 import { Team } from '../../../core/models/team';
 import { TeamService } from '../../../core/services/team.service';
@@ -87,7 +86,7 @@ export class TeamListComponent {
   // Export Excel
   // ==============================
 
-  exportExcel() {
+  async exportExcel(): Promise<void> {
 
     const data = this.teams.map(team => ({
 
@@ -107,6 +106,7 @@ export class TeamListComponent {
 
     }));
 
+    const XLSX = await import('xlsx');
     const worksheet = XLSX.utils.json_to_sheet(data);
 
     worksheet['!cols'] = [
@@ -174,6 +174,7 @@ export class TeamListComponent {
     if (!file) return;
 
     try {
+      const XLSX = await import('xlsx');
       const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
       const sheetName = workbook.SheetNames[0];
       if (!sheetName) {
