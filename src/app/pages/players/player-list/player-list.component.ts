@@ -149,6 +149,10 @@ export class PlayerListComponent implements OnDestroy {
     return this.selectedPlayerIds.length;
   }
 
+  get hasPlayersWithoutAiPhoto(): boolean {
+    return this.players.some(player => !!player.photo && !player.aiPhoto);
+  }
+
   togglePlayerSelection(player: Player, event: Event): void {
     if (!player.id) return;
     const checked = (event.target as HTMLInputElement).checked;
@@ -177,6 +181,18 @@ export class PlayerListComponent implements OnDestroy {
 
   generatePlayerAiPhoto(player: Player): void {
     void this.startAiPhotoQueue([player]);
+  }
+
+  async restoreOriginalPhoto(player: Player): Promise<void> {
+    if (!this.canManageAiPhotos || !player.id || !player.originalPhoto || !player.aiPhoto) return;
+    try {
+      const updated: Player = { ...player, photo: player.originalPhoto, originalPhoto: '', aiPhoto: '' };
+      await this.playerService.updatePlayer(updated);
+      this.players = this.players.map(item => item.id === updated.id ? updated : item);
+      this.message.success('Original player photo restored.');
+    } catch (error) {
+      this.message.error(error instanceof Error ? error.message : 'Unable to restore the original photo.');
+    }
   }
 
   private async startAiPhotoQueue(players: Player[]): Promise<void> {
