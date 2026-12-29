@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import * as XLSX from 'xlsx';
 
 import { AuctionBid } from '../../core/models/bid';
 import { Player } from '../../core/models/player';
@@ -127,7 +126,7 @@ export class ReportsComponent implements OnInit {
     return String(this.players.find((player) => player.id === playerId)?.playerType || '').toLowerCase() === type;
   }
 
-  downloadTableData(): void {
+  async downloadTableData(): Promise<void> {
     if (!this.selectedTeam || this.selectedTeamPlayers.length === 0) {
       return;
     }
@@ -143,6 +142,7 @@ export class ReportsComponent implements OnInit {
       'Sold Amount': player.bidAmount
     }));
 
+    const XLSX = await import('xlsx');
     const worksheet = XLSX.utils.json_to_sheet(data);
 
     worksheet['!cols'] = [
