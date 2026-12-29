@@ -24,6 +24,12 @@ export interface Player {
 
   trouserSize: string;
 
+  /** Original player upload, retained when an AI cutout becomes the display photo. */
+  originalPhoto?: string;
+
+  /** Transparent AI-generated player cutout. */
+  aiPhoto?: string;
+
   photo: string;
 
   note: string;
