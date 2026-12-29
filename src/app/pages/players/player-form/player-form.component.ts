@@ -219,8 +219,8 @@ export class PlayerFormComponent implements OnDestroy {
       note: this.form.value.note || '',
 
       photo: this.pendingPhotoFile ? '' : (this.form.value.photo === 'pending-upload' ? '' : (this.form.value.photo || '')),
-      originalPhoto: this.existingPlayer?.originalPhoto || '',
-      aiPhoto: this.existingPlayer?.aiPhoto || '',
+      originalPhoto: this.pendingPhotoFile ? '' : (this.existingPlayer?.originalPhoto || ''),
+      aiPhoto: this.pendingPhotoFile ? '' : (this.existingPlayer?.aiPhoto || ''),
 
       status: this.form.value.status || 'Available',
 
