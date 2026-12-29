@@ -339,12 +339,17 @@ get categories(): string[] {
     let imported = 0;
     let skipped = 0;
     let failed = 0;
+    let limitReached = false;
     const importedMobiles = new Set(existingPlayers.map(player => player.mobile.trim()));
 
-    for (const row of excelData) {
-      const mobile = this.getCellValue(row, 'Mobile').replace('.0', '').trim();
+    for (let rowIndex = 0; rowIndex < excelData.length; rowIndex++) {
+      const row = excelData[rowIndex];
+      const firstName = this.getCellValue(row, 'First Name');
+      const lastName = this.getCellValue(row, 'Last Name');
+      const mobile = this.getCellValue(row, 'Mobile').replace(/\.0$/, '').trim();
       const jerseyNumber = this.getCellValue(row, 'Jersey Number');
-      if (!/^[0-9]{10}$/.test(mobile) || !/^[0-9]{1,3}$/.test(jerseyNumber)) {
+      if (!firstName || !lastName || !/^[0-9]{10}$/.test(mobile)
+        || (jerseyNumber && !/^[0-9]{1,4}$/.test(jerseyNumber))) {
         skipped++;
         continue;
       }
@@ -353,11 +358,18 @@ get categories(): string[] {
         skipped++;
         continue;
       }
+
+      if (!await this.playerService.canAddPlayer()) {
+        skipped += excelData.length - rowIndex;
+        limitReached = true;
+        break;
+      }
+
       importedMobiles.add(mobile);
 
       const player: Player = {
-        firstName: this.getCellValue(row, 'First Name'),
-        lastName: this.getCellValue(row, 'Last Name'),
+        firstName,
+        lastName,
         mobile,
         jerseyNumber,
         playerType: this.getCellValue(row, 'Player Type'),
@@ -387,6 +399,9 @@ get categories(): string[] {
       this.message.error(summary, 'Import Completed with Errors');
     } else {
       this.message.success(summary, 'Import Completed');
+    }
+    if (limitReached) {
+      this.message.warning('Player limit reached. To buy more teams and get unlimited players, contact Saif Ansari: 9823300308 / 9320006789, Saad Ansari: 9699760242, Noor Ansari: 9689950988, Arif Ansari: 8793669939, Raj Ansari: 9175982907.');
     }
   }
 
