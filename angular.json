@@ -45,7 +45,26 @@
             "ssr": {
               "entry": "src/server.ts"
             },
-            "externalDependencies": ["firebase-admin"]
+            "externalDependencies": [
+              "firebase-admin"
+            ],
+            "allowedCommonJsDependencies": [
+              "exceljs",
+              "pako",
+              "archiver",
+              "readable-stream",
+              "unzipper",
+              "tmp",
+              "jszip",
+              "fast-csv",
+              "dayjs",
+              "dayjs/plugin/customParseFormat",
+              "dayjs/plugin/utc",
+              "saxes",
+              "@grpc/grpc-js",
+              "@grpc/proto-loader",
+              "uuid"
+            ]
           },
           "configurations": {
             "production": {
