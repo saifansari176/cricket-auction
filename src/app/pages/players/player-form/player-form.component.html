@@ -34,7 +34,6 @@
                         <input id="player-form-photo" aria-required="true" aria-describedby="player-form-photo-error" [class.is-invalid]="form.controls.photo.invalid && form.controls.photo.touched" [attr.aria-invalid]="form.controls.photo.invalid && form.controls.photo.touched" (blur)="form.controls.photo.markAsTouched()" type="file" accept="image/*" class="form-control" [disabled]="uploadingPhoto || saving" (change)="onPhotoChange($event)">
                         <app-field-error [control]="form.controls.photo" label="Photo" fieldId="player-form-photo" />
 
-                        <app-ai-photo-studio *ngIf="aiPhotoFile" [file]="aiPhotoFile" (accepted)="acceptAiPhoto($event)" (cancelled)="aiPhotoFile = null" />
                     </div>
 
                     <div class="col-md-6 mb-3">
