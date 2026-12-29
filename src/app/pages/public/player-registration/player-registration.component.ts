@@ -19,12 +19,13 @@ import { MessageService } from '../../../core/services/message.service';
 import { PlayerCategory } from '../../../core/models/player-category';
 import { PlayerCategoryService } from '../../../core/services/player-category.service';
 import { ImageCropperComponent } from '../../../shared/image-cropper/image-cropper.component';
+import { AiPhotoStudioComponent } from '../../../shared/ai-photo-studio/ai-photo-studio.component';
 import { PaymentService } from '../../../core/services/payment.service';
 
 @Component({
   selector: 'app-player-registration',
   standalone: true,
-  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, ImageCropperComponent, PublicHeaderComponent, RouterLink],
+  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, ImageCropperComponent, AiPhotoStudioComponent, PublicHeaderComponent, RouterLink],
   templateUrl: './player-registration.component.html',
   styleUrl: './player-registration.component.scss'
 })
@@ -48,6 +49,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
   photoPreview = '';
   uploadingPhoto = false;
   cropFile: File | null = null;
+  aiPhotoFile: File | null = null;
   private pendingPhotoFile: File | null = null;
   checkingMobile = false;
   paying = false;
@@ -192,6 +194,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
       this.verifiedPaymentAmount = 0;
       this.photoPreview = '';
       this.pendingPhotoFile = null;
+      this.aiPhotoFile = null;
       this.clearLocalPreview();
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Unable to submit registration. Please try again.';
@@ -226,6 +229,11 @@ export class PlayerRegistrationComponent implements OnDestroy {
 
   async uploadCroppedPhoto(file: File): Promise<void> {
     this.cropFile = null;
+    this.aiPhotoFile = file;
+  }
+
+  acceptAiPhoto(file: File): void {
+    this.aiPhotoFile = null;
     this.pendingPhotoFile = file;
     this.form.patchValue({ photo: 'pending-upload' });
     this.setLocalPreview(file);
