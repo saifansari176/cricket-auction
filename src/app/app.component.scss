@@ -43,31 +43,6 @@ body{
     flex-direction: column;
 }
 
-.whatsapp-contact {
-    position: fixed;
-    right: clamp(16px, 3vw, 32px);
-    bottom: clamp(16px, 3vw, 32px);
-    z-index: 1200;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 999px;
-    background: #25d366;
-    color: #fff;
-    box-shadow: 0 10px 24px rgba(9, 105, 51, .35);
-    text-decoration: none;
-}
-
-.whatsapp-icon {
-    width: 30px;
-    height: 30px;
-}
-
-.whatsapp-contact:hover {
-    background: #1ebc59;
-}
 
 
 
