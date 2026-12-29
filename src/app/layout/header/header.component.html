@@ -157,10 +157,10 @@
     <span class="auction-edge auction-edge-left" aria-hidden="true"></span>
     <div class="auction-banner-copy">
       <img
-        *ngIf="currentAuction?.logo"
+        *ngIf="currentAuction?.logo as auctionLogo"
         class="auction-logo"
-        [src]="currentAuction.logo"
-        [alt]="currentAuction?.auctionName + ' logo'"
+        [src]="auctionLogo"
+        [alt]="(currentAuction?.auctionName || 'Auction') + ' logo'"
         loading="eager"
         decoding="async">
       <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
