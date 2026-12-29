@@ -108,6 +108,10 @@ export class PlayerRegistrationComponent implements OnDestroy {
       this.message.warning('Please finish or cancel photo cropping before submitting.');
       return;
     }
+    if (this.aiPhotoFile) {
+      this.message.warning('Please approve the AI photo result or cancel photo processing before submitting.');
+      return;
+    }
     if (this.saving || this.uploadingPhoto || this.paying) {
       return;
     }
@@ -223,6 +227,7 @@ export class PlayerRegistrationComponent implements OnDestroy {
       return;
     }
 
+    this.aiPhotoFile = null;
     this.cropFile = file;
     input.value = '';
   }
