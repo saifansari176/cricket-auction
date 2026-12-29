@@ -180,6 +180,10 @@ export class PlayerFormComponent implements OnDestroy {
       this.message.warning('Please finish or cancel photo cropping before saving.');
       return;
     }
+    if (this.aiPhotoFile) {
+      this.message.warning('Please approve the AI photo result or cancel photo processing before saving.');
+      return;
+    }
 
     if (this.saving || this.uploadingPhoto) {
       return;
@@ -338,6 +342,7 @@ export class PlayerFormComponent implements OnDestroy {
       return;
     }
 
+    this.aiPhotoFile = null;
     this.cropFile = file;
     input.value = '';
   }
