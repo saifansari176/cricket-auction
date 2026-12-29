@@ -1,4 +1,7 @@
 import { Component, OnDestroy } from '@angular/core';
+import { AuthService } from '../../../core/services/auth.service';
+import { StorageService } from '../../../core/services/storage.service';
+import { AiPhotoStudioComponent } from '../../../shared/ai-photo-studio/ai-photo-studio.component';
 import { PlayerService } from '../../../core/services/player.service';
 import { RouterLink, RouterModule } from '@angular/router';
 import { Player } from '../../../core/models/player';
@@ -15,7 +18,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-player-list',
   standalone: true,
-  imports: [RouterLink, CommonModule, RouterModule, FormsModule],
+  imports: [RouterLink, CommonModule, RouterModule, FormsModule, AiPhotoStudioComponent],
   templateUrl: './player-list.component.html',
   styleUrl: './player-list.component.scss'
 })
@@ -41,13 +44,24 @@ export class PlayerListComponent implements OnDestroy {
   paymentEnabled = false;
   private activeAuctionSubscription?: Subscription;
   private paymentSyncErrors = new Set<string>();
+  canManageAiPhotos = false;
+  selectedPlayerIds: string[] = [];
+  aiPhotoInputFile: File | null = null;
+  activeAiPlayer: Player | null = null;
+  aiBatchBusy = false;
+  aiBatchTotal = 0;
+  aiBatchCompleted = 0;
+  aiBatchFailed = 0;
+  private aiPhotoQueue: Player[] = [];
 
   constructor(
     private playerService: PlayerService,
     private auctionService: AuctionService,
     private message: MessageService,
     private imagePreview: ImagePreviewService,
-    private paymentService: PaymentService
+    private paymentService: PaymentService,
+    private authService: AuthService,
+    private storageService: StorageService
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -128,6 +142,129 @@ export class PlayerListComponent implements OnDestroy {
       ...player,
       photo: this.normalizePhotoUrl(player.photo)
     }));
+  }
+
+
+  get selectedAiPhotoCount(): number {
+    return this.selectedPlayerIds.length;
+  }
+
+  togglePlayerSelection(player: Player, event: Event): void {
+    if (!player.id) return;
+    const checked = (event.target as HTMLInputElement).checked;
+    this.selectedPlayerIds = checked
+      ? [...new Set([...this.selectedPlayerIds, player.id])]
+      : this.selectedPlayerIds.filter(id => id !== player.id);
+  }
+
+  toggleAllVisiblePlayers(event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    const ids = this.filteredPlayers.filter(player => !!player.id && !!player.photo && !player.aiPhoto)
+      .map(player => player.id!);
+    this.selectedPlayerIds = checked
+      ? [...new Set([...this.selectedPlayerIds, ...ids])]
+      : this.selectedPlayerIds.filter(id => !ids.includes(id));
+  }
+
+  generateAllAiPhotos(): void {
+    void this.startAiPhotoQueue(this.players);
+  }
+
+  generateSelectedAiPhotos(): void {
+    const selected = this.players.filter(player => this.selectedPlayerIds.includes(player.id || ''));
+    void this.startAiPhotoQueue(selected);
+  }
+
+  generatePlayerAiPhoto(player: Player): void {
+    void this.startAiPhotoQueue([player]);
+  }
+
+  private async startAiPhotoQueue(players: Player[]): Promise<void> {
+    if (!this.canManageAiPhotos || this.aiBatchBusy) return;
+    const eligible = players.filter(player => !!player.id && !!player.photo && !player.aiPhoto);
+    if (!eligible.length) {
+      this.message.info('No eligible players found. Players without photos and players with existing AI photos are skipped.');
+      return;
+    }
+    this.aiPhotoQueue = [...eligible];
+    this.aiBatchTotal = eligible.length;
+    this.aiBatchCompleted = 0;
+    this.aiBatchFailed = 0;
+    this.aiBatchBusy = true;
+    this.selectedPlayerIds = [];
+    await this.processNextAiPhoto();
+  }
+
+  private async processNextAiPhoto(): Promise<void> {
+    if (!this.aiPhotoQueue.length) {
+      await this.finishAiPhotoQueue();
+      return;
+    }
+
+    const player = this.aiPhotoQueue.shift()!;
+    this.activeAiPlayer = player;
+    this.aiPhotoInputFile = null;
+    try {
+      const response = await fetch(player.photo, { mode: 'cors' });
+      if (!response.ok) throw new Error('Photo download failed (' + response.status + ').');
+      const blob = await response.blob();
+      if (!blob.type.startsWith('image/')) throw new Error('The player photo URL did not return an image.');
+      const extension = blob.type.split('/')[1]?.replace('jpeg', 'jpg') || 'jpg';
+      this.aiPhotoInputFile = new File([blob], 'player-' + player.id + '.' + extension, { type: blob.type });
+    } catch (error) {
+      console.warn('Unable to prepare AI photo for ' + player.firstName + ':', error);
+      this.aiBatchFailed++;
+      await this.processNextAiPhoto();
+    }
+  }
+
+  async acceptGeneratedAiPhoto(file: File): Promise<void> {
+    const player = this.activeAiPlayer;
+    if (!player?.id) return;
+    try {
+      const aiPhoto = await this.storageService.uploadPlayerImage(file);
+      const updated: Player = {
+        ...player,
+        originalPhoto: player.originalPhoto || player.photo,
+        aiPhoto,
+        photo: aiPhoto
+      };
+      await this.playerService.updatePlayer(updated);
+      this.players = this.players.map(item => item.id === updated.id ? updated : item);
+      this.aiBatchCompleted++;
+    } catch (error) {
+      console.error('Unable to save AI photo for ' + player.firstName + ':', error);
+      this.aiBatchFailed++;
+    }
+    this.activeAiPlayer = null;
+    this.aiPhotoInputFile = null;
+    await this.processNextAiPhoto();
+  }
+
+  onAiPhotoFailed(error: string): void {
+    console.warn('AI photo generation failed:', error);
+    this.aiBatchFailed++;
+    this.activeAiPlayer = null;
+    this.aiPhotoInputFile = null;
+    void this.processNextAiPhoto();
+  }
+
+  cancelAiPhotoQueue(): void {
+    this.aiPhotoQueue = [];
+    this.aiPhotoInputFile = null;
+    this.activeAiPlayer = null;
+    this.aiBatchBusy = false;
+    this.message.info('AI photo generation stopped. Completed photos have been saved; originals remain available.');
+  }
+
+  private async finishAiPhotoQueue(): Promise<void> {
+    this.aiBatchBusy = false;
+    this.aiPhotoInputFile = null;
+    this.activeAiPlayer = null;
+    const summary = 'AI photos completed: ' + this.aiBatchCompleted + '/' + this.aiBatchTotal
+      + (this.aiBatchFailed ? '; failed: ' + this.aiBatchFailed : '') + '.';
+    if (this.aiBatchFailed) this.message.warning(summary);
+    else this.message.success(summary);
   }
 
   paymentAmountLabel(player: Player): string {
@@ -235,6 +372,8 @@ get categories(): string[] {
     this.publicPlayerListToken = auction?.publicPlayerListToken || '';
     this.publicPlayerListSlug = auction?.publicPlayerListSlug || '';
     this.publicPlayerListEnabled = auction?.publicPlayerListEnabled === true && !!this.publicPlayerListToken;
+    const user = await this.authService.waitForUser();
+    this.canManageAiPhotos = !!user && (this.authService.isAdmin(user) || auction?.createdBy === user.uid);
   }
 
   async exportExcel(): Promise<void> {
