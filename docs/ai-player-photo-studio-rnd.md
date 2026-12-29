@@ -52,7 +52,7 @@ Evaluate a browser-side segmentation/removal model (for example, IMG.LY backgrou
 - Cost per image and rate limits for a hosted option.
 - PNG alpha correctness and output dimensions.
 
-No provider is enabled in this first R&D checkpoint because the repository has no configured background-removal provider, server secret, or approved provider/license decision. Do not simulate successful removal with CSS/canvas tricks.
+An isolated browser prototype is available at `public/ai-photo-studio-prototype.html` and is served at `/ai-photo-studio-prototype.html` in the Angular app. It uses `@katana-video/web-bg-removal@0.1.1` with the `birefnet_lite` model through a browser ESM import. It does not modify player forms, upload files, or persist results. The SDK and listed model weights are MIT licensed according to the package README; the package itself labels its API early-stage, so treat this as an evaluation candidate rather than a production dependency. No Angular dependency or lockfile has been changed at this stage. Do not simulate successful removal with CSS/canvas tricks.
 
 ## Acceptance checks for the experiment
 
@@ -67,8 +67,8 @@ No provider is enabled in this first R&D checkpoint because the repository has n
 
 ## Rollout plan
 
-1. Benchmark browser model and hosted provider with a representative set of cricket photos.
-2. Choose the processor based on quality, license, privacy, and cost.
+1. Run `/ai-photo-studio-prototype.html` locally and benchmark BiRefNet Lite against a representative set of cricket photos on desktop and Android.
+2. Choose the processor based on edge quality, device compatibility, cold-start/model caching, license, privacy, and cost.
 3. Implement a shared processing service and preview/approve UI.
 4. Route both upload flows through it and export transparent PNG.
 5. Run Angular build/tests and verify Firebase Storage round-trip before considering merge.
