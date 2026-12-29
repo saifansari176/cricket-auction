@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cricbids AI Photo Studio — R&D Prototype</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color: #17212b; background: #f3f6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px 56px; }
+    main { width: min(980px, 100%); margin: 0 auto; }
+    .eyebrow { margin: 0 0 8px; color: #087f8c; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); letter-spacing: -.04em; }
+    .intro { max-width: 680px; color: #596875; line-height: 1.6; }
+    .panel { margin-top: 24px; padding: 24px; border: 1px solid #dce4e9; border-radius: 18px; background: white; box-shadow: 0 12px 36px #1830440c; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    input[type=file] { max-width: 100%; }
+    button, .download { border: 0; border-radius: 10px; padding: 11px 16px; background: #087f8c; color: white; font-weight: 700; cursor: pointer; text-decoration: none; }
+    button:disabled { cursor: not-allowed; opacity: .45; }
+    .secondary { background: #e9f0f3; color: #253744; }
+    .status { margin-top: 16px; color: #536471; min-height: 24px; }
+    progress { width: 100%; height: 9px; margin-top: 8px; accent-color: #087f8c; }
+    .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    .preview { min-width: 0; }
+    .preview h2 { margin: 0 0 10px; font-size: 14px; }
+    .image-stage { min-height: 280px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e0e7eb; border-radius: 12px; background: #f5f7f8; }
+    .checker { background-color: #fff; background-image: linear-gradient(45deg,#e5eaed 25%,transparent 25%),linear-gradient(-45deg,#e5eaed 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5eaed 75%),linear-gradient(-45deg,transparent 75%,#e5eaed 75%); background-size: 22px 22px; background-position: 0 0,0 11px,11px -11px,-11px 0; }
+    img, canvas { display: block; max-width: 100%; max-height: 520px; object-fit: contain; }
+    .notice { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: #f0f7f8; color: #405560; font-size: 13px; line-height: 1.55; }
+    .error { color: #a32929; }
+    @media (max-width: 640px) { body { padding: 22px 12px 36px; } .panel { padding: 16px; } .previews { grid-template-columns: 1fr; } .image-stage { min-height: 220px; } }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Cricbids · Research prototype</p>
+  <h1>AI Player Photo Studio</h1>
+  <p class="intro">Test browser-side BiRefNet Lite background removal on real cricket player photos. The original stays untouched; review the transparent result before downloading it.</p>
+
+  <section class="panel">
+    <div class="controls">
+      <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp">
+      <button id="processButton" disabled>Remove background</button>
+      <button id="resetButton" class="secondary">Reset</button>
+      <a id="downloadLink" class="download" hidden download="cricbids-player-cutout.png">Download transparent PNG</a>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Choose a clear player photo to begin.</div>
+    <progress id="progress" max="100" value="0" hidden></progress>
+
+    <div class="previews">
+      <div class="preview">
+        <h2>Original photo</h2>
+        <div class="image-stage"><img id="originalPreview" alt="Original player photo preview" hidden></div>
+      </div>
+      <div class="preview">
+        <h2>Transparent cutout preview</h2>
+        <div class="image-stage checker"><canvas id="resultCanvas" hidden></canvas></div>
+      </div>
+    </div>
+    <div class="notice">Privacy: the selected photo is processed in your browser; it is not uploaded to Cricbids or a background-removal API. The model files are downloaded from the package's model CDN on first use and may be cached by your browser. This is an experimental tool, not yet connected to player registration.</div>
+  </section>
+</main>
+
+<script type="module">
+  const input = document.querySelector('#photoInput');
+  const processButton = document.querySelector('#processButton');
+  const resetButton = document.querySelector('#resetButton');
+  const downloadLink = document.querySelector('#downloadLink');
+  const status = document.querySelector('#status');
+  const progress = document.querySelector('#progress');
+  const originalPreview = document.querySelector('#originalPreview');
+  const canvas = document.querySelector('#resultCanvas');
+  const context = canvas.getContext('2d', { alpha: true });
+  let selectedFile = null;
+  let originalUrl = '';
+  let removerPromise = null;
+
+  function setStatus(message, isError = false) {
+    status.textContent = message;
+    status.classList.toggle('error', isError);
+  }
+
+  function clearResult() {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.hidden = true;
+    downloadLink.hidden = true;
+    downloadLink.removeAttribute('href');
+  }
+
+  input.addEventListener('change', () => {
+    selectedFile = input.files?.[0] || null;
+    clearResult();
+    if (originalUrl) URL.revokeObjectURL(originalUrl);
+    originalUrl = '';
+    if (!selectedFile) {
+      originalPreview.hidden = true;
+      processButton.disabled = true;
+      setStatus('Choose a clear player photo to begin.');
+      return;
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(selectedFile.type) || selectedFile.size > 5 * 1024 * 1024) {
+      selectedFile = null;
+      input.value = '';
+      originalPreview.hidden = true;
+      processButton.disabled = true;
+      setStatus('Please choose a JPEG, PNG, or WebP image up to 5 MB.', true);
+      return;
+    }
+    originalUrl = URL.createObjectURL(selectedFile);
+    originalPreview.src = originalUrl;
+    originalPreview.hidden = false;
+    processButton.disabled = false;
+    setStatus('Photo ready. Select “Remove background” to process it.');
+  });
+
+  processButton.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    processButton.disabled = true;
+    input.disabled = true;
+    progress.hidden = false;
+    progress.value = 0;
+    clearResult();
+    let bitmap;
+    let cutout;
+    try {
+      setStatus('Loading BiRefNet Lite model. First download is approximately 90 MB; later visits may use the browser cache.');
+      if (!removerPromise) {
+        removerPromise = import('https://esm.sh/@katana-video/web-bg-removal@0.1.1')
+          .then(({ BackgroundRemover }) => BackgroundRemover.load('birefnet_lite', {
+            backend: 'auto',
+            dtype: 'auto',
+            onProgress: fraction => {
+              progress.value = Math.round(Math.max(0, Math.min(1, fraction)) * 100);
+              setStatus('Downloading model: ' + progress.value + '%');
+            }
+          }))
+          .catch(error => { removerPromise = null; throw error; });
+      }
+      const remover = await removerPromise;
+      setStatus('Removing background on this device…');
+      bitmap = await createImageBitmap(selectedFile);
+      cutout = await remover.removeBackground(bitmap);
+      canvas.width = cutout.width;
+      canvas.height = cutout.height;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(cutout, 0, 0);
+      const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!pngBlob) throw new Error('Could not export the transparent PNG.');
+      const pngUrl = URL.createObjectURL(pngBlob);
+      downloadLink.href = pngUrl;
+      downloadLink.hidden = false;
+      canvas.hidden = false;
+      progress.value = 100;
+      setStatus('Done. Check the hair, shoulders, hands, jersey edges, and equipment before using this cutout.');
+    } catch (error) {
+      removerPromise = null;
+      setStatus(error instanceof Error ? error.message : 'Background removal failed. Try another photo or browser.', true);
+    } finally {
+      bitmap?.close();
+      cutout?.close();
+      processButton.disabled = !selectedFile;
+      input.disabled = false;
+    }
+  });
+
+  resetButton.addEventListener('click', () => {
+    selectedFile = null;
+    input.value = '';
+    input.disabled = false;
+    processButton.disabled = true;
+    progress.hidden = true;
+    progress.value = 0;
+    clearResult();
+    originalPreview.hidden = true;
+    originalPreview.removeAttribute('src');
+    if (originalUrl) URL.revokeObjectURL(originalUrl);
+    originalUrl = '';
+    setStatus('Choose a clear player photo to begin.');
+  });
+</script>
+</body>
+</html>
