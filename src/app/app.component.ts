@@ -242,15 +242,7 @@ export class AppComponent implements OnDestroy {
   get showAboutUsFooterLink(): boolean {
     const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
     const isWatchRoute = path === '/watch' || path.startsWith('/watch/');
-    return !isWatchRoute && !!this.authService.currentUser$.value;
+    return !isWatchRoute;
   }
 
-  get showPublicContact(): boolean {
-    const path = this.router.url.split('?')[0];
-    return ['/', '/login', '/auction-settings', '/how-it-works'].includes(path);
-  }
-
-  trackWhatsAppContact(): void {
-    this.analytics.trackEvent('whatsapp_contact', { source: this.router.url || '/' });
-  }
 }
