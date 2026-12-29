@@ -11,6 +11,14 @@
             Add Player
 
         </a>
+        <ng-container *ngIf="canManageAiPhotos">
+            <button type="button" class="file-action ai-photo-action" [disabled]="aiBatchBusy || !players.some(p => p.photo && !p.aiPhoto)" (click)="generateAllAiPhotos()">
+                <span aria-hidden="true">✦</span><span>Generate All AI Photos</span>
+            </button>
+            <button type="button" class="file-action ai-photo-selected-action" [disabled]="aiBatchBusy || !selectedAiPhotoCount" (click)="generateSelectedAiPhotos()">
+                <span>Generate Selected ({{selectedAiPhotoCount}})</span>
+            </button>
+        </ng-container>
 
         <button type="button" class="file-action excel-action import-action" (click)="fileInput.click()" title="Import Excel" aria-label="Import Excel">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H4v20h16V8Z M14 2v6h6 M7 11l5 7m0-7-5 7 M17 18v-7m-3 3 3-3 3 3"/></svg>
@@ -79,6 +87,13 @@
     </div>
 </section>
 
+<section *ngIf="aiBatchBusy" class="ai-batch-status" aria-live="polite">
+    <div><strong>Generating AI player photos</strong><span>{{activeAiPlayer?.firstName}} {{activeAiPlayer?.lastName}}</span></div>
+    <span>{{aiBatchCompleted + aiBatchFailed}} / {{aiBatchTotal}} processed</span>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cancelAiPhotoQueue()">Stop</button>
+</section>
+<app-ai-photo-studio *ngIf="aiPhotoInputFile" [file]="aiPhotoInputFile" [autoAccept]="true" (accepted)="acceptGeneratedAiPhoto($event)" (failed)="onAiPhotoFailed($event)" (cancelled)="cancelAiPhotoQueue()" />
+
 <div class="player-filters">
     <input type="search" class="form-control" [(ngModel)]="playerFilter" placeholder="Search players">
 </div>
@@ -94,6 +109,7 @@
 
 <tr>
 
+    <th *ngIf="canManageAiPhotos"><input type="checkbox" aria-label="Select all eligible players" (change)="toggleAllVisiblePlayers($event)"></th>
     <th>#</th>
 
     <th>Photo</th>
@@ -151,6 +167,7 @@
     <tbody>
     <tr *ngFor="let player of filteredPlayers; let i=index">
 
+    <td *ngIf="canManageAiPhotos"><input type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (change)="togglePlayerSelection(player, $event)"></td>
     <td>{{i + 1}}</td>
     <td>
 
@@ -191,7 +208,7 @@
     <td>{{player.status}}</td>
 
     <td>
-
+        <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto" type="button" class="btn btn-outline-primary btn-sm me-2" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">AI Photo</button>
           <a
         [routerLink]="['/players/edit', player.id]"
         class="btn btn-warning btn-sm me-2">
@@ -220,6 +237,7 @@
 <div class="mobile-player-list">
     <details *ngFor="let player of filteredPlayers; let i = index" class="player-accordion">
         <summary>
+            <input *ngIf="canManageAiPhotos" type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (click)="$event.stopPropagation()" (change)="togglePlayerSelection(player, $event)">
             <img *ngIf="player.photo && !isPhotoBroken(player.photo)" [src]="player.photo" (error)="markPhotoBroken(player.photo)" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" alt="Player photo" style="cursor:pointer">
             <span *ngIf="!player.photo || isPhotoBroken(player.photo)" class="photo-placeholder">No Image</span>
             <span><strong>{{player.firstName}} {{player.lastName}}</strong><small>{{player.playerType}}</small></span>
@@ -232,6 +250,7 @@
             <span *ngIf="paymentEnabled">Payment <strong>{{paymentAmountLabel(player)}}</strong></span>
             <span>Status <strong>{{player.status}}</strong></span>
             <div class="accordion-actions">
+                <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto" type="button" class="btn btn-outline-primary btn-sm" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">AI Photo</button>
                 <a [routerLink]="['/players/edit', player.id]" class="btn btn-warning btn-sm">Edit</a>
                 <button class="btn btn-danger btn-sm" (click)="deletePlayer(player.id!)">Delete</button>
             </div>
