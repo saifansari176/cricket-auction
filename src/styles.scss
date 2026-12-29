@@ -320,3 +320,355 @@ body .cricbids-table-wrap > table.cricbids-data-table > tbody > tr > td.user-nam
     min-width: 0;
   }
 }
+
+
+/* Cricbids unified internal-page design layer.
+   Presentation-only overrides: no route, data, validation or permission logic changes. */
+:root {
+  --cb-ink: #17324d;
+  --cb-muted: #647b90;
+  --cb-line: #e1eaf2;
+  --cb-surface: #ffffff;
+  --cb-canvas: #f5f8fc;
+  --cb-primary: #1769aa;
+  --cb-teal: #0f827d;
+}
+
+body {
+  color: var(--cb-ink);
+  background: var(--cb-canvas);
+}
+
+.content > router-outlet + * {
+  min-width: 0;
+}
+
+.dashboard-page,
+.category-page,
+.reports-page,
+.user-page,
+.settings-page {
+  color: var(--cb-ink);
+}
+
+.dashboard-page,
+.category-page,
+.reports-page,
+.user-page {
+  padding: 18px clamp(14px, 2.2vw, 30px) 24px;
+}
+
+.dashboard-page .summary-card,
+.dashboard-page .list-panel,
+.category-page .category-panel,
+.reports-page .team-card,
+.reports-page .players-panel,
+.user-page .list-panel,
+.settings-page .auction-list-panel,
+.settings-page .form-panel {
+  border: 1px solid var(--cb-line);
+  border-radius: 13px;
+  background: var(--cb-surface);
+  box-shadow: 0 3px 12px rgba(28, 58, 87, .045);
+}
+
+.dashboard-page .summary-card {
+  min-width: 0;
+  padding: 17px 18px;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.dashboard-page .summary-card:hover {
+  border-color: #b7d2e8;
+  box-shadow: 0 7px 18px rgba(28, 75, 112, .09);
+}
+
+.dashboard-page .summary-card.active {
+  border-color: var(--cb-primary);
+  box-shadow: 0 0 0 2px rgba(23, 105, 170, .1);
+}
+
+.dashboard-page .summary-card span {
+  color: var(--cb-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.dashboard-page .summary-card strong {
+  color: var(--cb-ink);
+  font-size: clamp(25px, 2.2vw, 32px);
+  font-weight: 750;
+}
+
+.dashboard-page .list-panel,
+.category-page .category-panel,
+.reports-page .players-panel,
+.user-page .list-panel,
+.settings-page .auction-list-panel,
+.settings-page .form-panel {
+  padding: clamp(14px, 1.7vw, 22px);
+}
+
+.dashboard-page .panel-header,
+.category-page .page-header,
+.reports-page .page-title,
+.reports-page .section-heading,
+.user-page .page-header,
+.settings-page .settings-header,
+.settings-page .panel-title {
+  color: var(--cb-ink);
+}
+
+.category-page .page-header,
+.reports-page .page-title,
+.user-page .page-header,
+.settings-page .settings-header {
+  margin-bottom: 18px;
+}
+
+.category-page .page-header h2,
+.reports-page .page-title h2,
+.user-page .page-header h2,
+.settings-page .settings-header h2,
+.dashboard-page .panel-header h3 {
+  color: var(--cb-ink);
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.category-page .page-header p,
+.reports-page .page-title p,
+.user-page .page-header p,
+.settings-page .settings-header p {
+  color: var(--cb-muted);
+}
+
+.category-page .category-panel h3,
+.reports-page .section-heading h3,
+.reports-page .panel-title h3,
+.user-page .list-heading h3,
+.settings-page .panel-title h3 {
+  color: var(--cb-ink);
+  font-weight: 700;
+}
+
+.category-page .category-panel,
+.settings-page .auction-list-panel,
+.settings-page .form-panel {
+  margin-bottom: 16px;
+}
+
+.category-page .category-row {
+  gap: 14px;
+}
+
+.category-page .category-row .field {
+  min-width: 0;
+}
+
+.reports-page .team-card {
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.reports-page .team-card:hover {
+  border-color: #b8d3e8;
+  box-shadow: 0 7px 18px rgba(28, 75, 112, .08);
+}
+
+.reports-page .team-card.active {
+  border-color: var(--cb-primary);
+  box-shadow: 0 0 0 2px rgba(23, 105, 170, .1);
+}
+
+.user-page .tab-button {
+  border-radius: 9px;
+}
+
+.user-page .tab-button.active-tab {
+  box-shadow: 0 2px 8px rgba(23, 105, 170, .12);
+}
+
+.settings-page .settings-summary {
+  gap: 10px;
+}
+
+.settings-page .settings-summary > div {
+  min-width: 0;
+  border: 1px solid var(--cb-line);
+  border-radius: 10px;
+  background: #f8fbfe;
+}
+
+.settings-page .settings-summary span {
+  color: var(--cb-muted);
+  font-size: 11px;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.settings-page .settings-summary strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--cb-ink);
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+
+.settings-page .logo-preview {
+  border-radius: 12px;
+  background: #f7fafd;
+}
+
+.settings-page .share-modal {
+  border: 1px solid rgba(225, 234, 242, .9);
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(9, 30, 55, .24);
+}
+
+.settings-page .share-action {
+  border-radius: 11px;
+}
+
+/* Consistent form controls on management and registration pages. */
+.content > router-outlet + *:not(app-live-auction) .form-control,
+.content > router-outlet + *:not(app-live-auction) .form-select,
+.content > router-outlet + *:not(app-live-auction) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+.content > router-outlet + *:not(app-live-auction) select,
+.content > router-outlet + *:not(app-live-auction) textarea {
+  border-color: #d5e0ea;
+  border-radius: 9px;
+  color: #203b55;
+}
+
+.content > router-outlet + *:not(app-live-auction) .form-control:focus,
+.content > router-outlet + *:not(app-live-auction) .form-select:focus,
+.content > router-outlet + *:not(app-live-auction) input:focus,
+.content > router-outlet + *:not(app-live-auction) select:focus,
+.content > router-outlet + *:not(app-live-auction) textarea:focus {
+  border-color: #69a7d2;
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, .11);
+}
+
+.content > router-outlet + *:not(app-live-auction) label {
+  color: #344f68;
+  font-weight: 650;
+}
+
+.content > router-outlet + *:not(app-live-auction) .btn {
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+.content > router-outlet + *:not(app-live-auction) .btn-success {
+  background-color: #0f827d;
+  border-color: #0f827d;
+}
+
+.content > router-outlet + *:not(app-live-auction) .btn-success:hover {
+  background-color: #0b6f6b;
+  border-color: #0b6f6b;
+}
+
+/* Editorial current-auction strip replaces the oversized curved banner. */
+.current-auction-bar {
+  min-height: 60px;
+  height: auto;
+  margin: 0 !important;
+  padding: 8px clamp(14px, 2vw, 28px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--cb-line) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: var(--cb-ink) !important;
+  box-shadow: none !important;
+}
+
+.current-auction-bar::before,
+.current-auction-bar::after {
+  display: none !important;
+}
+
+.current-auction-bar h1,
+.current-auction-bar h2,
+.current-auction-bar h3,
+.current-auction-bar strong {
+  color: var(--cb-ink) !important;
+}
+
+@media (max-width: 767.98px) {
+  .dashboard-page,
+  .category-page,
+  .reports-page,
+  .user-page {
+    padding: 12px 12px 20px;
+  }
+
+  .dashboard-page .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page .summary-card {
+    padding: 12px;
+  }
+
+  .category-page .category-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-page .settings-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-inline: 12px !important;
+  }
+
+  .settings-page .settings-header > button {
+    width: 100%;
+  }
+
+  .settings-page .settings-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .settings-page .share-modal {
+    width: 100%;
+    max-height: calc(100dvh - 20px);
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .settings-page .share-modal-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .current-auction-bar {
+    min-height: 40px;
+    padding: 5px 10px !important;
+  }
+
+  .content > router-outlet + * .container {
+    max-width: 100%;
+  }
+
+  .content > router-outlet + * .card {
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(28, 58, 87, .07);
+  }
+}
+
+@media (min-width: 768px) {
+  .dashboard-page,
+  .category-page,
+  .reports-page,
+  .user-page {
+    padding-left: clamp(20px, 2.2vw, 34px);
+    padding-right: clamp(20px, 2.2vw, 34px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .summary-card,
+  .reports-page .team-card {
+    transition: none;
+  }
+}
