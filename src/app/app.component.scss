@@ -414,3 +414,19 @@ body{
     line-height: 1.15;
   }
 }
+
+
+/* Desktop app shell: keep the footer at the viewport bottom on short pages,
+   while allowing long page content to push it naturally below the fold. */
+@media (min-width: 641px) {
+  :host {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+
+  .content {
+    flex: 1 0 auto;
+  }
+}
