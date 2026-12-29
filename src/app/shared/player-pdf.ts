@@ -51,10 +51,8 @@ export async function createPlayerPdf(title: string, players: Player[]): Promise
       }
       const lines = [
         `${player.firstName} ${player.lastName}`,
-        player.playerType || 'Player',
-        `Category: ${player.categoryName || 'Regular'}`,
-        `Jersey: ${player.jerseyNumber || '-'}`,
-        `Status: ${player.status || '-'}`
+        `Mobile: ${player.mobile || '-'}`,
+        player.playerType || 'Player'
       ];
       lines.forEach((line, lineIndex) => {
         context.fillStyle = '#14243a';
