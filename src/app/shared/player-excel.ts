@@ -1,3 +1,5 @@
+import type { Player } from '../core/models/player';
+
 /** Embed small thumbnails instead of full-resolution originals. */
 export function loadPlayerThumbnail(url: string): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -37,13 +39,9 @@ export function loadPlayerThumbnail(url: string): Promise<string> {
   });
 }
 
-import type { Player } from '../core/models/player';
-
-/** Only consumes loaded players and image URLs; no database requests. */
+/** Only consumes loaded players; no database requests. */
 export async function createPlayerExcel(
-  players: Player[],
-  loadPhoto: (url: string) => Promise<string> = loadPlayerThumbnail,
-  onProgress: (completed: number, total: number) => void = () => {}
+  players: Player[]
 ): Promise<{ bytes: Uint8Array<ArrayBuffer>; missingPhotos: number }> {
   const { default: ExcelJS } = await import('exceljs');
   const workbook = new ExcelJS.Workbook();
