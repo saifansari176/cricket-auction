@@ -75,6 +75,17 @@ export class HeaderComponent implements OnInit {
     }
   }
 
+  isSectionActive(section: string): boolean {
+    const path = this.router.url.split(/[?#]/, 1)[0];
+    const routeGroups: Record<string, string[]> = {
+      auction: ['/auction-settings', '/auction'],
+      players: ['/players', '/auction/categories'],
+      teams: ['/teams'],
+      admin: ['/users', '/settings']
+    };
+    return (routeGroups[section] ?? []).some(route => path === route || path.startsWith(route + '/'));
+  }
+
   toggleSection(section: string): void {
     this.openSection = this.openSection === section ? '' : section;
   }
