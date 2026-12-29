@@ -18,13 +18,12 @@ import { StorageService } from '../../../core/services/storage.service';
 import { MessageService } from '../../../core/services/message.service';
 import { PlayerCategory } from '../../../core/models/player-category';
 import { PlayerCategoryService } from '../../../core/services/player-category.service';
-import { AiPhotoStudioComponent } from '../../../shared/ai-photo-studio/ai-photo-studio.component';
 import { PaymentService } from '../../../core/services/payment.service';
 
 @Component({
   selector: 'app-player-registration',
   standalone: true,
-  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, AiPhotoStudioComponent, PublicHeaderComponent, RouterLink],
+  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, PublicHeaderComponent, RouterLink],
   templateUrl: './player-registration.component.html',
   styleUrl: './player-registration.component.scss'
 })
@@ -47,7 +46,6 @@ export class PlayerRegistrationComponent implements OnDestroy {
   submitted = false;
   photoPreview = '';
   uploadingPhoto = false;
-  aiPhotoFile: File | null = null;
   private pendingPhotoFile: File | null = null;
   checkingMobile = false;
   paying = false;
@@ -102,10 +100,6 @@ export class PlayerRegistrationComponent implements OnDestroy {
   }
 
   async submit(): Promise<void> {
-    if (this.aiPhotoFile) {
-      this.message.warning('Please approve the AI photo result or cancel photo processing before submitting.');
-      return;
-    }
     if (this.saving || this.uploadingPhoto || this.paying) {
       return;
     }
@@ -221,15 +215,10 @@ export class PlayerRegistrationComponent implements OnDestroy {
       return;
     }
 
-    this.aiPhotoFile = file;
-    input.value = '';
-  }
-
-  acceptAiPhoto(file: File): void {
-    this.aiPhotoFile = null;
     this.pendingPhotoFile = file;
     this.form.patchValue({ photo: 'pending-upload' });
     this.setLocalPreview(file);
+    input.value = '';
   }
 
   get paymentRequired(): boolean {
