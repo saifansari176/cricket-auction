@@ -84,13 +84,52 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
         return;
       }
       const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      if (!context) {
+        cutout.close();
+        throw new Error('Your browser could not prepare the transparent image.');
+      }
+
+      // Find the visible player silhouette from the alpha channel, then keep
+      // the upper 68% of that silhouette for an automatic waist-up portrait.
       canvas.width = cutout.width;
       canvas.height = cutout.height;
-      const context = canvas.getContext('2d');
-      if (!context) throw new Error('Your browser could not prepare the transparent image.');
       context.drawImage(cutout, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      let minX = canvas.width, minY = canvas.height, maxX = -1, maxY = -1;
+      for (let y = 0; y < canvas.height; y++) {
+        for (let x = 0; x < canvas.width; x++) {
+          if (pixels.data[(y * canvas.width + x) * 4 + 3] > 18) {
+            minX = Math.min(minX, x);
+            minY = Math.min(minY, y);
+            maxX = Math.max(maxX, x);
+            maxY = Math.max(maxY, y);
+          }
+        }
+      }
       cutout.close();
-      const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(
+
+      if (maxX < minX || maxY < minY) {
+        throw new Error('The AI could not detect the player clearly. Try a brighter, front-facing photo.');
+      }
+
+      const subjectWidth = maxX - minX + 1;
+      const subjectHeight = maxY - minY + 1;
+      const sidePadding = Math.round(subjectWidth * 0.08);
+      const topPadding = Math.round(subjectHeight * 0.035);
+      const cropX = Math.max(0, minX - sidePadding);
+      const cropY = Math.max(0, minY - topPadding);
+      const cropWidth = Math.min(canvas.width - cropX, subjectWidth + sidePadding * 2);
+      const cropHeight = Math.min(canvas.height - cropY, Math.round(subjectHeight * 0.68) + topPadding);
+
+      const portrait = document.createElement('canvas');
+      portrait.width = cropWidth;
+      portrait.height = cropHeight;
+      const portraitContext = portrait.getContext('2d');
+      if (!portraitContext) throw new Error('Your browser could not prepare the player portrait.');
+      portraitContext.drawImage(canvas, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+
+      const blob = await new Promise<Blob>((resolve, reject) => portrait.toBlob(
         value => value ? resolve(value) : reject(new Error('Could not create a transparent PNG.')),
         'image/png'
       ));
@@ -100,7 +139,7 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
       this.progress = 100;
     } catch (error: unknown) {
       if (currentRun !== this.runId) return;
-      this.error = error instanceof Error ? error.message : 'AI background removal failed. Please try again.';
+      this.error = error instanceof Error ? error.message : 'AI player cutout failed. Please try again.';
       if (/webgl|webgpu|gpu|context/i.test(this.error)) {
         this.error += ' This device or browser may not support the required graphics features.';
       }
