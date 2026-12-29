@@ -724,6 +724,7 @@ export class AuctionSettingsComponent implements OnDestroy {
 
     };
     let uploadedLogoUrl = '';
+    let auctionSaved = false;
     try {
 
       this.loading = true;
@@ -739,6 +740,7 @@ export class AuctionSettingsComponent implements OnDestroy {
       }
 
       const savedAuctionId = await this.auctionService.save(settings, this.selectedAuctionId || undefined);
+      auctionSaved = true;
 
       await this.playerService.updateAuctionDefaultsForPlayers(
         savedAuctionId,
@@ -772,7 +774,7 @@ export class AuctionSettingsComponent implements OnDestroy {
     catch (error) {
 
       console.error(error);
-      if (uploadedLogoUrl) {
+      if (uploadedLogoUrl && !auctionSaved) {
         try { await this.storageService.deleteUploadedFile(uploadedLogoUrl); }
         catch (cleanupError) { console.warn('Unable to clean up uploaded auction logo:', cleanupError); }
       }
