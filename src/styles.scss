@@ -791,3 +791,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .auction-emblem { box-shadow: none; }
 }
+
+
+/* Keep the auction identity itself centered, not just the complete lockup. */
+.auction-copy-text { align-items: center; text-align: center; }
+.current-auction-bar .auction-title { text-align: center; }
