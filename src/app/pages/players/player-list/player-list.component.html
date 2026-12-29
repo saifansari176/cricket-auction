@@ -12,7 +12,7 @@
 
         </a>
         <ng-container *ngIf="canManageAiPhotos">
-            <button type="button" class="file-action ai-photo-action" [disabled]="aiBatchBusy || !players.some(p => p.photo && !p.aiPhoto)" (click)="generateAllAiPhotos()">
+            <button type="button" class="file-action ai-photo-action" [disabled]="aiBatchBusy || !hasPlayersWithoutAiPhoto" (click)="generateAllAiPhotos()">
                 <span aria-hidden="true">✦</span><span>Generate All AI Photos</span>
             </button>
             <button type="button" class="file-action ai-photo-selected-action" [disabled]="aiBatchBusy || !selectedAiPhotoCount" (click)="generateSelectedAiPhotos()">
@@ -209,6 +209,7 @@
 
     <td>
         <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto" type="button" class="btn btn-outline-primary btn-sm me-2" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">AI Photo</button>
+        <button *ngIf="canManageAiPhotos && player.aiPhoto && player.originalPhoto" type="button" class="btn btn-outline-secondary btn-sm me-2" [disabled]="aiBatchBusy" (click)="restoreOriginalPhoto(player)">Restore Original</button>
           <a
         [routerLink]="['/players/edit', player.id]"
         class="btn btn-warning btn-sm me-2">
@@ -251,6 +252,7 @@
             <span>Status <strong>{{player.status}}</strong></span>
             <div class="accordion-actions">
                 <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto" type="button" class="btn btn-outline-primary btn-sm" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">AI Photo</button>
+                <button *ngIf="canManageAiPhotos && player.aiPhoto && player.originalPhoto" type="button" class="btn btn-outline-secondary btn-sm" [disabled]="aiBatchBusy" (click)="restoreOriginalPhoto(player)">Restore Original</button>
                 <a [routerLink]="['/players/edit', player.id]" class="btn btn-warning btn-sm">Edit</a>
                 <button class="btn btn-danger btn-sm" (click)="deletePlayer(player.id!)">Delete</button>
             </div>
