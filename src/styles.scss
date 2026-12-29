@@ -865,3 +865,56 @@ body {
   .current-auction-bar .auction-kicker { font-size: 8px !important; }
   .current-auction-bar .auction-title { font-size: clamp(15px, 4.2vw, 19px) !important; }
 }
+
+
+/* Current auction: show the auction's own logo; keep the name precisely centered. */
+.current-auction-bar .auction-banner-inner {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+}
+.current-auction-bar .auction-banner-copy {
+  display: contents !important;
+}
+.current-auction-bar .auction-logo {
+  grid-column: 1;
+  justify-self: end;
+  width: 48px;
+  height: 48px;
+  max-width: 48px;
+  max-height: 48px;
+  margin: 0 16px 0 0;
+  object-fit: contain;
+  border-radius: 8px;
+  filter: drop-shadow(0 2px 4px rgba(31, 75, 116, .12));
+}
+.current-auction-bar .auction-title {
+  grid-column: 2;
+  justify-self: center;
+  align-self: center;
+  width: max-content !important;
+  max-width: min(68vw, 1000px) !important;
+  margin: 0 !important;
+  text-align: center !important;
+  line-height: 1.15 !important;
+}
+.current-auction-bar .auction-banner-inner::after {
+  content: '';
+  grid-column: 3;
+}
+.current-auction-bar .auction-kicker,
+.current-auction-bar .auction-emblem { display: none !important; }
+@media (max-width: 767.98px) {
+  .current-auction-bar .auction-logo {
+    width: 36px;
+    height: 36px;
+    max-width: 36px;
+    max-height: 36px;
+    margin-right: 9px;
+  }
+  .current-auction-bar .auction-title {
+    max-width: min(68vw, 560px) !important;
+    font-size: clamp(15px, 4.2vw, 19px) !important;
+  }
+}
