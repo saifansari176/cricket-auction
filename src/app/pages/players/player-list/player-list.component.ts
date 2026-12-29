@@ -341,6 +341,11 @@ get categories(): string[] {
     let failed = 0;
     let limitReached = false;
     const importedMobiles = new Set(existingPlayers.map(player => player.mobile.trim()));
+    // Enforce the auction's actual roster capacity against the complete roster
+    // loaded at the start of import. canAddPlayer() may intentionally bypass
+    // limits for privileged users, but Excel import must never exceed this cap.
+    const playerLimit = Math.max(0, Number(auction?.playerLimit ?? 10));
+    let remainingSlots = Math.max(0, playerLimit - existingPlayers.length);
 
     for (let rowIndex = 0; rowIndex < excelData.length; rowIndex++) {
       const row = excelData[rowIndex];
@@ -359,7 +364,7 @@ get categories(): string[] {
         continue;
       }
 
-      if (!await this.playerService.canAddPlayer()) {
+      if (remainingSlots <= 0 || !await this.playerService.canAddPlayer()) {
         skipped += excelData.length - rowIndex;
         limitReached = true;
         break;
@@ -377,13 +382,16 @@ get categories(): string[] {
         trouserSize: this.getCellValue(row, 'Trouser Size'),
         baseBid,
         note: this.getCellValue(row, 'Note'),
-        photo: this.normalizePhotoUrl(row['Photo']),
+        photo: this.normalizePhotoUrl(
+          this.getCellValue(row, 'Photo URL') || this.getCellValue(row, 'Photo')
+        ),
         status: 'Available'
       };
 
       try {
         if (await this.playerService.savePlayer(player)) {
           imported++;
+          remainingSlots--;
         } else {
           skipped++;
         }
