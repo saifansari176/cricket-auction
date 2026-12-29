@@ -1062,3 +1062,23 @@
     animation: none;
   }
 }
+
+
+/* Remove only the decorative backing and frame around the player portrait.
+   Keep all other auction overlay panels and styling unchanged. */
+.portrait-stage::before {
+  display: none !important;
+  background: transparent !important;
+  filter: none !important;
+}
+
+.portrait-frame {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.portrait-placeholder {
+  background: transparent !important;
+}
