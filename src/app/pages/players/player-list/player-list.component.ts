@@ -395,9 +395,7 @@ get categories(): string[] {
     this.publicPlayerListSlug = auction?.publicPlayerListSlug || '';
     this.publicPlayerListEnabled = auction?.publicPlayerListEnabled === true && !!this.publicPlayerListToken;
     const user = await this.authService.waitForUser();
-    const isAuctionCreator = !!user && (auction?.createdBy === user.uid
-      || (!!user.email && auction?.createdByEmail?.toLowerCase() === user.email.toLowerCase()));
-    this.canManageAiPhotos = !!user && (this.authService.isAdmin(user) || isAuctionCreator);
+    this.canManageAiPhotos = !!user && this.authService.isAdmin(user);
   }
 
   async exportExcel(): Promise<void> {
