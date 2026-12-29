@@ -186,7 +186,6 @@ export class PlayerRegistrationComponent implements OnDestroy {
       this.verifiedPaymentAmount = 0;
       this.photoPreview = '';
       this.pendingPhotoFile = null;
-      this.aiPhotoFile = null;
       this.clearLocalPreview();
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Unable to submit registration. Please try again.';
