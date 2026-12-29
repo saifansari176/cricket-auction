@@ -1658,3 +1658,68 @@
   .business-options .icon-grid { grid-template-rows: minmax(110px, 1fr); gap: 8px; }
   .business-options .icon-option { min-height: 110px; }
 }
+
+
+/* Mobile finishing touches: keep the fixed footer clear of the final tool row
+   and allow the selected auction description to remain readable. */
+@media (max-width: 640px) {
+  .home-page {
+    padding-bottom: 20px;
+  }
+
+  .business-options {
+    margin-bottom: 0;
+  }
+
+  .home-workspace .next-target-card {
+    min-height: 94px;
+    align-items: center;
+  }
+
+  .home-workspace .target-copy {
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .home-workspace .target-copy strong {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.18;
+  }
+
+  .home-workspace .target-copy > .target-description {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+
+  .home-workspace .target-copy .target-cta {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-workspace .next-target-card {
+    gap: 9px;
+    padding-inline: 10px;
+  }
+
+  .home-workspace .target-auction-logo {
+    flex-basis: 27%;
+    padding-right: 8px;
+  }
+
+  .home-workspace .target-copy strong {
+    font-size: 15px;
+  }
+
+  .home-workspace .target-copy > .target-description {
+    font-size: 9px;
+  }
+}
