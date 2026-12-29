@@ -102,10 +102,6 @@ export class PlayerRegistrationComponent implements OnDestroy {
   }
 
   async submit(): Promise<void> {
-    if (this.cropFile) {
-      this.message.warning('Please finish or cancel photo cropping before submitting.');
-      return;
-    }
     if (this.aiPhotoFile) {
       this.message.warning('Please approve the AI photo result or cancel photo processing before submitting.');
       return;
