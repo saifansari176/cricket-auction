@@ -73,6 +73,7 @@
       </div>
 
         <app-image-cropper *ngIf="cropFile && isFieldVisible('photo')" [file]="cropFile" (cropped)="uploadCroppedPhoto($event)" (cancelled)="cropFile = null" />
+      <app-ai-photo-studio *ngIf="aiPhotoFile && isFieldVisible('photo')" [file]="aiPhotoFile" (accepted)="acceptAiPhoto($event)" (cancelled)="aiPhotoFile = null" />
       <div class="form-section-heading">
         <div><h2>Player details</h2><p>Fill in the information below to complete your registration.</p></div>
       </div>
