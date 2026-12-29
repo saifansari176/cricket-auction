@@ -159,7 +159,7 @@ describe('PlayerListComponent', () => {
     ]);
 
     expect(playerService.savePlayer).not.toHaveBeenCalled();
-    expect(message.success).toHaveBeenCalledWith('Imported: 0\\nSkipped: 3', 'Import Completed');
+    expect(message.success).toHaveBeenCalledWith('Imported: 0\nSkipped: 3', 'Import Completed');
   });
 
   it('does not add an 11th player when the exported roster already contains the 10-player limit', async () => {
@@ -241,7 +241,7 @@ describe('PlayerListComponent', () => {
     expect(message.warning).toHaveBeenCalledOnceWith(
       'Player limit reached. To buy more teams and get unlimited players, contact Saif Ansari: 9823300308 / 9320006789, Saad Ansari: 9699760242, Noor Ansari: 9689950988, Arif Ansari: 8793669939, Raj Ansari: 9175982907.'
     );
-    expect(message.success).toHaveBeenCalledWith('Imported: 0\\nSkipped: 2', 'Import Completed');
+    expect(message.success).toHaveBeenCalledWith('Imported: 0\nSkipped: 2', 'Import Completed');
   });
 
 });
