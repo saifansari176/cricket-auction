@@ -482,10 +482,22 @@
 @media (max-width: 991px) {
 
   .settings-header,
-  .logo-row,
   .settings-summary {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .logo-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .logo-preview {
+    text-align: center;
+  }
+
+  .logo-upload {
+    min-width: 0;
   }
 
   .payment-summary-grid {
