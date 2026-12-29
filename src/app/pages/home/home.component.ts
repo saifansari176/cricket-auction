@@ -15,7 +15,7 @@ import { TeamService } from '../../core/services/team.service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrls: ['./home.component.scss', './home-desktop.component.scss']
 })
 export class HomeComponent implements OnInit, OnDestroy {
   readonly currentYear = new Date().getFullYear();
