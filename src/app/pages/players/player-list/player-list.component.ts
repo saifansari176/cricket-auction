@@ -53,6 +53,7 @@ export class PlayerListComponent implements OnDestroy {
   aiBatchCompleted = 0;
   aiBatchFailed = 0;
   private aiPhotoQueue: Player[] = [];
+  private aiBatchRunId = 0;
 
   constructor(
     private playerService: PlayerService,
@@ -202,16 +203,18 @@ export class PlayerListComponent implements OnDestroy {
       this.message.info('No eligible players found. Players without photos and players with existing AI photos are skipped.');
       return;
     }
+    const runId = ++this.aiBatchRunId;
     this.aiPhotoQueue = [...eligible];
     this.aiBatchTotal = eligible.length;
     this.aiBatchCompleted = 0;
     this.aiBatchFailed = 0;
     this.aiBatchBusy = true;
     this.selectedPlayerIds = [];
-    await this.processNextAiPhoto();
+    await this.processNextAiPhoto(runId);
   }
 
-  private async processNextAiPhoto(): Promise<void> {
+  private async processNextAiPhoto(runId: number): Promise<void> {
+    if (runId !== this.aiBatchRunId) return;
     if (!this.aiPhotoQueue.length) {
       await this.finishAiPhotoQueue();
       return;
@@ -226,15 +229,17 @@ export class PlayerListComponent implements OnDestroy {
       const blob = await response.blob();
       if (!blob.type.startsWith('image/')) throw new Error('The player photo URL did not return an image.');
       const extension = blob.type.split('/')[1]?.replace('jpeg', 'jpg') || 'jpg';
+      if (runId !== this.aiBatchRunId) return;
       this.aiPhotoInputFile = new File([blob], 'player-' + player.id + '.' + extension, { type: blob.type });
     } catch (error) {
       console.warn('Unable to prepare AI photo for ' + player.firstName + ':', error);
       this.aiBatchFailed++;
-      await this.processNextAiPhoto();
+      await this.processNextAiPhoto(runId);
     }
   }
 
   async acceptGeneratedAiPhoto(file: File): Promise<void> {
+    const runId = this.aiBatchRunId;
     const player = this.activeAiPlayer;
     if (!player?.id) return;
     try {
@@ -254,7 +259,7 @@ export class PlayerListComponent implements OnDestroy {
     }
     this.activeAiPlayer = null;
     this.aiPhotoInputFile = null;
-    await this.processNextAiPhoto();
+    if (runId === this.aiBatchRunId) await this.processNextAiPhoto(runId);
   }
 
   onAiPhotoFailed(error: string): void {
@@ -262,10 +267,11 @@ export class PlayerListComponent implements OnDestroy {
     this.aiBatchFailed++;
     this.activeAiPlayer = null;
     this.aiPhotoInputFile = null;
-    void this.processNextAiPhoto();
+    void this.processNextAiPhoto(this.aiBatchRunId);
   }
 
   cancelAiPhotoQueue(): void {
+    this.aiBatchRunId++;
     this.aiPhotoQueue = [];
     this.aiPhotoInputFile = null;
     this.activeAiPlayer = null;
