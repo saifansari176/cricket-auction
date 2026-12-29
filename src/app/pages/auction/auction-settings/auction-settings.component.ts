@@ -2,7 +2,7 @@ import { nonBlank, wholeNumber } from '../../../shared/validation/validators';
 import { fieldError } from '../../../shared/validation/field-error.component';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import {
   FormBuilder,
   FormsModule,
@@ -19,6 +19,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { AppUser } from '../../../core/models/app-user';
 import { Player } from '../../../core/models/player';
 import { PaymentService } from '../../../core/services/payment.service';
+import { ImageCropperComponent } from '../../../shared/image-cropper/image-cropper.component';
 
 interface PaymentSummary {
   registrations: number;
@@ -42,12 +43,13 @@ interface PaymentRecord {
   imports: [
     CommonModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ImageCropperComponent
   ],
   templateUrl: './auction-settings.component.html',
   styleUrls: ['./auction-settings.component.scss']
 })
-export class AuctionSettingsComponent {
+export class AuctionSettingsComponent implements OnDestroy {
 
   readonly fieldError = fieldError;
 
@@ -68,6 +70,14 @@ export class AuctionSettingsComponent {
   uploading = false;
 
   logoPreview = '';
+  cropFile: File | null = null;
+  isLogoDragOver = false;
+  private pendingLogoFile: File | null = null;
+  private localPreviewUrl = '';
+
+  ngOnDestroy(): void {
+    this.clearLocalPreview();
+  }
 
   auctions: AuctionSettings[] = [];
   auctionFilter = '';
@@ -359,6 +369,9 @@ export class AuctionSettingsComponent {
       this.paymentRecords = [];
 
     this.logoPreview = '';
+    this.cropFile = null;
+    this.pendingLogoFile = null;
+    this.clearLocalPreview();
 
     this.form.reset({
 
@@ -395,6 +408,9 @@ export class AuctionSettingsComponent {
     this.showForm = false;
 
     this.logoPreview = '';
+    this.cropFile = null;
+    this.pendingLogoFile = null;
+    this.clearLocalPreview();
 
     this.form.reset();
 
@@ -605,54 +621,61 @@ export class AuctionSettingsComponent {
     this.message.info(`Copy telecast overlay link:\n${link}`);
   }
 
-  async onLogoChange(event: Event) {
-
+  onLogoChange(event: Event): void {
     const input = event.target as HTMLInputElement;
-
     const file = input.files?.[0];
+    input.value = '';
+    if (file) this.selectLogoFile(file);
+  }
 
-    if (!file) {
+  onLogoDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.isLogoDragOver = false;
+    const file = event.dataTransfer?.files?.[0];
+    if (file) this.selectLogoFile(file);
+  }
 
+  private selectLogoFile(file: File): void {
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      this.message.warning('Please select a JPEG, PNG, or WebP image.');
       return;
-
     }
-
-    if (!file.type.startsWith('image/')) {
-      this.message.warning('Please select an image file.');
-      input.value = '';
+    if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+      this.message.warning('Auction logo must be 5 MB or smaller.');
       return;
     }
+    this.cropFile = file;
+  }
 
-    this.uploading = true;
+  uploadCroppedLogo(file: File): void {
+    this.cropFile = null;
+    this.pendingLogoFile = file;
+    this.form.patchValue({ logo: 'pending-upload' });
+    this.clearLocalPreview();
+    this.localPreviewUrl = URL.createObjectURL(file);
+    this.logoPreview = this.localPreviewUrl;
+  }
 
-    try {
-
-      const imageUrl = await this.storageService.uploadAuctionLogo(file);
-
-      this.form.patchValue({
-
-        logo: imageUrl
-
-      });
-
-      this.logoPreview = imageUrl;
-
+  private clearLocalPreview(): void {
+    if (this.localPreviewUrl) {
+      URL.revokeObjectURL(this.localPreviewUrl);
+      this.localPreviewUrl = '';
     }
-    catch (error) {
-
-      console.error(error);
-
-      this.message.error('Logo upload failed.');
-
-    }
-
-    this.uploading = false;
-
   }
 
   async save() {
 
     if (this.loading || this.uploading) return;
+
+    if (this.cropFile) {
+      this.message.warning('Please finish or cancel logo cropping before saving.');
+      return;
+    }
+
+    if (!this.selectedAuctionId && !this.pendingLogoFile && !this.form.value.logo) {
+      this.message.warning('Auction logo is required. Please upload an image before saving.');
+      return;
+    }
 
     if (this.form.invalid) {
 
@@ -700,9 +723,20 @@ export class AuctionSettingsComponent {
       maximumBid,
 
     };
+    let uploadedLogoUrl = '';
     try {
 
       this.loading = true;
+
+      if (this.pendingLogoFile) {
+        this.uploading = true;
+        try {
+          uploadedLogoUrl = await this.storageService.uploadAuctionLogo(this.pendingLogoFile);
+          settings.logo = uploadedLogoUrl;
+        } finally {
+          this.uploading = false;
+        }
+      }
 
       const savedAuctionId = await this.auctionService.save(settings, this.selectedAuctionId || undefined);
 
@@ -729,6 +763,8 @@ export class AuctionSettingsComponent {
 
       this.showForm = false;
       this.selectionBeforeForm = null;
+      this.pendingLogoFile = null;
+      this.clearLocalPreview();
 
       this.message.success('Auction settings saved successfully.');
 
@@ -736,6 +772,10 @@ export class AuctionSettingsComponent {
     catch (error) {
 
       console.error(error);
+      if (uploadedLogoUrl) {
+        try { await this.storageService.deleteUploadedFile(uploadedLogoUrl); }
+        catch (cleanupError) { console.warn('Unable to clean up uploaded auction logo:', cleanupError); }
+      }
 
       this.message.error('Unable to save Auction Settings.');
 
