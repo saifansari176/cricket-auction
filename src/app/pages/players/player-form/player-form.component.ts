@@ -24,7 +24,6 @@ import { isPlayerFormFieldVisible } from '../../../core/models/player-form-field
 import { MessageService } from '../../../core/services/message.service';
 import { PlayerCategory } from '../../../core/models/player-category';
 import { PlayerCategoryService } from '../../../core/services/player-category.service';
-import { ImageCropperComponent } from '../../../shared/image-cropper/image-cropper.component';
 import { AiPhotoStudioComponent } from '../../../shared/ai-photo-studio/ai-photo-studio.component';
 
 @Component({
@@ -32,7 +31,7 @@ import { AiPhotoStudioComponent } from '../../../shared/ai-photo-studio/ai-photo
   standalone: true,
   imports: [FieldErrorComponent,
     CommonModule,
-    ReactiveFormsModule, ImageCropperComponent, AiPhotoStudioComponent
+    ReactiveFormsModule, AiPhotoStudioComponent
   ],
   templateUrl: './player-form.component.html',
   styleUrl: './player-form.component.scss'
@@ -60,7 +59,6 @@ export class PlayerFormComponent implements OnDestroy {
   categories: PlayerCategory[] = [];
   saving = false;
   uploadingPhoto = false;
-  cropFile: File | null = null;
   aiPhotoFile: File | null = null;
   photoPreview = '';
   private pendingPhotoFile: File | null = null;
@@ -176,10 +174,6 @@ export class PlayerFormComponent implements OnDestroy {
 
   async save(): Promise<void> {
 
-    if (this.cropFile) {
-      this.message.warning('Please finish or cancel photo cropping before saving.');
-      return;
-    }
     if (this.aiPhotoFile) {
       this.message.warning('Please approve the AI photo result or cancel photo processing before saving.');
       return;
@@ -347,13 +341,8 @@ export class PlayerFormComponent implements OnDestroy {
     }
 
     this.aiPhotoFile = null;
-    this.cropFile = file;
-    input.value = '';
-  }
-
-  async uploadCroppedPhoto(file: File): Promise<void> {
-    this.cropFile = null;
     this.aiPhotoFile = file;
+    input.value = '';
   }
 
   acceptAiPhoto(file: File): void {
