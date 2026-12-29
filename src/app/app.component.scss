@@ -393,3 +393,24 @@ body{
   .desktop-footer-main { padding-bottom: 3px; }
   .desktop-footer-bottom { padding-top: 2px; padding-bottom: 3px; }
 }
+
+
+/* Mobile footer dock: reserve its real two-row height so it never covers page content. */
+@media (max-width: 640px) {
+  .content {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+
+  .home-bottom-nav {
+    grid-template-rows: minmax(48px, auto) auto;
+    align-content: center;
+    row-gap: 2px;
+    min-height: 94px;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .home-bottom-nav .home-bottom-copyright {
+    padding-top: 2px;
+    line-height: 1.15;
+  }
+}
