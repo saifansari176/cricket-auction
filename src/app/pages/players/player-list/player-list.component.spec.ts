@@ -152,6 +152,56 @@ describe('PlayerListComponent', () => {
     expect(message.success).toHaveBeenCalledWith('Imported: 0\\nSkipped: 3', 'Import Completed');
   });
 
+  it('does not add an 11th player when the exported roster already contains the 10-player limit', async () => {
+    const existingPlayers = Array.from({ length: 10 }, (_, index) => ({
+      id: `player-${index + 1}`,
+      firstName: `Player${index + 1}`,
+      lastName: 'Existing',
+      mobile: String(9000000000 + index),
+      jerseyNumber: '',
+      playerType: '',
+      tshirtSize: '',
+      trouserSize: '',
+      photo: '',
+      note: '',
+      baseBid: 0,
+      status: 'Available'
+    })) as Player[];
+    playerService.getPlayers.and.resolveTo(existingPlayers);
+    playerService.canAddPlayer.and.resolveTo(true);
+
+    const rows = existingPlayers.map(player => ({
+      'First Name': player.firstName,
+      'Last Name': player.lastName,
+      Mobile: player.mobile
+    }));
+    rows.push({ 'First Name': 'New', 'Last Name': 'Player', Mobile: '9876543210' });
+
+    await (component as any).importExcelRows(rows);
+
+    expect(playerService.savePlayer).not.toHaveBeenCalled();
+    expect(message.warning).toHaveBeenCalledOnceWith(
+      'Player limit reached. To buy more teams and get unlimited players, contact Saif Ansari: 9823300308 / 9320006789, Saad Ansari: 9699760242, Noor Ansari: 9689950988, Arif Ansari: 8793669939, Raj Ansari: 9175982907.'
+    );
+  });
+
+  it('imports the Photo URL column into the player photo field', async () => {
+    const photoUrl = 'https://example.com/player-photo.jpg';
+
+    await (component as any).importExcelRows([
+      {
+        'First Name': 'Alex',
+        'Last Name': 'Batter',
+        Mobile: '1234567890',
+        'Photo URL': photoUrl
+      }
+    ]);
+
+    expect(playerService.savePlayer).toHaveBeenCalledWith(
+      jasmine.objectContaining({ photo: photoUrl })
+    );
+  });
+
   it('stops Excel import and shows the existing player-limit warning when the limit is reached', async () => {
     playerService.canAddPlayer.and.resolveTo(false);
 
