@@ -4,6 +4,8 @@ import { BehaviorSubject } from 'rxjs';
 import * as XLSX from 'xlsx';
 
 import { AuctionSettings } from '../../../core/models/auction-settings';
+import { AuthService } from '../../../core/services/auth.service';
+import { StorageService } from '../../../core/services/storage.service';
 import { Player } from '../../../core/models/player';
 import { AuctionService } from '../../../core/services/auction.service';
 import { MessageService } from '../../../core/services/message.service';
@@ -19,6 +21,8 @@ describe('PlayerListComponent', () => {
   let auctionService: jasmine.SpyObj<AuctionService>;
   let message: jasmine.SpyObj<MessageService>;
   let paymentService: jasmine.SpyObj<PaymentService>;
+  let authService: jasmine.SpyObj<AuthService>;
+  let storageService: jasmine.SpyObj<StorageService>;
 
   beforeEach(async () => {
     playerService = jasmine.createSpyObj<PlayerService>(
@@ -41,6 +45,10 @@ describe('PlayerListComponent', () => {
       ['success', 'error', 'warning', 'info']
     );
     paymentService = jasmine.createSpyObj<PaymentService>('PaymentService', ['getVerifiedPaymentAmount']);
+    authService = jasmine.createSpyObj<AuthService>('AuthService', ['waitForUser', 'isAdmin']);
+    authService.waitForUser.and.resolveTo(null);
+    authService.isAdmin.and.returnValue(false);
+    storageService = jasmine.createSpyObj<StorageService>('StorageService', ['uploadPlayerImage']);
 
     await TestBed.configureTestingModule({
       imports: [PlayerListComponent],
@@ -50,6 +58,8 @@ describe('PlayerListComponent', () => {
         { provide: AuctionService, useValue: auctionService },
         { provide: MessageService, useValue: message },
         { provide: PaymentService, useValue: paymentService },
+        { provide: AuthService, useValue: authService },
+        { provide: StorageService, useValue: storageService },
         { provide: ImagePreviewService, useValue: jasmine.createSpyObj<ImagePreviewService>('ImagePreviewService', ['open']) }
       ]
     })
