@@ -225,7 +225,6 @@ export class PlayerRegistrationComponent implements OnDestroy {
       return;
     }
 
-    this.aiPhotoFile = null;
     this.aiPhotoFile = file;
     input.value = '';
   }
