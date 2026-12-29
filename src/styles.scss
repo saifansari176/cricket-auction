@@ -572,7 +572,7 @@ body {
 .current-auction-bar {
   min-height: 60px;
   height: auto;
-  margin: 0 !important;
+  /* Keep the strip below the fixed 80px application header. */
   padding: 8px clamp(14px, 2vw, 28px) !important;
   border: 0 !important;
   border-bottom: 1px solid var(--cb-line) !important;
