@@ -1173,3 +1173,47 @@
   }
   .mobile-menu-toggle span { background: #326da8; }
 }
+
+
+/* Light mobile navigation theme aligned with the refreshed Cricbids header. */
+@media (max-width: 1100px) {
+  .mobile-backdrop {
+    background: rgba(27, 53, 79, .28) !important;
+    backdrop-filter: blur(2px);
+  }
+  .mobile-drawer {
+    color: #203d5b !important;
+    background: linear-gradient(160deg, #fafdff 0%, #edf5fc 100%) !important;
+    border-right: 1px solid #d9e7f3;
+    box-shadow: 14px 0 38px rgba(36, 76, 113, .16) !important;
+  }
+  .drawer-heading {
+    border-bottom-color: #d8e6f2 !important;
+  }
+  .drawer-heading button {
+    color: #315a7c !important;
+    background: #e2edf7 !important;
+  }
+  .drawer-link, .drawer-section-trigger {
+    color: #294b6b !important;
+    background: rgba(255,255,255,.82) !important;
+    border-color: #dce8f2 !important;
+  }
+  .drawer-icon { color: #3978a8 !important; }
+  .drawer-link.active, .drawer-link:hover,
+  .drawer-section-trigger[aria-expanded="true"] {
+    color: #174e79 !important;
+    background: #dcecf9 !important;
+    border-color: #bdd8ed !important;
+  }
+  .drawer-section-trigger b { color: #527b9e !important; }
+  .drawer-submenu { border-left-color: #b9d2e7 !important; }
+  .drawer-submenu a { color: #496985 !important; }
+  .drawer-submenu a:hover, .drawer-submenu a.active {
+    color: #174e79 !important;
+    background: #e0eef9 !important;
+  }
+  .drawer-account { border-top-color: #d8e6f2 !important; }
+  .drawer-user strong { color: #203d5b !important; }
+  .drawer-user small { color: #66819a !important; }
+}
