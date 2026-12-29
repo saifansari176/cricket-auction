@@ -24,14 +24,13 @@ import { isPlayerFormFieldVisible } from '../../../core/models/player-form-field
 import { MessageService } from '../../../core/services/message.service';
 import { PlayerCategory } from '../../../core/models/player-category';
 import { PlayerCategoryService } from '../../../core/services/player-category.service';
-import { AiPhotoStudioComponent } from '../../../shared/ai-photo-studio/ai-photo-studio.component';
 
 @Component({
   selector: 'app-player-form',
   standalone: true,
   imports: [FieldErrorComponent,
     CommonModule,
-    ReactiveFormsModule, AiPhotoStudioComponent
+    ReactiveFormsModule
   ],
   templateUrl: './player-form.component.html',
   styleUrl: './player-form.component.scss'
@@ -59,7 +58,6 @@ export class PlayerFormComponent implements OnDestroy {
   categories: PlayerCategory[] = [];
   saving = false;
   uploadingPhoto = false;
-  aiPhotoFile: File | null = null;
   photoPreview = '';
   private pendingPhotoFile: File | null = null;
   private localPreviewUrl = '';
@@ -174,15 +172,6 @@ export class PlayerFormComponent implements OnDestroy {
 
   async save(): Promise<void> {
 
-    if (this.aiPhotoFile) {
-      this.message.warning('Please approve the AI photo result or cancel photo processing before saving.');
-      return;
-    }
-    if (this.aiPhotoFile) {
-      this.message.warning('Please approve the AI photo result or cancel photo processing before saving.');
-      return;
-    }
-
     if (this.saving || this.uploadingPhoto) {
       return;
     }
@@ -230,6 +219,8 @@ export class PlayerFormComponent implements OnDestroy {
       note: this.form.value.note || '',
 
       photo: this.pendingPhotoFile ? '' : (this.form.value.photo === 'pending-upload' ? '' : (this.form.value.photo || '')),
+      originalPhoto: this.existingPlayer?.originalPhoto || '',
+      aiPhoto: this.existingPlayer?.aiPhoto || '',
 
       status: this.form.value.status || 'Available',
 
@@ -340,18 +331,12 @@ export class PlayerFormComponent implements OnDestroy {
       return;
     }
 
-    this.aiPhotoFile = null;
-    this.aiPhotoFile = file;
-    input.value = '';
-  }
-
-  acceptAiPhoto(file: File): void {
-    this.aiPhotoFile = null;
     this.pendingPhotoFile = file;
     this.form.patchValue({ photo: 'pending-upload' });
     this.clearLocalPreview();
     this.localPreviewUrl = URL.createObjectURL(file);
     this.photoPreview = this.localPreviewUrl;
+    input.value = '';
   }
 
   private async deleteUploadedPhoto(url: string): Promise<void> {
