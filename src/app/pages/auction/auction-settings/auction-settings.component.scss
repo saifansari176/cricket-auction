@@ -676,3 +676,50 @@
   }
 }
 
+
+
+/* Auction logo upload: match the player/team image selection and crop flow. */
+.auction-logo-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  padding: 14px 16px;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.auction-logo-dropzone:hover,
+.auction-logo-dropzone.drag-over {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.auction-logo-dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+.auction-logo-dropzone > span:last-child { display: grid; gap: 4px; }
+.auction-logo-dropzone strong { font-size: 14px; }
+.auction-logo-dropzone small { color: #64748b; }
+.dropzone-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 25px;
+  font-weight: 700;
+}
+.logo-preview.has-image { border-style: solid; border-color: #cbd5e1; }
+@media (max-width: 991px) {
+  .auction-logo-dropzone { min-height: 78px; padding: 12px; }
+}
