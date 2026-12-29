@@ -870,8 +870,12 @@
 
 .auction-banner-status,
 .auction-status,
-.auction-banner-divider,
-.auction-logo { display: none; }
+.auction-banner-divider { display: none; }
+
+/* The current auction strip uses the active auction's logo. */
+.current-auction-bar .auction-logo {
+  display: block;
+}
 
 /* Desktop banner dimensions and matching light header treatment. */
 @media (min-width: 1351px) {
