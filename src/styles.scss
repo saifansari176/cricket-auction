@@ -796,3 +796,72 @@ body {
 /* Keep the auction identity itself centered, not just the complete lockup. */
 .auction-copy-text { align-items: center; text-align: center; }
 .current-auction-bar .auction-title { text-align: center; }
+
+
+/* Fix current-auction composition: keep trophy and centered title on one row. */
+.current-auction-bar {
+  height: 74px !important;
+  min-height: 74px !important;
+  box-sizing: border-box !important;
+}
+.current-auction-bar .auction-banner-inner {
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.current-auction-bar .auction-banner-copy {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  height: 100% !important;
+  max-width: 90% !important;
+}
+.current-auction-bar .auction-emblem {
+  display: grid !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  flex: 0 0 42px !important;
+  margin: 0 !important;
+}
+.current-auction-bar .auction-copy-text {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  gap: 4px !important;
+  text-align: center !important;
+}
+.current-auction-bar .auction-kicker {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+.current-auction-bar .auction-title {
+  display: block !important;
+  width: auto !important;
+  max-width: min(72vw, 1000px) !important;
+  margin: 0 !important;
+  font-size: clamp(18px, 1.5vw, 24px) !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+}
+@media (max-width: 767.98px) {
+  .current-auction-bar {
+    height: 64px !important;
+    min-height: 64px !important;
+  }
+  .current-auction-bar .auction-banner-copy { gap: 9px !important; max-width: 96% !important; }
+  .current-auction-bar .auction-emblem {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    flex-basis: 36px !important;
+  }
+  .current-auction-bar .auction-kicker { font-size: 8px !important; }
+  .current-auction-bar .auction-title { font-size: clamp(15px, 4.2vw, 19px) !important; }
+}
