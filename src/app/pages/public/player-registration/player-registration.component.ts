@@ -18,14 +18,13 @@ import { StorageService } from '../../../core/services/storage.service';
 import { MessageService } from '../../../core/services/message.service';
 import { PlayerCategory } from '../../../core/models/player-category';
 import { PlayerCategoryService } from '../../../core/services/player-category.service';
-import { ImageCropperComponent } from '../../../shared/image-cropper/image-cropper.component';
 import { AiPhotoStudioComponent } from '../../../shared/ai-photo-studio/ai-photo-studio.component';
 import { PaymentService } from '../../../core/services/payment.service';
 
 @Component({
   selector: 'app-player-registration',
   standalone: true,
-  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, ImageCropperComponent, AiPhotoStudioComponent, PublicHeaderComponent, RouterLink],
+  imports: [FieldErrorComponent, CommonModule, ReactiveFormsModule, AiPhotoStudioComponent, PublicHeaderComponent, RouterLink],
   templateUrl: './player-registration.component.html',
   styleUrl: './player-registration.component.scss'
 })
@@ -48,7 +47,6 @@ export class PlayerRegistrationComponent implements OnDestroy {
   submitted = false;
   photoPreview = '';
   uploadingPhoto = false;
-  cropFile: File | null = null;
   aiPhotoFile: File | null = null;
   private pendingPhotoFile: File | null = null;
   checkingMobile = false;
@@ -228,13 +226,8 @@ export class PlayerRegistrationComponent implements OnDestroy {
     }
 
     this.aiPhotoFile = null;
-    this.cropFile = file;
-    input.value = '';
-  }
-
-  async uploadCroppedPhoto(file: File): Promise<void> {
-    this.cropFile = null;
     this.aiPhotoFile = file;
+    input.value = '';
   }
 
   acceptAiPhoto(file: File): void {
