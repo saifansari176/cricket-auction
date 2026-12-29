@@ -1,0 +1,30 @@
+<section class="ai-studio" aria-label="Cricbids AI Photo Studio">
+  <div class="studio-heading">
+    <div><span class="studio-kicker">CRICBIDS AI PHOTO STUDIO</span><h3>Remove photo background</h3></div>
+    <span class="local-badge">Runs on this device</span>
+  </div>
+  <p class="studio-note">Your photo stays in this browser. The first run downloads the AI model (about 90 MB); it is cached for future use.</p>
+
+  <div class="studio-progress" *ngIf="loading" aria-live="polite">
+    <div class="progress-track"><span [style.width.%]="progress"></span></div>
+    <strong>{{progress > 0 ? 'Loading AI model · ' + progress + '%' : 'Preparing AI Photo Studio…'}}</strong>
+    <small>Keep this tab open. Processing time depends on your device.</small>
+  </div>
+
+  <div class="preview-grid" *ngIf="resultUrl">
+    <div class="preview-card"><span>Original</span><div class="preview-canvas"><img [src]="originalUrl" alt="Original cropped player photo"></div></div>
+    <div class="preview-card"><span>AI cutout · Transparent PNG</span><div class="preview-canvas checkerboard"><img [src]="resultUrl" alt="Player photo with background removed"></div></div>
+  </div>
+
+  <div class="studio-error" *ngIf="error" role="alert">
+    <strong>Could not remove the background</strong><p>{{error}}</p>
+    <button type="button" class="secondary-action" (click)="process()" [disabled]="loading">Try again</button>
+  </div>
+
+  <div class="studio-actions">
+    <button type="button" class="primary-action" (click)="acceptResult()" [disabled]="!resultFile || loading">Use This Photo</button>
+    <button type="button" class="secondary-action" (click)="process()" [disabled]="loading">Try Again</button>
+    <button type="button" class="text-action" (click)="useOriginal()" [disabled]="loading">Keep cropped original</button>
+    <button type="button" class="text-action cancel-action" (click)="cancelled.emit()" [disabled]="loading">Cancel</button>
+  </div>
+</section>
