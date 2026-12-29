@@ -672,3 +672,122 @@ body {
     transition: none;
   }
 }
+
+
+/* Current auction strip — coordinated with the light-blue Cricbids navigation. */
+.current-auction-bar {
+  height: 74px !important;
+  min-height: 74px !important;
+  margin-top: 80px !important;
+  padding: 0 18px !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(105, 157, 205, .28) !important;
+  background: linear-gradient(110deg, #e7f2fc 0%, #f8fbff 24%, #ffffff 50%, #f8fbff 76%, #e7f2fc 100%) !important;
+  box-shadow: 0 4px 14px rgba(39, 83, 125, .08) !important;
+}
+.current-auction-bar::before,
+.current-auction-bar::after { display: none !important; }
+.auction-banner-inner {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.auction-banner-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: min(90%, 900px);
+  padding: 0 22px;
+}
+.auction-emblem {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgba(50, 109, 168, .22);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffff, #dcecf9);
+  box-shadow: 0 3px 10px rgba(43, 91, 137, .10), inset 0 1px 0 #fff;
+}
+.auction-emblem svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #286da8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.auction-emblem svg .auction-emblem-star { fill: #168b91; stroke: #168b91; }
+.auction-copy-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.current-auction-bar .auction-kicker {
+  color: #527697 !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.1px;
+  line-height: 1.1;
+}
+.current-auction-bar .auction-kicker::before,
+.current-auction-bar .auction-kicker::after { display: none !important; }
+.current-auction-bar .auction-title {
+  max-width: 100%;
+  margin: 0;
+  color: #173b60 !important;
+  font-size: clamp(19px, 1.65vw, 25px);
+  font-weight: 850;
+  letter-spacing: -.35px;
+  line-height: 1.1;
+  text-align: left;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+.auction-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(24vw, 310px);
+  opacity: .95;
+  pointer-events: none;
+}
+.auction-edge-left {
+  left: 0;
+  background: linear-gradient(132deg, transparent 0 37%, rgba(50, 109, 168, .10) 37.5% 48%, transparent 48.5% 57%, rgba(15, 130, 125, .10) 57.5% 68%, transparent 68.5%);
+}
+.auction-edge-right {
+  right: 0;
+  transform: scaleX(-1);
+  background: linear-gradient(132deg, transparent 0 37%, rgba(50, 109, 168, .10) 37.5% 48%, transparent 48.5% 57%, rgba(15, 130, 125, .10) 57.5% 68%, transparent 68.5%);
+}
+@media (max-width: 767.98px) {
+  .current-auction-bar {
+    height: 60px !important;
+    min-height: 60px !important;
+    margin-top: 80px !important;
+    padding: 0 8px !important;
+  }
+  .auction-banner-copy { gap: 10px; max-width: 96%; padding: 0 8px; }
+  .auction-emblem { width: 38px; height: 38px; flex-basis: 38px; border-radius: 12px; }
+  .auction-emblem svg { width: 25px; height: 25px; }
+  .current-auction-bar .auction-kicker { font-size: 8px; letter-spacing: 1.5px; }
+  .current-auction-bar .auction-title { font-size: clamp(15px, 4.3vw, 20px); }
+  .auction-edge { width: 17vw; opacity: .65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auction-emblem { box-shadow: none; }
+}
