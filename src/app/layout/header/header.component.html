@@ -156,17 +156,14 @@
   <div class="auction-banner-inner">
     <span class="auction-edge auction-edge-left" aria-hidden="true"></span>
     <div class="auction-banner-copy">
-      <span class="auction-emblem" aria-hidden="true">
-        <svg viewBox="0 0 48 48" focusable="false">
-          <path d="M15 8h18v7c0 8-4 13-9 13s-9-5-9-13V8Z"/>
-          <path d="M15 12H8v3c0 6 4 10 10 10M33 12h7v3c0 6-4 10-10 10M24 28v7m-8 5h16m-13-5h10"/>
-          <path d="m24 11 1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.5-3 1.5.6-3.2-2.4-2.3 3.3-.5L24 11Z" class="auction-emblem-star"/>
-        </svg>
-      </span>
-      <span class="auction-copy-text">
-        <span class="auction-kicker">CURRENT AUCTION</span>
-        <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
-      </span>
+      <img
+        *ngIf="currentAuction?.logo"
+        class="auction-logo"
+        [src]="currentAuction.logo"
+        [alt]="currentAuction?.auctionName + ' logo'"
+        loading="eager"
+        decoding="async">
+      <h2 class="auction-title">{{currentAuction?.auctionName}}</h2>
     </div>
     <span class="auction-edge auction-edge-right" aria-hidden="true"></span>
   </div>
