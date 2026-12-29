@@ -27,8 +27,10 @@ declare global {
 })
 export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
   @Input({ required: true }) file!: File;
+  @Input() autoAccept = false;
   @Output() accepted = new EventEmitter<File>();
   @Output() cancelled = new EventEmitter<void>();
+  @Output() failed = new EventEmitter<string>();
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly zone = inject(NgZone);
@@ -137,12 +139,14 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
       this.resultFile = new File([blob], this.file.name.replace(/\.[^.]+$/, '') + '-cutout.png', { type: 'image/png' });
       this.resultUrl = URL.createObjectURL(this.resultFile);
       this.progress = 100;
+      if (this.autoAccept) this.accepted.emit(this.resultFile);
     } catch (error: unknown) {
       if (currentRun !== this.runId) return;
       this.error = error instanceof Error ? error.message : 'AI player cutout failed. Please try again.';
       if (/webgl|webgpu|gpu|context/i.test(this.error)) {
         this.error += ' This device or browser may not support the required graphics features.';
       }
+      this.failed.emit(this.error);
     } finally {
       if (currentRun === this.runId) this.loading = false;
     }
