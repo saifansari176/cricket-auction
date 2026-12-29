@@ -202,6 +202,23 @@ describe('PlayerListComponent', () => {
     );
   });
 
+  it('reads photo URLs when the Excel header casing or spacing differs', async () => {
+    const photoUrl = 'https://example.com/player-photo.jpg';
+
+    await (component as any).importExcelRows([
+      {
+        ' First Name ': 'Alex',
+        'Last Name': 'Batter',
+        Mobile: '1234567890',
+        'Photo Url ': { hyperlink: photoUrl, text: 'Open player photo' }
+      }
+    ]);
+
+    expect(playerService.savePlayer).toHaveBeenCalledWith(
+      jasmine.objectContaining({ photo: photoUrl })
+    );
+  });
+
   it('stops Excel import and shows the existing player-limit warning when the limit is reached', async () => {
     playerService.canAddPlayer.and.resolveTo(false);
 
