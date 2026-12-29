@@ -184,6 +184,10 @@ export class PlayerFormComponent implements OnDestroy {
       this.message.warning('Please approve the AI photo result or cancel photo processing before saving.');
       return;
     }
+    if (this.aiPhotoFile) {
+      this.message.warning('Please approve the AI photo result or cancel photo processing before saving.');
+      return;
+    }
 
     if (this.saving || this.uploadingPhoto) {
       return;
@@ -349,12 +353,16 @@ export class PlayerFormComponent implements OnDestroy {
 
   async uploadCroppedPhoto(file: File): Promise<void> {
     this.cropFile = null;
+    this.aiPhotoFile = file;
+  }
+
+  acceptAiPhoto(file: File): void {
+    this.aiPhotoFile = null;
     this.pendingPhotoFile = file;
     this.form.patchValue({ photo: 'pending-upload' });
     this.clearLocalPreview();
     this.localPreviewUrl = URL.createObjectURL(file);
     this.photoPreview = this.localPreviewUrl;
-
   }
 
   private async deleteUploadedPhoto(url: string): Promise<void> {
