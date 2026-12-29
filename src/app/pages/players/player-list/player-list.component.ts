@@ -414,7 +414,24 @@ get categories(): string[] {
   }
 
   private getCellValue(row: Record<string, unknown>, key: string): string {
-    return String(row[key] ?? '').trim();
+    const normalizeHeader = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const expected = normalizeHeader(key);
+    const actualKey = Object.keys(row).find((header) => normalizeHeader(header) === expected);
+    const value = actualKey ? row[actualKey] : undefined;
+
+    // Excel cells may contain a plain URL or a hyperlink object depending on
+    // how the spreadsheet was created. Always persist the actual target URL.
+    if (typeof value === 'string' || typeof value === 'number') {
+      return String(value).trim();
+    }
+    if (value && typeof value === 'object') {
+      const cell = value as Record<string, unknown>;
+      const candidate = cell['hyperlink'] || cell['target'] || cell['text'] || cell['v'];
+      return typeof candidate === 'string' || typeof candidate === 'number'
+        ? String(candidate).trim()
+        : '';
+    }
+    return '';
   }
 
   private normalizePhotoUrl(value: unknown): string {
