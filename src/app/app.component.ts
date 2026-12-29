@@ -242,7 +242,7 @@ export class AppComponent implements OnDestroy {
   get showAboutUsFooterLink(): boolean {
     const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
     const isWatchRoute = path === '/watch' || path.startsWith('/watch/');
-    return !isWatchRoute;
+    return !!this.authService.currentUser$.value && !isWatchRoute;
   }
 
 }
