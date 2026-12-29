@@ -52,7 +52,8 @@ export async function createPlayerExcel(
     { header: 'Mobile', key: 'mobile', width: 18 },
     { header: 'Player Type', key: 'playerType', width: 20 },
     { header: 'T-Shirt Size', key: 'tshirtSize', width: 16 },
-    { header: 'Jersey Number', key: 'jerseyNumber', width: 16 }
+    { header: 'Jersey Number', key: 'jerseyNumber', width: 16 },
+    { header: 'Photo URL', key: 'photo', width: 48 }
   ];
   sheet.views = [{ state: 'frozen', ySplit: 1 }];
   sheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
@@ -65,7 +66,8 @@ export async function createPlayerExcel(
       mobile: player.mobile,
       playerType: player.playerType,
       tshirtSize: player.tshirtSize,
-      jerseyNumber: player.jerseyNumber
+      jerseyNumber: player.jerseyNumber,
+      photo: player.photo || ''
     });
   }
   return { bytes: new Uint8Array(await workbook.xlsx.writeBuffer()), missingPhotos: 0 };
