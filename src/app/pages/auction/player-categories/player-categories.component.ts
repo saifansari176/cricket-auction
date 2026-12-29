@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import * as XLSX from 'xlsx';
 
 import { AuctionService } from '../../../core/services/auction.service';
 import { MessageService } from '../../../core/services/message.service';
@@ -236,7 +235,7 @@ export class PlayerCategoriesComponent {
     await this.router.navigate(['/auction']);
   }
 
-  downloadCategoryPlayers(): void {
+  async downloadCategoryPlayers(): Promise<void> {
     if (!this.selectedCategory) return;
     const data = this.getPlayersForCategory(this.selectedCategory.id).map((player, index) => ({
       '#': index + 1,
@@ -247,6 +246,7 @@ export class PlayerCategoriesComponent {
       'Base Price': player.baseBid,
       'Bid Increase By': this.selectedCategory?.bidIncreaseBy || ''
     }));
+    const XLSX = await import('xlsx');
     const worksheet = XLSX.utils.json_to_sheet(data);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, this.selectedCategory.name.slice(0, 31));
