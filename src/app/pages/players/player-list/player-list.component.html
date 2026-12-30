@@ -177,8 +177,10 @@
           title="Click to preview"
           style="object-fit:cover;border-radius:8px;cursor:pointer">
         <div *ngIf="aiPhotoStatuses[player.id || '']" class="photo-ai-overlay" role="status" aria-live="polite">
-          <span class="photo-ai-orbit" aria-hidden="true"></span>
-          <strong>{{aiPhotoPercent(player.id || '') !== null ? aiPhotoPercent(player.id || '') + '%' : 'AI'}}</strong>
+          <span class="photo-ai-progress-ring" [style.--progress]="aiPhotoPercent(player.id || '') ?? 0">
+            <strong *ngIf="aiPhotoPercent(player.id || '') !== null">{{aiPhotoPercent(player.id || '')}}%</strong>
+            <span *ngIf="aiPhotoPercent(player.id || '') === null" class="photo-ai-orbit" aria-hidden="true"></span>
+          </span>
           <small>{{aiPhotoLabel(player.id || '')}}</small>
         </div>
       </div>
@@ -209,25 +211,13 @@
 
     <td>{{player.status}}</td>
 
-    <td>
-        <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto && !aiPhotoStatuses[player.id || '']" type="button" class="btn btn-outline-primary btn-sm me-2" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">Create Cutout</button>
-        <button *ngIf="canManageAiPhotos && player.aiPhoto && player.originalPhoto" type="button" class="btn btn-outline-secondary btn-sm me-2" [disabled]="aiBatchBusy" (click)="restoreOriginalPhoto(player)">Restore Original</button>
-          <a
-        [routerLink]="['/players/edit', player.id]"
-        class="btn btn-warning btn-sm me-2">
-
-        Edit
-
-    </a>
-
-        <button
-            class="btn btn-danger btn-sm"
-            (click)="deletePlayer(player.id!)">
-
-            Delete
-
-        </button>
-
+    <td class="player-actions-cell">
+        <div class="player-row-actions">
+            <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto && !aiPhotoStatuses[player.id || '']" type="button" class="btn btn-outline-primary btn-sm" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">Create Cutout</button>
+            <button *ngIf="canManageAiPhotos && player.aiPhoto && player.originalPhoto" type="button" class="btn btn-outline-secondary btn-sm" [disabled]="aiBatchBusy" (click)="restoreOriginalPhoto(player)">Restore Original</button>
+            <a [routerLink]="['/players/edit', player.id]" class="btn btn-warning btn-sm">Edit</a>
+            <button class="btn btn-danger btn-sm" (click)="deletePlayer(player.id!)">Delete</button>
+        </div>
     </td>
 
 </tr>
