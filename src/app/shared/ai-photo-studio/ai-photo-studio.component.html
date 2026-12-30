@@ -1,3 +1,4 @@
+<ng-container *ngIf="!autoAccept">
 <section class="ai-studio" aria-label="Cricbids AI Photo Studio">
   <div class="studio-heading">
     <div><span class="studio-kicker">CRICBIDS AI PHOTO STUDIO</span><h3>Create shoulder-and-chest player cutout</h3></div>
@@ -28,3 +29,5 @@
     <button type="button" class="text-action cancel-action" (click)="cancelled.emit()" [disabled]="loading">Cancel</button>
   </div>
 </section>
+
+</ng-container>
