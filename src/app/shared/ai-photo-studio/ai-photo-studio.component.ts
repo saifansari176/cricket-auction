@@ -22,6 +22,7 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
   @Output() accepted = new EventEmitter<File>();
   @Output() cancelled = new EventEmitter<void>();
   @Output() failed = new EventEmitter<string>();
+  @Output() statusChange = new EventEmitter<string>();
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly zone = inject(NgZone);
@@ -50,6 +51,7 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
     this.error = '';
     this.progress = 0;
     this.stage = 'Loading AI model…';
+    this.statusChange.emit(this.stage);
     this.resultFile = null;
     this.revokeResult();
     this.revokeOriginal();
@@ -65,7 +67,10 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
             dtype: 'auto',
             weightsBaseUrl: 'https://cdn.katana.video/web-bg-removal/v/0.1.0/',
             onProgress: (value: number) => this.zone.run(() => {
-              if (currentRun === this.runId) this.progress = Math.round(value * 100);
+              if (currentRun === this.runId) {
+                this.progress = Math.round(value * 100);
+                this.statusChange.emit(value >= 1 ? 'Preparing photo…' : 'Loading AI model… ' + Math.round(value * 100) + '%');
+              }
             })
           }))
           .catch(error => {
@@ -84,7 +89,8 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
       this.zone.run(() => {
         if (currentRun === this.runId) {
           this.progress = 100;
-          this.stage = 'AI model ready · Preparing player photo…';
+          this.stage = 'Preparing photo…';
+          this.statusChange.emit(this.stage);
         }
       });
       const sourceBitmap = await createImageBitmap(this.file);
@@ -103,7 +109,10 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
       let cutout: ImageBitmap;
       try {
         this.zone.run(() => {
-          if (currentRun === this.runId) this.stage = 'Removing background · Please keep this tab open…';
+          if (currentRun === this.runId) {
+            this.stage = 'Removing background…';
+            this.statusChange.emit(this.stage);
+          }
         });
         cutout = await remover.removeBackground(bitmap);
       } finally {
@@ -114,7 +123,10 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
         return;
       }
       this.zone.run(() => {
-        if (currentRun === this.runId) this.stage = 'Framing head, shoulders and upper chest…';
+        if (currentRun === this.runId) {
+          this.stage = 'Finishing cutout…';
+          this.statusChange.emit(this.stage);
+        }
       });
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d', { willReadFrequently: true });
