@@ -1482,3 +1482,63 @@
   .auction-player-nameplate strong { font-size: clamp(8px, 2.1vw, 11px); }
   .auction-player-nameplate span { font-size: 6px; }
 }
+
+
+/* Compact three-part lower third: keep clear margins at both screen edges
+   and separate the angled information panels as in the supplied sketch. */
+@media (min-width: 761px) {
+  .auction-player-graphic {
+    width: min(80%, 1220px);
+    height: 154px;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .auction-player-graphic::before {
+    display: none;
+  }
+
+  .auction-stat-panel {
+    height: 104px;
+    background: linear-gradient(180deg, #8b1748 0%, #4b0b2d 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 5px 14px rgb(0 0 0 / 42%);
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 91% 100%, 4% 100%);
+    padding-right: 38px;
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 96% 100%, 9% 100%);
+    padding-left: 38px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    width: 94%;
+    column-gap: 5px;
+  }
+
+  .auction-player-graphic::before {
+    display: none;
+  }
+
+  .auction-stat-panel {
+    background: linear-gradient(180deg, #8b1748 0%, #4b0b2d 100%);
+    border: 1px solid #fff;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    width: 94%;
+    column-gap: 3px;
+  }
+}
