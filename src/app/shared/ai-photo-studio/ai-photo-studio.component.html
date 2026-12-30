@@ -6,9 +6,9 @@
   <p class="studio-note">AI automatically removes the background and frames the player from head to upper chest on this device. The generated transparent PNG is saved to your auction. The first run downloads the AI model (about 90 MB); it is cached for future use.</p>
 
   <div class="studio-progress" *ngIf="loading" aria-live="polite">
-    <div class="progress-track"><span [style.width.%]="progress"></span></div>
-    <strong>{{progress > 0 ? 'Loading AI model · ' + progress + '%' : 'Preparing AI Photo Studio…'}}</strong>
-    <small>Keep this tab open. Processing time depends on your device.</small>
+    <div class="progress-track" [class.processing]="progress >= 100"><span [style.width.%]="progress < 100 ? progress : null"></span></div>
+    <strong>{{progress < 100 ? 'Loading AI model · ' + progress + '%' : stage}}</strong>
+    <small>{{progress < 100 ? 'The first run downloads the model. It will be cached for future use.' : 'Background removal can take a little while on some devices. Keep this tab open; this step is still running.'}}</small>
   </div>
 
   <div class="preview-grid" *ngIf="resultUrl">
