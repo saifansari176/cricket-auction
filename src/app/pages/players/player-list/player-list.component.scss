@@ -485,3 +485,94 @@
   animation: ai-player-spin .75s linear infinite;
 }
 @keyframes ai-player-spin { to { transform: rotate(360deg); } }
+
+
+/* AI work is shown directly on the one player currently being processed. */
+.player-photo-frame {
+  position: relative;
+  display: inline-grid;
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+  border-radius: 9px;
+  vertical-align: middle;
+  background: #eaf1f8;
+}
+.player-photo-frame > img {
+  display: block;
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  transition: filter .25s ease;
+}
+.player-photo-frame.is-processing > img { filter: blur(2px) brightness(.62); }
+.photo-ai-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(8, 28, 52, .38), rgba(8, 28, 52, .76));
+  pointer-events: none;
+}
+.photo-ai-overlay strong { font-size: 16px; line-height: 1; font-weight: 800; text-shadow: 0 1px 4px #071b32; }
+.photo-ai-overlay small { max-width: 66px; font-size: 8px; line-height: 1.1; font-weight: 700; }
+.photo-ai-orbit {
+  width: 19px;
+  height: 19px;
+  margin-bottom: 2px;
+  border: 2px solid rgba(255,255,255,.38);
+  border-top-color: #fff;
+  border-right-color: #7dd3fc;
+  border-radius: 50%;
+  animation: ai-photo-orbit .75s linear infinite;
+}
+@keyframes ai-photo-orbit { to { transform: rotate(360deg); } }
+.mobile-player-photo-frame {
+  position: relative;
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eaf1f8;
+}
+.mobile-player-photo-frame > img { width: 48px; height: 48px; object-fit: cover; }
+.mobile-player-photo-frame.is-processing > img { filter: blur(2px) brightness(.6); }
+.mobile-photo-ai-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(8, 28, 52, .58);
+  font-size: 11px;
+  font-weight: 800;
+}
+.cricbids-data-table td:last-child .btn,
+.accordion-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  min-height: 36px;
+  margin: 0 6px 6px 0 !important;
+  white-space: nowrap;
+}
+.cricbids-data-table td:last-child { min-width: 270px; }
+.cricbids-data-table td:last-child .btn-danger { min-width: 112px; }
+.accordion-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.accordion-actions .btn { width: 100%; margin: 0 !important; min-width: 0; }
+@media (max-width: 767.98px) {
+  .player-photo-frame { width: 58px; height: 58px; }
+  .player-photo-frame > img { width: 58px; height: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-ai-orbit { animation: none; }
+  .player-photo-frame > img { transition: none; }
+}
