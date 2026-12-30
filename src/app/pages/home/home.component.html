@@ -1,0 +1,162 @@
+<main class="home-page">
+  <section class="home-welcome" aria-label="Welcome">
+    <div class="welcome-line">
+      <h1>Welcome, <strong>{{ userName }}</strong></h1>
+    </div>
+  </section>
+
+  <section class="home-carousel mobile-home-carousel" aria-label="Cricbids features">
+    <div class="carousel-track">
+      <a class="carousel-slide" *ngFor="let slide of carouselSlides; let i = index" [class.active]="activeSlide === i"
+        [routerLink]="slide.route" [attr.aria-hidden]="activeSlide !== i">
+        <img [src]="slide.image" [alt]="slide.alt">
+      </a>
+    </div>
+    <div class="carousel-dots" aria-label="Choose banner">
+      <button type="button" *ngFor="let slide of carouselSlides; let i = index" [class.active]="activeSlide === i"
+        [attr.aria-label]="'Show banner ' + (i + 1)" [attr.aria-pressed]="activeSlide === i"
+        (click)="activeSlide = i"></button>
+    </div>
+  </section>
+  <section class="home-carousel desktop-home-carousel" aria-label="Cricbids desktop features">
+    <div class="carousel-track">
+      <a class="carousel-slide" *ngFor="let slide of desktopCarouselSlides; let i = index" [class.active]="desktopActiveSlide === i"
+        [routerLink]="slide.route" [attr.aria-hidden]="desktopActiveSlide !== i">
+        <img [src]="slide.image" [alt]="slide.alt">
+      </a>
+    </div>
+    <div class="carousel-dots" aria-label="Choose desktop banner">
+      <button type="button" *ngFor="let slide of desktopCarouselSlides; let i = index" [class.active]="desktopActiveSlide === i"
+        [attr.aria-label]="'Show desktop banner ' + (i + 1)" [attr.aria-pressed]="desktopActiveSlide === i"
+        (click)="desktopActiveSlide = i"></button>
+    </div>
+  </section>
+
+  <section class="home-workspace" aria-label="Selected auction">
+    <div class="home-section-heading">
+      <h2>YOUR AUCTION</h2>
+      <a routerLink="/auction-settings">MANAGE AUCTIONS</a>
+    </div>
+    <button type="button" class="next-target-card" (click)="goToLiveAuction()">
+      <div class="target-auction-logo">
+        <img *ngIf="selectedAuction?.logo" [src]="selectedAuction?.logo || ''" [alt]="selectedAuction?.auctionName || 'Selected auction logo'">
+        <svg *ngIf="!selectedAuction?.logo" class="target-trophy" viewBox="0 0 64 64" role="img" aria-label="Auction trophy">
+          <path d="M19 8h26v11c0 11-5 18-13 18s-13-7-13-18V8ZM19 13H8v5c0 9 5 14 14 14M45 13h11v5c0 9-5 14-14 14M32 37v12m-12 7h24M24 49h16" />
+        </svg>
+      </div>
+      <div class="target-copy">
+        <small class="target-eyebrow">{{ selectedAuction?.id ? 'SELECTED AUCTION' : 'GET STARTED' }}</small>
+        <strong>{{ selectedAuction?.auctionName || 'Create your first auction' }}</strong>
+        <span class="target-description">{{ selectedAuction?.id ? 'Your auction workspace is ready to manage' : 'Set up teams, players and categories to begin' }}</span>
+        <span class="target-cta">Start Auction <span aria-hidden="true">→</span></span>
+      </div>
+    </button>
+  </section>
+
+  <section class="home-section upcoming-section">
+    <div class="upcoming-mobile-content">
+      <div class="home-section-heading">
+        <h2>UPCOMING AUCTIONS</h2><a routerLink="/auction-settings">VIEW ALL</a>
+      </div>
+      <div class="upcoming-strip" *ngIf="displayedAuctions.length; else noUpcoming">
+        <a class="upcoming-card" *ngFor="let auction of displayedAuctions" routerLink="/auction-settings">
+          <strong>{{ auction.auctionName }}</strong>
+          <small>{{ auction.auctionDate | date:'dd MMM - dd MMM' }}</small>
+        </a>
+      </div>
+      <ng-template #noUpcoming>
+        <a class="upcoming-empty" routerLink="/auction-settings">
+          <strong>No upcoming auctions</strong><small>Create an auction to see it here.</small>
+        </a>
+      </ng-template>
+    </div>
+
+    <div class="readiness-desktop-content">
+      <div class="home-section-heading">
+        <h2>AUCTION SETUP CHECKLIST</h2>
+        <span class="readiness-progress">{{ readySetupCount }}/{{ requiredSetupCount }} CORE ITEMS READY</span>
+      </div>
+      <div class="readiness-progress-track" role="progressbar"
+        [attr.aria-valuenow]="readinessProgressPercent" aria-valuemin="0" aria-valuemax="100"
+        [attr.aria-label]="'Auction setup ' + readinessProgressPercent + '% complete'">
+        <span [style.width.%]="readinessProgressPercent"></span>
+      </div>
+      <div class="readiness-list">
+        <a class="readiness-item" *ngFor="let item of readinessItems" [routerLink]="item.route">
+          <span class="readiness-marker" [class.complete]="item.ready" [class.optional]="!item.required" aria-hidden="true">
+            <svg *ngIf="item.ready" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+            <svg *ngIf="!item.ready && item.required" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            <svg *ngIf="!item.ready && !item.required" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+          </span>
+          <span class="readiness-copy">
+            <strong>{{ item.title }}</strong>
+            <small>{{ item.detail }}</small>
+          </span>
+          <ng-container *ngIf="item.title !== 'Player Registration'; else registrationToggle">
+            <span class="readiness-status" [class.complete]="item.ready">
+              {{ item.ready ? 'Ready' : 'Add now' }}
+            </span>
+          </ng-container>
+          <ng-template #registrationToggle>
+            <button type="button" class="readiness-toggle"
+              [class.enabled]="selectedAuction?.registrationLinkEnabled === true"
+              [disabled]="registrationToggleSaving || !selectedAuction?.id"
+              [attr.aria-pressed]="selectedAuction?.registrationLinkEnabled === true"
+              [attr.aria-label]="selectedAuction?.registrationLinkEnabled ? 'Disable player registration' : 'Enable player registration'"
+              (click)="$event.preventDefault(); $event.stopPropagation(); toggleRegistrationLink()">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span>{{ selectedAuction?.registrationLinkEnabled === true ? 'Enabled' : 'Disabled' }}</span>
+            </button>
+          </ng-template>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section dashboard-options">
+    <div class="home-section-heading">
+      <h2>AUCTION OVERVIEW</h2><a routerLink="/dashboard">OPEN DASHBOARD</a>
+    </div>
+    <div class="icon-grid stats-grid desktop-stats-grid">
+      <a class="icon-option" routerLink="/teams"><span class="option-icon players-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><strong>{{ teams.length }}</strong><small>Teams</small></a>
+      <a class="icon-option" routerLink="/players"><span class="option-icon available-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg></span><strong>{{ players.length }}</strong><small>Players</small></a>
+      <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg></span><strong>{{ categories.length }}</strong><small>Categories</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></span><strong>{{ soldCount }}</strong><small>Sold Players</small></a>
+      <a class="icon-option" routerLink="/dashboard"><span class="option-icon unsold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><strong>{{ players.length - soldCount }}</strong><small>Remaining Players</small></a>
+    </div>
+    <div class="icon-grid stats-grid mobile-stats-grid">
+      <a class="icon-option" routerLink="/dashboard"><span class="option-icon players-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" /></svg></span><strong>{{ players.length }}</strong><small>Total Players</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'available' }"><span class="option-icon available-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16.5 9" /></svg></span><strong>{{ availableCount }}</strong><small>Available</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'sold' }"><span class="option-icon sold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></span><strong>{{ soldCount }}</strong><small>Sold</small></a>
+      <a class="icon-option" [routerLink]="['/dashboard']" [queryParams]="{ list: 'unsold' }"><span class="option-icon unsold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4.8 9A8 8 0 0 1 18.5 6L20 8M4 17v-5h5m10.2 3A8 8 0 0 1 5.5 18L4 16" /></svg></span><strong>{{ unsoldCount }}</strong><small>Unsold</small></a>
+      <a class="icon-option" routerLink="/auction/categories"><span class="option-icon category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg></span><strong>{{ categories.length }}</strong><small>Categories</small></a>
+    </div>
+  </section>
+
+  <section class="home-section business-options" aria-label="Quick actions">
+    <div class="home-section-heading">
+      <h2>AUCTION TOOLS</h2>
+    </div>
+    <div class="icon-grid">
+      <a class="icon-option" routerLink="/auction-settings"><span class="option-icon auction-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4 20 10M5 19l9-9M8 5l11 11M4 20h16" /></svg></span><span class="tool-copy"><strong>Auctions List</strong><small>View All Auctions</small></span></a>
+      <a class="icon-option" routerLink="/settings"><span class="option-icon form-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v5h5M9 12h7M9 16h7" /></svg></span><span class="tool-copy"><strong>Form Control</strong><small>Manage Auction Flow</small></span></a>
+      <a class="icon-option" routerLink="/reports"><span class="option-icon report-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7M3 20h18" /></svg></span><span class="tool-copy"><strong>Reports</strong><small>View Reports</small></span></a>
+      <button class="icon-option share-links-option" type="button" (click)="openShareLinks()" [disabled]="!selectedAuction?.id" aria-label="Open auction share links"><span class="option-icon auction-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5 14 9.5M8.5 15.5l-1 1a3.2 3.2 0 0 1-4.5-4.5l4-4a3.2 3.2 0 0 1 4.5 0M15.5 8.5l1-1A3.2 3.2 0 0 1 21 12l-4 4a3.2 3.2 0 0 1-4.5 0" /></svg></span><span class="tool-copy"><strong>Share Links</strong><small>Get Public Links</small></span></button>
+    </div>
+  </section>
+
+  <aside class="home-promo-card" aria-label="Cricbids player auction platform">
+    <div class="promo-trophy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-6-4h4" /></svg></div>
+    <div class="promo-copy"><strong>Make your next auction a success.</strong><span>Everything you need to run a smooth player auction with Cricbids.</span></div>
+    <span class="promo-brand">BUILT FOR PLAYER AUCTIONS</span>
+  </aside>
+</main>
+<div class="home-share-backdrop" *ngIf="showShareLinks" (click)="closeShareLinks()">
+  <section class="home-share-modal" role="dialog" aria-modal="true" aria-labelledby="home-share-title" (click)="$event.stopPropagation()">
+    <header><div><h3 id="home-share-title">Share Links</h3><p>{{ selectedAuction?.auctionName }}</p></div><button type="button" aria-label="Close" (click)="closeShareLinks()">×</button></header>
+    <button type="button" (click)="copyShareLink('player-registration')"><span>Player registration</span><small>Registration form</small></button>
+    <button type="button" (click)="copyShareLink('watch')"><span>Public live view</span><small>Live auction &amp; reports</small></button>
+    <button type="button" (click)="copyShareLink('live-screen')"><span>Live screen</span><small>Display only</small></button>
+    <button type="button" (click)="copyShareLink('auction-overlay')"><span>Telecast overlay</span><small>Transparent live graphics</small></button>
+  </section>
+</div>

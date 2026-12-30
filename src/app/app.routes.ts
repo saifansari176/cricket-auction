@@ -47,6 +47,13 @@ export const routes: Routes = [
   },
 
   {
+    path: 'home',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/home/home.component').then((m) => m.HomeComponent),
+  },
+
+  {
     path: 'dashboard',
     canActivate: [authGuard, auctionSelectionGuard],
     loadComponent: () =>
@@ -160,12 +167,24 @@ export const routes: Routes = [
 
   {
     path: 'about-us',
-    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/about-us/about-us.component').then((m) => m.AboutUsComponent),
   },
 
   {
+  path: 'auction-settings/create',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./pages/auction/auction-settings/auction-settings.component').then(m => m.AuctionSettingsComponent),
+},
+{
+  path: 'auction-settings/share',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./pages/auction/auction-settings/auction-settings.component').then(m => m.AuctionSettingsComponent),
+},
+
+{
   path: 'auction-settings',
   canActivate: [authGuard],
   loadComponent: () =>

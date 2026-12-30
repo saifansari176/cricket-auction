@@ -7,6 +7,7 @@ import { Player } from '../models/player';
 import { Team } from '../models/team';
 import { AuthService } from './auth.service';
 import { FirebaseService } from './firestore.service';
+import { PlayerStoreService } from './player-store.service';
 
 export interface LiveAuctionState {
   currentPlayerId?: string;
@@ -51,6 +52,7 @@ export class AuctionService {
   firebase = inject(FirebaseService);
 
   authService = inject(AuthService);
+  private playerStore = inject(PlayerStoreService);
   
   /** Each auction is now the parent document for its own teams, players and bids. */
   private auctionsCollection = 'auctions';
@@ -240,6 +242,7 @@ export class AuctionService {
 
     await this.firebase.post<void>(`/api/auctions/${encodeURIComponent(auctionId)}/delete`, {});
     this.firebase.clearReadCache();
+    this.playerStore.invalidateAuction(auctionId);
 
     if (current?.id === auctionId || current?.activeAuctionId === auctionId) {
       await this.firebase.delete(this.selectionPath(), 'current');
@@ -505,7 +508,13 @@ export class AuctionService {
   /** Registration and payment reporting must always be read inside one auction. */
   async getPlayersForAuction(auctionId: string): Promise<Player[]> {
     if (!auctionId) return [];
-    return this.firebase.getAll<Player>(this.auctionCollection(auctionId, 'players'));
+    const user = await this.authService.waitForUser();
+    if (!user?.uid) return [];
+    return this.playerStore.getOrLoad(
+      user.uid,
+      auctionId,
+      () => this.firebase.getAll<Player>(this.auctionCollection(auctionId, 'players'))
+    );
   }
 
   async setPublicLiveViewEnabled(auctionId: string, enabled: boolean): Promise<void> {
@@ -556,6 +565,7 @@ export class AuctionService {
     this.firebase.clearReadCache(this.auctionCollection(auctionId, 'players'));
     this.firebase.clearReadCache(this.auctionCollection(auctionId, 'teams'));
     this.firebase.clearReadCache(this.auctionCollection(auctionId, 'bids'));
+    this.playerStore.invalidateAuction(auctionId);
   }
 
   async syncPlayerBidDetails(player: Player): Promise<void> {

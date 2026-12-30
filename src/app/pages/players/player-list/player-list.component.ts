@@ -339,12 +339,22 @@ get categories(): string[] {
     let imported = 0;
     let skipped = 0;
     let failed = 0;
+    let limitReached = false;
     const importedMobiles = new Set(existingPlayers.map(player => player.mobile.trim()));
+    // Enforce the auction's actual roster capacity against the complete roster
+    // loaded at the start of import. canAddPlayer() may intentionally bypass
+    // limits for privileged users, but Excel import must never exceed this cap.
+    const playerLimit = Math.max(0, Number(auction?.playerLimit ?? 10));
+    let remainingSlots = Math.max(0, playerLimit - existingPlayers.length);
 
-    for (const row of excelData) {
-      const mobile = this.getCellValue(row, 'Mobile').replace('.0', '').trim();
+    for (let rowIndex = 0; rowIndex < excelData.length; rowIndex++) {
+      const row = excelData[rowIndex];
+      const firstName = this.getCellValue(row, 'First Name');
+      const lastName = this.getCellValue(row, 'Last Name');
+      const mobile = this.getCellValue(row, 'Mobile').replace(/\.0$/, '').trim();
       const jerseyNumber = this.getCellValue(row, 'Jersey Number');
-      if (!/^[0-9]{10}$/.test(mobile) || !/^[0-9]{1,3}$/.test(jerseyNumber)) {
+      if (!firstName || !lastName || !/^[0-9]{10}$/.test(mobile)
+        || (jerseyNumber && !/^[0-9]{1,4}$/.test(jerseyNumber))) {
         skipped++;
         continue;
       }
@@ -353,11 +363,18 @@ get categories(): string[] {
         skipped++;
         continue;
       }
+
+      if (remainingSlots <= 0 || !await this.playerService.canAddPlayer()) {
+        skipped += excelData.length - rowIndex;
+        limitReached = true;
+        break;
+      }
+
       importedMobiles.add(mobile);
 
       const player: Player = {
-        firstName: this.getCellValue(row, 'First Name'),
-        lastName: this.getCellValue(row, 'Last Name'),
+        firstName,
+        lastName,
         mobile,
         jerseyNumber,
         playerType: this.getCellValue(row, 'Player Type'),
@@ -365,13 +382,16 @@ get categories(): string[] {
         trouserSize: this.getCellValue(row, 'Trouser Size'),
         baseBid,
         note: this.getCellValue(row, 'Note'),
-        photo: this.normalizePhotoUrl(row['Photo']),
+        photo: this.normalizePhotoUrl(
+          this.getCellValue(row, 'Photo URL') || this.getCellValue(row, 'Photo')
+        ),
         status: 'Available'
       };
 
       try {
         if (await this.playerService.savePlayer(player)) {
           imported++;
+          remainingSlots--;
         } else {
           skipped++;
         }
@@ -388,10 +408,30 @@ get categories(): string[] {
     } else {
       this.message.success(summary, 'Import Completed');
     }
+    if (limitReached) {
+      this.message.warning('Player limit reached. To buy more teams and get unlimited players, contact Saif Ansari: 9823300308 / 9320006789, Saad Ansari: 9699760242, Noor Ansari: 9689950988, Arif Ansari: 8793669939, Raj Ansari: 9175982907.');
+    }
   }
 
   private getCellValue(row: Record<string, unknown>, key: string): string {
-    return String(row[key] ?? '').trim();
+    const normalizeHeader = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const expected = normalizeHeader(key);
+    const actualKey = Object.keys(row).find((header) => normalizeHeader(header) === expected);
+    const value = actualKey ? row[actualKey] : undefined;
+
+    // Excel cells may contain a plain URL or a hyperlink object depending on
+    // how the spreadsheet was created. Always persist the actual target URL.
+    if (typeof value === 'string' || typeof value === 'number') {
+      return String(value).trim();
+    }
+    if (value && typeof value === 'object') {
+      const cell = value as Record<string, unknown>;
+      const candidate = cell['hyperlink'] || cell['target'] || cell['text'] || cell['v'];
+      return typeof candidate === 'string' || typeof candidate === 'number'
+        ? String(candidate).trim()
+        : '';
+    }
+    return '';
   }
 
   private normalizePhotoUrl(value: unknown): string {

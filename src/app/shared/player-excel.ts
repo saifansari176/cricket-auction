@@ -39,65 +39,36 @@ export function loadPlayerThumbnail(url: string): Promise<string> {
   });
 }
 
-/** Only consumes loaded players and image URLs; no database requests. */
+/** Only consumes loaded players; no database requests. */
 export async function createPlayerExcel(
-  players: Player[],
-  loadPhoto: (url: string) => Promise<string> = loadPlayerThumbnail,
-  onProgress: (completed: number, total: number) => void = () => {}
+  players: Player[]
 ): Promise<{ bytes: Uint8Array<ArrayBuffer>; missingPhotos: number }> {
   const { default: ExcelJS } = await import('exceljs');
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet('Players');
   sheet.columns = [
-    { header: 'Player Photo', width: 18 },
-    { header: 'First Name', width: 18 }, { header: 'Last Name', width: 18 },
-    { header: 'Mobile', width: 18 }, { header: 'Jersey Number', width: 15 },
-    { header: 'Player Type', width: 20 }, { header: 'T-Shirt Size', width: 14 },
-    { header: 'Trouser Size', width: 14 }, { header: 'Base Bid', width: 14 },
-    { header: 'Photo', width: 40 }, { header: 'Note', width: 35 },
-    { header: 'Status', width: 16 }
+    { header: 'First Name', key: 'firstName', width: 20 },
+    { header: 'Last Name', key: 'lastName', width: 20 },
+    { header: 'Mobile', key: 'mobile', width: 18 },
+    { header: 'Player Type', key: 'playerType', width: 20 },
+    { header: 'T-Shirt Size', key: 'tshirtSize', width: 16 },
+    { header: 'Jersey Number', key: 'jerseyNumber', width: 16 },
+    { header: 'Photo URL', key: 'photo', width: 48 }
   ];
   sheet.views = [{ state: 'frozen', ySplit: 1 }];
   sheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
   sheet.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF143F71' } };
   sheet.getRow(1).height = 24;
   for (const player of players) {
-    // Retain the Photo URL column for compatibility with Excel import.
-    const row = sheet.addRow([
-      player.photo ? 'Photo unavailable' : 'No photo', player.firstName, player.lastName,
-      player.mobile, player.jerseyNumber, player.playerType, player.tshirtSize,
-      player.trouserSize, player.baseBid, player.photo, player.note, player.status
-    ]);
-    row.height = 96;
-    row.alignment = { vertical: 'middle', wrapText: true };
+    sheet.addRow({
+      firstName: player.firstName,
+      lastName: player.lastName,
+      mobile: player.mobile,
+      playerType: player.playerType,
+      tshirtSize: player.tshirtSize,
+      jerseyNumber: player.jerseyNumber,
+      photo: player.photo || ''
+    });
   }
-  let next = 0;
-  let missingPhotos = 0;
-  let completed = 0;
-  onProgress(0, players.length);
-  // Limit simultaneous image downloads to avoid overwhelming the browser.
-  await Promise.all(Array.from({ length: Math.min(4, players.length) }, async () => {
-    while (next < players.length) {
-      const index = next++;
-      const player = players[index];
-      if (!player.photo) {
-        onProgress(++completed, players.length);
-        continue;
-      }
-      try {
-        const base64 = await loadPhoto(player.photo);
-        const imageId = workbook.addImage({ base64, extension: 'jpeg' });
-        sheet.addImage(imageId, {
-          tl: { col: 0.1, row: index + 1 + 0.03 },
-          ext: { width: 100, height: 120 }, editAs: 'oneCell'
-        });
-        sheet.getRow(index + 2).getCell(1).value = '';
-      } catch {
-        missingPhotos++;
-      } finally {
-        onProgress(++completed, players.length);
-      }
-    }
-  }));
-  return { bytes: new Uint8Array(await workbook.xlsx.writeBuffer()), missingPhotos };
+  return { bytes: new Uint8Array(await workbook.xlsx.writeBuffer()), missingPhotos: 0 };
 }

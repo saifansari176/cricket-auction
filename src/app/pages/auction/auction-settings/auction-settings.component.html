@@ -57,8 +57,8 @@
       <input type="search" class="form-control" [(ngModel)]="auctionFilter" placeholder="Search auctions">
     </div>
 
-    <div *ngIf="!loading && auctions.length > 0" class="table-responsive desktop-auction-table">
-      <table class="table table-bordered table-hover align-middle">
+    <div *ngIf="!loading && auctions.length > 0" class="table-responsive desktop-auction-table cricbids-table-wrap">
+      <table class="table table-bordered table-hover align-middle cricbids-data-table">
         <thead class="table-dark text-center">
           <tr>
             <th class="logo-column">Logo</th>
@@ -85,7 +85,7 @@
                 height="42">
               <span *ngIf="!auction.logo" class="logo-placeholder">-</span>
             </td>
-            <td>
+            <td class="cricbids-name-cell">
               <strong>{{auction.auctionName}}</strong>
               <div *ngIf="selectedAuctionId === auction.id" class="active-label">Active Auction</div>
             </td>
@@ -143,22 +143,28 @@
     <form [formGroup]="form" (ngSubmit)="save()">
       <p class="required-fields-hint">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
       <div class="logo-row">
-        <div class="logo-preview">
+        <div class="logo-preview" [class.has-image]="!!logoPreview">
           <img *ngIf="logoPreview" [src]="logoPreview" alt="Auction Logo Preview">
-          <span *ngIf="!logoPreview">Logo</span>
+          <span *ngIf="!logoPreview">Logo preview</span>
         </div>
 
         <div class="logo-upload">
-          <label class="form-label">Auction Logo</label>
-          <input
-            type="file"
-            accept="image/*"
-            class="form-control"
-            accept="image/*"
-            (change)="onLogoChange($event)">
-          <small>{{uploading ? 'Uploading...' : 'Upload a logo for this auction.'}}</small>
+          <label class="form-label">Auction Logo <span class="required-marker" aria-hidden="true">*</span></label>
+          <label class="auction-logo-dropzone" [class.drag-over]="isLogoDragOver" [class.has-image]="!!logoPreview"
+            (dragover)="$event.preventDefault(); isLogoDragOver = true"
+            (dragleave)="isLogoDragOver = false"
+            (drop)="onLogoDrop($event)">
+            <input type="file" accept="image/jpeg,image/png,image/webp" [disabled]="uploading || loading"
+              (change)="onLogoChange($event)">
+            <span class="dropzone-icon" aria-hidden="true">⇧</span>
+            <span><strong>{{logoPreview ? 'Replace auction logo' : 'Choose an image or drag it here'}}</strong>
+              <small>JPEG, PNG or WebP · Maximum 5 MB · Image is required</small></span>
+          </label>
+          <small>{{uploading ? 'Uploading logo...' : 'Crop your image, then save the auction to upload it.'}}</small>
         </div>
       </div>
+      <app-image-cropper *ngIf="cropFile" [file]="cropFile" label="auction logo" outputFileName="auction-logo.jpg"
+        (cropped)="uploadCroppedLogo($event)" (cancelled)="cropFile = null" />
 
       <div class="form-grid">
         <div>

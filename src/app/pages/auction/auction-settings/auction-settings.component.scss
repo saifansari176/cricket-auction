@@ -441,7 +441,7 @@
   color: #ffe4e2;
 }
 
-@media (max-width: 575px) {
+@media (max-width: 767.98px) {
   .share-modal-backdrop {
     padding: 10px;
   }
@@ -482,10 +482,22 @@
 @media (max-width: 991px) {
 
   .settings-header,
-  .logo-row,
   .settings-summary {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .logo-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .logo-preview {
+    text-align: center;
+  }
+
+  .logo-upload {
+    min-width: 0;
   }
 
   .payment-summary-grid {
@@ -569,4 +581,157 @@
   .form-grid>div {
     margin-bottom: 14px;
   }
+}
+
+
+@media (max-width: 600px) {
+  .auction-details .action-cell {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .auction-details .action-cell .btn {
+    min-width: 0;
+    min-height: 40px;
+    margin: 0 !important;
+    white-space: normal;
+    font-size: 12px;
+  }
+  .form-panel,
+  .auction-list-panel { padding: 12px; }
+  .settings-summary { gap: 8px; }
+  .settings-summary div { padding: 10px; }
+  .settings-summary strong { font-size: 20px; overflow-wrap: anywhere; }
+  .form-actions { display: grid; grid-template-columns: 1fr 1.3fr; }
+  .form-actions .btn { min-height: 42px; padding-inline: 9px; }
+  .payment-summary-grid { gap: 8px; }
+  .payment-summary-grid > div { min-width: 0; padding: 10px; }
+  .payment-summary-grid strong { font-size: 19px; overflow-wrap: anywhere; }
+}
+
+/* Desktop auction list: preserve native table layout and keep action labels readable. */
+@media (min-width: 992px) {
+  .settings-page,
+  .auction-list-panel,
+  .desktop-auction-table {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .desktop-auction-table {
+    overflow-x: hidden;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table {
+    width: 100%;
+    min-width: 980px;
+    table-layout: auto;
+    font-size: 12px;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table th,
+  .desktop-auction-table > table.cricbids-data-table td {
+    padding: 8px 7px;
+    vertical-align: middle;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table .action-cell {
+    display: table-cell;
+    width: 250px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table .action-cell .btn {
+    display: inline-block;
+    min-height: 30px;
+    margin: 3px 2px !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+/* Desktop action buttons: 3 fit on one line; 4 use a balanced 2x2 grid. */
+@media (min-width: 992px) {
+  .desktop-auction-table > table.cricbids-data-table td.action-cell {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+    width: 250px;
+    min-width: 250px;
+    padding: 8px !important;
+    white-space: normal;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table td.action-cell:has(> button:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 250px;
+    min-width: 250px;
+  }
+
+  .desktop-auction-table > table.cricbids-data-table td.action-cell > button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    margin: 0 !important;
+    padding: 6px 5px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px !important;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+
+
+/* Auction logo upload: match the player/team image selection and crop flow. */
+.auction-logo-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  padding: 14px 16px;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.auction-logo-dropzone:hover,
+.auction-logo-dropzone.drag-over {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.auction-logo-dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+.auction-logo-dropzone > span:last-child { display: grid; gap: 4px; }
+.auction-logo-dropzone strong { font-size: 14px; }
+.auction-logo-dropzone small { color: #64748b; }
+.dropzone-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 25px;
+  font-weight: 700;
+}
+.logo-preview.has-image { border-style: solid; border-color: #cbd5e1; }
+@media (max-width: 991px) {
+  .auction-logo-dropzone { min-height: 78px; padding: 12px; }
 }

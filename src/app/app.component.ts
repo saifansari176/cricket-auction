@@ -1,6 +1,6 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnDestroy, PLATFORM_ID } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Subscription, distinctUntilChanged, filter, map } from 'rxjs';
 import { HeaderComponent } from './layout/header/header.component';
 import { MessageModalComponent } from './shared/message-modal/message-modal.component';
@@ -11,12 +11,14 @@ import { SeoService } from './core/services/seo.service';
 import { AuthService } from './core/services/auth.service';
 import { AuctionService } from './core/services/auction.service';
 import { PlayerService } from './core/services/player.service';
+import { PlayerStoreService } from './core/services/player-store.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule,
  RouterOutlet,
+ RouterLink,
  HeaderComponent,
  MessageModalComponent,
  AppLoaderComponent,
@@ -27,6 +29,7 @@ import { PlayerService } from './core/services/player.service';
 })
 export class AppComponent implements OnDestroy {
   title = 'cricket-auction';
+  readonly currentYear = new Date().getFullYear();
   private readonly navigationSubscription: Subscription;
   private readonly dataPreloadSubscriptions = new Subscription();
   private hiddenAt = 0;
@@ -42,6 +45,7 @@ export class AppComponent implements OnDestroy {
     private authService: AuthService,
     private auctionService: AuctionService,
     private playerService: PlayerService,
+    private playerStore: PlayerStoreService,
     @Inject(PLATFORM_ID) private platformId: object
   ) {
     this.navigationSubscription = this.router.events
@@ -86,6 +90,12 @@ export class AppComponent implements OnDestroy {
    * selects a different auction. Route components then reuse the same result.
    */
   private startPlayerPreload(): void {
+    this.dataPreloadSubscriptions.add(
+      this.authService.currentUser$
+        .pipe(map((user) => user?.uid || ''), distinctUntilChanged())
+        .subscribe(() => this.playerStore.clear())
+    );
+
     this.dataPreloadSubscriptions.add(
       this.authService.currentUser$
         .pipe(
@@ -171,9 +181,8 @@ export class AppComponent implements OnDestroy {
       const user = await this.authService.waitForUser();
       if (!user?.active || sequence !== this.landingNavigationSequence || this.router.url.split('?')[0] !== '/') return;
 
-      const activeAuctionId = await this.auctionService.getActiveAuctionId();
       if (sequence === this.landingNavigationSequence && this.router.url.split('?')[0] === '/') {
-        await this.router.navigateByUrl(activeAuctionId ? '/dashboard' : '/auction-settings');
+        await this.router.navigateByUrl('/home');
       }
     } catch (error) {
       console.error('Unable to redirect the signed-in user from the home page.', error);
@@ -220,12 +229,20 @@ export class AppComponent implements OnDestroy {
     return !publicPaths.some((path) => path === '/' ? this.router.url === '/' : this.router.url.startsWith(path));
   }
 
-  get showPublicContact(): boolean {
-    const path = this.router.url.split('?')[0];
-    return ['/', '/home', '/login', '/auction-settings', '/how-it-works'].includes(path);
+
+  get showGlobalFooter(): boolean {
+    const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+    const excludedFooterRoutes = ['/live-screen', '/auction-overlay', '/youtube-live'];
+    const isExcludedRoute = excludedFooterRoutes.some((route) =>
+      path === route || path.startsWith(route + '/')
+    );
+    return !isExcludedRoute;
   }
 
-  trackWhatsAppContact(): void {
-    this.analytics.trackEvent('whatsapp_contact', { source: this.router.url || '/' });
+  get showAboutUsFooterLink(): boolean {
+    const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+    const isWatchRoute = path === '/watch' || path.startsWith('/watch/');
+    return !!this.authService.currentUser$.value && !isWatchRoute;
   }
+
 }

@@ -37,33 +37,396 @@ body{
     to { transform: rotate(-360deg); }
 }
 
-.content{
+.content {
+    display: flex;
     min-width: 0;
-    padding: 0;
+    flex-direction: column;
 }
 
-.whatsapp-contact {
-    position: fixed;
-    right: clamp(16px, 3vw, 32px);
-    bottom: clamp(16px, 3vw, 32px);
-    z-index: 1200;
-    display: inline-flex;
+
+
+
+/* Shared Cricbids footer navigation across authenticated application pages. */
+.home-bottom-nav {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding: 14px clamp(18px, 4vw, 48px) 10px;
+    border-top: 1px solid #dce9f4;
+    background: #fff;
+    box-shadow: 0 -4px 16px rgba(31, 72, 108, .06);
+}
+.home-bottom-nav a {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 999px;
-    background: #25d366;
-    color: #fff;
-    box-shadow: 0 10px 24px rgba(9, 105, 51, .35);
+    gap: 5px;
+    color: #456783;
     text-decoration: none;
 }
-
-.whatsapp-icon {
-    width: 30px;
-    height: 30px;
+.home-bottom-nav a > span { display: grid; min-height: 27px; place-items: center; font-size: 22px; line-height: 1; }
+.home-bottom-nav a > span svg { display: block; width: 24px; height: 24px; }
+.home-bottom-nav small { font-size: 10px; letter-spacing: .03em; }
+.home-bottom-nav .home-bottom-copyright {
+    grid-column: 1 / -1;
+    display: block;
+    padding-top: 8px;
+    color: #7890a3;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+}
+.home-bottom-nav .cricbids-nav-main > span.cricbids-nav-logo {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin-top: -27px;
+    place-items: center;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(31, 72, 108, .16);
+}
+.home-bottom-nav .cricbids-nav-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home-bottom-nav .cricbids-nav-main small { color: #2f80bd; }
+@media (max-width: 640px) {
+    .content { padding-bottom: 100px; }
+    .home-bottom-nav {
+        position: fixed;
+        z-index: 1050;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        min-height: 66px;
+        margin: 0;
+        padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+        border-top: 1px solid #dce9f4;
+        background: rgba(255, 255, 255, .97);
+        box-shadow: 0 -5px 18px rgba(31, 72, 108, .08);
+    }
+    .home-bottom-nav a { gap: 3px; }
+    .home-bottom-nav a > span { min-height: 24px; font-size: 21px; }
+    .home-bottom-nav a > span svg { width: 22px; height: 22px; }
+    .home-bottom-nav small { font-size: 8px; }
+    .home-bottom-nav .home-bottom-copyright { padding-top: 5px; font-size: 9px; }
+    .home-bottom-nav .cricbids-nav-main > span.cricbids-nav-logo {
+        width: 48px;
+        height: 48px;
+        margin-top: -24px;
+    }
 }
 
-.whatsapp-contact:hover {
-    background: #1ebc59;
+
+
+/* Premium desktop footer; the existing compact navigation remains mobile-only. */
+.desktop-site-footer {
+    display: none;
+}
+
+@media (min-width: 641px) {
+    .home-bottom-nav {
+        display: none;
+    }
+
+    .desktop-site-footer {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        margin-top: auto;
+        padding: 30px clamp(28px, 5vw, 76px) 0;
+        border-top: 1px solid #e3edf5;
+        background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+        color: #42617b;
+    }
+
+    .desktop-footer-main {
+        display: grid;
+        grid-template-columns: minmax(210px, 1fr) minmax(220px, 1.2fr) auto;
+        align-items: center;
+        gap: 28px;
+        max-width: 1500px;
+        margin: 0 auto;
+        padding-bottom: 25px;
+    }
+
+    .desktop-footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        width: fit-content;
+        color: #173b5b;
+        text-decoration: none;
+    }
+
+    .desktop-footer-brand img {
+        display: block;
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+    }
+
+    .desktop-footer-brand span {
+        display: grid;
+        gap: 3px;
+    }
+
+    .desktop-footer-brand strong {
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: .09em;
+    }
+
+    .desktop-footer-brand small {
+        color: #7890a5;
+        font-size: 10px;
+        letter-spacing: .035em;
+    }
+
+    .desktop-footer-tagline {
+        margin: 0;
+        color: #71879a;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .desktop-footer-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+
+    .desktop-footer-links a {
+        color: #3f607b;
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: color .18s ease;
+    }
+
+    .desktop-footer-links a:hover {
+        color: #1685c5;
+    }
+
+    .desktop-footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 13px 0 16px;
+        border-top: 1px solid #e7eff6;
+        color: #8a9dad;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 640px) {
+    .desktop-site-footer {
+        display: none;
+    }
+}
+
+
+/* Compact desktop footer with the full social icon row. */
+@media (min-width: 641px) {
+    .desktop-site-footer {
+        padding-top: 12px;
+    }
+
+    .desktop-footer-main {
+        grid-template-columns: minmax(190px, .9fr) minmax(180px, 1fr) auto;
+        gap: 20px;
+        padding-bottom: 11px;
+    }
+
+    .desktop-footer-brand {
+        gap: 9px;
+    }
+
+    .desktop-footer-brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .desktop-footer-brand strong {
+        font-size: 15px;
+    }
+
+    .desktop-footer-brand small {
+        font-size: 9px;
+    }
+
+    .desktop-footer-tagline {
+        font-size: 11px;
+    }
+
+    .desktop-footer-links {
+        gap: 13px;
+    }
+
+    .desktop-footer-links .desktop-footer-about {
+        margin-right: 5px;
+        font-size: 11px;
+    }
+
+    .desktop-footer-links .desktop-social-link {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 50%;
+        background: #edf4fa;
+        transition: transform .18s ease, background .18s ease;
+    }
+
+    .desktop-footer-links .desktop-social-link svg {
+        display: block;
+        width: 17px;
+        height: 17px;
+    }
+
+    .desktop-footer-links .desktop-social-link:hover {
+        transform: translateY(-2px);
+        background: #e2eef8;
+    }
+
+    .desktop-footer-links .instagram { color: #d62976; }
+    .desktop-footer-links .youtube { color: #ff0033; }
+    .desktop-footer-links .facebook { color: #1877f2; }
+    .desktop-footer-links .whatsapp { color: #20b85a; }
+
+    .desktop-footer-bottom {
+        padding: 8px 0 10px;
+        font-size: 9px;
+    }
+}
+
+
+/* Keep the redesigned desktop Home and its footer inside the desktop viewport. */
+@media (min-width: 900px) {
+  .content:has(.home-page) {
+    height: calc(100vh - 76px);
+    height: calc(100svh - 76px);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .content:has(.home-page) .home-page {
+    flex: 1 1 auto;
+  }
+  body:has(.home-page) .desktop-site-footer {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 8px clamp(18px, 2vw, 34px) 0;
+    border-top: 0;
+    color: #eaf4ff;
+    background:
+      linear-gradient(90deg, rgba(4, 39, 81, .97), rgba(5, 73, 130, .96)),
+      #062e60;
+  }
+  body:has(.home-page) .desktop-footer-main {
+    max-width: 1600px;
+    grid-template-columns: minmax(180px, .8fr) minmax(190px, 1fr) auto;
+    gap: 16px;
+    padding-bottom: 6px;
+  }
+  body:has(.home-page) .desktop-footer-brand,
+  body:has(.home-page) .desktop-footer-links a { color: #fff; }
+  body:has(.home-page) .desktop-footer-brand small,
+  body:has(.home-page) .desktop-footer-tagline { color: #c6ddf1; }
+  body:has(.home-page) .desktop-footer-bottom {
+    max-width: 1600px;
+    padding: 5px 0 6px;
+    border-top: 1px solid rgba(255,255,255,.18);
+    color: #c0d7eb;
+  }
+}
+
+
+/* Compact desktop footer: reclaim vertical space without changing mobile navigation. */
+@media (min-width: 641px) {
+  .desktop-site-footer {
+    padding: 5px clamp(16px, 2vw, 30px) 0;
+  }
+  .desktop-footer-main {
+    grid-template-columns: minmax(160px, .8fr) minmax(150px, 1fr) auto;
+    gap: 12px;
+    padding-bottom: 5px;
+  }
+  .desktop-footer-brand { gap: 7px; }
+  .desktop-footer-brand img { width: 28px; height: 28px; }
+  .desktop-footer-brand strong { font-size: 13px; }
+  .desktop-footer-brand small { font-size: 8px; }
+  .desktop-footer-tagline { font-size: 10px; line-height: 1.25; }
+  .desktop-footer-links { gap: 9px; }
+  .desktop-footer-links .desktop-social-link { width: 26px; height: 26px; }
+  .desktop-footer-links .desktop-social-link svg { width: 15px; height: 15px; }
+  .desktop-footer-bottom { padding: 4px 0 5px; font-size: 8px; }
+}
+
+/* Do not crop Home content on shorter laptop displays. */
+@media (min-width: 900px) {
+  .content:has(.home-page) {
+    height: auto;
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
+    overflow: visible;
+  }
+  .content:has(.home-page) .home-page {
+    flex: 1 0 auto;
+  }
+}
+
+
+/* Reduce desktop footer height while preserving its links and mobile footer. */
+@media (min-width: 641px) {
+  .desktop-site-footer { padding-top: 3px; }
+  .desktop-footer-main { padding-bottom: 3px; }
+  .desktop-footer-bottom { padding-top: 2px; padding-bottom: 3px; }
+}
+
+
+/* Mobile footer dock: reserve its real two-row height so it never covers page content. */
+@media (max-width: 640px) {
+  .content {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+
+  .home-bottom-nav {
+    grid-template-rows: minmax(48px, auto) auto;
+    align-content: center;
+    row-gap: 2px;
+    min-height: 94px;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .home-bottom-nav .home-bottom-copyright {
+    padding-top: 2px;
+    line-height: 1.15;
+  }
+}
+
+
+/* Desktop app shell: keep the footer at the viewport bottom on short pages,
+   while allowing long page content to push it naturally below the fold. */
+@media (min-width: 641px) {
+  :host {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+
+  .content {
+    flex: 1 0 auto;
+  }
 }

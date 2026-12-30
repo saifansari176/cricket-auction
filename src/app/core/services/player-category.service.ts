@@ -2,12 +2,17 @@ import { Injectable } from '@angular/core';
 import { PlayerCategory } from '../models/player-category';
 import { AuctionService } from './auction.service';
 import { FirebaseService } from './firestore.service';
+import { PlayerStoreService } from './player-store.service';
 
 @Injectable({ providedIn: 'root' })
 export class PlayerCategoryService {
   private readonly collection = 'playerCategories';
 
-  constructor(private firebase: FirebaseService, private auctionService: AuctionService) {}
+  constructor(
+    private firebase: FirebaseService,
+    private auctionService: AuctionService,
+    private playerStore: PlayerStoreService
+  ) {}
 
   async getCategories(auctionId?: string): Promise<PlayerCategory[]> {
     const resolvedAuctionId = auctionId || await this.auctionService.getActiveAuctionId();
@@ -43,6 +48,7 @@ export class PlayerCategoryService {
       // so the page reloads the latest values immediately after a successful save.
       this.firebase.clearReadCache(this.auctionCollection(auctionId));
       this.firebase.clearReadCache(this.auctionService.auctionCollection(auctionId, 'players'));
+      this.playerStore.invalidateAuction(auctionId);
 
       await this.syncLegacyCategory(payload);
       return;
@@ -59,6 +65,8 @@ export class PlayerCategoryService {
       `/api/auctions/${encodeURIComponent(auctionId)}/categories/${encodeURIComponent(id)}/delete`,
       {}
     );
+    this.firebase.clearReadCache(this.auctionService.auctionCollection(auctionId, 'players'));
+    this.playerStore.invalidateAuction(auctionId);
   }
 
   private auctionCollection(auctionId: string): string {
