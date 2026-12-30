@@ -166,15 +166,22 @@
     <td>{{i + 1}}</td>
     <td>
 
-      <img
-        *ngIf="player.photo && !isPhotoBroken(player.photo)"
-        [src]="player.photo"
-        width="70"
-        height="70"
-        (error)="markPhotoBroken(player.photo)"
-        (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)"
-        title="Click to preview"
-        style="object-fit:cover;border-radius:8px;cursor:pointer">
+      <div class="player-photo-frame" [class.is-processing]="!!aiPhotoStatuses[player.id || '']">
+        <img
+          *ngIf="player.photo && !isPhotoBroken(player.photo)"
+          [src]="player.photo"
+          width="70"
+          height="70"
+          (error)="markPhotoBroken(player.photo)"
+          (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)"
+          title="Click to preview"
+          style="object-fit:cover;border-radius:8px;cursor:pointer">
+        <div *ngIf="aiPhotoStatuses[player.id || '']" class="photo-ai-overlay" role="status" aria-live="polite">
+          <span class="photo-ai-orbit" aria-hidden="true"></span>
+          <strong>{{aiPhotoPercent(player.id || '') !== null ? aiPhotoPercent(player.id || '') + '%' : 'AI'}}</strong>
+          <small>{{aiPhotoLabel(player.id || '')}}</small>
+        </div>
+      </div>
 
       <div
         *ngIf="!player.photo || isPhotoBroken(player.photo)"
@@ -203,7 +210,6 @@
     <td>{{player.status}}</td>
 
     <td>
-        <span *ngIf="canManageAiPhotos && aiPhotoStatuses[player.id || '']" class="ai-player-progress" role="status"><span class="ai-player-spinner" aria-hidden="true"></span>{{aiPhotoStatuses[player.id || '']}}</span>
         <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto && !aiPhotoStatuses[player.id || '']" type="button" class="btn btn-outline-primary btn-sm me-2" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">Create Cutout</button>
         <button *ngIf="canManageAiPhotos && player.aiPhoto && player.originalPhoto" type="button" class="btn btn-outline-secondary btn-sm me-2" [disabled]="aiBatchBusy" (click)="restoreOriginalPhoto(player)">Restore Original</button>
           <a
@@ -235,7 +241,10 @@
     <details *ngFor="let player of filteredPlayers; let i = index" class="player-accordion">
         <summary>
             <input *ngIf="canManageAiPhotos" type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (click)="$event.stopPropagation()" (change)="togglePlayerSelection(player, $event)">
-            <img *ngIf="player.photo && !isPhotoBroken(player.photo)" [src]="player.photo" (error)="markPhotoBroken(player.photo)" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" alt="Player photo" style="cursor:pointer">
+            <span class="mobile-player-photo-frame" [class.is-processing]="!!aiPhotoStatuses[player.id || '']">
+                <img *ngIf="player.photo && !isPhotoBroken(player.photo)" [src]="player.photo" (error)="markPhotoBroken(player.photo)" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" alt="Player photo" style="cursor:pointer">
+                <span *ngIf="aiPhotoStatuses[player.id || '']" class="mobile-photo-ai-overlay" role="status">{{aiPhotoPercent(player.id || '') !== null ? aiPhotoPercent(player.id || '') + '%' : 'AI'}}</span>
+            </span>
             <span *ngIf="!player.photo || isPhotoBroken(player.photo)" class="photo-placeholder">No Image</span>
             <span><strong>{{player.firstName}} {{player.lastName}}</strong><small>{{player.playerType}}</small></span>
         </summary>
@@ -247,7 +256,6 @@
             <span *ngIf="paymentEnabled">Payment <strong>{{paymentAmountLabel(player)}}</strong></span>
             <span>Status <strong>{{player.status}}</strong></span>
             <div class="accordion-actions">
-                <span *ngIf="canManageAiPhotos && aiPhotoStatuses[player.id || '']" class="ai-player-progress" role="status"><span class="ai-player-spinner" aria-hidden="true"></span>{{aiPhotoStatuses[player.id || '']}}</span>
                 <button *ngIf="canManageAiPhotos && player.photo && !player.aiPhoto && !aiPhotoStatuses[player.id || '']" type="button" class="btn btn-outline-primary btn-sm" [disabled]="aiBatchBusy" (click)="generatePlayerAiPhoto(player)">Create Cutout</button>
                 <button *ngIf="canManageAiPhotos && player.aiPhoto && player.originalPhoto" type="button" class="btn btn-outline-secondary btn-sm" [disabled]="aiBatchBusy" (click)="restoreOriginalPhoto(player)">Restore Original</button>
                 <a [routerLink]="['/players/edit', player.id]" class="btn btn-warning btn-sm">Edit</a>
