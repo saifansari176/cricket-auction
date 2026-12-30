@@ -30,6 +30,7 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
   resultFile: File | null = null;
   loading = false;
   progress = 0;
+  stage = 'Preparing AI Photo Studio…';
   error = '';
   private runId = 0;
 
@@ -48,6 +49,7 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
     this.loading = true;
     this.error = '';
     this.progress = 0;
+    this.stage = 'Loading AI model…';
     this.resultFile = null;
     this.revokeResult();
     this.revokeOriginal();
@@ -73,13 +75,36 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
       }
       const remover = await backgroundRemoverPromise;
       if (currentRun !== this.runId) return;
-      if (currentRun !== this.runId) return;
       if (typeof createImageBitmap !== 'function') {
         throw new Error('This browser cannot process local images. Please use the latest Chrome, Edge, or Safari.');
       }
-      const bitmap = await createImageBitmap(this.file);
+
+      // Model loading and inference are separate stages. Keep the UI responsive
+      // and cap inference dimensions so large phone photos do not stall the tab.
+      this.zone.run(() => {
+        if (currentRun === this.runId) {
+          this.progress = 100;
+          this.stage = 'AI model ready · Preparing player photo…';
+        }
+      });
+      const sourceBitmap = await createImageBitmap(this.file);
+      const inputScale = Math.min(1, 1600 / Math.max(sourceBitmap.width, sourceBitmap.height));
+      const inputCanvas = document.createElement('canvas');
+      inputCanvas.width = Math.max(1, Math.round(sourceBitmap.width * inputScale));
+      inputCanvas.height = Math.max(1, Math.round(sourceBitmap.height * inputScale));
+      const inputContext = inputCanvas.getContext('2d');
+      if (!inputContext) {
+        sourceBitmap.close();
+        throw new Error('Your browser could not prepare the player photo.');
+      }
+      inputContext.drawImage(sourceBitmap, 0, 0, inputCanvas.width, inputCanvas.height);
+      sourceBitmap.close();
+      const bitmap = await createImageBitmap(inputCanvas);
       let cutout: ImageBitmap;
       try {
+        this.zone.run(() => {
+          if (currentRun === this.runId) this.stage = 'Removing background · Please keep this tab open…';
+        });
         cutout = await remover.removeBackground(bitmap);
       } finally {
         bitmap.close();
@@ -88,6 +113,9 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
         cutout.close();
         return;
       }
+      this.zone.run(() => {
+        if (currentRun === this.runId) this.stage = 'Framing head, shoulders and upper chest…';
+      });
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d', { willReadFrequently: true });
       if (!context) {
