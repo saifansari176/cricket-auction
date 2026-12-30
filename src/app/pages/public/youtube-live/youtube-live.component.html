@@ -29,10 +29,12 @@
           </div>
 
           <div class="lower-third-player">
-            <span class="lower-third-player-name">
-              {{ currentPlayer ? (currentPlayer.firstName + ' ' + currentPlayer.lastName) : 'AUCTION STARTING SOON' }}
-            </span>
-            <small *ngIf="currentPlayer?.playerType">{{ currentPlayer?.playerType }}</small>
+            <div class="center-player-nameplate">
+              <span class="lower-third-player-name">
+                {{ currentPlayer ? (currentPlayer.firstName + ' ' + currentPlayer.lastName) : 'AUCTION STARTING SOON' }}
+              </span>
+              <small *ngIf="currentPlayer?.playerType">{{ currentPlayer?.playerType }}</small>
+            </div>
           </div>
 
           <div class="lower-third-bid">
