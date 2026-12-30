@@ -282,6 +282,22 @@ export class PlayerListComponent implements OnDestroy {
     if (this.activeAiPlayer?.id) this.aiPhotoStatuses[this.activeAiPlayer.id] = status;
   }
 
+  aiPhotoPercent(playerId: string): number | null {
+    const status = this.aiPhotoStatuses[playerId] || '';
+    const match = status.match(/(\\d{1,3})%/);
+    return match ? Math.min(100, Number(match[1])) : null;
+  }
+
+  aiPhotoLabel(playerId: string): string {
+    const status = this.aiPhotoStatuses[playerId] || '';
+    if (status.includes('Loading AI model')) return 'Loading model';
+    if (status.includes('Preparing')) return 'Preparing';
+    if (status.includes('Removing background')) return 'Removing background';
+    if (status.includes('Finishing')) return 'Finishing';
+    if (status.includes('Saving')) return 'Saving';
+    return 'Working';
+  }
+
   cancelAiPhotoQueue(): void {
     this.aiBatchRunId++;
     this.aiPhotoQueue = [];
