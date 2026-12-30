@@ -1,9 +1,9 @@
 <section class="ai-studio" aria-label="Cricbids AI Photo Studio">
   <div class="studio-heading">
-    <div><span class="studio-kicker">CRICBIDS AI PHOTO STUDIO</span><h3>Create waist-up player cutout</h3></div>
+    <div><span class="studio-kicker">CRICBIDS AI PHOTO STUDIO</span><h3>Create shoulder-and-chest player cutout</h3></div>
     <span class="local-badge">Runs on this device</span>
   </div>
-  <p class="studio-note">AI automatically removes the background and frames the player from head to waist on this device. The generated transparent PNG is saved to your auction. The first run downloads the AI model (about 90 MB); it is cached for future use.</p>
+  <p class="studio-note">AI automatically removes the background and frames the player from head to upper chest on this device. The generated transparent PNG is saved to your auction. The first run downloads the AI model (about 90 MB); it is cached for future use.</p>
 
   <div class="studio-progress" *ngIf="loading" aria-live="polite">
     <div class="progress-track"><span [style.width.%]="progress"></span></div>
@@ -13,7 +13,7 @@
 
   <div class="preview-grid" *ngIf="resultUrl">
     <div class="preview-card"><span>Original</span><div class="preview-canvas"><img [src]="originalUrl" alt="Original uploaded player photo"></div></div>
-    <div class="preview-card"><span>Waist-up cutout · Transparent PNG</span><div class="preview-canvas checkerboard"><img [src]="resultUrl" alt="Player photo with background removed"></div></div>
+    <div class="preview-card"><span>Shoulder & chest cutout · Transparent PNG</span><div class="preview-canvas checkerboard"><img [src]="resultUrl" alt="Player photo with background removed"></div></div>
   </div>
 
   <div class="studio-error" *ngIf="error" role="alert">
