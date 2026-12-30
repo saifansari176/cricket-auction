@@ -166,8 +166,10 @@
     <tr *ngFor="let player of filteredPlayers; let i=index">
 
     <td class="player-number-cell">
-      <input *ngIf="canManageAiPhotos" type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (change)="togglePlayerSelection(player, $event)">
-      <span>{{i + 1}}</span>
+      <div class="player-number-content">
+        <input *ngIf="canManageAiPhotos" type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (change)="togglePlayerSelection(player, $event)">
+        <span>{{i + 1}}</span>
+      </div>
     </td>
     <td>
 
