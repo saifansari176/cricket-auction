@@ -13,10 +13,10 @@
         </a>
         <ng-container *ngIf="canManageAiPhotos">
             <button type="button" class="file-action ai-photo-action" [disabled]="aiBatchBusy || !hasPlayersWithoutAiPhoto" (click)="generateAllAiPhotos()">
-                <span aria-hidden="true">✦</span><span>Generate All AI Photos</span>
+                <span aria-hidden="true">✦</span><span>Create Cutouts</span>
             </button>
             <button type="button" class="file-action ai-photo-selected-action" [disabled]="aiBatchBusy || !selectedAiPhotoCount" (click)="generateSelectedAiPhotos()">
-                <span>Generate Selected ({{selectedAiPhotoCount}})</span>
+                <span>Create Selected ({{selectedAiPhotoCount}})</span>
             </button>
         </ng-container>
 
