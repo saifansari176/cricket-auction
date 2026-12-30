@@ -284,7 +284,7 @@ export class PlayerListComponent implements OnDestroy {
 
   aiPhotoPercent(playerId: string): number | null {
     const status = this.aiPhotoStatuses[playerId] || '';
-    const match = status.match(/(\\d{1,3})%/);
+    const match = status.match(/(\d{1,3})%/);
     return match ? Math.min(100, Number(match[1])) : null;
   }
 
