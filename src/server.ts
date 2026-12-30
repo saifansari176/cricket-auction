@@ -575,6 +575,32 @@ const handleFirestoreRequest: express.RequestHandler = async (req, res) => {
     const records = collectionReference(body.collection);
     const payload = body.data || {};
 
+    // AI cutout metadata and references to protected AI assets are admin-only,
+    // even when a non-admin auction manager can edit ordinary player details.
+    const playerCollectionMatch = body.collection.match(/^auctions\/([^/]+)\/players$/);
+    if (user && playerCollectionMatch
+      && ['add', 'set', 'update', 'createIfNoMatchingField'].includes(body.action)) {
+      const profile = await firestore.doc(`users/${user.uid}`).get();
+      if (profile.data()?.['role'] !== 'admin') {
+        const existingPlayer = body.id ? await records.doc(body.id).get() : null;
+        const existingData = existingPlayer?.data() || {};
+        for (const field of ['originalPhoto', 'aiPhoto']) {
+          const requestedValue = Object.prototype.hasOwnProperty.call(payload, field)
+            ? payload[field]
+            : existingData[field];
+          if ((requestedValue || '') !== (existingData[field] || '')) {
+            throw new Error('Only administrators can change AI player photos.');
+          }
+        }
+        const requestedPhoto = payload['photo'];
+        if (typeof requestedPhoto === 'string'
+          && requestedPhoto !== existingData['photo']
+          && /\/ai-players%2f/i.test(requestedPhoto)) {
+          throw new Error('Only administrators can assign AI-generated player photos.');
+        }
+      }
+    }
+
     // Never allow a client to assign an auction to a different owner.
     if (body.collection === 'auctions' && body.action === 'add' && user) {
       payload['createdBy'] = user.uid;
