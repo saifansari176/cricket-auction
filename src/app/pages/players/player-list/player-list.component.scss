@@ -511,6 +511,7 @@
 .cricbids-data-table td:nth-child(1) { width: 28px; }
 .cricbids-data-table td:nth-child(2) { width: 34px; }
 .cricbids-data-table td:nth-child(3) { width: 76px; }
+.cricbids-data-table .player-actions-heading,
 .cricbids-data-table .player-actions-cell {
   width: 180px;
   min-width: 0;
@@ -552,7 +553,7 @@
   object-fit: cover;
   transition: filter .2s ease;
 }
-.player-photo-frame.is-processing > img { filter: blur(3px); }
+.player-photo-frame.is-processing > img { filter: blur(calc((100 - var(--progress, 0)) * .035px)); }
 .photo-ai-overlay {
   position: absolute;
   inset: 0;
