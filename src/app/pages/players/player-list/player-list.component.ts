@@ -206,7 +206,7 @@ export class PlayerListComponent implements OnDestroy {
     }
     const runId = ++this.aiBatchRunId;
     this.aiPhotoQueue = [...eligible];
-    this.aiPhotoStatuses = Object.fromEntries(eligible.map(player => [player.id!, 'Waiting…']));
+    this.aiPhotoStatuses = {};
     this.aiBatchTotal = eligible.length;
     this.aiBatchCompleted = 0;
     this.aiBatchFailed = 0;
@@ -237,7 +237,7 @@ export class PlayerListComponent implements OnDestroy {
     } catch (error) {
       console.warn('Unable to prepare AI photo for ' + player.firstName + ':', error);
       this.aiBatchFailed++;
-      if (player.id) this.aiPhotoStatuses[player.id] = 'Could not load photo';
+      if (player.id) delete this.aiPhotoStatuses[player.id];
       await this.processNextAiPhoto(runId);
     }
   }
@@ -258,11 +258,11 @@ export class PlayerListComponent implements OnDestroy {
       await this.playerService.updatePlayer(updated);
       this.players = this.players.map(item => item.id === updated.id ? updated : item);
       this.aiBatchCompleted++;
-      this.aiPhotoStatuses[player.id] = 'AI photo ready';
+      delete this.aiPhotoStatuses[player.id];
     } catch (error) {
       console.error('Unable to save AI photo for ' + player.firstName + ':', error);
       this.aiBatchFailed++;
-      this.aiPhotoStatuses[player.id] = 'Save failed';
+      delete this.aiPhotoStatuses[player.id];
     }
     this.activeAiPlayer = null;
     this.aiPhotoInputFile = null;
@@ -272,7 +272,7 @@ export class PlayerListComponent implements OnDestroy {
   onAiPhotoFailed(error: string): void {
     console.warn('AI photo generation failed:', error);
     this.aiBatchFailed++;
-    if (this.activeAiPlayer?.id) this.aiPhotoStatuses[this.activeAiPlayer.id] = 'Could not create photo';
+    if (this.activeAiPlayer?.id) delete this.aiPhotoStatuses[this.activeAiPlayer.id];
     this.activeAiPlayer = null;
     this.aiPhotoInputFile = null;
     void this.processNextAiPhoto(this.aiBatchRunId);
@@ -296,6 +296,7 @@ export class PlayerListComponent implements OnDestroy {
     this.aiBatchBusy = false;
     this.aiPhotoInputFile = null;
     this.activeAiPlayer = null;
+    this.aiPhotoStatuses = {};
     const summary = 'AI photos completed: ' + this.aiBatchCompleted + '/' + this.aiBatchTotal
       + (this.aiBatchFailed ? '; failed: ' + this.aiBatchFailed : '') + '.';
     if (this.aiBatchFailed) this.message.warning(summary);
