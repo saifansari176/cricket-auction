@@ -139,11 +139,15 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
       const cropHeight = Math.min(canvas.height - cropY, chestCropBottom - cropY + 1);
 
       const portrait = document.createElement('canvas');
-      portrait.width = cropWidth;
-      portrait.height = cropHeight;
+      const outputScale = Math.min(1, 1600 / Math.max(cropWidth, cropHeight));
+      portrait.width = Math.max(1, Math.round(cropWidth * outputScale));
+      portrait.height = Math.max(1, Math.round(cropHeight * outputScale));
       const portraitContext = portrait.getContext('2d');
       if (!portraitContext) throw new Error('Your browser could not prepare the player portrait.');
-      portraitContext.drawImage(canvas, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+      portraitContext.drawImage(
+        canvas, cropX, cropY, cropWidth, cropHeight,
+        0, 0, portrait.width, portrait.height
+      );
 
       const blob = await new Promise<Blob>((resolve, reject) => portrait.toBlob(
         value => value ? resolve(value) : reject(new Error('Could not create a transparent PNG.')),
