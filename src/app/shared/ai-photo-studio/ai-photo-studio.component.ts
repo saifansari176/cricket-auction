@@ -5,6 +5,10 @@ interface BackgroundRemoverInstance {
   removeBackground(bitmap: ImageBitmap): Promise<ImageBitmap>;
 }
 
+// Keep the initialized model alive while the app session is open. The SDK
+// separately caches the downloaded weight files through the browser Cache API.
+let backgroundRemoverPromise: Promise<BackgroundRemoverInstance> | null = null;
+
 @Component({
   selector: 'app-ai-photo-studio',
   standalone: true,
@@ -52,17 +56,27 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
     try {
       // Load the pinned SDK from the app's own Angular bundle. Model weights
       // remain version-pinned on the upstream CDN and are cached by the SDK.
-      const { BackgroundRemover } = await import('@katana-video/web-bg-removal');
+      if (!backgroundRemoverPromise) {
+        backgroundRemoverPromise = import('@katana-video/web-bg-removal')
+          .then(({ BackgroundRemover }) => BackgroundRemover.load('birefnet_lite', {
+            backend: 'auto',
+            dtype: 'auto',
+            weightsBaseUrl: 'https://cdn.katana.video/web-bg-removal/v/0.1.0/',
+            onProgress: (value: number) => this.zone.run(() => {
+              if (currentRun === this.runId) this.progress = Math.round(value * 100);
+            })
+          }))
+          .catch(error => {
+            backgroundRemoverPromise = null;
+            throw error;
+          });
+      }
+      const remover = await backgroundRemoverPromise;
       if (currentRun !== this.runId) return;
-      const remover = await BackgroundRemover.load('birefnet_lite', {
-        backend: 'auto',
-        dtype: 'auto',
-        weightsBaseUrl: 'https://cdn.katana.video/web-bg-removal/v/0.1.0/',
-        onProgress: (value: number) => this.zone.run(() => {
-          if (currentRun === this.runId) this.progress = Math.round(value * 100);
-        })
-      });
       if (currentRun !== this.runId) return;
+      if (typeof createImageBitmap !== 'function') {
+        throw new Error('This browser cannot process local images. Please use the latest Chrome, Edge, or Safari.');
+      }
       const bitmap = await createImageBitmap(this.file);
       let cutout: ImageBitmap;
       try {
