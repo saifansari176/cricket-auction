@@ -11,34 +11,34 @@
         </div>
       </header>
 
-      <section class="player-card" aria-label="Current player">
-        <h1>{{ currentPlayer ? (currentPlayer.firstName + ' ' + currentPlayer.lastName) : 'AUCTION STARTING SOON' }}</h1>
-        <div class="player-meta">
-          <span *ngIf="currentPlayer?.playerType">{{ currentPlayer?.playerType }}</span>
-          <span *ngIf="currentPlayer?.note">{{ currentPlayer?.note }}</span>
+      <section class="auction-player-graphic" aria-label="Current player and bidding">
+        <div class="auction-stat-panel base-stat-panel">
+          <span class="auction-stat-label">BASE PRICE</span>
+          <strong class="auction-stat-value">{{ formatBidAmount(currentPlayer?.baseBid || 0) }}</strong>
         </div>
-        <div class="base-price">
-          <span>BASE VALUE</span>
-          <strong>{{ formatBidAmount(currentPlayer?.baseBid || 0) }}</strong>
-        </div>
-      </section>
 
-      <div class="portrait-stage" aria-label="Player photo">
-        <div class="portrait-frame">
-          <img
-            *ngIf="currentPlayer?.photo"
-            [src]="currentPlayer?.photo"
-            [alt]="currentPlayer?.firstName + ' ' + currentPlayer?.lastName">
-          <div class="portrait-placeholder" *ngIf="!currentPlayer?.photo">
-            {{ currentPlayer?.firstName?.charAt(0) || 'CB' }}
+        <div class="auction-center-panel">
+          <div class="auction-portrait-ring" aria-hidden="true"></div>
+          <div class="auction-player-portrait" aria-label="Player photo">
+            <img
+              *ngIf="currentPlayer?.aiPhoto || currentPlayer?.photo"
+              [src]="currentPlayer?.aiPhoto || currentPlayer?.photo"
+              [alt]="currentPlayer?.firstName + ' ' + currentPlayer?.lastName">
+            <div class="portrait-placeholder" *ngIf="!currentPlayer?.aiPhoto && !currentPlayer?.photo">
+              {{ currentPlayer?.firstName?.charAt(0) || 'CB' }}
+            </div>
+          </div>
+          <div class="auction-player-nameplate">
+            <strong>{{ currentPlayer ? (currentPlayer.firstName + ' ' + currentPlayer.lastName) : 'AUCTION STARTING SOON' }}</strong>
+            <span *ngIf="currentPlayer?.playerType">{{ currentPlayer?.playerType }}</span>
           </div>
         </div>
-      </div>
 
-      <section class="current-bid-card" aria-label="Current bid">
-        <span class="bid-label">CURRENT BID</span>
-        <strong class="bid-amount">{{ formatBidAmount(currentBid) }}</strong>
-        <span class="bidding-team">{{ highestTeam?.teamName || 'NO BIDS YET' }}</span>
+        <div class="auction-stat-panel current-stat-panel">
+          <span class="auction-stat-label">CURRENT BID</span>
+          <strong class="auction-stat-value">{{ formatBidAmount(currentBid) }}</strong>
+          <small class="auction-bidding-team">{{ highestTeam?.teamName || 'NO BIDS YET' }}</small>
+        </div>
       </section>
 
       <section class="team-summary" aria-label="Team points summary">
