@@ -5,19 +5,6 @@ interface BackgroundRemoverInstance {
   removeBackground(bitmap: ImageBitmap): Promise<ImageBitmap>;
 }
 
-interface AiPhotoStudioBridge {
-  BackgroundRemover: {
-    load(model: string, options?: { onProgress?: (progress: number) => void }): Promise<BackgroundRemoverInstance>;
-  };
-  removerPromise: Promise<BackgroundRemoverInstance> | null;
-}
-
-declare global {
-  interface Window {
-    CricbidsAIPhotoStudio?: AiPhotoStudioBridge;
-  }
-}
-
 @Component({
   selector: 'app-ai-photo-studio',
   standalone: true,
@@ -63,16 +50,18 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
     this.originalUrl = URL.createObjectURL(this.file);
 
     try {
-      const bridge = await this.waitForBridge();
+      // Load the pinned SDK from the app's own Angular bundle. Model weights
+      // remain version-pinned on the upstream CDN and are cached by the SDK.
+      const { BackgroundRemover } = await import('@katana-video/web-bg-removal');
       if (currentRun !== this.runId) return;
-      if (!bridge.removerPromise) {
-        bridge.removerPromise = bridge.BackgroundRemover.load('birefnet_lite', {
-          onProgress: (value) => this.zone.run(() => {
-            if (currentRun === this.runId) this.progress = Math.round(value * 100);
-          })
-        });
-      }
-      const remover = await bridge.removerPromise;
+      const remover = await BackgroundRemover.load('birefnet_lite', {
+        backend: 'auto',
+        dtype: 'auto',
+        weightsBaseUrl: 'https://cdn.katana.video/web-bg-removal/v/0.1.0/',
+        onProgress: (value: number) => this.zone.run(() => {
+          if (currentRun === this.runId) this.progress = Math.round(value * 100);
+        })
+      });
       if (currentRun !== this.runId) return;
       const bitmap = await createImageBitmap(this.file);
       let cutout: ImageBitmap;
@@ -171,13 +160,6 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
     if (this.file) this.accepted.emit(this.file);
   }
 
-  private async waitForBridge(): Promise<AiPhotoStudioBridge> {
-    for (let attempt = 0; attempt < 60; attempt++) {
-      if (window.CricbidsAIPhotoStudio) return window.CricbidsAIPhotoStudio;
-      await new Promise(resolve => setTimeout(resolve, 100));
-    }
-    throw new Error('AI Photo Studio could not load. Check your internet connection and refresh the page.');
-  }
 
   private revokeResult(): void {
     if (this.resultUrl) URL.revokeObjectURL(this.resultUrl);
