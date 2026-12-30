@@ -1321,3 +1321,164 @@
   .auction-player-nameplate strong { font-size: clamp(8px, 2.1vw, 11px); }
   .auction-player-nameplate span { font-size: 6px; }
 }
+
+
+/* Reference-matched connected auction lower third.
+   One continuous angular base, a raised centre portrait and a joined nameplate. */
+.auction-player-graphic {
+  width: min(92%, 1480px);
+  height: 154px;
+  bottom: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .72fr) minmax(0, 1fr);
+  align-items: end;
+}
+.auction-player-graphic::before {
+  content: '';
+  position: absolute;
+  inset: 34px 0 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #8b1748 0%, #4b0b2d 100%);
+  clip-path: polygon(0 0, 38% 0, 43% 17%, 57% 17%, 62% 0, 100% 0, 96% 100%, 4% 100%);
+  filter: drop-shadow(0 0 3px #fff);
+  border-top: 2px solid #fff;
+}
+.auction-stat-panel {
+  z-index: 1;
+  height: 104px;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.base-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 4% 100%);
+  padding-right: 38px;
+}
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 9% 100%);
+  padding-left: 38px;
+}
+.auction-stat-label {
+  font-size: clamp(14px, 1.35vw, 22px);
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.auction-stat-value {
+  color: #fff;
+  font-size: clamp(22px, 2.15vw, 36px);
+  text-shadow: 0 2px 4px rgb(0 0 0 / 35%);
+}
+.auction-bidding-team {
+  color: #ffe7ef;
+  font-size: clamp(9px, .8vw, 13px);
+}
+.auction-center-panel {
+  z-index: 2;
+  height: 100%;
+  align-items: flex-end;
+}
+.auction-portrait-ring {
+  top: -5px;
+  width: 194px;
+  height: 194px;
+  border: 3px solid #fff;
+  background:
+    radial-gradient(circle, transparent 62%, #9e1b55 63% 69%, transparent 70%),
+    repeating-conic-gradient(from 0deg, #fff 0deg 1deg, transparent 1.5deg 7deg);
+  box-shadow: 0 0 0 5px #8f174b, 0 0 0 8px #2cc5d7, 0 0 22px 8px rgb(255 255 255 / 32%);
+}
+.auction-player-portrait {
+  bottom: 40px;
+  width: 190px;
+  height: 230px;
+}
+.auction-player-nameplate {
+  width: 112%;
+  min-height: 58px;
+  margin-bottom: 0;
+  padding: 8px 12px;
+  transform: none;
+  border: 2px solid #fff;
+  border-radius: 0;
+  background: linear-gradient(105deg, #a51b55, #df286e 50%, #a51b55);
+  box-shadow: 0 5px 16px rgb(0 0 0 / 50%);
+}
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  transform: none;
+}
+.team-summary {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    width: 98%;
+    height: 112px;
+    bottom: 5px;
+    grid-template-columns: minmax(0, 1fr) minmax(118px, .82fr) minmax(0, 1fr);
+  }
+  .auction-player-graphic::before {
+    inset: 28px 0 0;
+  }
+  .auction-stat-panel {
+    height: 76px;
+    padding: 7px 8px 6px;
+    gap: 5px;
+  }
+  .base-stat-panel { padding-right: 15px; }
+  .current-stat-panel { padding-left: 15px; }
+  .auction-stat-label { font-size: clamp(8px, 2.3vw, 13px); }
+  .auction-stat-value { font-size: clamp(12px, 3.5vw, 20px); }
+  .auction-bidding-team { font-size: 7px; }
+  .auction-portrait-ring {
+    top: 1px;
+    width: 132px;
+    height: 132px;
+  }
+  .auction-player-portrait {
+    bottom: 34px;
+    width: 130px;
+    height: 154px;
+  }
+  .auction-player-nameplate {
+    width: 112%;
+    min-height: 42px;
+    padding: 5px 6px;
+  }
+  .auction-player-nameplate strong { font-size: clamp(9px, 2.5vw, 14px); }
+  .auction-player-nameplate span { font-size: 7px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    height: 92px;
+    bottom: 4px;
+    grid-template-columns: minmax(0, 1fr) minmax(92px, .82fr) minmax(0, 1fr);
+  }
+  .auction-player-graphic::before { inset: 24px 0 0; }
+  .auction-stat-panel {
+    height: 62px;
+    padding: 4px 4px;
+    gap: 3px;
+  }
+  .base-stat-panel { padding-right: 9px; }
+  .current-stat-panel { padding-left: 9px; }
+  .auction-stat-label { font-size: clamp(7px, 2vw, 10px); }
+  .auction-stat-value { font-size: clamp(10px, 3vw, 15px); }
+  .auction-bidding-team { font-size: 6px; }
+  .auction-portrait-ring { top: 1px; width: 104px; height: 104px; }
+  .auction-player-portrait {
+    bottom: 29px;
+    width: 102px;
+    height: 120px;
+  }
+  .auction-player-nameplate {
+    min-height: 34px;
+    padding: 3px 4px;
+  }
+  .auction-player-nameplate strong { font-size: clamp(8px, 2.1vw, 11px); }
+  .auction-player-nameplate span { font-size: 6px; }
+}
