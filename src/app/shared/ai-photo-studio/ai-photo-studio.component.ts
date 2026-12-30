@@ -92,8 +92,8 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
         throw new Error('Your browser could not prepare the transparent image.');
       }
 
-      // Find the visible player silhouette from the alpha channel, then keep
-      // the upper 68% of that silhouette for an automatic waist-up portrait.
+      // Detect the complete player silhouette, then calculate a tighter
+      // head-to-upper-chest crop using the upper 48% of the silhouette.
       canvas.width = cutout.width;
       canvas.height = cutout.height;
       context.drawImage(cutout, 0, 0);
@@ -115,14 +115,25 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
         throw new Error('The AI could not detect the player clearly. Try a brighter, front-facing photo.');
       }
 
-      const subjectWidth = maxX - minX + 1;
       const subjectHeight = maxY - minY + 1;
-      const sidePadding = Math.round(subjectWidth * 0.08);
-      const topPadding = Math.round(subjectHeight * 0.035);
-      const cropX = Math.max(0, minX - sidePadding);
+      const chestCropBottom = Math.min(canvas.height - 1, minY + Math.round(subjectHeight * 0.48));
+      let upperMinX = canvas.width, upperMaxX = -1;
+      for (let y = minY; y <= chestCropBottom; y++) {
+        for (let x = 0; x < canvas.width; x++) {
+          if (pixels.data[(y * canvas.width + x) * 4 + 3] > 18) {
+            upperMinX = Math.min(upperMinX, x);
+            upperMaxX = Math.max(upperMaxX, x);
+          }
+        }
+      }
+
+      const cropSubjectWidth = upperMaxX >= upperMinX ? upperMaxX - upperMinX + 1 : maxX - minX + 1;
+      const sidePadding = Math.round(cropSubjectWidth * 0.10);
+      const topPadding = Math.round(subjectHeight * 0.025);
+      const cropX = Math.max(0, (upperMaxX >= upperMinX ? upperMinX : minX) - sidePadding);
       const cropY = Math.max(0, minY - topPadding);
-      const cropWidth = Math.min(canvas.width - cropX, subjectWidth + sidePadding * 2);
-      const cropHeight = Math.min(canvas.height - cropY, Math.round(subjectHeight * 0.68) + topPadding);
+      const cropWidth = Math.min(canvas.width - cropX, cropSubjectWidth + sidePadding * 2);
+      const cropHeight = Math.min(canvas.height - cropY, chestCropBottom - cropY + 1);
 
       const portrait = document.createElement('canvas');
       portrait.width = cropWidth;
