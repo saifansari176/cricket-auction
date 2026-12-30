@@ -24,11 +24,16 @@ service firebase.storage {
 
     // Public pages render these images by URL, but cannot enumerate the bucket.
     match /{folder}/{fileName} {
-      allow get: if folder in ['players', 'teams', 'auction'];
+      allow get: if folder in ['players', 'ai-players', 'teams', 'auction'];
 
       // Public player registration intentionally supports anonymous photo uploads.
       // UUID filenames and MIME/size checks reduce arbitrary-path and non-image uploads.
       allow create: if folder == 'players' && hasValidImageMetadata(fileName);
+
+      // AI-generated player cutouts are uploaded only by active administrators.
+      allow create: if folder == 'ai-players'
+        && isActiveAdmin()
+        && hasValidImageMetadata(fileName);
 
       // Team and auction logos still require an authenticated Firebase user.
       allow create: if request.auth != null
