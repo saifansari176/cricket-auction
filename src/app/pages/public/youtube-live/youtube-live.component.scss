@@ -1082,3 +1082,225 @@
 .portrait-placeholder {
   background: transparent !important;
 }
+
+
+/* =========================================================
+   TV-STYLE PLAYER LOWER THIRD
+   Keeps the browser source transparent for OBS/YouTube.
+========================================================= */
+.broadcast-overlay {
+  bottom: 0;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.player-presentation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.auction-lower-third {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: clamp(22px, 4.5vh, 54px);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 1.18fr) minmax(0, 1fr);
+  min-height: clamp(84px, 11vh, 122px);
+  border: 1px solid rgb(255 221 164 / 76%);
+  border-radius: 13px;
+  overflow: hidden;
+  background: linear-gradient(100deg, rgb(48 14 37 / 96%), rgb(93 25 58 / 96%) 48%, rgb(43 14 37 / 97%));
+  box-shadow: 0 8px 26px rgb(0 0 0 / 48%), inset 0 1px rgb(255 255 255 / 18%);
+  clip-path: polygon(2.2% 0, 97.8% 0, 100% 50%, 97.8% 100%, 2.2% 100%, 0 50%);
+}
+.lower-third-price,
+.lower-third-player,
+.lower-third-bid {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px clamp(10px, 2vw, 28px);
+  text-align: center;
+}
+.lower-third-price {
+  align-items: flex-start;
+  padding-left: clamp(22px, 3.4vw, 54px);
+  border-right: 1px solid rgb(255 230 195 / 24%);
+  background: linear-gradient(100deg, rgb(25 14 40 / 30%), transparent);
+}
+.lower-third-bid {
+  align-items: flex-end;
+  padding-right: clamp(22px, 3.4vw, 54px);
+  border-left: 1px solid rgb(255 230 195 / 24%);
+  background: linear-gradient(260deg, rgb(25 14 40 / 30%), transparent);
+}
+.lower-third-price span,
+.lower-third-bid span {
+  color: #f4d8bd;
+  font-size: clamp(10px, .95vw, 16px);
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.lower-third-price strong,
+.lower-third-bid strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(20px, 2.25vw, 38px);
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+}
+.lower-third-player {
+  padding-top: clamp(75px, 9vh, 108px);
+  gap: 3px;
+  background: linear-gradient(180deg, rgb(125 35 72 / 25%), rgb(38 15 39 / 20%));
+}
+.lower-third-player-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: #fff4df;
+  font-size: clamp(17px, 2vw, 32px);
+  font-weight: 950;
+  letter-spacing: .055em;
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 55%);
+}
+.lower-third-player small,
+.lower-third-bid small {
+  max-width: 100%;
+  overflow: hidden;
+  color: #f2c7a9;
+  font-size: clamp(9px, .82vw, 13px);
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.player-portrait-stage {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(76px, 11.5vh, 132px);
+  z-index: 4;
+  width: clamp(150px, 18vw, 300px);
+  height: clamp(210px, 37vh, 390px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+.player-portrait-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 46%));
+}
+.player-portrait-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #fff;
+  font-size: clamp(54px, 7vw, 110px);
+  font-weight: 950;
+  text-shadow: 0 4px 18px rgb(0 0 0 / 65%);
+}
+.team-summary {
+  top: clamp(95px, 14vh, 170px);
+  right: 4.1%;
+  bottom: auto;
+  width: clamp(190px, 20vw, 310px);
+  height: auto;
+  max-height: 30vh;
+  opacity: .92;
+}
+.result-announcement {
+  bottom: clamp(190px, 28vh, 300px);
+}
+@media (max-width: 760px) {
+  .auction-lower-third {
+    left: 2%;
+    right: 2%;
+    bottom: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(90px, .9fr) minmax(0, 1fr);
+    min-height: 72px;
+  }
+  .lower-third-price,
+  .lower-third-bid {
+    gap: 4px;
+    padding: 8px 7px;
+  }
+  .lower-third-price { padding-left: 12px; }
+  .lower-third-bid { padding-right: 12px; }
+  .lower-third-price span,
+  .lower-third-bid span { font-size: clamp(8px, 1.8vw, 11px); letter-spacing: .08em; }
+  .lower-third-price strong,
+  .lower-third-bid strong { font-size: clamp(13px, 3vw, 21px); }
+  .lower-third-player { padding-top: 56px; gap: 2px; }
+  .lower-third-player-name { font-size: clamp(10px, 2.7vw, 17px); }
+  .lower-third-player small,
+  .lower-third-bid small { font-size: clamp(7px, 1.5vw, 10px); }
+  .player-portrait-stage {
+    bottom: 68px;
+    width: clamp(100px, 22vw, 170px);
+    height: clamp(140px, 27vh, 220px);
+  }
+  .team-summary {
+    top: 85px;
+    right: 2%;
+    width: clamp(140px, 25vw, 210px);
+    max-height: 24vh;
+  }
+  .result-announcement { bottom: 190px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-lower-third {
+    bottom: 12px;
+    left: 2%;
+    right: 2%;
+    min-height: 62px;
+    grid-template-columns: minmax(0, 1fr) minmax(76px, .85fr) minmax(0, 1fr);
+  }
+  .lower-third-price,
+  .lower-third-bid { padding: 6px 5px; }
+  .lower-third-price { padding-left: 9px; }
+  .lower-third-bid { padding-right: 9px; }
+  .lower-third-price span,
+  .lower-third-bid span { font-size: clamp(7px, 2vw, 9px); }
+  .lower-third-price strong,
+  .lower-third-bid strong { font-size: clamp(11px, 3.3vw, 16px); }
+  .lower-third-player { padding-top: 42px; }
+  .lower-third-player-name { font-size: clamp(9px, 2.5vw, 12px); }
+  .lower-third-player small,
+  .lower-third-bid small { font-size: 7px; }
+  .player-portrait-stage {
+    bottom: 58px;
+    width: clamp(76px, 24vw, 120px);
+    height: clamp(115px, 22vh, 170px);
+  }
+  .team-summary {
+    top: 70px;
+    right: 2%;
+    width: 34%;
+    max-height: 20vh;
+  }
+  .result-announcement { bottom: 165px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-portrait-stage img { filter: none; }
+}
