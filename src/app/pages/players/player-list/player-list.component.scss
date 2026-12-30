@@ -508,6 +508,41 @@
   vertical-align: middle;
 }
 .cricbids-data-table th { white-space: normal; }
+
+/* Compact, visually balanced selection + row-number column. */
+.cricbids-data-table th.player-number-heading,
+.cricbids-data-table td.player-number-cell {
+  width: 58px !important;
+  min-width: 58px;
+  max-width: 58px;
+  padding: 8px 5px !important;
+  text-align: center;
+  white-space: nowrap;
+}
+.player-number-cell {
+  display: table-cell;
+}
+.player-number-cell > div,
+.player-number-heading > .player-number-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.player-number-cell input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  margin: 0;
+  vertical-align: middle;
+}
+.player-number-cell span {
+  display: inline-block;
+  min-width: 10px;
+  line-height: 1;
+  text-align: center;
+}
+
 .cricbids-data-table td:nth-child(1) { width: 28px; }
 .cricbids-data-table td:nth-child(2) { width: 34px; }
 .cricbids-data-table td:nth-child(3) { width: 76px; }
