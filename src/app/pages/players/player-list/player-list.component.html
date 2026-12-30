@@ -166,7 +166,7 @@
     <td>{{i + 1}}</td>
     <td>
 
-      <div class="player-photo-frame" [class.is-processing]="!!aiPhotoStatuses[player.id || '']" [style.--progress]="aiPhotoPercent(player.id || '') ?? 0">
+      <div *ngIf="player.photo && !isPhotoBroken(player.photo)" class="player-photo-frame" [class.is-processing]="!!aiPhotoStatuses[player.id || '']" [style.--progress]="aiPhotoPercent(player.id || '') ?? 0">
         <img
           *ngIf="player.photo && !isPhotoBroken(player.photo)"
           [src]="player.photo"
@@ -231,7 +231,7 @@
     <details *ngFor="let player of filteredPlayers; let i = index" class="player-accordion">
         <summary>
             <input *ngIf="canManageAiPhotos" type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (click)="$event.stopPropagation()" (change)="togglePlayerSelection(player, $event)">
-            <span class="mobile-player-photo-frame" [class.is-processing]="!!aiPhotoStatuses[player.id || '']">
+            <span *ngIf="player.photo && !isPhotoBroken(player.photo)" class="mobile-player-photo-frame" [class.is-processing]="!!aiPhotoStatuses[player.id || '']">
                 <img *ngIf="player.photo && !isPhotoBroken(player.photo)" [src]="player.photo" (error)="markPhotoBroken(player.photo)" (click)="openPreview(player.photo, player.firstName + ' ' + player.lastName)" title="Click to preview" alt="Player photo" style="cursor:pointer">
                 <span *ngIf="aiPhotoStatuses[player.id || '']" class="mobile-photo-ai-overlay" role="status">{{aiPhotoPercent(player.id || '') !== null ? aiPhotoPercent(player.id || '') + '%' : 'AI'}}</span>
             </span>
