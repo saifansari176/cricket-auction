@@ -135,8 +135,8 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
         throw new Error('Your browser could not prepare the transparent image.');
       }
 
-      // Detect the complete player silhouette, then calculate a tighter
-      // head-to-upper-chest crop using the upper 48% of the silhouette.
+      // Detect the complete player silhouette, then keep the full head,
+      // shoulders and a generous upper-chest/jersey area in the final cutout.
       canvas.width = cutout.width;
       canvas.height = cutout.height;
       context.drawImage(cutout, 0, 0);
@@ -159,24 +159,32 @@ export class AiPhotoStudioComponent implements OnChanges, OnDestroy {
       }
 
       const subjectHeight = maxY - minY + 1;
-      const chestCropBottom = Math.min(canvas.height - 1, minY + Math.round(subjectHeight * 0.48));
-      let upperMinX = canvas.width, upperMaxX = -1;
-      for (let y = minY; y <= chestCropBottom; y++) {
+      // 48% ended around the face on many portrait photos. 76% retains
+      // shoulders and enough jersey/chest for a recognisable player cutout.
+      const upperBodyCropBottom = Math.min(
+        canvas.height - 1,
+        minY + Math.round(subjectHeight * 0.76)
+      );
+      let upperBodyMinX = canvas.width, upperBodyMaxX = -1;
+      for (let y = minY; y <= upperBodyCropBottom; y++) {
         for (let x = 0; x < canvas.width; x++) {
           if (pixels.data[(y * canvas.width + x) * 4 + 3] > 18) {
-            upperMinX = Math.min(upperMinX, x);
-            upperMaxX = Math.max(upperMaxX, x);
+            upperBodyMinX = Math.min(upperBodyMinX, x);
+            upperBodyMaxX = Math.max(upperBodyMaxX, x);
           }
         }
       }
 
-      const cropSubjectWidth = upperMaxX >= upperMinX ? upperMaxX - upperMinX + 1 : maxX - minX + 1;
-      const sidePadding = Math.round(cropSubjectWidth * 0.10);
-      const topPadding = Math.round(subjectHeight * 0.025);
-      const cropX = Math.max(0, (upperMaxX >= upperMinX ? upperMinX : minX) - sidePadding);
+      const cropSubjectWidth = upperBodyMaxX >= upperBodyMinX
+        ? upperBodyMaxX - upperBodyMinX + 1
+        : maxX - minX + 1;
+      // Extra horizontal breathing room prevents the shoulder edges being clipped.
+      const sidePadding = Math.round(cropSubjectWidth * 0.18);
+      const topPadding = Math.round(subjectHeight * 0.035);
+      const cropX = Math.max(0, (upperBodyMaxX >= upperBodyMinX ? upperBodyMinX : minX) - sidePadding);
       const cropY = Math.max(0, minY - topPadding);
       const cropWidth = Math.min(canvas.width - cropX, cropSubjectWidth + sidePadding * 2);
-      const cropHeight = Math.min(canvas.height - cropY, chestCropBottom - cropY + 1);
+      const cropHeight = Math.min(canvas.height - cropY, upperBodyCropBottom - cropY + 1);
 
       const portrait = document.createElement('canvas');
       const outputScale = Math.min(1, 1600 / Math.max(cropWidth, cropHeight));
