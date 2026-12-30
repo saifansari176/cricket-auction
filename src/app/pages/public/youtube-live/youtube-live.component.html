@@ -11,38 +11,34 @@
         </div>
       </header>
 
-      <section class="player-presentation" aria-label="Current player presentation">
-        <div class="player-portrait-stage" aria-label="Player photo">
+      <section class="player-card" aria-label="Current player">
+        <h1>{{ currentPlayer ? (currentPlayer.firstName + ' ' + currentPlayer.lastName) : 'AUCTION STARTING SOON' }}</h1>
+        <div class="player-meta">
+          <span *ngIf="currentPlayer?.playerType">{{ currentPlayer?.playerType }}</span>
+          <span *ngIf="currentPlayer?.note">{{ currentPlayer?.note }}</span>
+        </div>
+        <div class="base-price">
+          <span>BASE VALUE</span>
+          <strong>{{ formatBidAmount(currentPlayer?.baseBid || 0) }}</strong>
+        </div>
+      </section>
+
+      <div class="portrait-stage" aria-label="Player photo">
+        <div class="portrait-frame">
           <img
-            *ngIf="currentPlayer?.aiPhoto || currentPlayer?.photo"
-            [src]="currentPlayer?.aiPhoto || currentPlayer?.photo"
+            *ngIf="currentPlayer?.photo"
+            [src]="currentPlayer?.photo"
             [alt]="currentPlayer?.firstName + ' ' + currentPlayer?.lastName">
-          <div class="player-portrait-placeholder" *ngIf="!currentPlayer?.aiPhoto && !currentPlayer?.photo">
+          <div class="portrait-placeholder" *ngIf="!currentPlayer?.photo">
             {{ currentPlayer?.firstName?.charAt(0) || 'CB' }}
           </div>
         </div>
+      </div>
 
-        <div class="auction-lower-third">
-          <div class="lower-third-price">
-            <span>BASE PRICE</span>
-            <strong>{{ formatBidAmount(currentPlayer?.baseBid || 0) }}</strong>
-          </div>
-
-          <div class="lower-third-player">
-            <div class="center-player-nameplate">
-              <span class="lower-third-player-name">
-                {{ currentPlayer ? (currentPlayer.firstName + ' ' + currentPlayer.lastName) : 'AUCTION STARTING SOON' }}
-              </span>
-              <small *ngIf="currentPlayer?.playerType">{{ currentPlayer?.playerType }}</small>
-            </div>
-          </div>
-
-          <div class="lower-third-bid">
-            <span>CURRENT BID</span>
-            <strong>{{ formatBidAmount(currentBid) }}</strong>
-            <small>{{ highestTeam?.teamName || 'NO BIDS YET' }}</small>
-          </div>
-        </div>
+      <section class="current-bid-card" aria-label="Current bid">
+        <span class="bid-label">CURRENT BID</span>
+        <strong class="bid-amount">{{ formatBidAmount(currentBid) }}</strong>
+        <span class="bidding-team">{{ highestTeam?.teamName || 'NO BIDS YET' }}</span>
       </section>
 
       <section class="team-summary" aria-label="Team points summary">
