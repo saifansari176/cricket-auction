@@ -1542,3 +1542,87 @@
     column-gap: 3px;
   }
 }
+
+
+/* Final panel geometry from the updated reference:
+   square centre name panel, with only the inner edges of the side panels angled. */
+.auction-player-graphic {
+  width: min(80%, 1220px);
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.auction-player-graphic::before {
+  display: none;
+}
+
+.base-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  padding-right: 38px;
+}
+
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+  padding-left: 38px;
+}
+
+.auction-center-panel {
+  min-width: 0;
+}
+
+.auction-player-nameplate {
+  width: 100%;
+  transform: none;
+  border-radius: 0;
+}
+
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    width: 94%;
+    grid-template-columns: minmax(0, 1fr) minmax(118px, .9fr) minmax(0, 1fr);
+    column-gap: 5px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    padding-right: 15px;
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+    padding-left: 15px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    width: 94%;
+    grid-template-columns: minmax(0, 1fr) minmax(92px, .9fr) minmax(0, 1fr);
+    column-gap: 3px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    padding-right: 9px;
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+    padding-left: 9px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+    transform: none;
+  }
+}
