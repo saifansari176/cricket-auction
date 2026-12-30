@@ -14,6 +14,10 @@ export class StorageService {
     return this.loading.track(() => this.uploadRemoteFile(file, 'players'));
   }
 
+  async uploadAiPlayerImage(file: File): Promise<string> {
+    return this.loading.track(() => this.uploadRemoteFile(file, 'ai-players'));
+  }
+
   async uploadTeamLogo(file: File): Promise<string> {
     return this.loading.track(() => this.uploadRemoteFile(file, 'teams'));
   }
