@@ -104,8 +104,12 @@
 
 <tr>
 
-    <th *ngIf="canManageAiPhotos"><input type="checkbox" aria-label="Select all visible eligible players" (change)="toggleAllVisiblePlayers($event)"></th>
-    <th>#</th>
+    <th class="player-number-heading">
+      <div class="player-number-cell">
+        <input *ngIf="canManageAiPhotos" type="checkbox" aria-label="Select all visible eligible players" (change)="toggleAllVisiblePlayers($event)">
+        <span>#</span>
+      </div>
+    </th>
 
     <th>Photo</th>
 
@@ -162,8 +166,10 @@
     <tbody>
     <tr *ngFor="let player of filteredPlayers; let i=index">
 
-    <td *ngIf="canManageAiPhotos"><input type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (change)="togglePlayerSelection(player, $event)"></td>
-    <td>{{i + 1}}</td>
+    <td class="player-number-cell">
+      <input *ngIf="canManageAiPhotos" type="checkbox" [checked]="selectedPlayerIds.includes(player.id || '')" [disabled]="!player.photo || !!player.aiPhoto || aiBatchBusy" [attr.aria-label]="'Select ' + player.firstName + ' ' + player.lastName" (change)="togglePlayerSelection(player, $event)">
+      <span>{{i + 1}}</span>
+    </td>
     <td>
 
       <div *ngIf="player.photo && !isPhotoBroken(player.photo)" class="player-photo-frame" [class.is-processing]="!!aiPhotoStatuses[player.id || '']" [style.--progress]="aiPhotoPercent(player.id || '') ?? 0">
