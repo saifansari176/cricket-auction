@@ -48,6 +48,7 @@ export class PlayerListComponent implements OnDestroy {
   selectedPlayerIds: string[] = [];
   aiPhotoInputFile: File | null = null;
   activeAiPlayer: Player | null = null;
+  aiPhotoStatuses: Record<string, string> = {};
   aiBatchBusy = false;
   aiBatchTotal = 0;
   aiBatchCompleted = 0;
@@ -205,6 +206,7 @@ export class PlayerListComponent implements OnDestroy {
     }
     const runId = ++this.aiBatchRunId;
     this.aiPhotoQueue = [...eligible];
+    this.aiPhotoStatuses = Object.fromEntries(eligible.map(player => [player.id!, 'Waiting…']));
     this.aiBatchTotal = eligible.length;
     this.aiBatchCompleted = 0;
     this.aiBatchFailed = 0;
@@ -222,6 +224,7 @@ export class PlayerListComponent implements OnDestroy {
 
     const player = this.aiPhotoQueue.shift()!;
     this.activeAiPlayer = player;
+    this.aiPhotoStatuses[player.id!] = 'Preparing photo…';
     this.aiPhotoInputFile = null;
     try {
       const response = await fetch(player.photo, { mode: 'cors' });
@@ -234,6 +237,7 @@ export class PlayerListComponent implements OnDestroy {
     } catch (error) {
       console.warn('Unable to prepare AI photo for ' + player.firstName + ':', error);
       this.aiBatchFailed++;
+      if (player.id) this.aiPhotoStatuses[player.id] = 'Could not load photo';
       await this.processNextAiPhoto(runId);
     }
   }
@@ -243,6 +247,7 @@ export class PlayerListComponent implements OnDestroy {
     const player = this.activeAiPlayer;
     if (!player?.id) return;
     try {
+      this.aiPhotoStatuses[player.id] = 'Saving photo…';
       const aiPhoto = await this.storageService.uploadAiPlayerImage(file);
       const updated: Player = {
         ...player,
@@ -253,9 +258,11 @@ export class PlayerListComponent implements OnDestroy {
       await this.playerService.updatePlayer(updated);
       this.players = this.players.map(item => item.id === updated.id ? updated : item);
       this.aiBatchCompleted++;
+      this.aiPhotoStatuses[player.id] = 'AI photo ready';
     } catch (error) {
       console.error('Unable to save AI photo for ' + player.firstName + ':', error);
       this.aiBatchFailed++;
+      this.aiPhotoStatuses[player.id] = 'Save failed';
     }
     this.activeAiPlayer = null;
     this.aiPhotoInputFile = null;
@@ -265,14 +272,20 @@ export class PlayerListComponent implements OnDestroy {
   onAiPhotoFailed(error: string): void {
     console.warn('AI photo generation failed:', error);
     this.aiBatchFailed++;
+    if (this.activeAiPlayer?.id) this.aiPhotoStatuses[this.activeAiPlayer.id] = 'Could not create photo';
     this.activeAiPlayer = null;
     this.aiPhotoInputFile = null;
     void this.processNextAiPhoto(this.aiBatchRunId);
   }
 
+  updateAiPhotoStatus(status: string): void {
+    if (this.activeAiPlayer?.id) this.aiPhotoStatuses[this.activeAiPlayer.id] = status;
+  }
+
   cancelAiPhotoQueue(): void {
     this.aiBatchRunId++;
     this.aiPhotoQueue = [];
+    this.aiPhotoStatuses = {};
     this.aiPhotoInputFile = null;
     this.activeAiPlayer = null;
     this.aiBatchBusy = false;
