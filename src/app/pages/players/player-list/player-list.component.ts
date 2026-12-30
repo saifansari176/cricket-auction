@@ -243,7 +243,7 @@ export class PlayerListComponent implements OnDestroy {
     const player = this.activeAiPlayer;
     if (!player?.id) return;
     try {
-      const aiPhoto = await this.storageService.uploadPlayerImage(file);
+      const aiPhoto = await this.storageService.uploadAiPlayerImage(file);
       const updated: Player = {
         ...player,
         originalPhoto: player.originalPhoto || player.photo,
