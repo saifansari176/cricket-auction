@@ -53,6 +53,7 @@ export class PlayerListComponent implements OnDestroy {
   aiBatchTotal = 0;
   aiBatchCompleted = 0;
   aiBatchFailed = 0;
+  private aiBatchFirstError = '';
   private aiPhotoQueue: Player[] = [];
   private aiBatchRunId = 0;
 
@@ -210,6 +211,7 @@ export class PlayerListComponent implements OnDestroy {
     this.aiBatchTotal = eligible.length;
     this.aiBatchCompleted = 0;
     this.aiBatchFailed = 0;
+    this.aiBatchFirstError = '';
     this.aiBatchBusy = true;
     this.selectedPlayerIds = [];
     await this.processNextAiPhoto(runId);
@@ -236,6 +238,7 @@ export class PlayerListComponent implements OnDestroy {
       this.aiPhotoInputFile = new File([blob], 'player-' + player.id + '.' + extension, { type: blob.type });
     } catch (error) {
       console.warn('Unable to prepare AI photo for ' + player.firstName + ':', error);
+      this.recordAiPhotoError(error);
       this.aiBatchFailed++;
       if (player.id) delete this.aiPhotoStatuses[player.id];
       await this.processNextAiPhoto(runId);
@@ -261,6 +264,7 @@ export class PlayerListComponent implements OnDestroy {
       delete this.aiPhotoStatuses[player.id];
     } catch (error) {
       console.error('Unable to save AI photo for ' + player.firstName + ':', error);
+      this.recordAiPhotoError(error);
       this.aiBatchFailed++;
       delete this.aiPhotoStatuses[player.id];
     }
@@ -271,11 +275,19 @@ export class PlayerListComponent implements OnDestroy {
 
   onAiPhotoFailed(error: string): void {
     console.warn('AI photo generation failed:', error);
+    this.recordAiPhotoError(error);
     this.aiBatchFailed++;
     if (this.activeAiPlayer?.id) delete this.aiPhotoStatuses[this.activeAiPlayer.id];
     this.activeAiPlayer = null;
     this.aiPhotoInputFile = null;
     void this.processNextAiPhoto(this.aiBatchRunId);
+  }
+
+  private recordAiPhotoError(error: unknown): void {
+    if (this.aiBatchFirstError) return;
+    this.aiBatchFirstError = error instanceof Error
+      ? error.message
+      : String(error || 'Unknown AI photo error');
   }
 
   updateAiPhotoStatus(status: string): void {
@@ -314,7 +326,8 @@ export class PlayerListComponent implements OnDestroy {
     this.activeAiPlayer = null;
     this.aiPhotoStatuses = {};
     const summary = 'AI photos completed: ' + this.aiBatchCompleted + '/' + this.aiBatchTotal
-      + (this.aiBatchFailed ? '; failed: ' + this.aiBatchFailed : '') + '.';
+      + (this.aiBatchFailed ? '; failed: ' + this.aiBatchFailed : '') + '.'
+      + (this.aiBatchFirstError ? '\\nFirst error: ' + this.aiBatchFirstError : '');
     if (this.aiBatchFailed) this.message.warning(summary);
     else this.message.success(summary);
   }
