@@ -1836,3 +1836,44 @@
     margin-left: -4px;
   }
 }
+
+
+/* Remove the visible seams caused by the angled clip-path edges.
+   Extend each panel into its neighbour so the coloured shapes physically meet. */
+.auction-player-graphic {
+  column-gap: 0 !important;
+}
+
+.base-stat-panel {
+  width: calc(100% + 32px) !important;
+  margin-right: -32px !important;
+}
+
+.auction-center-panel {
+  width: calc(100% + 64px) !important;
+  margin-right: -32px !important;
+  margin-left: -32px !important;
+}
+
+.current-stat-panel {
+  width: calc(100% + 32px) !important;
+  margin-left: -32px !important;
+}
+
+@media (max-width: 760px) {
+  .base-stat-panel {
+    width: calc(100% + 18px) !important;
+    margin-right: -18px !important;
+  }
+
+  .auction-center-panel {
+    width: calc(100% + 36px) !important;
+    margin-right: -18px !important;
+    margin-left: -18px !important;
+  }
+
+  .current-stat-panel {
+    width: calc(100% + 18px) !important;
+    margin-left: -18px !important;
+  }
+}
