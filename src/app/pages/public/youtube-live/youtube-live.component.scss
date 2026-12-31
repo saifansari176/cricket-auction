@@ -1926,3 +1926,47 @@
 .auction-bidding-team {
   opacity: .82;
 }
+
+
+/* Slightly compact the complete lower-third so it feels less stretched. */
+@media (min-width: 761px) {
+  .auction-player-graphic {
+    width: min(74%, 1120px);
+    height: 138px;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, .9fr) minmax(0, 1fr);
+  }
+
+  .auction-stat-panel {
+    height: 92px;
+  }
+
+  .auction-player-nameplate {
+    min-height: 88px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 72px !important;
+    width: 180px;
+    height: 215px;
+  }
+}
+
+@media (max-width: 760px) {
+  .auction-player-nameplate {
+    min-height: 88px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 70px !important;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-nameplate {
+    min-height: 78px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 66px !important;
+  }
+}
