@@ -1626,3 +1626,82 @@
     transform: none;
   }
 }
+
+
+/* Final trapezoid geometry matching the three-panel reference sketch.
+   All three panels narrow toward the bottom; the centre nameplate is not rectangular. */
+.auction-player-graphic {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.base-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+  padding-right: 38px;
+}
+
+.auction-player-nameplate {
+  width: 100%;
+  min-height: 58px;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  background: linear-gradient(105deg, #a51b55, #df286e 50%, #a51b55);
+  box-shadow: none;
+}
+
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  transform: none;
+}
+
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+  padding-left: 38px;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    grid-template-columns: minmax(0, 1fr) minmax(118px, .9fr) minmax(0, 1fr);
+    column-gap: 5px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+    padding-right: 15px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+    min-height: 42px;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+    padding-left: 15px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    grid-template-columns: minmax(0, 1fr) minmax(92px, .9fr) minmax(0, 1fr);
+    column-gap: 3px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+    padding-right: 9px;
+  }
+
+  .auction-player-nameplate {
+    min-height: 34px;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+    padding-left: 9px;
+  }
+}
