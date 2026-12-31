@@ -1972,17 +1972,22 @@
 }
 
 
-/* Use the supplied transparent circular-ring artwork and rotate it behind
-   the player cutout instead of drawing the ring with CSS gradients. */
+/* Keep the supplied ring anchored to the player portrait.
+   Rotate the artwork around its own centre without moving its position. */
+.auction-player-portrait {
+  position: absolute;
+  isolation: isolate;
+}
+
 .auction-portrait-ring {
   position: absolute;
-  top: -5px;
+  top: 50%;
   left: 50%;
-  z-index: 0;
+  z-index: -1;
   display: block;
   width: 194px;
   height: 194px;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   border: 0;
   border-radius: 0;
   background: none;
@@ -1990,15 +1995,12 @@
   object-fit: contain;
   pointer-events: none;
   animation: auction-ring-rotation 24s linear infinite;
-}
-
-.auction-player-portrait {
-  z-index: 1;
+  transform-origin: center center;
 }
 
 @keyframes auction-ring-rotation {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 @media (max-width: 760px) {
