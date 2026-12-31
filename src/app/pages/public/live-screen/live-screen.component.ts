@@ -168,7 +168,14 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       const previousPlayerId = this.liveState?.currentPlayerId || '';
       this.showResultEvent(state.resultEvent);
       if (state.lastAction === 'bid' || state.lastAction === 'sold' || state.lastAction === 'unsold') {
-        this.pendingIntroPlayerId = '';
+        // A sold/unsold update can already contain the next player's ID.
+        // Preserve that ID while the result animation is playing so the next
+        // player's intro can start once their record is loaded.
+        this.pendingIntroPlayerId = (state.lastAction === 'sold' || state.lastAction === 'unsold')
+          && state.currentPlayerId
+          && state.currentPlayerId !== previousPlayerId
+          ? state.currentPlayerId
+          : '';
         this.hidePlayerIntro();
       } else if (state.currentPlayerId && state.currentPlayerId !== previousPlayerId) {
         if (this.resultAnimation) {
