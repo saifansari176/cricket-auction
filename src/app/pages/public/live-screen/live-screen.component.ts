@@ -27,6 +27,8 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   updating = false;
   resultAnimation: 'sold' | 'unsold' | null = null;
   introVisible = false;
+  introExiting = false;
+  private introTransitionTimer?: ReturnType<typeof setTimeout>;
   private pendingIntroPlayerId = '';
   private auctionId = '';
   private liveStateSubscription?: Unsubscribe;
@@ -50,6 +52,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopLiveUpdates();
     if (this.updateAnimationTimer) clearTimeout(this.updateAnimationTimer);
+    if (this.introTransitionTimer) clearTimeout(this.introTransitionTimer);
   }
 
   async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
@@ -221,11 +224,20 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   private startPlayerIntro(playerId: string): void {
     if (!playerId) return;
     this.pendingIntroPlayerId = '';
+    if (this.introTransitionTimer) clearTimeout(this.introTransitionTimer);
+    this.introExiting = false;
     this.introVisible = true;
   }
 
   private hidePlayerIntro(): void {
-    this.introVisible = false;
+    if (!this.introVisible || this.introExiting) return;
+    this.introExiting = true;
+    if (this.introTransitionTimer) clearTimeout(this.introTransitionTimer);
+    this.introTransitionTimer = setTimeout(() => {
+      this.introVisible = false;
+      this.introExiting = false;
+      this.introTransitionTimer = undefined;
+    }, 580);
   }
 
   private stopLiveUpdates(): void {
