@@ -1745,3 +1745,25 @@
     padding-left: 8px;
   }
 }
+
+
+/* Only the centre nameplate is inverted; side stat panels retain their original taper. */
+.base-stat-panel,
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+
+.auction-player-nameplate {
+  clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 760px) {
+  .base-stat-panel,
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+  }
+
+  .auction-player-nameplate {
+    clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+  }
+}
