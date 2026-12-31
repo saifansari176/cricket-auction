@@ -2316,3 +2316,24 @@
     height: 104px;
   }
 }
+
+
+/* Double the rotating PNG dimensions while keeping its centre anchored. */
+.auction-player-portrait .auction-portrait-ring {
+  width: 388px !important;
+  height: 388px !important;
+}
+
+@media (max-width: 760px) {
+  .auction-player-portrait .auction-portrait-ring {
+    width: 264px !important;
+    height: 264px !important;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-portrait .auction-portrait-ring {
+    width: 208px !important;
+    height: 208px !important;
+  }
+}
