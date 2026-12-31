@@ -2163,22 +2163,7 @@
   isolation: isolate;
 }
 
-.auction-player-portrait .auction-rotation-ring-image {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 0;
-  width: 388px;
-  height: 388px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
 
-.auction-player-portrait > img:not(.auction-rotation-ring-image),
-.auction-player-portrait > .portrait-placeholder {
-  position: relative;
-  z-index: 1;
-}
 
 @media (max-width: 760px) {
   .auction-player-graphic {
@@ -2204,10 +2189,6 @@
     letter-spacing: -0.04em;
   }
 
-  .auction-player-portrait .auction-rotation-ring-image {
-    width: 132px;
-    height: 132px;
-  }
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
@@ -2215,41 +2196,20 @@
     font-size: clamp(10px, 2.8vw, 15px);
   }
 
-  .auction-player-portrait .auction-rotation-ring-image {
-    width: 104px;
-    height: 104px;
-  }
 }
 
 
 /* Double the rotating PNG dimensions while keeping its centre anchored. */
-.auction-player-portrait .auction-rotation-ring-image {
-  width: 388px !important;
-  height: 388px !important;
-}
 
 @media (max-width: 760px) {
-  .auction-player-portrait .auction-rotation-ring-image {
-    width: 264px !important;
-    height: 264px !important;
-  }
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  .auction-player-portrait .auction-rotation-ring-image {
-    width: 208px !important;
-    height: 208px !important;
-  }
 }
 
 
 /* Keep the PNG enlarged and completely static; no rotation rules or animation.
    Keep current-bid and team text inside the visible centre of the angled panel. */
-.auction-player-portrait .auction-rotation-ring-image {
-  width: 388px !important;
-  height: 388px !important;
-  transform: translate(-50%, -50%) !important;
-}
 
 .auction-player-graphic .current-stat-panel {
   padding-right: 8px !important;
@@ -2287,10 +2247,6 @@
 }
 
 @media (max-width: 760px) {
-  .auction-player-portrait .auction-rotation-ring-image {
-    width: 264px !important;
-    height: 264px !important;
-  }
 
   .auction-player-graphic .current-stat-panel {
     padding-right: 5px !important;
@@ -2308,10 +2264,6 @@
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  .auction-player-portrait .auction-rotation-ring-image {
-    width: 208px !important;
-    height: 208px !important;
-  }
 
   .auction-player-graphic .current-stat-panel .auction-stat-value {
     font-size: clamp(8px, 2.2vw, 12px);
