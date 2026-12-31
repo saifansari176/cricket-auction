@@ -2201,3 +2201,118 @@
     margin-right: 0 !important;
   }
 }
+
+
+/* Latest requested fine adjustments: no gaps, wider side panels, readable bid,
+   and rotate the ring around its own fixed centre behind the player cutout. */
+.auction-player-graphic {
+  column-gap: 0 !important;
+}
+
+.auction-player-graphic .base-stat-panel {
+  width: calc(100% + 40px) !important;
+  margin-right: -40px !important;
+  padding-right: 26px !important;
+  padding-left: 24px !important;
+  z-index: 1;
+}
+
+.auction-player-graphic .current-stat-panel {
+  width: calc(100% + 40px) !important;
+  margin-left: -40px !important;
+  padding-right: 24px !important;
+  padding-left: 26px !important;
+  z-index: 1;
+  min-width: 0;
+}
+
+.auction-player-graphic .current-stat-panel .auction-stat-value {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: 2px;
+  overflow: visible;
+  font-size: clamp(18px, 1.8vw, 30px);
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.auction-player-graphic .current-stat-panel .auction-bidding-team {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auction-player-portrait {
+  position: absolute;
+  isolation: isolate;
+}
+
+.auction-player-portrait .auction-portrait-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 194px;
+  height: 194px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transform-origin: 50% 50%;
+  animation: auction-ring-fixed-center-spin 36s linear infinite;
+  pointer-events: none;
+}
+
+.auction-player-portrait > img:not(.auction-portrait-ring),
+.auction-player-portrait > .portrait-placeholder {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes auction-ring-fixed-center-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    column-gap: 0 !important;
+  }
+
+  .auction-player-graphic .base-stat-panel {
+    width: calc(100% + 40px) !important;
+    margin-right: -40px !important;
+    padding-right: 10px !important;
+    padding-left: 9px !important;
+  }
+
+  .auction-player-graphic .current-stat-panel {
+    width: calc(100% + 40px) !important;
+    margin-left: -40px !important;
+    padding-right: 9px !important;
+    padding-left: 10px !important;
+  }
+
+  .auction-player-graphic .current-stat-panel .auction-stat-value {
+    font-size: clamp(11px, 3vw, 18px);
+    letter-spacing: -0.04em;
+  }
+
+  .auction-player-portrait .auction-portrait-ring {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic .current-stat-panel .auction-stat-value {
+    font-size: clamp(10px, 2.8vw, 15px);
+  }
+
+  .auction-player-portrait .auction-portrait-ring {
+    width: 104px;
+    height: 104px;
+  }
+}
