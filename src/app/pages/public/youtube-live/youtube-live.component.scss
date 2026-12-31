@@ -2337,3 +2337,79 @@
     height: 208px !important;
   }
 }
+
+
+/* Latest requested adjustments: static PNG sized to the centre nameplate,
+   plus prevent the current bid and bidding-team label from being clipped. */
+.auction-player-portrait .auction-portrait-ring {
+  width: min(230px, 100vw) !important;
+  height: 88px !important;
+  animation: none !important;
+  rotate: 0deg !important;
+}
+
+.auction-player-graphic .current-stat-panel {
+  padding-right: 12px !important;
+  padding-left: 12px !important;
+  overflow: visible;
+}
+
+.auction-player-graphic .current-stat-panel .auction-stat-value {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 0;
+  font-size: clamp(13px, 1.55vw, 24px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  overflow: visible;
+}
+
+.auction-player-graphic .current-stat-panel .auction-bidding-team {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 2px;
+  font-size: clamp(8px, .82vw, 12px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .auction-player-portrait .auction-portrait-ring {
+    width: min(118px, 100vw) !important;
+    height: 78px !important;
+  }
+
+  .auction-player-graphic .current-stat-panel {
+    padding-right: 7px !important;
+    padding-left: 7px !important;
+  }
+
+  .auction-player-graphic .current-stat-panel .auction-stat-value {
+    font-size: clamp(10px, 2.7vw, 16px);
+    letter-spacing: -0.05em;
+  }
+
+  .auction-player-graphic .current-stat-panel .auction-bidding-team {
+    font-size: clamp(7px, 1.8vw, 10px);
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-portrait .auction-portrait-ring {
+    width: min(92px, 100vw) !important;
+    height: 78px !important;
+  }
+
+  .auction-player-graphic .current-stat-panel .auction-stat-value {
+    font-size: clamp(9px, 2.5vw, 13px);
+  }
+
+  .auction-player-graphic .current-stat-panel .auction-bidding-team {
+    font-size: clamp(6px, 1.6vw, 8px);
+  }
+}
