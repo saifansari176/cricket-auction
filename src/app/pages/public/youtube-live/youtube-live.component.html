@@ -35,7 +35,7 @@
               [src]="introPlayer.aiPhoto || introPlayer.photo"
               [alt]="introPlayer.firstName + ' ' + introPlayer.lastName">
             <div class="intro-player-placeholder" *ngIf="!introPlayer.aiPhoto && !introPlayer.photo">
-              {{ introPlayer.firstName?.charAt(0) || 'P' }}
+              {{ introPlayer.firstName.charAt(0) || 'P' }}
             </div>
           </div>
         </div>
