@@ -1779,3 +1779,60 @@
     column-gap: 10px;
   }
 }
+
+
+/* Let the three panels cross their grid tracks and overlap slightly.
+   The centre nameplate sits above both side panels; overlap is 8px per join. */
+.auction-player-graphic {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+  column-gap: 0;
+  overflow: visible;
+}
+
+.base-stat-panel {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 4px);
+  margin-right: -4px;
+}
+
+.auction-center-panel {
+  position: relative;
+  z-index: 3;
+  width: calc(100% + 8px);
+  margin-right: -4px;
+  margin-left: -4px;
+}
+
+.auction-player-nameplate {
+  width: 100%;
+}
+
+.current-stat-panel {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 4px);
+  margin-left: -4px;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    column-gap: 0;
+  }
+
+  .base-stat-panel {
+    width: calc(100% + 4px);
+    margin-right: -4px;
+  }
+
+  .auction-center-panel {
+    width: calc(100% + 8px);
+    margin-right: -4px;
+    margin-left: -4px;
+  }
+
+  .current-stat-panel {
+    width: calc(100% + 4px);
+    margin-left: -4px;
+  }
+}
