@@ -2152,43 +2152,18 @@
   z-index: 20;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 24% 78%, rgb(20 100 191 / 52%) 0, transparent 38%),
-    radial-gradient(ellipse at 82% 36%, rgb(10 65 133 / 52%) 0, transparent 40%),
-    linear-gradient(112deg, #030d22 0%, #071b3d 48%, #030c20 100%);
+  background: transparent !important;
   color: #fff;
   animation: intro-stage-arrive .65s cubic-bezier(.16,.76,.22,1) both;
 }
 .new-player-intro::before {
-  content: "";
-  position: absolute;
-  inset: -30%;
-  z-index: -1;
-  opacity: .7;
-  background: repeating-conic-gradient(from 8deg at 50% 65%, transparent 0deg 9deg, rgb(53 145 255 / 10%) 9.4deg 10deg, transparent 10.5deg 18deg);
-  animation: intro-stadium-rotate 18s linear infinite;
+  content: none;
 }
 .new-player-intro::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  background: linear-gradient(110deg, transparent 0 42%, rgb(66 164 255 / 12%) 49%, transparent 56%);
-  transform: translateX(-120%);
-  animation: intro-scan 1.25s .45s ease-out both;
+  content: none;
 }
 .intro-stadium-lights {
-  position: absolute;
-  inset: 0;
-  opacity: .85;
-  background:
-    radial-gradient(ellipse at 7% 17%, rgb(255 255 255 / 88%) 0 1px, transparent 3px),
-    radial-gradient(ellipse at 10% 20%, rgb(65 164 255 / 70%), transparent 18%),
-    radial-gradient(ellipse at 92% 18%, rgb(255 255 255 / 80%) 0 1px, transparent 3px),
-    radial-gradient(ellipse at 89% 22%, rgb(49 130 255 / 65%), transparent 19%),
-    linear-gradient(180deg, transparent 62%, rgb(0 0 0 / 44%));
-  background-size: 100% 100%;
+  display: none;
 }
 .intro-flight-path {
   position: absolute;
@@ -2454,7 +2429,7 @@
   .intro-bottom-brand { right: 3%; bottom: 2%; font-size: 8px; }
 }
 @media (max-width: 600px) and (orientation: portrait) {
-  .new-player-intro { background: linear-gradient(145deg, #030d22, #09234a 55%, #030c20); }
+  .new-player-intro { background: transparent !important; }
   .intro-player-visual { bottom: 6%; left: 0; width: 100%; height: 57%; }
   .intro-player-details { top: 17%; right: 5%; left: 5%; width: 90%; align-items: center; text-align: center; }
   .intro-title-ribbon { padding: 5px 20px; }
@@ -2482,17 +2457,6 @@
 }
 
 .broadcast-overlay::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 100%, rgb(25 91 145 / 24%) 0%, transparent 62%),
-    radial-gradient(ellipse at 12% 88%, rgb(17 75 119 / 18%) 0%, transparent 38%),
-    radial-gradient(ellipse at 88% 88%, rgb(100 45 76 / 16%) 0%, transparent 38%),
-    linear-gradient(180deg, transparent 0%, rgb(3 12 29 / 10%) 24%, rgb(3 12 29 / 62%) 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+  content: none;
 }
 
