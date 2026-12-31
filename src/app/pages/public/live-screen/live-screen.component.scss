@@ -3284,7 +3284,7 @@
   animation: intro-meta-in .5s 1s both;
 }
 .intro-base-price span,
-.intro-base-price strong { transform: skewX(8deg); color: #071a35; }
+.intro-base-price strong { color: #071a35; }
 .intro-base-price span { font-size: clamp(11px, 1.15vw, 18px); font-weight: 950; letter-spacing: .1em; }
 .intro-base-price strong { font-size: clamp(19px, 2.5vw, 38px); font-weight: 1000; white-space: nowrap; }
 .intro-floor-ring {
