@@ -1705,3 +1705,43 @@
     padding-left: 9px;
   }
 }
+
+
+/* Corrected to the supplied sketch: every panel has BOTH side edges angled.
+   The side panels and centre nameplate share the same inward-tapering trapezoid. */
+.base-stat-panel,
+.auction-player-nameplate,
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+
+.base-stat-panel {
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+.auction-player-nameplate {
+  width: 100%;
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+.current-stat-panel {
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+@media (max-width: 760px) {
+  .base-stat-panel,
+  .auction-player-nameplate,
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+  }
+
+  .base-stat-panel,
+  .auction-player-nameplate,
+  .current-stat-panel {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
