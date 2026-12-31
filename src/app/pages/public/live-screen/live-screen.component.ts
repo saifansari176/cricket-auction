@@ -27,7 +27,6 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   updating = false;
   resultAnimation: 'sold' | 'unsold' | null = null;
   introVisible = false;
-  private introTimer?: ReturnType<typeof setTimeout>;
   private pendingIntroPlayerId = '';
   private auctionId = '';
   private liveStateSubscription?: Unsubscribe;
@@ -51,7 +50,6 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopLiveUpdates();
     if (this.updateAnimationTimer) clearTimeout(this.updateAnimationTimer);
-    if (this.introTimer) clearTimeout(this.introTimer);
   }
 
   async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
@@ -106,7 +104,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       if (!this.liveStateSubscription) this.lastResultEventId = this.liveState?.resultEvent?.id || this.lastResultEventId;
       this.notFound = !data.auction;
       if (showLoader && this.liveState?.currentPlayerId && this.currentPlayer
-        && this.liveState.lastAction !== 'bid'
+        && !['bid', 'sold', 'unsold'].includes(this.liveState.lastAction || '')
         && Number(this.liveState.currentBid || 0) <= Number(this.currentPlayer.baseBid || 0)) {
         this.startPlayerIntro(this.liveState.currentPlayerId);
       }
@@ -169,7 +167,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       this.dataLoadSequence++;
       const previousPlayerId = this.liveState?.currentPlayerId || '';
       this.showResultEvent(state.resultEvent);
-      if (state.lastAction === 'bid') {
+      if (state.lastAction === 'bid' || state.lastAction === 'sold' || state.lastAction === 'unsold') {
         this.pendingIntroPlayerId = '';
         this.hidePlayerIntro();
       } else if (state.currentPlayerId && state.currentPlayerId !== previousPlayerId) {
@@ -215,18 +213,11 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
 
   private startPlayerIntro(playerId: string): void {
     if (!playerId) return;
-    if (this.introTimer) clearTimeout(this.introTimer);
     this.pendingIntroPlayerId = '';
     this.introVisible = true;
-    this.introTimer = setTimeout(() => {
-      this.introVisible = false;
-      this.introTimer = undefined;
-    }, 5000);
   }
 
   private hidePlayerIntro(): void {
-    if (this.introTimer) clearTimeout(this.introTimer);
-    this.introTimer = undefined;
     this.introVisible = false;
   }
 
