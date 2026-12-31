@@ -3359,3 +3359,18 @@
   .new-player-intro::after { animation-duration: .01ms !important; }
 }
 
+
+
+/* Smooth cinematic exit for the live-screen player introduction. */
+.new-player-intro.is-exiting {
+  pointer-events: none;
+  animation: intro-stage-depart .58s cubic-bezier(.55, 0, .8, .35) both;
+}
+@keyframes intro-stage-depart {
+  0% { opacity: 1; transform: scale(1); filter: blur(0); }
+  45% { opacity: .88; transform: scale(.985) translateY(-8px); }
+  100% { opacity: 0; transform: scale(.94) translateY(-24px); filter: blur(7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-player-intro.is-exiting { animation-duration: .01ms !important; }
+}
