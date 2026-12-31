@@ -2147,7 +2147,7 @@
 
 /* Cinematic new-player reveal: transparent outside the animated stadium stage. */
 .new-player-intro {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 20;
   overflow: hidden;
