@@ -2267,7 +2267,7 @@
   height: 100%;
   align-items: flex-end;
   justify-content: center;
-  animation: intro-player-reveal .95s .18s cubic-bezier(.12,.82,.2,1) both;
+  animation: intro-player-reveal 1.25s .12s cubic-bezier(.16,.82,.22,1) both;
 }
 .intro-player-image-wrap img {
   display: block;
@@ -2407,7 +2407,7 @@
 @keyframes intro-flight-two { 0% { opacity: 0; transform: rotate(12deg) scaleX(.05); } 35% { opacity: .9; } 100% { opacity: 0; transform: rotate(12deg) scaleX(1.2); } }
 @keyframes intro-flare { 0% { opacity: 0; transform: skewX(-18deg) translateX(-180%); } 40% { opacity: 1; } 100% { opacity: 0; transform: skewX(-18deg) translateX(180%); } }
 @keyframes intro-platform-pulse { 0%,100% { opacity: .7; filter: brightness(.9); } 50% { opacity: 1; filter: brightness(1.35); } }
-@keyframes intro-player-reveal { from { opacity: 0; transform: translate3d(-90px, 45px, 0) scale(.82); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes intro-player-reveal { 0% { opacity: 0; transform: translate3d(0, -190px, 0) scale(.88); clip-path: inset(0 0 42% 0); } 58% { opacity: 1; transform: translate3d(0, 18px, 0) scale(1.025); clip-path: inset(0); } 78% { transform: translate3d(0, -8px, 0) scale(1); } 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0); } }
 @keyframes intro-ribbon-in { from { opacity: 0; transform: skewX(-12deg) translateX(100px); } to { opacity: 1; transform: skewX(-12deg) translateX(0); } }
 @keyframes intro-name-in { from { opacity: 0; transform: translateX(55px); filter: blur(8px); } to { opacity: 1; transform: translateX(0); filter: blur(0); } }
 @keyframes intro-meta-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
