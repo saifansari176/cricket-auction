@@ -2001,56 +2001,9 @@
   opacity: 1;
 }
 
-/* The portrait box is the fixed anchor. The PNG rotates in place around
-   its own centre; its translate positioning is never part of the animation. */
 .auction-player-portrait {
   position: absolute;
   isolation: isolate;
-}
-
-.auction-portrait-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  display: block;
-  width: 194px;
-  height: 194px;
-  transform: translate(-50%, -50%);
-  transform-origin: 50% 50%;
-  rotate: 0deg;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  object-fit: contain;
-  pointer-events: none;
-  animation: auction-ring-rotation 36s linear infinite;
-}
-
-@keyframes auction-ring-rotation {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
-}
-
-@media (max-width: 760px) {
-  .auction-portrait-ring {
-    width: 132px;
-    height: 132px;
-  }
-}
-
-@media (max-width: 600px) and (orientation: portrait) {
-  .auction-portrait-ring {
-    width: 104px;
-    height: 104px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .auction-portrait-ring {
-    animation: none;
-  }
 }
 
 
@@ -2203,8 +2156,7 @@
 }
 
 
-/* Latest requested fine adjustments: no gaps, wider side panels, readable bid,
-   and rotate the ring around its own fixed centre behind the player cutout. */
+/* Latest requested fine adjustments: no gaps and wider side panels. */
 .auction-player-graphic {
   column-gap: 0 !important;
 }
@@ -2257,11 +2209,9 @@
   top: 50%;
   left: 50%;
   z-index: 0;
-  width: 194px;
-  height: 194px;
-  transform: translate(-50%, -50%) rotate(0deg);
-  transform-origin: 50% 50%;
-  animation: auction-ring-fixed-center-spin 36s linear infinite;
+  width: 388px;
+  height: 388px;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
@@ -2269,11 +2219,6 @@
 .auction-player-portrait > .portrait-placeholder {
   position: relative;
   z-index: 1;
-}
-
-@keyframes auction-ring-fixed-center-spin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 @media (max-width: 760px) {
@@ -2339,77 +2284,81 @@
 }
 
 
-/* Latest requested adjustments: static PNG sized to the centre nameplate,
-   plus prevent the current bid and bidding-team label from being clipped. */
+/* Keep the PNG enlarged and completely static; no rotation rules or animation.
+   Keep current-bid and team text inside the visible centre of the angled panel. */
 .auction-player-portrait .auction-portrait-ring {
-  width: min(230px, 100vw) !important;
-  height: 88px !important;
-  animation: none !important;
-  rotate: 0deg !important;
+  width: 388px !important;
+  height: 388px !important;
+  transform: translate(-50%, -50%) !important;
 }
 
 .auction-player-graphic .current-stat-panel {
-  padding-right: 12px !important;
-  padding-left: 12px !important;
+  padding-right: 8px !important;
+  padding-left: 8px !important;
+  min-width: 0;
   overflow: visible;
 }
 
 .auction-player-graphic .current-stat-panel .auction-stat-value {
+  display: block;
   width: 100%;
   max-width: 100%;
-  padding-inline: 0;
-  font-size: clamp(13px, 1.55vw, 24px);
-  letter-spacing: -0.045em;
+  min-width: 0;
+  padding: 0;
+  font-size: clamp(11px, 1.35vw, 21px);
+  letter-spacing: -0.055em;
   line-height: 1.15;
+  text-align: center;
   overflow: visible;
+  white-space: nowrap;
 }
 
 .auction-player-graphic .current-stat-panel .auction-bidding-team {
   display: block;
   width: 100%;
   max-width: 100%;
-  padding-inline: 2px;
-  font-size: clamp(8px, .82vw, 12px);
+  padding: 0 2px;
+  font-size: clamp(7px, .72vw, 10px);
   line-height: 1.15;
   letter-spacing: 0;
   text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 @media (max-width: 760px) {
   .auction-player-portrait .auction-portrait-ring {
-    width: min(118px, 100vw) !important;
-    height: 78px !important;
+    width: 264px !important;
+    height: 264px !important;
   }
 
   .auction-player-graphic .current-stat-panel {
-    padding-right: 7px !important;
-    padding-left: 7px !important;
+    padding-right: 5px !important;
+    padding-left: 5px !important;
   }
 
   .auction-player-graphic .current-stat-panel .auction-stat-value {
-    font-size: clamp(10px, 2.7vw, 16px);
-    letter-spacing: -0.05em;
+    font-size: clamp(9px, 2.4vw, 14px);
+    letter-spacing: -0.06em;
   }
 
   .auction-player-graphic .current-stat-panel .auction-bidding-team {
-    font-size: clamp(7px, 1.8vw, 10px);
+    font-size: clamp(6px, 1.55vw, 8px);
   }
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
   .auction-player-portrait .auction-portrait-ring {
-    width: min(92px, 100vw) !important;
-    height: 78px !important;
+    width: 208px !important;
+    height: 208px !important;
   }
 
   .auction-player-graphic .current-stat-panel .auction-stat-value {
-    font-size: clamp(9px, 2.5vw, 13px);
+    font-size: clamp(8px, 2.2vw, 12px);
   }
 
   .auction-player-graphic .current-stat-panel .auction-bidding-team {
-    font-size: clamp(6px, 1.6vw, 8px);
+    font-size: clamp(6px, 1.4vw, 7px);
   }
 }
