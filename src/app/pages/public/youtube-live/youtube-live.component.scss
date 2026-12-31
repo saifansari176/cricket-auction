@@ -2165,3 +2165,39 @@
     inset: 3px;
   }
 }
+
+
+/* Keep a clear 5px separation between the three lower-third sections. */
+.auction-player-graphic {
+  column-gap: 5px !important;
+}
+
+.auction-player-graphic .auction-center-panel {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.auction-player-graphic .auction-player-nameplate {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    column-gap: 5px !important;
+  }
+
+  .auction-player-graphic .auction-center-panel {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .auction-player-graphic .auction-player-nameplate {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
