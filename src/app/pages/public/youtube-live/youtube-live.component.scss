@@ -1877,3 +1877,30 @@
     margin-left: -18px !important;
   }
 }
+
+
+/* Give the inverted centre nameplate the requested height and lift the
+   player portrait so its lower edge clears the taller nameplate. */
+.auction-player-nameplate {
+  min-height: 102px !important;
+}
+
+.auction-player-portrait {
+  bottom: 84px !important;
+}
+
+@media (max-width: 760px) {
+  .auction-player-nameplate {
+    min-height: 102px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 78px !important;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-portrait {
+    bottom: 73px !important;
+  }
+}
