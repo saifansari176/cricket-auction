@@ -24,7 +24,6 @@
 
         <div class="intro-topline">
           <span class="intro-kicker"><i></i> PLAYER INTRODUCTION</span>
-          <img [src]="activeBrandingLogo" [alt]="activeBrandingAlt">
         </div>
 
         <div class="intro-player-visual">
@@ -49,6 +48,8 @@
           <div class="intro-player-type">
             <span class="intro-type-icon" aria-hidden="true">◆</span>
             <span>{{ introPlayer.playerType || 'CRICKET PLAYER' }}</span>
+            <span class="intro-team-divider" *ngIf="introPlayer.currentTeam" aria-hidden="true">·</span>
+            <span class="intro-current-team" *ngIf="introPlayer.currentTeam">{{ introPlayer.currentTeam }}</span>
           </div>
           <div class="intro-base-price">
             <span>BASE PRICE</span>
