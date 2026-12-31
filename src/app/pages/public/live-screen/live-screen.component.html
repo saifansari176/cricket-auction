@@ -52,6 +52,7 @@
 
       <section
         class="new-player-intro live-screen-player-intro"
+        [class.is-exiting]="introExiting"
         *ngIf="introVisible && currentPlayer as introPlayer"
         aria-label="New player introduction"
         aria-live="polite">
@@ -62,7 +63,6 @@
         <div class="intro-scan-flare" aria-hidden="true"></div>
 
         <div class="intro-topline">
-          <span class="intro-kicker"><i></i> PLAYER INTRODUCTION</span>
           <img src="/cricbids-logo.png" alt="Cricbids">
         </div>
 
