@@ -2461,3 +2461,23 @@
   content: none;
 }
 
+
+
+/* Improve current bidding-team readability in the auction overlay. */
+.auction-player-graphic .current-stat-panel .auction-bidding-team {
+  font-size: clamp(11px, 1.05vw, 16px) !important;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic .current-stat-panel .auction-bidding-team {
+    font-size: clamp(8px, 2vw, 12px) !important;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic .current-stat-panel .auction-bidding-team {
+    font-size: clamp(7px, 1.8vw, 10px) !important;
+  }
+}
