@@ -114,15 +114,6 @@
   white-space: nowrap;
 }
 
-.portrait-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  transform: scale(1.3);
-}
-
 .portrait-placeholder {
   display: grid;
   width: 100%;
@@ -398,11 +389,6 @@
   }
 
   /* Keep faces visible in tall player photos on mobile screens. */
-  .portrait-frame img {
-    object-fit: cover;
-    object-position: center 8%;
-    transform: none;
-  }
 
   .current-bid-card {
     bottom: 4px;
@@ -569,10 +555,6 @@
   text-shadow: 0 0 10px rgb(255 198 65 / 30%);
 }
 
-.portrait-frame img {
-  transform: scale(1.12);
-}
-
 .current-bid-card {
   overflow: hidden;
   border: 1px solid #ffedb8;
@@ -645,11 +627,6 @@
 
 @media (min-width: 761px) {
 
-  .portrait-frame img {
-    object-fit: cover;
-    object-position: center top;
-    transform: none;
-  }
 }
 
 /* YouTube broadcast polish: lightweight branding, clearer tournament identity
@@ -982,10 +959,6 @@
 /* Keep mobile player faces visible by anchoring portraits to the top.
    This final override also wins over the later broadcast polish image rule. */
 @media (max-width: 760px) {
-  .portrait-frame img {
-    object-position: center top;
-    transform: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
