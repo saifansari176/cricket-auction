@@ -1323,161 +1323,702 @@
 }
 
 
-
-/* Cricbids broadcast lower-third: one consistent layout and palette. */
+/* Reference-matched connected auction lower third.
+   One continuous angular base, a raised centre portrait and a joined nameplate. */
+.auction-player-graphic {
+  width: min(92%, 1480px);
+  height: 154px;
+  bottom: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .72fr) minmax(0, 1fr);
+  align-items: end;
+}
+.auction-player-graphic::before {
+  content: '';
+  position: absolute;
+  inset: 34px 0 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #8b1748 0%, #4b0b2d 100%);
+  clip-path: polygon(0 0, 38% 0, 43% 17%, 57% 17%, 62% 0, 100% 0, 96% 100%, 4% 100%);
+  filter: drop-shadow(0 0 3px #fff);
+  border-top: 2px solid #fff;
+}
+.auction-stat-panel {
+  z-index: 1;
+  height: 104px;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.base-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 4% 100%);
+  padding-right: 38px;
+}
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 9% 100%);
+  padding-left: 38px;
+}
+.auction-stat-label {
+  font-size: clamp(14px, 1.35vw, 22px);
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.auction-stat-value {
+  color: #fff;
+  font-size: clamp(22px, 2.15vw, 36px);
+  text-shadow: 0 2px 4px rgb(0 0 0 / 35%);
+}
+.auction-bidding-team {
+  color: #ffe7ef;
+  font-size: clamp(9px, .8vw, 13px);
+}
+.auction-center-panel {
+  z-index: 2;
+  height: 100%;
+  align-items: flex-end;
+}
+.auction-portrait-ring {
+  top: -5px;
+  width: 194px;
+  height: 194px;
+  border: 3px solid #fff;
+  background:
+    radial-gradient(circle, transparent 62%, #9e1b55 63% 69%, transparent 70%),
+    repeating-conic-gradient(from 0deg, #fff 0deg 1deg, transparent 1.5deg 7deg);
+  box-shadow: 0 0 0 5px #8f174b, 0 0 0 8px #2cc5d7, 0 0 22px 8px rgb(255 255 255 / 32%);
+}
+.auction-player-portrait {
+  bottom: 40px;
+  width: 190px;
+  height: 230px;
+}
+.auction-player-nameplate {
+  width: 112%;
+  min-height: 58px;
+  margin-bottom: 0;
+  padding: 8px 12px;
+  transform: none;
+  border: 2px solid #fff;
+  border-radius: 0;
+  background: linear-gradient(105deg, #a51b55, #df286e 50%, #a51b55);
+  box-shadow: 0 5px 16px rgb(0 0 0 / 50%);
+}
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  transform: none;
+}
 .team-summary {
   display: none !important;
 }
 
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    width: 98%;
+    height: 112px;
+    bottom: 5px;
+    grid-template-columns: minmax(0, 1fr) minmax(118px, .82fr) minmax(0, 1fr);
+  }
+  .auction-player-graphic::before {
+    inset: 28px 0 0;
+  }
+  .auction-stat-panel {
+    height: 76px;
+    padding: 7px 8px 6px;
+    gap: 5px;
+  }
+  .base-stat-panel { padding-right: 15px; }
+  .current-stat-panel { padding-left: 15px; }
+  .auction-stat-label { font-size: clamp(8px, 2.3vw, 13px); }
+  .auction-stat-value { font-size: clamp(12px, 3.5vw, 20px); }
+  .auction-bidding-team { font-size: 7px; }
+  .auction-portrait-ring {
+    top: 1px;
+    width: 132px;
+    height: 132px;
+  }
+  .auction-player-portrait {
+    bottom: 34px;
+    width: 130px;
+    height: 154px;
+  }
+  .auction-player-nameplate {
+    width: 112%;
+    min-height: 42px;
+    padding: 5px 6px;
+  }
+  .auction-player-nameplate strong { font-size: clamp(9px, 2.5vw, 14px); }
+  .auction-player-nameplate span { font-size: 7px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    height: 92px;
+    bottom: 4px;
+    grid-template-columns: minmax(0, 1fr) minmax(92px, .82fr) minmax(0, 1fr);
+  }
+  .auction-player-graphic::before { inset: 24px 0 0; }
+  .auction-stat-panel {
+    height: 62px;
+    padding: 4px 4px;
+    gap: 3px;
+  }
+  .base-stat-panel { padding-right: 9px; }
+  .current-stat-panel { padding-left: 9px; }
+  .auction-stat-label { font-size: clamp(7px, 2vw, 10px); }
+  .auction-stat-value { font-size: clamp(10px, 3vw, 15px); }
+  .auction-bidding-team { font-size: 6px; }
+  .auction-portrait-ring { top: 1px; width: 104px; height: 104px; }
+  .auction-player-portrait {
+    bottom: 29px;
+    width: 102px;
+    height: 120px;
+  }
+  .auction-player-nameplate {
+    min-height: 34px;
+    padding: 3px 4px;
+  }
+  .auction-player-nameplate strong { font-size: clamp(8px, 2.1vw, 11px); }
+  .auction-player-nameplate span { font-size: 6px; }
+}
+
+
+/* Compact three-part lower third: keep clear margins at both screen edges
+   and separate the angled information panels as in the supplied sketch. */
+@media (min-width: 761px) {
+  .auction-player-graphic {
+    width: min(80%, 1220px);
+    height: 154px;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .auction-player-graphic::before {
+    display: none;
+  }
+
+  .auction-stat-panel {
+    height: 104px;
+    background: linear-gradient(180deg, #8b1748 0%, #4b0b2d 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 5px 14px rgb(0 0 0 / 42%);
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 91% 100%, 4% 100%);
+    padding-right: 38px;
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 96% 100%, 9% 100%);
+    padding-left: 38px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    width: 94%;
+    column-gap: 5px;
+  }
+
+  .auction-player-graphic::before {
+    display: none;
+  }
+
+  .auction-stat-panel {
+    background: linear-gradient(180deg, #8b1748 0%, #4b0b2d 100%);
+    border: 1px solid #fff;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    width: 94%;
+    column-gap: 3px;
+  }
+}
+
+
+/* Final panel geometry from the updated reference:
+   square centre name panel, with only the inner edges of the side panels angled. */
 .auction-player-graphic {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  z-index: 4;
-  display: grid;
   width: min(80%, 1220px);
-  height: 138px;
-  grid-template-columns: minmax(0, 1fr) minmax(230px, .9fr) minmax(0, 1fr);
-  align-items: end;
-  column-gap: 10px;
-  transform: translateX(-50%);
-  overflow: visible;
-  pointer-events: none;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+  column-gap: 12px;
 }
 
-.auction-stat-panel,
+.auction-player-graphic::before {
+  display: none;
+}
+
+.base-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  padding-right: 38px;
+}
+
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+  padding-left: 38px;
+}
+
+.auction-center-panel {
+  min-width: 0;
+}
+
 .auction-player-nameplate {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 7px;
-  overflow: hidden;
-  border: 2px solid transparent;
+  width: 100%;
+  transform: none;
   border-radius: 0;
-  background:
-    linear-gradient(135deg, #06172d 0%, #0b2b4b 52%, #071a33 100%) padding-box,
-    linear-gradient(110deg, #f4d98b 0%, #c69a43 42%, #47c3c5 72%, #f2d58a 100%) border-box;
-  box-shadow:
-    0 7px 20px rgb(0 0 0 / 32%),
-    inset 0 1px 0 rgb(255 244 210 / 20%),
-    inset 0 -3px 0 rgb(0 0 0 / 35%);
 }
 
-.auction-stat-panel {
-  height: 92px;
-  padding: 10px 22px;
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  transform: none;
 }
 
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    width: 94%;
+    grid-template-columns: minmax(0, 1fr) minmax(118px, .9fr) minmax(0, 1fr);
+    column-gap: 5px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    padding-right: 15px;
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+    padding-left: 15px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    width: 94%;
+    grid-template-columns: minmax(0, 1fr) minmax(92px, .9fr) minmax(0, 1fr);
+    column-gap: 3px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    padding-right: 9px;
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+    padding-left: 9px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+    transform: none;
+  }
+}
+
+
+/* Final trapezoid geometry matching the three-panel reference sketch.
+   All three panels narrow toward the bottom; the centre nameplate is not rectangular. */
+.auction-player-graphic {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.base-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+  padding-right: 38px;
+}
+
+.auction-player-nameplate {
+  width: 100%;
+  min-height: 58px;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  background: linear-gradient(105deg, #a51b55, #df286e 50%, #a51b55);
+  box-shadow: none;
+}
+
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  transform: none;
+}
+
+.current-stat-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+  padding-left: 38px;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    grid-template-columns: minmax(0, 1fr) minmax(118px, .9fr) minmax(0, 1fr);
+    column-gap: 5px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+    padding-right: 15px;
+  }
+
+  .auction-player-nameplate {
+    width: 100%;
+    min-height: 42px;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+    padding-left: 15px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-graphic {
+    grid-template-columns: minmax(0, 1fr) minmax(92px, .9fr) minmax(0, 1fr);
+    column-gap: 3px;
+  }
+
+  .base-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+    padding-right: 9px;
+  }
+
+  .auction-player-nameplate {
+    min-height: 34px;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  }
+
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+    padding-left: 9px;
+  }
+}
+
+
+/* Corrected to the supplied sketch: every panel has BOTH side edges angled.
+   The side panels and centre nameplate share the same inward-tapering trapezoid. */
+.base-stat-panel,
+.auction-player-nameplate,
+.current-stat-panel {
+  clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+}
+
+.base-stat-panel {
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+.auction-player-nameplate {
+  width: 100%;
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+.current-stat-panel {
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+@media (max-width: 760px) {
+  .base-stat-panel,
+  .auction-player-nameplate,
+  .current-stat-panel {
+    clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+  }
+
+  .base-stat-panel,
+  .auction-player-nameplate,
+  .current-stat-panel {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
+
+
+/* Only the centre nameplate is inverted; side stat panels retain their original taper. */
 .base-stat-panel,
 .current-stat-panel {
   clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
 }
 
 .auction-player-nameplate {
-  z-index: 3;
-  width: 100%;
-  min-height: 88px;
-  margin: 0;
-  padding: 10px 18px;
   clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
-  gap: 6px;
-  background:
-    linear-gradient(110deg, #071a32 0%, #123b5b 48%, #071a32 100%) padding-box,
-    linear-gradient(110deg, #f4d98b, #47c3c5 52%, #f2d58a) border-box;
-  box-shadow:
-    0 8px 20px rgb(0 0 0 / 40%),
-    inset 0 1px 0 rgb(255 255 255 / 22%),
-    inset 0 -4px 0 rgb(0 0 0 / 28%);
-  text-align: center;
 }
 
-.auction-stat-label {
-  color: #e8c978;
-  font-size: clamp(14px, 1.35vw, 22px);
-  font-weight: 900;
-  letter-spacing: .09em;
-  line-height: 1;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
+@media (max-width: 760px) {
+  .base-stat-panel,
+  .current-stat-panel {
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+  }
+
+  .auction-player-nameplate {
+    clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+  }
 }
 
-.auction-stat-value {
-  max-width: 100%;
-  overflow: hidden;
-  color: #fff9e9;
-  font-size: clamp(22px, 2.15vw, 36px);
-  font-weight: 900;
-  line-height: 1.05;
-  text-overflow: ellipsis;
-  text-shadow: 0 2px 5px rgb(0 0 0 / 70%);
-  white-space: nowrap;
+
+/* Keep exactly 10px between the three auction lower-third panels. */
+.auction-player-graphic {
+  column-gap: 10px;
 }
 
-.auction-bidding-team {
-  max-width: 100%;
-  overflow: hidden;
-  color: #8ed6d2;
-  font-size: clamp(9px, .8vw, 13px);
-  font-weight: 800;
-  letter-spacing: .08em;
-  line-height: 1;
-  text-overflow: ellipsis;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
-  white-space: nowrap;
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    column-gap: 10px;
+  }
+}
+
+
+/* Let the three panels cross their grid tracks and overlap slightly.
+   The centre nameplate sits above both side panels; overlap is 8px per join. */
+.auction-player-graphic {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr) minmax(0, 1fr);
+  column-gap: 0;
+  overflow: visible;
+}
+
+.base-stat-panel {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 4px);
+  margin-right: -4px;
 }
 
 .auction-center-panel {
   position: relative;
   z-index: 3;
-  display: flex;
-  min-width: 0;
+  width: calc(100% + 8px);
+  margin-right: -4px;
+  margin-left: -4px;
+}
+
+.auction-player-nameplate {
   width: 100%;
-  height: 100%;
-  align-items: flex-end;
-  justify-content: center;
+}
+
+.current-stat-panel {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 4px);
+  margin-left: -4px;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    column-gap: 0;
+  }
+
+  .base-stat-panel {
+    width: calc(100% + 4px);
+    margin-right: -4px;
+  }
+
+  .auction-center-panel {
+    width: calc(100% + 8px);
+    margin-right: -4px;
+    margin-left: -4px;
+  }
+
+  .current-stat-panel {
+    width: calc(100% + 4px);
+    margin-left: -4px;
+  }
+}
+
+
+/* Remove the visible seams caused by the angled clip-path edges.
+   Extend each panel into its neighbour so the coloured shapes physically meet. */
+.auction-player-graphic {
+  column-gap: 0 !important;
+}
+
+.base-stat-panel {
+  width: calc(100% + 32px) !important;
+  margin-right: -32px !important;
+}
+
+.auction-center-panel {
+  width: calc(100% + 64px) !important;
+  margin-right: -32px !important;
+  margin-left: -32px !important;
+}
+
+.current-stat-panel {
+  width: calc(100% + 32px) !important;
+  margin-left: -32px !important;
+}
+
+@media (max-width: 760px) {
+  .base-stat-panel {
+    width: calc(100% + 18px) !important;
+    margin-right: -18px !important;
+  }
+
+  .auction-center-panel {
+    width: calc(100% + 36px) !important;
+    margin-right: -18px !important;
+    margin-left: -18px !important;
+  }
+
+  .current-stat-panel {
+    width: calc(100% + 18px) !important;
+    margin-left: -18px !important;
+  }
+}
+
+
+/* Give the inverted centre nameplate the requested height and lift the
+   player portrait so its lower edge clears the taller nameplate. */
+.auction-player-nameplate {
+  min-height: 102px !important;
 }
 
 .auction-player-portrait {
-  position: absolute;
-  left: 50%;
-  bottom: 72px;
-  z-index: 2;
-  display: flex;
-  width: 180px;
-  height: 215px;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: visible;
-  isolation: isolate;
-  transform: translateX(-50%);
-  pointer-events: none;
+  bottom: 84px !important;
 }
 
-.auction-player-portrait > img:not(.auction-portrait-ring) {
-  position: relative;
-  z-index: 1;
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 4px 12px rgb(0 0 0 / 48%));
+@media (max-width: 760px) {
+  .auction-player-nameplate {
+    min-height: 102px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 78px !important;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-portrait {
+    bottom: 73px !important;
+  }
+}
+
+
+/* Restore the original Cricbids gold and deep-navy auction palette. */
+.auction-stat-panel,
+.auction-player-nameplate {
+  background: linear-gradient(145deg, #ffe28a, #e9be54 60%, #d9a637) !important;
+  border: 1px solid #ffedb8 !important;
+  color: #082044 !important;
+}
+
+.auction-stat-label,
+.auction-stat-value,
+.auction-bidding-team,
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  color: #082044 !important;
+  text-shadow: none !important;
+}
+
+.auction-bidding-team {
+  opacity: .82;
+}
+
+
+/* Slightly compact the complete lower-third so it feels less stretched. */
+@media (min-width: 761px) {
+  .auction-player-graphic {
+    width: min(74%, 1120px);
+    height: 138px;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, .9fr) minmax(0, 1fr);
+  }
+
+  .auction-stat-panel {
+    height: 92px;
+  }
+
+  .auction-player-nameplate {
+    min-height: 88px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 72px !important;
+    width: 180px;
+    height: 215px;
+  }
+}
+
+@media (max-width: 760px) {
+  .auction-player-nameplate {
+    min-height: 88px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 70px !important;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-player-nameplate {
+    min-height: 78px !important;
+  }
+
+  .auction-player-portrait {
+    bottom: 66px !important;
+  }
+}
+
+
+/* Premium Cricbids navy-and-gold finish, sampled from the supplied ring artwork. */
+.auction-stat-panel,
+.auction-player-nameplate {
+  background: linear-gradient(135deg, #06172d 0%, #0b2b4b 52%, #071a33 100%) !important;
+  border: 1px solid #d8b45e !important;
+  box-shadow:
+    0 7px 20px rgb(0 0 0 / 28%),
+    inset 0 1px 0 rgb(255 226 153 / 22%),
+    inset 0 -2px 0 rgb(0 0 0 / 22%);
+  color: #fff !important;
+}
+
+.auction-stat-label,
+.auction-player-nameplate span {
+  color: #e6c477 !important;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
+}
+
+.auction-stat-value,
+.auction-player-nameplate strong {
+  color: #fff8e8 !important;
+  text-shadow: 0 2px 5px rgb(0 0 0 / 55%);
+}
+
+.auction-bidding-team {
+  color: #e6c477 !important;
+  opacity: 1;
+}
+
+/* The portrait box is the fixed anchor. The PNG rotates in place around
+   its own centre; its translate positioning is never part of the animation. */
+.auction-player-portrait {
+  position: absolute;
+  isolation: isolate;
 }
 
 .auction-portrait-ring {
   position: absolute;
   top: 50%;
   left: 50%;
-  z-index: 0;
+  z-index: -1;
   display: block;
   width: 194px;
   height: 194px;
   transform: translate(-50%, -50%);
   transform-origin: 50% 50%;
+  rotate: 0deg;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -1487,112 +2028,140 @@
   animation: auction-ring-rotation 36s linear infinite;
 }
 
-.auction-player-nameplate strong {
-  max-width: 100%;
-  overflow: hidden;
-  color: #fff9e9;
-  font-size: clamp(14px, 1.35vw, 22px);
-  font-weight: 900;
-  letter-spacing: .035em;
-  line-height: 1.1;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-shadow: 0 2px 5px rgb(0 0 0 / 70%);
-}
-
-.auction-player-nameplate span {
-  color: #e8c978;
-  font-size: clamp(9px, .8vw, 13px);
-  font-weight: 700;
-  letter-spacing: .1em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 @keyframes auction-ring-rotation {
   from { rotate: 0deg; }
   to { rotate: 360deg; }
 }
 
 @media (max-width: 760px) {
-  .auction-player-graphic {
-    width: 94%;
-    height: 112px;
-    bottom: 5px;
-    grid-template-columns: minmax(0, 1fr) minmax(118px, .9fr) minmax(0, 1fr);
-    column-gap: 5px;
-  }
-
-  .auction-stat-panel {
-    height: 76px;
-    padding: 7px 8px;
-    gap: 5px;
-  }
-
-  .auction-stat-label { font-size: clamp(8px, 2.3vw, 13px); }
-  .auction-stat-value { font-size: clamp(12px, 3.5vw, 20px); }
-  .auction-bidding-team { font-size: 7px; }
-
-  .auction-player-portrait {
-    bottom: 70px;
-    width: 130px;
-    height: 154px;
-  }
-
   .auction-portrait-ring {
     width: 132px;
     height: 132px;
   }
-
-  .auction-player-nameplate {
-    min-height: 78px;
-    padding: 6px 10px;
-  }
-
-  .auction-player-nameplate strong { font-size: clamp(9px, 2.5vw, 14px); }
-  .auction-player-nameplate span { font-size: 7px; }
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  .auction-player-graphic {
-    width: 94%;
-    height: 92px;
-    bottom: 4px;
-    grid-template-columns: minmax(0, 1fr) minmax(92px, .9fr) minmax(0, 1fr);
-    column-gap: 3px;
-  }
-
-  .auction-stat-panel {
-    height: 62px;
-    padding: 4px;
-    gap: 3px;
-  }
-
-  .auction-stat-label { font-size: clamp(7px, 2vw, 10px); }
-  .auction-stat-value { font-size: clamp(10px, 3vw, 15px); }
-  .auction-bidding-team { font-size: 6px; }
-
-  .auction-player-portrait {
-    bottom: 66px;
-    width: 102px;
-    height: 120px;
-  }
-
   .auction-portrait-ring {
     width: 104px;
     height: 104px;
   }
-
-  .auction-player-nameplate {
-    min-height: 58px;
-    padding: 3px 4px;
-  }
-
-  .auction-player-nameplate strong { font-size: clamp(8px, 2.1vw, 11px); }
-  .auction-player-nameplate span { font-size: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auction-portrait-ring { animation: none; }
+  .auction-portrait-ring {
+    animation: none;
+  }
+}
+
+
+/* Broadcast lower-third geometry: keep the supplied ring's navy/gold palette,
+   but use the layered angular frames from the user's reference. */
+.auction-stat-panel,
+.auction-player-nameplate {
+  position: relative;
+  isolation: isolate;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(115deg,
+      rgb(4 19 39 / 97%) 0%,
+      rgb(8 39 68 / 96%) 48%,
+      rgb(5 23 45 / 98%) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 244 210 / 18%),
+    inset 0 -3px 0 rgb(0 0 0 / 35%),
+    0 8px 18px rgb(0 0 0 / 32%) !important;
+}
+
+/* Gold outer keyline and fine teal inner broadcast accent. */
+.auction-stat-panel::before,
+.auction-player-nameplate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 2px;
+  background: linear-gradient(115deg, #f4d98b, #c69a43 42%, #47c3c5 72%, #f2d58a);
+  clip-path: inherit;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.auction-stat-panel::after,
+.auction-player-nameplate::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  border: 1px solid rgb(90 190 194 / 52%);
+  clip-path: inherit;
+  pointer-events: none;
+}
+
+.base-stat-panel {
+  clip-path: polygon(0 0, 88% 0, 100% 100%, 12% 100%) !important;
+  padding-right: 34px;
+  padding-left: 24px;
+}
+
+.current-stat-panel {
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%) !important;
+  padding-right: 24px;
+  padding-left: 34px;
+}
+
+.auction-player-nameplate {
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%) !important;
+  width: 112%;
+  min-height: 88px !important;
+  margin-inline: -6%;
+  padding: 10px 24px;
+  background:
+    linear-gradient(110deg, #08213d 0%, #123b5b 48%, #08213d 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 -4px 0 rgb(0 0 0 / 28%),
+    0 8px 20px rgb(0 0 0 / 38%) !important;
+}
+
+.auction-stat-label,
+.auction-player-nameplate span {
+  color: #e8c978 !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
+}
+
+.auction-stat-value,
+.auction-player-nameplate strong {
+  color: #fff9e9 !important;
+  text-shadow: 0 2px 5px rgb(0 0 0 / 70%);
+}
+
+.auction-bidding-team {
+  color: #8ed6d2 !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
+}
+
+@media (max-width: 760px) {
+  .base-stat-panel {
+    padding-right: 13px;
+    padding-left: 9px;
+  }
+
+  .current-stat-panel {
+    padding-right: 9px;
+    padding-left: 13px;
+  }
+
+  .auction-player-nameplate {
+    width: 112%;
+    min-height: 78px !important;
+    padding: 6px 10px;
+  }
+
+  .auction-stat-panel::after,
+  .auction-player-nameplate::after {
+    inset: 3px;
+  }
 }
