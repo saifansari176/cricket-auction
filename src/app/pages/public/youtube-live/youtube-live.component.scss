@@ -1904,3 +1904,25 @@
     bottom: 73px !important;
   }
 }
+
+
+/* Restore the original Cricbids gold and deep-navy auction palette. */
+.auction-stat-panel,
+.auction-player-nameplate {
+  background: linear-gradient(145deg, #ffe28a, #e9be54 60%, #d9a637) !important;
+  border: 1px solid #ffedb8 !important;
+  color: #082044 !important;
+}
+
+.auction-stat-label,
+.auction-stat-value,
+.auction-bidding-team,
+.auction-player-nameplate strong,
+.auction-player-nameplate span {
+  color: #082044 !important;
+  text-shadow: none !important;
+}
+
+.auction-bidding-team {
+  opacity: .82;
+}
