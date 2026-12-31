@@ -31,6 +31,9 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
   private resultPlayerId = '';
   private teamRotationTimer?: ReturnType<typeof setInterval>;
   private brandingRotationTimer?: ReturnType<typeof setInterval>;
+  private introTimer?: ReturnType<typeof setTimeout>;
+  private pendingIntroPlayerId = '';
+  introVisible = false;
   showTournamentLogo = true;
   teamPageStart = 0;
 
@@ -48,6 +51,7 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     this.subscription?.();
     if (this.teamRotationTimer) clearInterval(this.teamRotationTimer);
     if (this.brandingRotationTimer) clearInterval(this.brandingRotationTimer);
+    if (this.introTimer) clearTimeout(this.introTimer);
   }
 
   get currentPlayer(): Player | undefined {
@@ -88,6 +92,10 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
       this.liveState = data.liveState;
       this.lastLiveStateUpdatedAt = data.liveState?.updatedAt || '';
       this.lastResultEventId = data.liveState?.resultEvent?.id || '';
+      if (data.liveState?.currentPlayerId && data.liveState.lastAction !== 'bid'
+        && Number(data.liveState.currentBid || 0) <= Number(this.currentPlayer?.baseBid || 0)) {
+        this.startPlayerIntro(data.liveState.currentPlayerId);
+      }
       this.notFound = !data.auction;
       if (data.auction?.publicLiveViewEnabled === true) {
         this.subscription = this.auctionService.watchLiveState(this.auctionId, (state) => {
@@ -95,8 +103,21 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
           this.lastLiveStateUpdatedAt = state.updatedAt;
           // Capture the result against the player currently on screen before
           // applying the incoming live state for the next player.
+          const previousPlayerId = this.liveState?.currentPlayerId || '';
           this.showResultEvent(state.resultEvent);
           this.liveState = state;
+
+          if (state.lastAction === 'bid') {
+            this.hidePlayerIntro();
+          } else if (state.currentPlayerId && state.currentPlayerId !== previousPlayerId) {
+            if (this.resultVisible) {
+              this.pendingIntroPlayerId = state.currentPlayerId;
+              this.hidePlayerIntro();
+            } else if (Number(state.currentBid || 0) <= Number(this.players.find((player) => player.id === state.currentPlayerId)?.baseBid || 0)) {
+              this.startPlayerIntro(state.currentPlayerId);
+            }
+          }
+
           const nextPlayerPending = this.resultVisible && !!this.resultPlayerId
             && !!state.currentPlayerId && state.currentPlayerId !== this.resultPlayerId;
           if (nextPlayerPending || state.lastAction === 'sold' || state.lastAction === 'unsold' || state.lastAction === 'undo') {
@@ -127,6 +148,14 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
         && this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
         this.resultVisible = false;
         this.resultPlayerId = '';
+        if (this.pendingIntroPlayerId === this.liveState.currentPlayerId) {
+          const nextPlayer = this.players.find((player) => player.id === this.pendingIntroPlayerId);
+          if (nextPlayer && Number(this.liveState.currentBid || 0) <= Number(nextPlayer.baseBid || 0)
+            && this.liveState.lastAction !== 'bid') {
+            this.startPlayerIntro(this.pendingIntroPlayerId);
+          }
+          this.pendingIntroPlayerId = '';
+        }
       }
       // Preserve the live-state referenced records if a background refresh
       // temporarily returns an incomplete player/team collection.
@@ -143,6 +172,23 @@ export class YoutubeLiveComponent implements OnInit, OnDestroy {
     } catch {
       // Keep the last displayed auction state when a background refresh fails.
     }
+  }
+
+  private startPlayerIntro(playerId: string): void {
+    if (!playerId) return;
+    if (this.introTimer) clearTimeout(this.introTimer);
+    this.pendingIntroPlayerId = '';
+    this.introVisible = true;
+    this.introTimer = setTimeout(() => {
+      this.introVisible = false;
+      this.introTimer = undefined;
+    }, 5000);
+  }
+
+  private hidePlayerIntro(): void {
+    if (this.introTimer) clearTimeout(this.introTimer);
+    this.introTimer = undefined;
+    this.introVisible = false;
   }
 
   private startTeamRotation(): void {
