@@ -2052,3 +2052,116 @@
     animation: none;
   }
 }
+
+
+/* Broadcast lower-third geometry: keep the supplied ring's navy/gold palette,
+   but use the layered angular frames from the user's reference. */
+.auction-stat-panel,
+.auction-player-nameplate {
+  position: relative;
+  isolation: isolate;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(115deg,
+      rgb(4 19 39 / 97%) 0%,
+      rgb(8 39 68 / 96%) 48%,
+      rgb(5 23 45 / 98%) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 244 210 / 18%),
+    inset 0 -3px 0 rgb(0 0 0 / 35%),
+    0 8px 18px rgb(0 0 0 / 32%) !important;
+}
+
+/* Gold outer keyline and fine teal inner broadcast accent. */
+.auction-stat-panel::before,
+.auction-player-nameplate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 2px;
+  background: linear-gradient(115deg, #f4d98b, #c69a43 42%, #47c3c5 72%, #f2d58a);
+  clip-path: inherit;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.auction-stat-panel::after,
+.auction-player-nameplate::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  border: 1px solid rgb(90 190 194 / 52%);
+  clip-path: inherit;
+  pointer-events: none;
+}
+
+.base-stat-panel {
+  clip-path: polygon(0 0, 88% 0, 100% 100%, 12% 100%) !important;
+  padding-right: 34px;
+  padding-left: 24px;
+}
+
+.current-stat-panel {
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%) !important;
+  padding-right: 24px;
+  padding-left: 34px;
+}
+
+.auction-player-nameplate {
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%) !important;
+  width: 112%;
+  min-height: 88px !important;
+  margin-inline: -6%;
+  padding: 10px 24px;
+  background:
+    linear-gradient(110deg, #08213d 0%, #123b5b 48%, #08213d 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 -4px 0 rgb(0 0 0 / 28%),
+    0 8px 20px rgb(0 0 0 / 38%) !important;
+}
+
+.auction-stat-label,
+.auction-player-nameplate span {
+  color: #e8c978 !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
+}
+
+.auction-stat-value,
+.auction-player-nameplate strong {
+  color: #fff9e9 !important;
+  text-shadow: 0 2px 5px rgb(0 0 0 / 70%);
+}
+
+.auction-bidding-team {
+  color: #8ed6d2 !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
+}
+
+@media (max-width: 760px) {
+  .base-stat-panel {
+    padding-right: 13px;
+    padding-left: 9px;
+  }
+
+  .current-stat-panel {
+    padding-right: 9px;
+    padding-left: 13px;
+  }
+
+  .auction-player-nameplate {
+    width: 112%;
+    min-height: 78px !important;
+    padding: 6px 10px;
+  }
+
+  .auction-stat-panel::after,
+  .auction-player-nameplate::after {
+    inset: 3px;
+  }
+}
