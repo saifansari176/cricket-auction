@@ -87,7 +87,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
         this.resultPlayerId = '';
         if (this.pendingIntroPlayerId === this.liveState.currentPlayerId) {
           const nextPlayer = this.players.find((player) => player.id === this.pendingIntroPlayerId);
-          if (nextPlayer && Number(this.liveState.currentBid || 0) <= Number(nextPlayer.baseBid || 0)) {
+          if (nextPlayer) {
             this.startPlayerIntro(this.pendingIntroPlayerId);
           }
           this.pendingIntroPlayerId = '';
