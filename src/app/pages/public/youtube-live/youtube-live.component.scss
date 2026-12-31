@@ -1767,3 +1767,15 @@
     clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
   }
 }
+
+
+/* Keep exactly 10px between the three auction lower-third panels. */
+.auction-player-graphic {
+  column-gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .auction-player-graphic {
+    column-gap: 10px;
+  }
+}
