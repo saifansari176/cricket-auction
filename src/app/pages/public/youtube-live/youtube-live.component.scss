@@ -1970,3 +1970,53 @@
     bottom: 66px !important;
   }
 }
+
+
+/* Use the supplied transparent circular-ring artwork and rotate it behind
+   the player cutout instead of drawing the ring with CSS gradients. */
+.auction-portrait-ring {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  z-index: 0;
+  display: block;
+  width: 194px;
+  height: 194px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  object-fit: contain;
+  pointer-events: none;
+  animation: auction-ring-rotation 24s linear infinite;
+}
+
+.auction-player-portrait {
+  z-index: 1;
+}
+
+@keyframes auction-ring-rotation {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@media (max-width: 760px) {
+  .auction-portrait-ring {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .auction-portrait-ring {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auction-portrait-ring {
+    animation: none;
+  }
+}
