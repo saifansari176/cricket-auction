@@ -11,7 +11,55 @@
         </div>
       </header>
 
-      <section class="auction-player-graphic" aria-label="Current player and bidding">
+      <section
+        *ngIf="introVisible && currentPlayer as introPlayer"
+        class="new-player-intro"
+        aria-label="New player introduction"
+        aria-live="polite">
+        <div class="intro-stadium-lights" aria-hidden="true"></div>
+        <div class="intro-flight-path intro-flight-path-one" aria-hidden="true"></div>
+        <div class="intro-flight-path intro-flight-path-two" aria-hidden="true"></div>
+        <div class="intro-floor-ring" aria-hidden="true"></div>
+        <div class="intro-scan-flare" aria-hidden="true"></div>
+
+        <div class="intro-topline">
+          <span class="intro-kicker"><i></i> PLAYER INTRODUCTION</span>
+          <img [src]="activeBrandingLogo" [alt]="activeBrandingAlt">
+        </div>
+
+        <div class="intro-player-visual">
+          <div class="intro-player-aura" aria-hidden="true"></div>
+          <div class="intro-player-image-wrap">
+            <img
+              *ngIf="introPlayer.aiPhoto || introPlayer.photo"
+              [src]="introPlayer.aiPhoto || introPlayer.photo"
+              [alt]="introPlayer.firstName + ' ' + introPlayer.lastName">
+            <div class="intro-player-placeholder" *ngIf="!introPlayer.aiPhoto && !introPlayer.photo">
+              {{ introPlayer.firstName?.charAt(0) || 'P' }}
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-player-details">
+          <div class="intro-title-ribbon"><span>NEW PLAYER</span></div>
+          <div class="intro-name-lockup">
+            <span class="intro-first-name">{{ introPlayer.firstName }}</span>
+            <strong>{{ introPlayer.lastName }}</strong>
+          </div>
+          <div class="intro-player-type">
+            <span class="intro-type-icon" aria-hidden="true">◆</span>
+            <span>{{ introPlayer.playerType || 'CRICKET PLAYER' }}</span>
+          </div>
+          <div class="intro-base-price">
+            <span>BASE PRICE</span>
+            <strong>{{ formatBidAmount(introPlayer.baseBid || 0) }}</strong>
+          </div>
+        </div>
+
+        <div class="intro-bottom-brand">CRICBIDS <span>PLAYERS AUCTION</span></div>
+      </section>
+
+      <section *ngIf="!introVisible" class="auction-player-graphic" aria-label="Current player and bidding">
         <div class="auction-stat-panel base-stat-panel">
           <span class="auction-stat-label">BASE PRICE</span>
           <strong class="auction-stat-value">{{ formatBidAmount(currentPlayer?.baseBid || 0) }}</strong>
