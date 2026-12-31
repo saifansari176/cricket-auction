@@ -26,6 +26,9 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   notFound = false;
   updating = false;
   resultAnimation: 'sold' | 'unsold' | null = null;
+  introVisible = false;
+  private introTimer?: ReturnType<typeof setTimeout>;
+  private pendingIntroPlayerId = '';
   private auctionId = '';
   private liveStateSubscription?: Unsubscribe;
   private updateAnimationTimer?: ReturnType<typeof setTimeout>;
@@ -48,6 +51,7 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopLiveUpdates();
     if (this.updateAnimationTimer) clearTimeout(this.updateAnimationTimer);
+    if (this.introTimer) clearTimeout(this.introTimer);
   }
 
   async load(showLoader = true, refreshMutableData = false, stateOverride?: LiveAuctionState): Promise<void> {
@@ -80,6 +84,13 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
         && this.players.some((player) => player.id === this.liveState?.currentPlayerId)) {
         this.resultAnimation = null;
         this.resultPlayerId = '';
+        if (this.pendingIntroPlayerId === this.liveState.currentPlayerId) {
+          const nextPlayer = this.players.find((player) => player.id === this.pendingIntroPlayerId);
+          if (nextPlayer && Number(this.liveState.currentBid || 0) <= Number(nextPlayer.baseBid || 0)) {
+            this.startPlayerIntro(this.pendingIntroPlayerId);
+          }
+          this.pendingIntroPlayerId = '';
+        }
       }
       // A background collection refresh must not blank the authoritative player
       // while that player document is briefly absent from the refreshed snapshot.
@@ -94,6 +105,11 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       this.lastLiveStateUpdatedAt = this.liveState?.updatedAt || this.lastLiveStateUpdatedAt;
       if (!this.liveStateSubscription) this.lastResultEventId = this.liveState?.resultEvent?.id || this.lastResultEventId;
       this.notFound = !data.auction;
+      if (showLoader && this.liveState?.currentPlayerId && this.currentPlayer
+        && this.liveState.lastAction !== 'bid'
+        && Number(this.liveState.currentBid || 0) <= Number(this.currentPlayer.baseBid || 0)) {
+        this.startPlayerIntro(this.liveState.currentPlayerId);
+      }
 
       if (this.publicLiveViewEnabled) {
         this.startLiveUpdates();
@@ -151,7 +167,20 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
       if (!state?.updatedAt || state.updatedAt <= this.lastLiveStateUpdatedAt) return;
       this.lastLiveStateUpdatedAt = state.updatedAt;
       this.dataLoadSequence++;
+      const previousPlayerId = this.liveState?.currentPlayerId || '';
       this.showResultEvent(state.resultEvent);
+      if (state.lastAction === 'bid') {
+        this.pendingIntroPlayerId = '';
+        this.hidePlayerIntro();
+      } else if (state.currentPlayerId && state.currentPlayerId !== previousPlayerId) {
+        if (this.resultAnimation) {
+          this.pendingIntroPlayerId = state.currentPlayerId;
+          this.hidePlayerIntro();
+        } else {
+          this.pendingIntroPlayerId = '';
+          this.startPlayerIntro(state.currentPlayerId);
+        }
+      }
       void this.applyLiveStateUpdate(state);
     });
   }
@@ -182,6 +211,23 @@ export class LiveScreenComponent implements OnInit, OnDestroy {
 
     this.liveState = state;
     this.playUpdateAnimation();
+  }
+
+  private startPlayerIntro(playerId: string): void {
+    if (!playerId) return;
+    if (this.introTimer) clearTimeout(this.introTimer);
+    this.pendingIntroPlayerId = '';
+    this.introVisible = true;
+    this.introTimer = setTimeout(() => {
+      this.introVisible = false;
+      this.introTimer = undefined;
+    }, 5000);
+  }
+
+  private hidePlayerIntro(): void {
+    if (this.introTimer) clearTimeout(this.introTimer);
+    this.introTimer = undefined;
+    this.introVisible = false;
   }
 
   private stopLiveUpdates(): void {
