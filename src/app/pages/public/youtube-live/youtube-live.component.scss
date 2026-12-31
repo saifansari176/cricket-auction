@@ -114,39 +114,6 @@
   white-space: nowrap;
 }
 
-.portrait-stage {
-  position: absolute;
-  bottom: clamp(80px, 12vh, 125px);
-  left: 50%;
-  z-index: 3;
-  width: clamp(124px, 11vw, 200px);
-  height: clamp(150px, 23vh, 190px);
-  transform: translateX(-50%);
-  background: transparent;
-}
-
-.portrait-stage::before {
-  position: absolute;
-  inset: 24% -10% 0;
-  background: #e9be54;
-  clip-path: polygon(12% 18%, 50% 0, 88% 18%, 88% 100%, 12% 100%);
-  content: '';
-  pointer-events: none;
-}
-
-.portrait-frame {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 1;
-  width: 82%;
-  height: 100%;
-  overflow: hidden;
-  transform: translateX(-50%);
-  border: 4px solid #efcd78;
-  background: #f7ffff;
-}
-
 .portrait-frame img {
   display: block;
   width: 100%;
@@ -430,12 +397,6 @@
     bottom: 7px;
   }
 
-  .portrait-stage {
-    bottom: clamp(80px, 12vh, 125px);
-    width: clamp(80px, 11vw, 155px);
-    height: clamp(120px, 23vh, 190px);
-  }
-
   /* Keep faces visible in tall player photos on mobile screens. */
   .portrait-frame img {
     object-fit: cover;
@@ -537,12 +498,6 @@
     flex-basis: 12px;
   }
 
-  .portrait-stage {
-    bottom: 78px;
-    width: clamp(64px, 15vw, 100px);
-    height: clamp(108px, 22vh, 148px);
-  }
-
   .current-bid-card {
     bottom: 4px;
     width: 27%;
@@ -614,17 +569,6 @@
   text-shadow: 0 0 10px rgb(255 198 65 / 30%);
 }
 
-.portrait-stage::before {
-  inset: 25% -13% -2px;
-  background: linear-gradient(180deg, #f8dc8c, #d99c28);
-  filter: drop-shadow(0 0 12px rgb(255 193 7 / 35%));
-}
-
-.portrait-frame {
-  border: 3px solid #ffe6a0;
-  border-radius: 12px 12px 5px 5px;
-}
-
 .portrait-frame img {
   transform: scale(1.12);
 }
@@ -694,19 +638,12 @@
     border-radius: 4px 4px 1px 1px;
   }
 
-  .portrait-frame {
-    border-radius: 8px 8px 3px 3px;
-  }
-
   .current-bid-card {
     border-radius: 7px;
   }
 }
 
 @media (min-width: 761px) {
-  .portrait-stage {
-    bottom: calc(clamp(80px, 14vh, 110px) + 5px);
-  }
 
   .portrait-frame img {
     object-fit: cover;
@@ -714,7 +651,6 @@
     transform: none;
   }
 }
-
 
 /* YouTube broadcast polish: lightweight branding, clearer tournament identity
    and stronger readability at 1080p/4K output sizes. */
@@ -903,7 +839,6 @@
   }
 }
 
-
 /* Use the repository's official Cricbids logo asset in the broadcast header. */
 .cricbids-watermark {
   display: flex;
@@ -936,7 +871,6 @@
   }
 }
 
-
 /* Keep tournament title and official logo at the top of the full browser
    source, not at the top of the bottom-anchored lower-third overlay. */
 .broadcast-branding {
@@ -963,7 +897,6 @@
     left: 3%;
   }
 }
-
 
 /* Single rotating brand lockup on the top-left. The opposite side is
    intentionally left clear for the telecaster's own graphics. */
@@ -1033,7 +966,6 @@
   }
 }
 
-
 @keyframes brand-logo-fade-in {
   from { opacity: 0; transform: translateY(5px) scale(.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1063,26 +995,12 @@
   }
 }
 
-
 /* Remove only the decorative backing and frame around the player portrait.
    Keep all other auction overlay panels and styling unchanged. */
-.portrait-stage::before {
-  display: none !important;
-  background: transparent !important;
-  filter: none !important;
-}
-
-.portrait-frame {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
 
 .portrait-placeholder {
   background: transparent !important;
 }
-
 
 /* Unified auction lower-third: side price panels + raised center portrait/nameplate. */
 .auction-player-graphic {
@@ -1297,7 +1215,6 @@
   .auction-player-nameplate span { font-size: 6px; }
 }
 
-
 /* Reference-matched connected auction lower third.
    One continuous angular base, a raised centre portrait and a joined nameplate. */
 .auction-player-graphic {
@@ -1442,7 +1359,6 @@
   .auction-player-nameplate span { font-size: 6px; }
 }
 
-
 /* Compact three-part lower third: keep clear margins at both screen edges
    and separate the angled information panels as in the supplied sketch. */
 @media (min-width: 761px) {
@@ -1501,7 +1417,6 @@
     column-gap: 3px;
   }
 }
-
 
 /* Final panel geometry from the updated reference:
    square centre name panel, with only the inner edges of the side panels angled. */
@@ -1586,7 +1501,6 @@
   }
 }
 
-
 /* Final trapezoid geometry matching the three-panel reference sketch.
    All three panels narrow toward the bottom; the centre nameplate is not rectangular. */
 .auction-player-graphic {
@@ -1665,7 +1579,6 @@
   }
 }
 
-
 /* Corrected to the supplied sketch: every panel has BOTH side edges angled.
    The side panels and centre nameplate share the same inward-tapering trapezoid. */
 .base-stat-panel,
@@ -1705,7 +1618,6 @@
   }
 }
 
-
 /* Only the centre nameplate is inverted; side stat panels retain their original taper. */
 .base-stat-panel,
 .current-stat-panel {
@@ -1727,7 +1639,6 @@
   }
 }
 
-
 /* Keep exactly 10px between the three auction lower-third panels. */
 .auction-player-graphic {
   column-gap: 10px;
@@ -1738,7 +1649,6 @@
     column-gap: 10px;
   }
 }
-
 
 /* Let the three panels cross their grid tracks and overlap slightly.
    The centre nameplate sits above both side panels; overlap is 8px per join. */
@@ -1796,7 +1706,6 @@
   }
 }
 
-
 /* Remove the visible seams caused by the angled clip-path edges.
    Extend each panel into its neighbour so the coloured shapes physically meet. */
 .auction-player-graphic {
@@ -1837,7 +1746,6 @@
   }
 }
 
-
 /* Give the inverted centre nameplate the requested height and lift the
    player portrait so its lower edge clears the taller nameplate. */
 .auction-player-nameplate {
@@ -1864,7 +1772,6 @@
   }
 }
 
-
 /* Restore the original Cricbids gold and deep-navy auction palette. */
 .auction-stat-panel,
 .auction-player-nameplate {
@@ -1885,7 +1792,6 @@
 .auction-bidding-team {
   opacity: .82;
 }
-
 
 /* Slightly compact the complete lower-third so it feels less stretched. */
 @media (min-width: 761px) {
@@ -1930,7 +1836,6 @@
   }
 }
 
-
 /* Premium Cricbids navy-and-gold finish, sampled from the supplied ring artwork. */
 .auction-stat-panel,
 .auction-player-nameplate {
@@ -1964,7 +1869,6 @@
   position: absolute;
   isolation: isolate;
 }
-
 
 /* Broadcast lower-third geometry: keep the supplied ring's navy/gold palette,
    but use the layered angular frames from the user's reference. */
@@ -2078,7 +1982,6 @@
   }
 }
 
-
 /* Keep a clear 5px separation between the three lower-third sections. */
 .auction-player-graphic {
   column-gap: 5px !important;
@@ -2113,7 +2016,6 @@
     margin-right: 0 !important;
   }
 }
-
 
 /* Latest requested fine adjustments: no gaps and wider side panels. */
 .auction-player-graphic {
@@ -2163,8 +2065,6 @@
   isolation: isolate;
 }
 
-
-
 @media (max-width: 760px) {
   .auction-player-graphic {
     column-gap: 0 !important;
@@ -2198,7 +2098,6 @@
 
 }
 
-
 /* Double the rotating PNG dimensions while keeping its centre anchored. */
 
 @media (max-width: 760px) {
@@ -2206,7 +2105,6 @@
 
 @media (max-width: 600px) and (orientation: portrait) {
 }
-
 
 /* Keep the PNG enlarged and completely static; no rotation rules or animation.
    Keep current-bid and team text inside the visible centre of the angled panel. */
