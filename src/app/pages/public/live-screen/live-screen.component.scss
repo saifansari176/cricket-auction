@@ -3236,21 +3236,22 @@
   animation: intro-name-in .7s .62s cubic-bezier(.16,.8,.2,1) both;
 }
 .intro-first-name {
-  color: #e8f4ff;
-  font-size: clamp(20px, 3vw, 48px);
-  font-weight: 850;
-  letter-spacing: .08em;
-  line-height: 1;
-}
-.intro-name-lockup strong {
-  max-width: 100%;
-  color: #fff;
+  color: #ffe6a3;
   font-size: clamp(38px, 6.4vw, 100px);
   font-weight: 1000;
   letter-spacing: -.035em;
   line-height: .98;
+  text-shadow: 0 4px 18px rgb(0 0 0 / 62%), 0 0 22px rgb(231 190 93 / 28%);
+}
+.intro-name-lockup strong {
+  max-width: 100%;
+  color: #8ed6d2;
+  font-size: clamp(20px, 3vw, 48px);
+  font-weight: 850;
+  letter-spacing: .08em;
+  line-height: 1;
   overflow-wrap: anywhere;
-  text-shadow: 0 5px 22px rgb(0 0 0 / 65%), 0 0 22px rgb(66 157 255 / 25%);
+  text-shadow: 0 3px 14px rgb(0 0 0 / 68%), 0 0 18px rgb(68 194 190 / 24%);
 }
 .intro-player-type {
   display: inline-flex;
@@ -3329,8 +3330,8 @@
   .intro-title-ribbon { padding: 7px 20px 7px 14px; }
   .intro-title-ribbon span { font-size: clamp(13px, 2.6vw, 21px); }
   .intro-name-lockup { margin-top: 16px; }
-  .intro-first-name { font-size: clamp(15px, 3.8vw, 25px); }
-  .intro-name-lockup strong { font-size: clamp(27px, 6.5vw, 48px); }
+  .intro-first-name { font-size: clamp(27px, 6.5vw, 48px); }
+  .intro-name-lockup strong { font-size: clamp(15px, 3.8vw, 25px); }
   .intro-player-type { gap: 7px; margin-top: 15px; padding: 7px 12px; font-size: clamp(10px, 2vw, 15px); }
   .intro-base-price { min-width: 95%; gap: 8px; margin-top: 8px; padding: 9px 12px; }
   .intro-base-price span { font-size: clamp(8px, 1.7vw, 12px); }
@@ -3344,8 +3345,8 @@
   .intro-title-ribbon { padding: 5px 20px; }
   .intro-title-ribbon span { font-size: clamp(12px, 3.6vw, 18px); }
   .intro-name-lockup { align-items: center; margin-top: 10px; }
-  .intro-first-name { font-size: clamp(14px, 4vw, 20px); }
-  .intro-name-lockup strong { font-size: clamp(28px, 8vw, 44px); }
+  .intro-first-name { font-size: clamp(28px, 8vw, 44px); }
+  .intro-name-lockup strong { font-size: clamp(14px, 4vw, 20px); }
   .intro-player-type { margin-top: 9px; padding: 5px 12px; font-size: 10px; }
   .intro-base-price { width: min(76%, 300px); min-width: 0; margin-top: 6px; padding: 6px 10px; }
   .intro-base-price span { font-size: 8px; }
@@ -3373,4 +3374,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .new-player-intro.is-exiting { animation-duration: .01ms !important; }
+}
+
+
+.intro-team-divider {
+  color: #f1ca77;
+  opacity: .9;
+}
+
+.intro-current-team {
+  color: #ffe6a3;
+  font-weight: 800;
+  letter-spacing: .06em;
 }
